@@ -1,0 +1,50 @@
+# Cinlan account & model gateway — composition layer
+#
+# Mounts the Cinlan model routes on top of the base `llm-pi-ai` row. That row
+# ships dormant (zero routes, no extra models in the picker); every route here
+# is supplied as configuration, so this file adds no code and no new adapter.
+#
+# Apply as an overlay:
+#   clh web --patch packages/cinlan/cinlan-account/cordis.patch.yml
+# or copy the block into `$CLH_HOME/cordis.patch.yml` (applies to every
+# profile) — that home layer is also where the Models settings page persists
+# its own writes, so a hand edit here and a form edit there are the same
+# document. Edit only while the app is stopped: a running app serializes its
+# in-memory row list back to the file on exit.
+#
+# Credentials never live in this file. `apiKeyEnv` is a credential reference
+# resolved per request through the harness credential seam; a reference that
+# resolves to nothing fails the call with MISSING_CREDENTIAL instead of
+# silently falling back to another provider.
+#
+# Precedence (highest first): CLI `--patch` overlay > `$CLH_HOME/cordis.patch.yml`
+# > profile `cordis.patch.yml` > bundle layers. `providers` is merged as a whole
+# value, so an override replaces the route list rather than extending it.
+
+- id: llm-pi-ai
+  config:
+    providers:
+      # The Cinlan gateway (sub2api / 星澜中转). An OpenAI-compatible endpoint:
+      # `api` and `models` are declared because pi-ai's installed catalog does
+      # not describe this route.
+      cinlan-sub2api:
+        displayName: Cinlan Gateway
+        apiKeyEnv: CINLAN_SUB2API_KEY
+        api: openai-completions
+        baseURL: https://sub2api.example.invalid/v1
+        compat:
+          # The gateway forwards DeepSeek's own thinking field.
+          thinkingFormat: deepseek
+        models:
+          - id: deepseek-v4
+            name: DeepSeek V4 (gateway)
+            contextWindow: 262144
+            maxTokens: 32768
+            reasoningEfforts:
+              off:
+              high: high
+          - id: deepseek-v4-fast
+            name: DeepSeek V4 Fast (gateway)
+            contextWindow: 131072
+            maxTokens: 16384
+            reasoningEfforts: false
