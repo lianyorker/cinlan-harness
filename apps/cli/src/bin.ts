@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * Command-line entry for clh.
+ * Command-line entry for dsh.
  * @module @deepseek-ai/dsh/bin
  */
 
 /* v8 ignore file -- built-bin acceptance exercises this self-executing dispatch. */
 
 import { getDshRuntimeVersion, loadLayeredEnv, StartupError } from '@deepseek-ai/dsh-app-boot'
-import { CLH_HOME_ENV, resolveClhHome } from '@deepseek-ai/dsh-home-paths'
+import { resolveDshHome } from '@deepseek-ai/dsh-home-paths'
 import { parseDshArgs } from './args.ts'
 import { reportStartupFailure } from './startup-diagnostics.ts'
 import type { RunProfileOptions } from './profile-boot.ts'
@@ -19,7 +19,7 @@ export type RunCliOptions = Pick<RunProfileOptions, 'packageManager'> & {
 }
 
 /**
- * Run the public clh command-line interface.
+ * Run the public dsh command-line interface.
  * @param options - Package runtime and Desktop profile access supplied by the installation.
  * @returns a promise that settles when the selected command mode finishes.
  */
@@ -29,16 +29,14 @@ export async function runCli(options: RunCliOptions = {}): Promise<void> {
   const invocation = parseDshArgs(process.argv.slice(2), version, manageDesktopProfile)
 
   switch (invocation.mode) {
+    case 'exit':
+      process.exitCode = invocation.exitCode
+      return
     case 'profile': {
       const { runProfile } = await import('./profile-boot.ts')
       try {
-        // Freeze the resolved home before the layered .env read: loadLayeredEnv
-        // never overrides names already present, so a project `.env` cannot
-        // relocate the Cinlan Harness root mid-boot. `$DSH_HOME` in a file is
-        // refused upstream and `$CLH_HOME`/`$CINLAN_HARNESS_HOME` land here.
-        process.env[CLH_HOME_ENV] ??= resolveClhHome()
         await runProfile({
-          environment: loadLayeredEnv('clh'),
+          environment: loadLayeredEnv('dsh'),
           profile: invocation.profile,
           fromDefaultProfile: invocation.fromDefaultProfile,
           patchFiles: invocation.patches,
@@ -47,14 +45,14 @@ export async function runCli(options: RunCliOptions = {}): Promise<void> {
         })
       } catch (error) {
         if (!(error instanceof StartupError)) throw error
-        await reportStartupFailure(error, { home: resolveClhHome(), version, profile: invocation.profile })
+        await reportStartupFailure(error, { home: resolveDshHome(), version, profile: invocation.profile })
         process.exit(1)
       }
       break
     }
     case 'plugin': {
       const { runPlugin } = await import('./plugin.ts')
-      process.exit(await runPlugin(invocation.profile, invocation.args, options.packageManager))
+      process.exitCode = await runPlugin(invocation.profile, invocation.args, options.packageManager)
       break
     }
     case 'dump-config': {
@@ -74,7 +72,7 @@ export async function runCli(options: RunCliOptions = {}): Promise<void> {
     }
     default:
       invocation satisfies never
-      throw new Error(`clh: unhandled invocation mode ${JSON.stringify(invocation)}`)
+      throw new Error(`dsh: unhandled invocation mode ${JSON.stringify(invocation)}`)
   }
 }
 

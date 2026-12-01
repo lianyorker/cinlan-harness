@@ -17,8 +17,8 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url))
 const ALLOWLIST = join(ROOT, 'docs/dev/upstream-touch-allowlist.txt')
-const BASELINE_TAG = 'dsh-v0.2.3-alpha.2'
-const BASELINE_COMMIT = '4b399c39a6d1479cd84ca591b4d7c88e24d38a96'
+const BASELINE_TAG = 'dsh-v0.2.3-alpha.3'
+const BASELINE_COMMIT = '785359be234ff07a506c3f745308570ea67e3495'
 
 /** Prefixes Cinlan-owned additions may live under without registration. */
 const OWNED_PREFIXES = [

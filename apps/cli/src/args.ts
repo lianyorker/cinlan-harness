@@ -1,5 +1,5 @@
 /**
- * Commander adapter for the `clh` command line.
+ * Commander adapter for the `dsh` command line.
  *
  * The launcher parses only what it owns — which profile to boot, which extra
  * patch overlays to apply, and the config dumps — and hands **everything after
@@ -7,10 +7,10 @@
  * their own flag families and print their own `--help` (see
  * `@deepseek-ai/dsh-cmdline`). Launcher flags therefore come first: the first
  * token this parser does not recognize starts the inner arguments, so
- * `clh --profile tui --resume abc` boots the tui profile with `--resume abc`,
- * and `clh --profile web -h` prints the web app's help, not this one's.
+ * `dsh --profile tui --resume abc` boots the tui profile with `--resume abc`,
+ * and `dsh --profile web -h` prints the web app's help, not this one's.
  *
- * `clh <name>` abbreviates `clh --profile <name>`; `plugin` manages a profile's
+ * `dsh <name>` abbreviates `dsh --profile <name>`; `plugin` manages a profile's
  * plugin dependencies by forwarding to pnpm.
  * @module @deepseek-ai/dsh/args
  */
@@ -57,8 +57,18 @@ interface PluginInvocation {
   args: string[]
 }
 
-/** The resolved `clh` invocation. Help, version, and errors exit inside {@link parseDshArgs}. */
-export type DshInvocation = ProfileInvocation | DumpConfigInvocation | DumpConfigSchemaInvocation | PluginInvocation
+/**
+ * {@link parseDshArgs} has already printed help, the version, or usage
+ * diagnostics. The caller sets `process.exitCode` and returns so Node drains
+ * V8 background tasks instead of blocking in `process.exit`.
+ */
+interface ExitInvocation {
+  mode: 'exit'
+  exitCode: number
+}
+
+/** The resolved `dsh` invocation. */
+export type DshInvocation = ProfileInvocation | DumpConfigInvocation | DumpConfigSchemaInvocation | PluginInvocation | ExitInvocation
 
 /** Launcher flags for profile boot and configuration dumps. */
 interface BootOptions {
@@ -89,14 +99,14 @@ function rejectElectronProfile(program: Command, profile: string): void {
 /** The launcher's own help text; each app prints its own. */
 const HELP_EXAMPLES = `
 Examples:
-  clh web                                   boot the web profile (same as: clh --profile web)
-  clh rescue --from-default-profile web
+  dsh web                                   boot the web profile (same as: dsh --profile web)
+  dsh rescue --from-default-profile web
                                             recreate rescue from the shipped web template, then boot it
-  clh headless "run the tests"              answer one task, print the result, and exit
-  clh tui --patch ./extra.yml               boot a custom profile with one extra overlay
-  clh tui --resume <session>                arguments after the launcher flags reach the app
-  clh web --help                            the web app's own flags and help
-  clh plugin --profile tui add <package>    install a plugin into the tui profile
+  dsh headless "run the tests"              answer one task, print the result, and exit
+  dsh tui --patch ./extra.yml               boot a custom profile with one extra overlay
+  dsh tui --resume <session>                arguments after the launcher flags reach the app
+  dsh web --help                            the web app's own flags and help
+  dsh plugin --profile tui add <package>    install a plugin into the tui profile
 `
 
 /**
@@ -136,8 +146,8 @@ function resolveBoot(program: Command, profile: string, options: BootOptions, ar
 }
 
 /**
- * Resolve argv into one invocation, or print and exit for help, version, or an
- * error.
+ * Resolve argv into one invocation; help, version, and usage errors are printed
+ * before returning an `exit` invocation with the intended status code.
  * @param argv - arguments after the Node binary and script.
  * @param version - version string printed by `--version`.
  * @param manageDesktopProfile - permit Desktop's installed carrier to manage its reserved profile's plugins.
@@ -150,11 +160,10 @@ export function parseDshArgs(argv: readonly string[], version: string, manageDes
   // inferred type would be circular through its own chain.
   const program: Command = new Command()
   program
-    .name('clh')
-    .alias('cinlan-harness')
+    .name('dsh')
     .version(version, '-V, --version', 'output the version number')
-    .usage('[--profile] <name> [options] [app-args...]\n       clh plugin --profile <name> <pnpm-args...>')
-    .description('clh: boot a Cinlan Harness profile — an ordered stack of plugin-bundle patch layers under your own overrides.')
+    .usage('[--profile] <name> [options] [app-args...]\n       dsh plugin --profile <name> <pnpm-args...>')
+    .description('dsh: boot a DeepSeek Harness profile — an ordered stack of plugin-bundle patch layers under your own overrides.')
     .addHelpText('after', HELP_EXAMPLES)
     .exitOverride()
     // The launcher's flags come first and end at the first token it does not
@@ -165,8 +174,8 @@ export function parseDshArgs(argv: readonly string[], version: string, manageDes
     .allowUnknownOption()
     .passThroughOptions()
     .enablePositionalOptions()
-    .argument('[args...]', 'arguments for the booted profile\'s app (see: clh --profile <name> --help)')
-    .option('--profile <name>', 'the profile under $CLH_HOME/profiles to boot', selectProfile)
+    .argument('[args...]', 'arguments for the booted profile\'s app (see: dsh --profile <name> --help)')
+    .option('--profile <name>', 'the profile under $DSH_HOME/profiles to boot', selectProfile)
     .option('--from-default-profile <name>', 'replace a custom profile with a fresh copy of a shipped profile template')
     .option('--patch <path>', 'extra patch-list overlay applied after the profile layer (repeatable)', collect)
     .option('--dump-config', 'print the composed profile tree and exit')
@@ -174,7 +183,7 @@ export function parseDshArgs(argv: readonly string[], version: string, manageDes
     .option('--dump-default-config', 'print the profile tree without its user layer or --patch overlays and exit')
     .action((args: string[], options: BootOptions & { profile?: string }) => {
       // With the app owning -h, the launcher's own help is what a bare
-      // `clh -h` (no profile to hand it to) must print.
+      // `dsh -h` (no profile to hand it to) must print.
       if (options.profile === undefined) {
         if (args.some(argument => argument === '-h' || argument === '--help')) program.help()
         program.error('error: --profile <name> is required')
@@ -209,9 +218,14 @@ export function parseDshArgs(argv: readonly string[], version: string, manageDes
       : argv
     program.parse(expanded, { from: 'user' })
   } catch (error) {
-    return process.exit(error instanceof CommanderError ? error.exitCode : 1)
+    // `.exitOverride()` throws `CommanderError` after writing `--version`, `--help`,
+    // or usage diagnostics. Returning lets Node service foreground V8 GC requests
+    // from background compiler threads instead of deadlocking in `process.exit`.
+    /* v8 ignore next -- exitOverride turns every Commander exit into CommanderError */
+    if (!(error instanceof CommanderError)) throw error
+    return { mode: 'exit', exitCode: error.exitCode }
   }
   /* v8 ignore next -- an action resolves or Commander throws */
-  if (resolved === undefined) throw new Error('clh: no invocation resolved')
+  if (resolved === undefined) throw new Error('dsh: no invocation resolved')
   return resolved
 }

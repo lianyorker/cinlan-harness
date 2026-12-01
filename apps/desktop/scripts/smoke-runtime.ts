@@ -28,15 +28,27 @@ async function removeSmokeHome(home: string): Promise<void> {
       let directory: string | undefined
       while ((directory = pending.pop()) !== undefined) {
         let entries
-        try { entries = await readdir(directory, { withFileTypes: true }) } catch { continue }
+        try {
+          entries = await readdir(directory, { withFileTypes: true })
+        } catch {
+          continue
+        }
         for (const entry of entries) {
           if (!entry.isDirectory() && !entry.isSymbolicLink()) continue
-          const path = join(directory, entry.name)
-          try { execFileSync('cmd', ['/c', 'rmdir', `"${path}"`], { timeout: 10_000, stdio: 'ignore', windowsHide: true }) } catch { /* junction unlinked or non-empty dir left for rm */ }
+          const entryPath = join(directory, entry.name)
+          // A junction is unlinked instantly by rmdir; a non-empty real directory
+          // fails here and is left for the recursive pass below.
           try {
-            const stat = await lstat(path)
-            if (stat.isDirectory() && !stat.isSymbolicLink()) pending.push(path)
-          } catch { /* removed or un-stat-able: either way not a traversal target */ }
+            execFileSync('cmd', ['/c', 'rmdir', `"${entryPath}"`], { timeout: 10_000, stdio: 'ignore', windowsHide: true })
+          } catch {
+            continue
+          }
+          try {
+            const stat = await lstat(entryPath)
+            if (stat.isDirectory() && !stat.isSymbolicLink()) pending.push(entryPath)
+          } catch {
+            continue
+          }
         }
       }
     }
@@ -75,15 +87,16 @@ export async function smokeDesktopRuntime(
   const profile = join(home, 'profiles', 'desktop')
   const hostEnvironment = {
     ...Object.fromEntries(Object.entries(environment).filter(([name]) => !/^(?:npm|pnpm|corepack)_/iu.test(name))),
-    DSH_HOME: home, CLH_HOME: home, HOME: home, USERPROFILE: home,
+    DSH_HOME: home, HOME: home, USERPROFILE: home,
     XDG_CONFIG_HOME: home, XDG_CACHE_HOME: home, XDG_STATE_HOME: home,
     APPDATA: home, LOCALAPPDATA: home,
     npm_config_userconfig: join(home, 'npmrc'), npm_config_globalconfig: join(home, 'npmrc'),
     npm_config_store_dir: join(home, 'store'), npm_config_enable_global_virtual_store: 'false',
   }
-  const host = new DesktopHostProcess(node, root, profile, undefined, hostEnvironment,
-    undefined, join(resourcesRuntime, 'primary-runtime'),
-    { pnpm: join(resourcesRuntime, 'primary-runtime', 'dependencies', 'pnpm', 'bin', 'pnpm.mjs'), nodeBin: join(resourcesRuntime, 'bin') })
+  const host = new DesktopHostProcess(node, root, profile, {
+    environment: hostEnvironment, primaryRuntime: join(resourcesRuntime, 'primary-runtime'),
+    packageManager: { pnpm: join(resourcesRuntime, 'primary-runtime', 'dependencies', 'pnpm', 'bin', 'pnpm.mjs'), nodeBin: join(resourcesRuntime, 'bin') },
+  })
   let timer: ReturnType<typeof setTimeout> | undefined
   try {
     writeFileSync(join(home, 'npmrc'), '')
