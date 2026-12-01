@@ -135,3 +135,42 @@ apps/desktop/scripts/smoke-runtime.ts
 # 打包后冒烟的可执行路径：productName 已改 Cinlan Harness，官方硬编码的
 #   DeepSeek Harness.exe/.app/MacOS 二进制名随之替换（同 fork 改名连锁）。
 apps/desktop/scripts/smoke-packaged-runtime.ts
+
+# ---- CLH 启动行品牌（品牌波 W1：`dsh web:` -> `clh web:`）----
+
+# 启动首行是用户看到的第一句产品标识。label 由 authentication-token 硬编码
+#   推入 entry 列表，web-app 只负责打印；两者都在官方文件里，故成对登记。
+packages/host/authentication-token/src/index.ts
+packages/host/authentication-token/tests/plugin.host.spec.ts
+packages/bundle/web-app/src/index.ts
+packages/bundle/web-app/tests/startup.host.spec.ts
+packages/bundle/web-app/tests/web-app.spec.ts
+packages/bundle/web-app/README.md
+packages/bundle/web-app/README.zh.md
+
+# 断言启动行的 e2e：改名后正则与期望串必须同步，否则门禁红。
+#   launcher-help.txt 是 `clh --help` 的录制快照，改名时漏更新，
+#   本次一并对齐（此前该 e2e 一直是红的，见 docs/dev/里程碑.md）。
+apps/cli/tests/built-bin.e2e.ts
+apps/cli/tests/expected/launcher-help.txt
+apps/web/tests/hmr-live.e2e.ts
+apps/web/tests/server-restart.e2e.ts
+apps/web/tests/smoke-real.e2e.ts
+apps/web/tests/vite-entry.e2e.ts
+apps/web/tests/remote-connection-fixture.ts
+
+# ---- CLH 隔离门禁接线（Stage 1 收尾）----
+
+# pre-commit 钩子：宪章 §3.4 要求"pre-commit / CI 直接阻断失败"，
+#   此前脚本存在但未接线，隔离纪律靠自觉。
+lefthook.yml
+
+# CI 半侧：新增独立工作流（官方 .github/workflows 目录下的新增文件，
+#   不属于 Cinlan 自有前缀，按新增文件登记）。
+.github/workflows/clh-guard.yml
+
+# ---- fork 自述（接手指南）----
+
+# 根 README 顶部加 fork 声明与接手入口（正文保持上游原文不动）：
+#   没有这段，新会话打开仓库只会看到官方 README，必然重走 v1 的污染老路。
+README.md

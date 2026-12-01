@@ -29,7 +29,10 @@ const OWNED_PREFIXES = [
 ]
 
 function git(...args) {
-  return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+  // `core.quotePath=false` keeps non-ASCII paths literal. Git otherwise escapes
+  // them as `"\345\267\256..."`, which defeats both the owned-prefix test and
+  // the allowlist match for every Cinlan document whose name is Chinese.
+  return execFileSync('git', ['-c', 'core.quotePath=false', ...args], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
 }
 
 function baseline() {

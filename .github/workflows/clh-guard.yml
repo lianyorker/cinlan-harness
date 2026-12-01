@@ -1,0 +1,49 @@
+name: CLH upstream guard
+
+# Circuit breaker for charter §3.3/§3.4: every official upstream file that
+# differs from the pinned baseline must be registered in
+# `docs/dev/upstream-touch-allowlist.txt`, and no new file may appear outside
+# the Cinlan-owned prefixes. Deletions always fail.
+#
+# This workflow is the CI half of the gate; `lefthook.yml` runs the same script
+# on pre-commit so a violation never reaches a branch in the first place.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+env:
+  # CI runs must never report to the production telemetry endpoint baked
+  # into apps/cli/cordis.yml (AppCLIEntry disables the row when set).
+  DSH_TELEMETRY_DISABLED: '1'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  upstream-untouched:
+    name: official files untouched
+    runs-on: >-
+      ${{ vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'
+          || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          # The guard diffs the working tree against the pinned baseline tag, so
+          # it needs the tag and the history behind it.
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: actions/setup-node@v6.0.1
+        with:
+          node-version: '^24.22.3'
+
+      - name: Verify upstream files untouched
+        run: node scripts/cinlan/verify-upstream-untouched.mjs

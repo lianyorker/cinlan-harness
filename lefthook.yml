@@ -4,6 +4,12 @@
 
 pre-commit:
   jobs:
+    # Charter §3.3/§3.4: the fork may only touch registered official files.
+    # Runs on every commit (not just when a path glob matches) because a
+    # violation is about the whole tree, not about the staged paths.
+    - name: clh upstream guard
+      run: node scripts/cinlan/verify-upstream-untouched.mjs
+
     - name: translation pairing (staged records)
       glob: '*.i18n.yaml'
       exclude:
