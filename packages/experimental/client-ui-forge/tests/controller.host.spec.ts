@@ -1,11 +1,11 @@
 import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { ForgeFailure, ForgeProvider, ForgeReadiness, ForgeReviewData, ForgeViewedFiles } from '@deepseek-ai/dsh-experimental-forge'
-import { setSandboxMode } from '@deepseek-ai/dsh-sandbox-policy'
-import { appendPluginRecord, type SessionId } from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session'
-import WorktreeService from '@deepseek-ai/dsh-experimental-worktree'
+import type { ForgeFailure, ForgeProvider, ForgeReadiness, ForgeReviewData, ForgeViewedFiles } from '@cinlan/clh-experimental-forge'
+import { setSandboxMode } from '@cinlan/clh-sandbox-policy'
+import { appendPluginRecord, type SessionId } from '@cinlan/clh-session'
+import type { Session } from '@cinlan/clh-session'
+import WorktreeService from '@cinlan/clh-experimental-worktree'
 import ForgePanelController from '../src/index.ts'
 import type { Config, ForgeLocalDiff, ForgeLocalWriteFile, ForgePanelState, ForgeSessionWorktree, ForgeWorktreeState } from '../src/index.ts'
 import { GitOutputTooLarge } from '../src/git.ts'
@@ -16,7 +16,7 @@ import {
   rejectionOf, repository, scratch, sendPrompt, shellTurn, snapshot, startStep, startTurn,
 } from './harness.ts'
 import type { Bench, BenchOptions, Follower } from './harness.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 const cleanups: (() => Promise<void>)[] = []
 
@@ -1155,7 +1155,7 @@ describe('forgePanel worktree requests', () => {
     expect(opened.agent.wakes).toBe(1)
 
     const worktree: ForgeSessionWorktree = {
-      path: join(repo, '.agents', 'worktrees', 'dsh', '0a1b2c3d'), branch: 'dsh/0a1b2c3d', from: null, baseCommit: 'c'.repeat(40), repositoryRoot: repo,
+      path: join(repo, '.agents', 'worktrees', 'clh', '0a1b2c3d'), branch: 'dsh/0a1b2c3d', from: null, baseCommit: 'c'.repeat(40), repositoryRoot: repo,
     }
     recordWorktree(opened.session, worktree)
     await expect(opened.ctx.forgePanel.restoreWorktree(opened.session, signal)).rejects.toMatchObject({ code: 'forgePanel/worktrees-unavailable' })
@@ -2435,9 +2435,9 @@ describe('forgePanel configuration', () => {
     [{ testPaths: ['**/*.spec.*', ' '] }, 'forge-panel: testPaths entries must not be empty'],
     [{ interfacePaths: [''] }, 'forge-panel: interfacePaths entries must not be empty'],
     [{ worktreePrefix: '-dsh/' }, prefix],
-    [{ worktreePrefix: 'dsh /' }, prefix],
-    [{ worktreePrefix: 'dsh:' }, prefix],
-    [{ worktreePrefix: 'dsh\\' }, prefix],
+    [{ worktreePrefix: 'clh /' }, prefix],
+    [{ worktreePrefix: 'clh:' }, prefix],
+    [{ worktreePrefix: 'clh\\' }, prefix],
     [{ worktreePrefix: '/dsh/' }, prefix],
     [{ worktreePrefix: 'dsh//' }, prefix],
     [{ worktreePrefix: './' }, prefix],

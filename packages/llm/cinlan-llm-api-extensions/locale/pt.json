@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Cinlan API extensão",
+    "description": "Permitir que outros plug-ins adicionem campos de extensão a Cinlan solicitações de modelo."
+  }
+}

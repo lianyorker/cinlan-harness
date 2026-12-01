@@ -1,6 +1,6 @@
 /** Browser-safe frame-forwarding values: channel identity and state, viewports, frame metadata, and the `frameForwarding` Remote. */
-import type { Branded, BrandedNumber } from '@deepseek-ai/dsh-brand'
-import type {} from '@deepseek-ai/dsh-typert-protocol'
+import type { Branded, BrandedNumber } from '@cinlan/clh-brand'
+import type {} from '@cinlan/clh-typert-protocol'
 
 /** Host-issued identity of one receive channel; valid until the channel closes. */
 export type FrameRxId = Branded<'FrameRxId'>

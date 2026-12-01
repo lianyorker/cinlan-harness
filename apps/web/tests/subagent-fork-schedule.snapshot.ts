@@ -3,19 +3,19 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SubagentPromptRequestId } from '@deepseek-ai/dsh-subagent'
-import { createUserMessage, type ContentBlock } from '@deepseek-ai/dsh-llm'
-import { parseSessionLog, prepareSessionSnapshotFixtureForComparison } from '@deepseek-ai/dsh-llm-replay'
-import type { Session } from '@deepseek-ai/dsh-session'
+import { brandString } from '@cinlan/clh-brand'
+import type { SubagentPromptRequestId } from '@cinlan/clh-subagent'
+import { createUserMessage, type ContentBlock } from '@cinlan/clh-llm'
+import { parseSessionLog, prepareSessionSnapshotFixtureForComparison } from '@cinlan/clh-llm-replay'
+import type { Session } from '@cinlan/clh-session'
 import {
   fixtureContext, normalizeSessionSnapshots, normalizedSystemPrompts, normalizedToolSchemas,
   formatSystemPromptSnapshot, parseToolSchemasSnapshot, redactSessionSnapshotIds, refreshFixtureReplacements,
   scrubSessionSnapshot, stabilizeFixtureMessageIds, stabilizeRefreshLog, tokenizeSessionFixtureCwd,
-} from '@deepseek-ai/dsh-session-snapshot'
-import type {} from '@deepseek-ai/dsh-api-session-controller'
-import type {} from '@deepseek-ai/dsh-schedule'
-import type {} from '@deepseek-ai/dsh-subagent'
+} from '@cinlan/clh-session-snapshot'
+import type {} from '@cinlan/clh-api-session-controller'
+import type {} from '@cinlan/clh-schedule'
+import type {} from '@cinlan/clh-subagent'
 import {
   fixtureUserPrompts, launchWebScaffold, normalizeWebSessionVolatiles, rawSessionLog, readPersistedEvents,
   recordedSessionFixturePath, selectedSessionFixture, webSnapshotMode,

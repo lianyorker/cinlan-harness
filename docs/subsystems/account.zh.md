@@ -1,16 +1,16 @@
-# DeepSeek 账号
+# Cinlan 账号
 
 [English](account.md) | 中文
 
-[dsh-deepseek-account](../../packages/account/deepseek-account) 的账号服务通过系统浏览器完成登录，把得到的授权作为[凭据 seam](credentials.zh.md) 的一条凭据记录保存，并向 Host 消费方释放按请求的账号凭据。消费方只说明一次请求的目标地址并取得该请求所携带的请求头；它们既不读取已存 token，也不选择其请求头，也不决定哪个来源可以接收它。客户端通过不携带凭据的 `account` Remote 命名空间观察账号状态。
+[dsh-cinlan-account](../../packages/account/cinlan-account) 的账号服务通过系统浏览器完成登录，把得到的授权作为[凭据 seam](credentials.zh.md) 的一条凭据记录保存，并向 Host 消费方释放按请求的账号凭据。消费方只说明一次请求的目标地址并取得该请求所携带的请求头；它们既不读取已存 token，也不选择其请求头，也不决定哪个来源可以接收它。客户端通过不携带凭据的 `account` Remote 命名空间观察账号状态。
 
-来源：[`packages/account/deepseek-account/src/index.ts`](../../packages/account/deepseek-account/src/index.ts)
+来源：[`packages/account/cinlan-account/src/index.ts`](../../packages/account/cinlan-account/src/index.ts)
 
 ## 请求凭据
 
-`resolveRequestCredential(url)` 仅限 Host。未登录、凭据删除进行中，以及目标地址不在配置的 `inferenceOrigin` 之内时，它回答 `undefined`；否则返回一个 `AccountRequestCredential`：`headers` 以 `x-dsh-auth-token` 携带 token，`reject()` 仅在已存授权仍与该 token 一致时删除它，并隔离存储失败，使调用方报告的是目标地址的拒绝。其 `revoked` 信号在账号退出该 token 所属的登录时中止，无论退登由用户发起还是由拒绝触发，且在 `deepseek-account/signed-out` 的监听器返回之后；账号模型路由和 DeepSeek Web 提供方让携带该 token 的每个模型、Files、Search 与 Fetch 请求受它约束，因此即使发出请求的插件已卸载，退登仍会结束这些请求。消费方不直接调用它：[`ctx.deepseekAuth`](../../packages/account/deepseek-auth/README.zh.md) 代 `deepseek-account` 模型路由和 DeepSeek Web 提供方索取这份凭据，目标地址位于该路由基础地址的 origin 之下；没有该路由时，位于 `DEEPSEEK_BASE_URL` 的 origin 之下。`reject()` 在被调用时挂载的账号服务上执行，因此请求与目的地应答之间发生的重载仍会移除授权；没有挂载的服务时，授权留给下一个挂载的服务处理。已被替换的账号服务释放的凭据，其信号保持未中止，因为替换后的服务只撤回自己释放的凭据。
+`resolveRequestCredential(url)` 仅限 Host。未登录、凭据删除进行中，以及目标地址不在配置的 `inferenceOrigin` 之内时，它回答 `undefined`；否则返回一个 `AccountRequestCredential`：`headers` 以 `x-dsh-auth-token` 携带 token，`reject()` 仅在已存授权仍与该 token 一致时删除它，并隔离存储失败，使调用方报告的是目标地址的拒绝。其 `revoked` 信号在账号退出该 token 所属的登录时中止，无论退登由用户发起还是由拒绝触发，且在 `cinlan-account/signed-out` 的监听器返回之后；账号模型路由和 Cinlan Web 提供方让携带该 token 的每个模型、Files、Search 与 Fetch 请求受它约束，因此即使发出请求的插件已卸载，退登仍会结束这些请求。消费方不直接调用它：[`ctx.deepseekAuth`](../../packages/account/cinlan-auth/README.zh.md) 代 `cinlan-account` 模型路由和 Cinlan Web 提供方索取这份凭据，目标地址位于该路由基础地址的 origin 之下；没有该路由时，位于 `DEEPSEEK_BASE_URL` 的 origin 之下。`reject()` 在被调用时挂载的账号服务上执行，因此请求与目的地应答之间发生的重载仍会移除授权；没有挂载的服务时，授权留给下一个挂载的服务处理。已被替换的账号服务释放的凭据，其信号保持未中止，因为替换后的服务只撤回自己释放的凭据。
 
-按账号计费的模型路由在 `ctx.effect()` 内用 `registerRunningTaskReport(report)` 注册运行中任务报告；只要有报告回答 true，`hasRunningAccountTasks()` 就回答 true，使退登确认能够提醒退登将打断的工作。`deepseek-account/signed-out` 之后取消这些工作由路由插件负责；比插件存活更久的请求通过其凭据的 `revoked` 信号结束，插件为该请求提供的失败回调随后取消这些工作。
+按账号计费的模型路由在 `ctx.effect()` 内用 `registerRunningTaskReport(report)` 注册运行中任务报告；只要有报告回答 true，`hasRunningAccountTasks()` 就回答 true，使退登确认能够提醒退登将打断的工作。`cinlan-account/signed-out` 之后取消这些工作由路由插件负责；比插件存活更久的请求通过其凭据的 `revoked` 信号结束，插件为该请求提供的失败回调随后取消这些工作。
 
 ## 内嵌 Platform 凭证
 
@@ -165,13 +165,13 @@ watch(signal: AbortSignal, includeIdentityChanges: boolean = false): AsyncIterab
 @Remote({ name: 'watch', mode: 'stream' }) watchState(signal: AbortSignal): AsyncIterable<AccountUpdate>
 ```
 
-Source: [`packages/account/deepseek-account/src/index.ts`](../../packages/account/deepseek-account/src/index.ts)
+Source: [`packages/account/cinlan-account/src/index.ts`](../../packages/account/cinlan-account/src/index.ts)
 
 <a id="ctxdeepseekauth--deepseekauth"></a>
 
 ### `ctx.deepseekAuth` — `DeepSeekAuth`
 
-`ctx.deepseekAuth`: the two DeepSeek credential kinds behind one request-authorization operation.
+`ctx.deepseekAuth`: the two Cinlan credential kinds behind one request-authorization operation.
 
 ```ts cordis-catalog
 /**
@@ -212,15 +212,15 @@ candidates(request: DeepSeekAuthRequest): (DeepSeekAuthCandidate | DeepSeekAuthU
 async authorize(request: DeepSeekAuthRequest, signal?: AbortSignal): Promise<DeepSeekAuthorization | undefined>
 ```
 
-Source: [`packages/account/deepseek-auth/src/index.ts`](../../packages/account/deepseek-auth/src/index.ts)
+Source: [`packages/account/cinlan-auth/src/index.ts`](../../packages/account/cinlan-auth/src/index.ts)
 
-<a id="deepseek-account-events"></a>
+<a id="cinlan-account-events"></a>
 
-### `deepseek-account/*` events
+### `cinlan-account/*` events
 
-<a id="deepseek-accountmodel-sign-in-required--emit"></a>
+<a id="cinlan-accountmodel-sign-in-required--emit"></a>
 
-#### `deepseek-account/model-sign-in-required` — emit
+#### `cinlan-account/model-sign-in-required` — emit
 
 An account model request requires the user to sign in.
 
@@ -228,14 +228,14 @@ An account model request requires the user to sign in.
 /** An account model request requires the user to sign in.
  * @mode emit
  */
-'deepseek-account/model-sign-in-required'(): void
+'cinlan-account/model-sign-in-required'(): void
 ```
 
-Source: [`packages/account/deepseek-account/src/types.ts`](../../packages/account/deepseek-account/src/types.ts)
+Source: [`packages/account/cinlan-account/src/types.ts`](../../packages/account/cinlan-account/src/types.ts)
 
-<a id="deepseek-accountsession-expired--emit"></a>
+<a id="cinlan-accountsession-expired--emit"></a>
 
-#### `deepseek-account/session-expired` — emit
+#### `cinlan-account/session-expired` — emit
 
 Server rejection removed the current account credential; this notification is not replayed.
 
@@ -243,14 +243,14 @@ Server rejection removed the current account credential; this notification is no
 /** Server rejection removed the current account credential; this notification is not replayed.
  * @mode emit
  */
-'deepseek-account/session-expired'(): void
+'cinlan-account/session-expired'(): void
 ```
 
-Source: [`packages/account/deepseek-account/src/types.ts`](../../packages/account/deepseek-account/src/types.ts)
+Source: [`packages/account/cinlan-account/src/types.ts`](../../packages/account/cinlan-account/src/types.ts)
 
-<a id="deepseek-accountsigned-out--emit"></a>
+<a id="cinlan-accountsigned-out--emit"></a>
 
-#### `deepseek-account/signed-out` — emit
+#### `cinlan-account/signed-out` — emit
 
 Local grant removal has completed. After the listeners return, the `revoked` signal of that grant's request credentials aborts.
 
@@ -258,12 +258,12 @@ Local grant removal has completed. After the listeners return, the `revoked` sig
 /** Local grant removal has completed. After the listeners return, the `revoked` signal of that grant's request credentials aborts.
  * @mode emit
  */
-'deepseek-account/signed-out'(): void
+'cinlan-account/signed-out'(): void
 ```
 
-Source: [`packages/account/deepseek-account/src/index.ts`](../../packages/account/deepseek-account/src/index.ts)
+Source: [`packages/account/cinlan-account/src/index.ts`](../../packages/account/cinlan-account/src/index.ts)
 <!-- END GENERATED cordis-surface -->
 
-账号服务定义提供 getState、getProfile、getBalance、getNotifications、getNotificationContent、reportNotificationEvent、startSignIn、cancelSignIn、signOut、watch 及仅限 Host 的 resolveRequestCredential、registerRunningTaskReport 和 getPlatformSession。平台提供者使用 AuthorizationFlow 和私有 GrantRecord 实现这些操作。AccountView 区分本地存在与服务器验证；尝试 ID 将取消绑定到单次本地流程。AccountUpdate 的 state 携带完整 AccountView，type 为 snapshot 时表示首次或进度更新，为 credentials-changed 时表示凭据写入或删除。待发送的凭据变化优先于进度更新。参见[账号包](../../packages/account/deepseek-account/README.zh.md)。
+账号服务定义提供 getState、getProfile、getBalance、getNotifications、getNotificationContent、reportNotificationEvent、startSignIn、cancelSignIn、signOut、watch 及仅限 Host 的 resolveRequestCredential、registerRunningTaskReport 和 getPlatformSession。平台提供者使用 AuthorizationFlow 和私有 GrantRecord 实现这些操作。AccountView 区分本地存在与服务器验证；尝试 ID 将取消绑定到单次本地流程。AccountUpdate 的 state 携带完整 AccountView，type 为 snapshot 时表示首次或进度更新，为 credentials-changed 时表示凭据写入或删除。待发送的凭据变化优先于进度更新。参见[账号包](../../packages/account/cinlan-account/README.zh.md)。
 
-`AccountClientMetadata` 携带调用方 `DSH_CLIENT_VERSION` 提供的 `version`、当前界面 `locale`，以及操作发起时采样的 `timezoneOffsetSeconds`。偏移为本地时间减 UTC 的秒数：UTC+8 对应 `28800`。其中不含凭证。登录申请在兑换及取消期间保留发起时的元数据；退出操作为撤销重试保留其元数据。
+`AccountClientMetadata` 携带调用方 `CLH_CLIENT_VERSION` 提供的 `version`、当前界面 `locale`，以及操作发起时采样的 `timezoneOffsetSeconds`。偏移为本地时间减 UTC 的秒数：UTC+8 对应 `28800`。其中不含凭证。登录申请在兑换及取消期间保留发起时的元数据；退出操作为撤销重试保留其元数据。

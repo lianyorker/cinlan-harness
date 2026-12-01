@@ -18,7 +18,7 @@ describe('desktop feed metadata headers', () => {
       channel: 'stable',
       channelSource: 'default',
       clientVersion: '0.2.3-rc.1.20261126.1',
-      bundledDshVersion: '0.2.3-rc.1',
+      bundledClhVersion: '0.2.3-rc.1',
       platform: 'darwin',
       arch: 'arm64',
     }, '11111111-2222-5333-8444-555555555555')).toEqual({
@@ -37,7 +37,7 @@ describe('desktop feed metadata headers', () => {
       channel: 'nightly',
       channelSource: 'explicit',
       clientVersion: '0.2.3-rc.1',
-      bundledDshVersion: '0.2.3-rc.1',
+      bundledClhVersion: '0.2.3-rc.1',
       platform: 'win32',
       arch: 'x64',
     }, 'aaaaaaaa-bbbb-5ccc-8ddd-eeeeeeeeeeee')).toEqual({
@@ -71,7 +71,7 @@ describe('desktop feed metadata headers', () => {
       channel: 'stable',
       channelSource: 'default',
       clientVersion: '0.2.3-rc.1.20261126.1',
-      bundledDshVersion: '0.2.3-rc.1',
+      bundledClhVersion: '0.2.3-rc.1',
       platform: 'darwin',
       arch: 'arm64',
     }

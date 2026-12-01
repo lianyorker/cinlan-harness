@@ -3,19 +3,19 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { AnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { DeepSeekAdapter, resolveAdapterOptions } from '@deepseek-ai/dsh-llm-deepseek'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import * as SubagentSpawn from '@deepseek-ai/dsh-subagent-spawn-in-process'
-import { end, MODEL, server, sse, start } from '../../../llm/llm-deepseek/tests/helpers.ts'
+import { Context } from '@cinlan/cordis'
+import type { AnonymousUserId } from '@cinlan/clh-anonymous-user-id'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import { mountAgentLoopTestDependencies } from '@cinlan/clh-agent-loop-testkit'
+import { createUserMessage } from '@cinlan/clh-llm'
+import { DeepSeekAdapter, resolveAdapterOptions } from '@cinlan/clh-llm-cinlan'
+import type { SessionId } from '@cinlan/clh-session'
+import * as JsonlSessionPersistence from '@cinlan/clh-session-persistence-jsonl'
+import * as SubagentSpawn from '@cinlan/clh-subagent-spawn-in-process'
+import { end, MODEL, server, sse, start } from '../../../llm/llm-cinlan/tests/helpers.ts'
 import SubagentRuntime, { type SubagentRunEndInfo } from '../src/index.ts'
 import { loadStoredSession } from './persistence-helpers.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 it('continues the parent through default Messages after a reasoning-bearing continuable child settles', async () => {
   const root = mkdtempSync(join(tmpdir(), 'dsh-settlement-messages-'))
@@ -49,8 +49,8 @@ it('continues the parent through default Messages after a reasoning-bearing cont
     await mountWorkingDirectoryFixture(ctx)
     await ctx.plugin(SubagentRuntime)
     await ctx.plugin(SubagentSpawn, { providerName: 'spawn' })
-    ctx.llm.registerAdapter(['deepseek-official'], adapter)
-    const parent = await ctx.agentLoop.create(brandString<SessionId>('parent'), { provider: 'deepseek-official', model: MODEL })
+    ctx.llm.registerAdapter(['cinlan-official'], adapter)
+    const parent = await ctx.agentLoop.create(brandString<SessionId>('parent'), { provider: 'cinlan-official', model: MODEL })
     const ends: SubagentRunEndInfo[] = []
     const settled = Promise.withResolvers<undefined>()
     ctx.on('subagent/end', (info) => {

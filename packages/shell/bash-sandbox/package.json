@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-bash-sandbox",
-  "description": "Sandbox-consuming implementation of the DeepSeek Harness bash executor seam (confines every command via ctx.sandbox, reports denial/enforcement result facts)",
+  "name": "@cinlan/clh-bash-sandbox",
+  "description": "Sandbox-consuming implementation of the Cinlan Harness bash executor seam (confines every command via ctx.sandbox, reports denial/enforcement result facts)",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/shell/bash-sandbox"
   },
   "type": "module",
@@ -32,21 +32,21 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-shell": "workspace:*",
-    "@deepseek-ai/dsh-bash-local": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@cinlan/clh-shell": "workspace:*",
+    "@cinlan/clh-bash-local": "workspace:*",
+    "@cinlan/clh-sandbox": "workspace:*",
+    "@cinlan/clh-sandbox-policy": "workspace:*",
+    "@cinlan/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-shell": "workspace:*",
-    "@deepseek-ai/dsh-bash-local": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-local": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/node-addon-system": "workspace:~",
-    "@deepseek-ai/dsh-session-projection": "workspace:*"
+    "@cinlan/clh-shell": "workspace:*",
+    "@cinlan/clh-bash-local": "workspace:*",
+    "@cinlan/clh-subprocess-local": "workspace:*",
+    "@cinlan/clh-sandbox": "workspace:*",
+    "@cinlan/clh-sandbox-local": "workspace:*",
+    "@cinlan/clh-sandbox-policy": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/node-addon-system": "workspace:~",
+    "@cinlan/clh-session-projection": "workspace:*"
   }
 }

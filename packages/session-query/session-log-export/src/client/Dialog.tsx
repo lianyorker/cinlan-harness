@@ -1,9 +1,9 @@
 /** Root overlay showing one Session export at a time in initiation order. */
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { Button, Modal } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
+import type { ObservableSnapshot } from '@cinlan/clh-client-store'
+import type { SessionId } from '@cinlan/clh-session/types'
+import { Button, Modal } from '@cinlan/clh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@cinlan/clh-client-ui-slots/client'
+import type {} from '@cinlan/clh-client-ui-layout/client'
 import type { SessionLogDownloadState } from './controller.ts'
 import { NS } from './locales.ts'
 

@@ -3,8 +3,8 @@
  * `published` verdict that dsh-im receipts depend on.
  */
 import { describe, expect, it } from 'vitest'
-import { PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
-import { classify, ruleFor, QQ_ERRORS, QqApiError } from '@deepseek-ai/cordis-plugin-im-adapter-qq'
+import { PlatformError } from '@cinlan/cordis-plugin-im-core'
+import { classify, ruleFor, QQ_ERRORS, QqApiError } from '@cinlan/cordis-plugin-im-adapter-qq'
 
 /** A QqApiError as the REST client raises one. */
 function apiError(code: number | undefined, status: number | undefined = 400) {

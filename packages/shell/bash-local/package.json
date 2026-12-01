@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-bash-local",
-  "description": "Local-subprocess implementation of the DeepSeek Harness bash executor seam",
+  "name": "@cinlan/clh-bash-local",
+  "description": "Local-subprocess implementation of the Cinlan Harness bash executor seam",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/shell/bash-local"
   },
   "type": "module",
@@ -32,19 +32,19 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-shell": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@cinlan/clh-shell": "workspace:*",
+    "@cinlan/clh-subprocess": "workspace:*",
+    "@cinlan/clh-timeout": "workspace:*",
+    "@cinlan/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@cinlan/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-shell": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@cinlan/clh-shell": "workspace:*",
+    "@cinlan/clh-subprocess": "workspace:*",
+    "@cinlan/clh-subprocess-local": "workspace:*",
+    "@cinlan/clh-timeout": "workspace:*",
+    "@cinlan/cordis": "workspace:~"
   }
 }

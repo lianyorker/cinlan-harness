@@ -6,7 +6,7 @@
  * cases are the policy's own answers rather than this host's substitute for them.
  */
 
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
 import {
   existsSync,
   mkdirSync,
@@ -20,18 +20,18 @@ import {
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { Context } from '@deepseek-ai/cordis'
-import { createScope, type Scope } from '@deepseek-ai/dsh-scope'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { SESSION_FORMAT_VERSION, Session, type SessionId } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { type ToolExecutionToken, type ToolRunContext } from '@deepseek-ai/dsh-tools'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import * as FsPolicy from '@deepseek-ai/dsh-fs-observation-policy'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
+import { provideWorkingDirectoryFixture } from '@cinlan/clh-agent-loop-testkit'
+import { Context } from '@cinlan/cordis'
+import { createScope, type Scope } from '@cinlan/clh-scope'
+import type { Agent } from '@cinlan/clh-agent'
+import { SESSION_FORMAT_VERSION, Session, type SessionId } from '@cinlan/clh-session'
+import { brandString } from '@cinlan/clh-brand'
+import type { ToolCallId } from '@cinlan/clh-llm'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import ToolRuntime, { type ToolExecutionToken, type ToolRunContext } from '@cinlan/clh-tools'
+import LocalFileSystem from '@cinlan/clh-fs-local'
+import * as FsPolicy from '@cinlan/clh-fs-observation-policy'
+import * as ToolFs from '@cinlan/clh-tool-fs'
 import {
   installSourceSessionAccess,
   type ForkEnforcementFs,
@@ -39,7 +39,7 @@ import {
 } from '../src/host/fork-enforcement.ts'
 import type { ForkToolExecution } from '../src/host/fork-tool-guard.ts'
 import { executeOneTool } from './tool-call.ts'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
 
 const testToolSignal = new AbortController().signal
 const session = 'session-shared'

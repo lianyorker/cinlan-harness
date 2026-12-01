@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-tool-workspace-dependencies",
+  "name": "@cinlan/clh-tool-workspace-dependencies",
   "description": "The load_workspace_dependencies tool: absolute paths into a bundled Python, Node.js, and pnpm payload",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/skill/tool-workspace-dependencies"
   },
   "type": "module",
@@ -31,24 +31,24 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@cinlan/clh-error": "workspace:*",
+    "@cinlan/clh-tools": "workspace:*",
+    "@cinlan/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-tool-registry-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*"
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/clh-tool-registry-native": "workspace:*",
+    "@cinlan/clh-tool-testkit": "workspace:*",
+    "@cinlan/clh-tools": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/cordis-plugin-loader": "workspace:~",
+    "@cinlan/cordis-plugin-include": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-error": "workspace:*",
+    "@cinlan/clh-system-prompt": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@cinlan/schemastery": "workspace:~"
   }
 }

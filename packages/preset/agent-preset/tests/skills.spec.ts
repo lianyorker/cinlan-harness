@@ -1,19 +1,19 @@
 /**
  * The shipped dsh-doc skill: it is the package's only skill, renders below the pruner threshold, and
  * names exactly the files it ships; its templates parse and show their detail documents, and it never
- * bans reading DSH sources. The Web preset e2e measures whole-reference reads.
+ * bans reading CLH sources. The Web preset e2e measures whole-reference reads.
  */
 import { execFileSync, spawnSync } from 'node:child_process'
 import { cpSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve, sep } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@cinlan/cordis'
 import { fileURLToPath } from 'node:url'
-import { parseEntryYaml } from '@deepseek-ai/cordis-plugin-include'
-import { codePointLength } from '@deepseek-ai/dsh-compaction-tool-result-pruner'
-import { detailImage, languageChain, localFiles, readPackageDocument } from '@deepseek-ai/dsh-plugin-detail'
-import SkillRegistry, { renderSkillContent } from '@deepseek-ai/dsh-skill'
-import * as SkillFileSystem from '@deepseek-ai/dsh-skill-filesystem'
+import { parseEntryYaml } from '@cinlan/cordis-plugin-include'
+import { codePointLength } from '@cinlan/clh-compaction-tool-result-pruner'
+import { detailImage, languageChain, localFiles, readPackageDocument } from '@cinlan/clh-plugin-detail'
+import SkillRegistry, { renderSkillContent } from '@cinlan/clh-skill'
+import * as SkillFileSystem from '@cinlan/clh-skill-filesystem'
 import { describe, expect, it, type TestContext } from 'vitest'
 import { JSDOM } from 'jsdom'
 import { packageMetaProblems } from '../../../../scripts/verify-package-meta.ts'
@@ -87,8 +87,8 @@ describe('the shipped dsh-doc skill', () => {
   it('ship templates whose manifest, patch, and JavaScript parse', () => {
     for (const name of readdirSync(templates)) {
       const dir = join(templates, name)
-      const manifest = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as { dsh: { bundle: { patch: string } } }
-      const patch = parseEntryYaml(readFileSync(join(dir, manifest.dsh.bundle.patch), 'utf8'))
+      const manifest = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as { clh: { bundle: { patch: string } } }
+      const patch = parseEntryYaml(readFileSync(join(dir, manifest.clh.bundle.patch), 'utf8'))
       expect(Array.isArray(patch)).toBe(true)
       for (const file of readdirSync(dir).filter(entry => entry.endsWith('.js'))) {
         execFileSync(process.execPath, ['--check', join(dir, file)])
@@ -102,11 +102,11 @@ describe('the shipped dsh-doc skill', () => {
       const manifest = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as {
         exports: Record<string, string> & { './icon': string }
         files: string[]
-        dsh: { bundle: { patch: string } }
+        clh: { bundle: { patch: string } }
       }
       expect(manifest).not.toHaveProperty('icon')
       expect(manifest.files).toContain('docs')
-      const runtimeFiles = [manifest.dsh.bundle.patch, manifest.exports['.'], manifest.exports['./client']]
+      const runtimeFiles = [manifest.clh.bundle.patch, manifest.exports['.'], manifest.exports['./client']]
         .filter((file): file is string => file !== undefined).map(file => file.replace(/^\.\//u, ''))
       for (const file of runtimeFiles) expect(manifest.files, file).toContain(file)
       expect(manifest.exports['./locale/*.json']).toBe('./locale/*.json')
@@ -127,7 +127,7 @@ describe('the shipped dsh-doc skill', () => {
         details.push(locale.meta.detail)
       }
       const resources = new Set([...Object.values(manifest.exports).filter(file => !file.includes('*')),
-        ...locales, ...details, manifest.dsh.bundle.patch])
+        ...locales, ...details, manifest.clh.bundle.patch])
       for (const resource of resources) {
         const file = resource.replace(/^\.\//u, '')
         expect(body('dsh-doc'), file).toContain(`\`templates/${name}/${file.startsWith('locale/') ? 'locale' : file}\``)
@@ -201,8 +201,8 @@ describe('the shipped dsh-doc skill', () => {
 
   it('locates checkout documentation from the shipped skill directory', () => {
     const root = resolve(realpathSync(skill), '../../../../..')
-    expect(JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))).toMatchObject({ name: '@deepseek-ai/dsh-root' })
-    expect(JSON.parse(readFileSync(join(root, 'apps/cli/package.json'), 'utf8'))).toMatchObject({ name: '@deepseek-ai/dsh' })
+    expect(JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))).toMatchObject({ name: '@cinlan/clh-root' })
+    expect(JSON.parse(readFileSync(join(root, 'apps/cli/package.json'), 'utf8'))).toMatchObject({ name: '@cinlan/clh' })
     expect(statSync(join(root, 'pnpm-workspace.yaml')).isFile()).toBe(true)
     expect(statSync(join(root, 'docs/user/index.md')).isFile()).toBe(true)
     expect(statSync(join(root, 'packages/README.md')).isFile()).toBe(true)
@@ -212,15 +212,15 @@ describe('the shipped dsh-doc skill', () => {
   it.skipIf(process.platform === 'win32')('documents shell commands that locate a package and list upgrade index sections', (test) => {
     const install = realpathSync(mkdtempSync(join(tmpdir(), 'dsh-doc-commands-')))
     test.onTestFinished(() => { rmSync(install, { recursive: true, force: true }) })
-    const pkg = join(install, 'node_modules', '@deepseek-ai', 'dsh-tool-bash')
+    const pkg = join(install, 'node_modules', '@cinlan-ai', 'dsh-tool-bash')
     mkdirSync(pkg, { recursive: true })
-    writeFileSync(join(pkg, 'package.json'), '{"name":"@deepseek-ai/dsh-tool-bash"}\n')
+    writeFileSync(join(pkg, 'package.json'), '{"name":"@cinlan/clh-tool-bash"}\n')
     mkdirSync(join(install, 'docs', 'upgrade-guide'), { recursive: true })
     writeFileSync(join(install, 'docs', 'upgrade-guide', 'README.md'), '# Upgrade guides\r\n\r\n## v2.0.0\r\n\r\n| row |\n## v1.0.0\n')
     const cwd = join(install, 'unrelated-workspace')
-    const decoy = join(cwd, 'node_modules', '@deepseek-ai', 'dsh-tool-bash')
+    const decoy = join(cwd, 'node_modules', '@cinlan-ai', 'dsh-tool-bash')
     mkdirSync(decoy, { recursive: true })
-    writeFileSync(join(decoy, 'package.json'), '{"name":"@deepseek-ai/dsh-tool-bash"}\n')
+    writeFileSync(join(decoy, 'package.json'), '{"name":"@cinlan/clh-tool-bash"}\n')
     mkdirSync(join(pkg, 'src'))
     writeFileSync(join(pkg, 'README.md'), '# Installed package\n')
     writeFileSync(join(pkg, 'src', 'index.ts'), 'export const installed = true\n')
@@ -228,7 +228,7 @@ describe('the shipped dsh-doc skill', () => {
       const command = /```sh\n\s*(.+)\n\s*```/u.exec(readFileSync(join(skill, 'references', file), 'utf8'))?.[1]
       expect(command, file).toBeDefined()
       return execFileSync('bash', ['-c', command ?? ''], {
-        cwd, encoding: 'utf8', env: { ...process.env, DSH_PROFILE: 'web', DSH_INSTALL_DIR: install, DSH_NODE_EXECUTABLE: process.execPath },
+        cwd, encoding: 'utf8', env: { ...process.env, CLH_PROFILE: 'web', CLH_INSTALL_DIR: install, CLH_NODE_EXECUTABLE: process.execPath },
       })
     }
     const located = run('locate-docs.md').trim()
@@ -242,28 +242,28 @@ describe('the shipped dsh-doc skill', () => {
   it.skipIf(spawnSync('pwsh', ['-NoProfile', '-Command', 'exit 0']).status !== 0)('documents a PowerShell process form that waits for the runtime', (test) => {
     const install = realpathSync(mkdtempSync(join(tmpdir(), 'dsh-doc-pwsh-')))
     test.onTestFinished(() => { rmSync(install, { recursive: true, force: true }) })
-    const pkg = join(install, 'node_modules', '@deepseek-ai', 'dsh-tool-bash')
+    const pkg = join(install, 'node_modules', '@cinlan-ai', 'dsh-tool-bash')
     mkdirSync(pkg, { recursive: true })
-    writeFileSync(join(pkg, 'package.json'), '{"name":"@deepseek-ai/dsh-tool-bash"}\n')
+    writeFileSync(join(pkg, 'package.json'), '{"name":"@cinlan/clh-tool-bash"}\n')
     const command = /```powershell\n([\s\S]+?)\n```/u.exec(readFileSync(join(skill, 'references', 'locate-docs.md'), 'utf8'))?.[1]
     expect(command).toBeDefined()
     const run = (script: string) => spawnSync('pwsh', ['-NoProfile', '-NonInteractive', '-Command', script], {
-      encoding: 'utf8', env: { ...process.env, DSH_INSTALL_DIR: install, DSH_NODE_EXECUTABLE: process.execPath },
+      encoding: 'utf8', env: { ...process.env, CLH_INSTALL_DIR: install, CLH_NODE_EXECUTABLE: process.execPath },
     })
     const found = run(command ?? '')
     expect(found.status, found.stderr).toBe(0)
     expect(found.stdout.trim()).toBe(pkg)
     // A failing script keeps its exit code and writes its error to stderr only.
-    const missing = run((command ?? '').replace("'@deepseek-ai/dsh-tool-bash'", "'@deepseek-ai/dsh-missing'"))
+    const missing = run((command ?? '').replace("'@cinlan/clh-tool-bash'", "'@cinlan/clh-missing'"))
     expect(missing.status).not.toBe(0)
     expect(missing.stdout).toBe('')
-    expect(missing.stderr).toContain('@deepseek-ai/dsh-missing')
+    expect(missing.stderr).toContain('@cinlan/clh-missing')
   })
 
-  it('never forbid reading DSH package sources and never route skill files through the shell', () => {
+  it('never forbid reading CLH package sources and never route skill files through the shell', () => {
     for (const file of markdownFiles(skill)) {
       const text = readFileSync(file, 'utf8')
-      expect(text, file).not.toMatch(/do not read (DSH |package |DSH package )?sources/i)
+      expect(text, file).not.toMatch(/do not read (CLH |package |CLH package )?sources/i)
       // Desktop ships the skill directory inside app.asar, which only the Host process can open.
       expect(text, file).not.toMatch(/`(cat|cp|ls) /)
     }

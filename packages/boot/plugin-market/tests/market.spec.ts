@@ -1,9 +1,9 @@
-import { Context, Service } from '@deepseek-ai/cordis'
-import { updateVolatile } from '@deepseek-ai/cosmokit'
-import { getDshRuntimeVersion } from '@deepseek-ai/dsh-app-boot'
-import { DetailFailure } from '@deepseek-ai/dsh-plugin-detail'
-import type { BundleInfo } from '@deepseek-ai/dsh-plugin-manager/types'
-import { remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
+import { Context, Service } from '@cinlan/cordis'
+import { updateVolatile } from '@cinlan/cosmokit'
+import { getClhRuntimeVersion } from '@cinlan/clh-app-boot'
+import { DetailFailure } from '@cinlan/clh-plugin-detail'
+import type { BundleInfo } from '@cinlan/clh-plugin-manager/types'
+import { remoteErrorOf } from '@cinlan/clh-typert-protocol'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
 import PluginMarket, { type Config, type MarketQuery } from '../src/index.ts'
 import { parseIndexBody } from '../src/parse.ts'
@@ -203,18 +203,18 @@ it('refuses a malformed Git URL without including the raw address in the error',
 })
 
 it('reads an index with installation status, compatibility, and install arguments', async () => {
-  const runtime = getDshRuntimeVersion()
+  const runtime = getClhRuntimeVersion()
   const fetch = serve(json(index([
     entry('absent', { icon: 'a.svg', author: 'Jane' }),
-    entry('same', {}, [release('1.0.0', { engines: { dsh: runtime } })]),
+    entry('same', {}, [release('1.0.0', { engines: { clh: runtime } })]),
     entry('older', {}, [release('2.0.0')]),
     entry('newer'),
     entry('unknown'),
     entry('unparsed'),
     entry('shipped'),
     entry('catalog'),
-    entry('incompatible', {}, [release('1.0.0', { engines: { dsh: '0.0.1' } })]),
-    entry('exempted', {}, [release('1.0.0', { engines: { dsh: '0.0.1' }, source: { type: 'npm', registry: 'https://r.example/' } })]),
+    entry('incompatible', {}, [release('1.0.0', { engines: { clh: '0.0.1' } })]),
+    entry('exempted', {}, [release('1.0.0', { engines: { clh: '0.0.1' }, source: { type: 'npm', registry: 'https://r.example/' } })]),
   ])))
   const { market } = await mount({}, {
     bundles: [
@@ -242,16 +242,16 @@ it('reads an index with installation status, compatibility, and install argument
   expect(by.catalog?.installation).toEqual({ status: 'not-installed' })
   expect(by.incompatible?.defaultVersion).toBeUndefined()
   expect(by.incompatible?.installation).toEqual({ status: 'update-available', installedVersion: '0.9.0' })
-  expect(by.incompatible?.versions[0]?.compatibility).toEqual({ compatible: false, runtimeVersion: runtime, requirements: { 'engines.dsh': '0.0.1' }, exempted: false })
+  expect(by.incompatible?.versions[0]?.compatibility).toEqual({ compatible: false, runtimeVersion: runtime, requirements: { 'engines.clh': '0.0.1' }, exempted: false })
   expect(by.exempted?.versions[0]).toMatchObject({ install: { spec: 'exempted@1.0.0', registry: 'https://r.example/' }, compatibility: { compatible: false, exempted: true } })
   expect(market.listIndexes()).toEqual([{ url: URL_A, title: { en: 'Market', zh: '市场' }, description: 'Bundles' }])
 })
 
 it('defaults to the highest compatible stable version, or the highest compatible prerelease without a stable one', async () => {
   serve(json(index([
-    entry('mixed', {}, [release('2.0.0-rc.1'), release('1.0.0'), release('1.1.0', { engines: { dsh: '0.0.1' } })]),
-    entry('previews', {}, [release('1.0.0-beta.1'), release('1.0.0-rc.1', { engines: { dsh: '0.0.1' } })]),
-    entry('only-preview-stable', {}, [release('2.0.0-rc.1'), release('1.0.0', { engines: { dsh: '0.0.1' } })]),
+    entry('mixed', {}, [release('2.0.0-rc.1'), release('1.0.0'), release('1.1.0', { engines: { clh: '0.0.1' } })]),
+    entry('previews', {}, [release('1.0.0-beta.1'), release('1.0.0-rc.1', { engines: { clh: '0.0.1' } })]),
+    entry('only-preview-stable', {}, [release('2.0.0-rc.1'), release('1.0.0', { engines: { clh: '0.0.1' } })]),
   ])))
   const { market } = await mount({}, { bundles: [bundle('mixed', { version: '1.0.0' })] })
   const by = Object.fromEntries((await read(market, URL_A)).entries.map(item => [item.name, item]))

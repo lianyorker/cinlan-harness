@@ -1,9 +1,9 @@
 /** Read-only historical /team failures and fallback output. */
 import { useState } from 'react'
-import { DisclosureRow, IconUsersOutlineRegular, TextShimmer } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-chat/client'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { DisclosureRow, IconUsersOutlineRegular, TextShimmer } from '@cinlan/clh-client-ui-primitives/client'
+import type { PropsLocale, PropsRuntime } from '@cinlan/clh-client-ui-slots/client'
+import type {} from '@cinlan/clh-client-ui-chat/client'
+import { assertNever } from '@cinlan/clh-util-values'
 import type { NS } from './locales.ts'
 import css from './TeamCommandRow.module.css'
 

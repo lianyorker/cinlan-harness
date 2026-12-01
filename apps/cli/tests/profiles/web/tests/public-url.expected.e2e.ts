@@ -16,8 +16,8 @@ import { PROCESS_SHUTDOWN_TIMEOUT_MS } from '../../../../src/process-shutdown.ts
 import { materializeTlsFixture } from '../../../../../../packages/host/webserver/tests/tls-fixture.ts'
 
 const repoRoot = fileURLToPath(new URL('../../../../../../', import.meta.url))
-const dshBin = join(repoRoot, 'apps/cli/lib/bin.js')
-const builtArtifactsExist = existsSync(dshBin)
+const clhBin = join(repoRoot, 'apps/cli/lib/bin.js')
+const builtArtifactsExist = existsSync(clhBin)
 
 /** Browser-facing mount the reference proxy serves and strips. */
 const MOUNT = '/tools/dsh/'
@@ -43,7 +43,7 @@ type StoppedWeb = Awaited<WebChild>
 /** Start one keyless Web process with an outer lifetime deadline. */
 function spawnWeb(root: string, patch: string, interrupt: string, flags: string[]) {
   return execa(process.execPath, [
-    dshBin,
+    clhBin,
     '--profile', 'web',
     '--patch', patch,
     '--no-open',
@@ -54,9 +54,9 @@ function spawnWeb(root: string, patch: string, interrupt: string, flags: string[
     env: {
       ...process.env,
       DEEPSEEK_API_KEY: 'keyless-web-public-url-no-call',
-      DSH_AGENTS_HOME: join(root, '.agents'),
-      DSH_HOME: join(root, 'home'),
-      DSH_TELEMETRY_DISABLED: '1',
+      CLH_AGENTS_HOME: join(root, '.agents'),
+      CLH_HOME: join(root, 'home'),
+      CLH_TELEMETRY_DISABLED: '1',
       NODE_NO_WARNINGS: '1',
       WEB_INTERRUPT_FILE: interrupt,
     },
@@ -77,7 +77,7 @@ interface RunningWeb {
 }
 
 /**
- * Boot the built CLI and wait for its `dsh web:` line and bound listener port.
+ * Boot the built CLI and wait for its `clh web:` line and bound listener port.
  * The marker plugin also polls for the interrupt file and emits `SIGTERM` on
  * the child's own process, because Windows has no deliverable SIGTERM.
  */
@@ -113,7 +113,7 @@ async function bootWeb(root: string, flags: string[]): Promise<RunningWeb> {
   }
   lines.on('line', (line) => {
     if (line.startsWith('public-url-listen-port: ')) port = Number(line.slice('public-url-listen-port: '.length))
-    if (line.startsWith('dsh web: http')) startup = new URL(line.slice('dsh web: '.length))
+    if (line.startsWith('clh web: http')) startup = new URL(line.slice('clh web: '.length))
     announced()
   })
   void child.then((result) => {
@@ -212,7 +212,7 @@ async function exchange(
   return { cookie: setCookie.split(';', 1)[0]!, setCookie }
 }
 
-describe.skipIf(!builtArtifactsExist)('dsh Web profile bind address and advertised root', () => {
+describe.skipIf(!builtArtifactsExist)('clh Web profile bind address and advertised root', () => {
   it('serves the default advertised URL over verified TLS with Secure browser authentication', async () => {
     const root = mkdtempSync(join(tmpdir(), 'dsh-web-tls-'))
     try {

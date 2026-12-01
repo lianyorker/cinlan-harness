@@ -13,15 +13,15 @@ import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promis
 import { existsSync, realpathSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, parse } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import { FsError, type FsTargetKey } from '@deepseek-ai/dsh-fs'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { FsTarget } from '@deepseek-ai/dsh-fs'
-import SandboxPolicyService, { setSandboxMode } from '@deepseek-ai/dsh-sandbox-policy'
-import { Session, type SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import { SandboxedFileSystem } from '@deepseek-ai/dsh-fs-sandbox'
+import { Context } from '@cinlan/cordis'
+import { FsError, type FsTargetKey } from '@cinlan/clh-fs'
+import { brandString } from '@cinlan/clh-brand'
+import type { FsTarget } from '@cinlan/clh-fs'
+import SandboxPolicyService, { setSandboxMode } from '@cinlan/clh-sandbox-policy'
+import { Session, type SessionId } from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import type { SandboxMode } from '@cinlan/clh-sandbox'
+import { SandboxedFileSystem } from '@cinlan/clh-fs-sandbox'
 import { assertWorkspaceOutsideTemp, outsideTempWorkspaceParent } from '../../../../scripts/snapshot-workspace-parent.ts'
 
 let base: string
@@ -41,7 +41,7 @@ async function boot(mode: SandboxMode): Promise<void> {
 
 beforeEach(async ({ onTestFinished }) => {
   // Both siblings must be outside automatic temp grants for containment denials to be meaningful.
-  const directory = await mkdtemp(join(outsideTempWorkspaceParent(), '.dsh-fssbx-'))
+  const directory = await mkdtemp(join(outsideTempWorkspaceParent(), '.clh-fssbx-'))
   onTestFinished(async () => { await rm(directory, { recursive: true, force: true }) })
   base = realpathSync.native(directory)
   assertWorkspaceOutsideTemp(base)

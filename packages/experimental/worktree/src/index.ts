@@ -4,20 +4,20 @@
  * removed checkout.
  */
 
-import { Context, Service, type Volatile } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-fs'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import * as sandboxPolicyGit from '@deepseek-ai/dsh-sandbox-policy-git'
-import type {} from '@deepseek-ai/dsh-settings'
-import { appendPluginRecord } from '@deepseek-ai/dsh-session'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
+import { Context, Service, type Volatile } from '@cinlan/cordis'
+import z from '@cinlan/schemastery'
+import type { Agent } from '@cinlan/clh-agent'
+import type {} from '@cinlan/clh-fs'
+import type { SandboxExecutionPolicy } from '@cinlan/clh-sandbox'
+import type {} from '@cinlan/clh-sandbox-policy'
+import * as sandboxPolicyGit from '@cinlan/clh-sandbox-policy-git'
+import type {} from '@cinlan/clh-settings'
+import { appendPluginRecord } from '@cinlan/clh-session'
+import type { Session, SessionId } from '@cinlan/clh-session'
+import type { ProjectionHandle } from '@cinlan/clh-session-projection'
+import type {} from '@cinlan/clh-working-directory'
+import { HarnessError } from '@cinlan/clh-error'
+import { MAX_TIMER_DELAY_MS } from '@cinlan/clh-timeout'
 import { within, WorktreeReclamation } from './archive.ts'
 import { WorktreeError } from './error.ts'
 import { PREPARE_DIRECTORY } from './directory.ts'
@@ -81,7 +81,7 @@ const REMOTE_REFS = 'refs/remotes/'
 /** Runs one confined Git command; output with an exit code outside `allowedExitCodes` throws. */
 type GitRun = (directory: string, args: string[], allowedExitCodes?: number[], env?: NodeJS.ProcessEnv) => ReturnType<typeof runCommand>
 
-declare module '@deepseek-ai/cordis' {
+declare module '@cinlan/cordis' {
   interface Context {
     worktrees: WorktreeService
   }

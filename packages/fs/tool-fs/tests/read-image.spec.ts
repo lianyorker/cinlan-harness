@@ -5,33 +5,33 @@
  * commit + image-block rendering, attachment admission failures, and the
  * regression that `read` keeps its text-only contract.
  */
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { ToolExecutionPipeline } from '@deepseek-ai/dsh-tools/pipeline'
-import { executeToolFixture, executeModelToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import { ToolExecutionPipeline } from '@cinlan/clh-tools/pipeline'
+import { executeToolFixture, executeModelToolFixture } from '@cinlan/clh-tool-testkit'
 
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as PtcToolRegistry from '@deepseek-ai/dsh-tool-registry-ptc'
-import { provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
+import * as PtcToolRegistry from '@cinlan/clh-tool-registry-ptc'
+import { provideWorkingDirectoryFixture } from '@cinlan/clh-agent-loop-testkit'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished } from 'vitest'
 import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import { PtcImage, PtcRuntime } from '@deepseek-ai/dsh-ptc-runtime'
-import type { PtcRunRequest, PtcRunResult } from '@deepseek-ai/dsh-ptc-runtime'
-import { type ToolCallId, LlmAdapter, LlmRuntime } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmModelInfo, LlmResolvedModelInfo, Message, StreamChunk } from '@deepseek-ai/dsh-llm'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { RUN_CODE_NAME } from '@deepseek-ai/dsh-tools'
-import type { PostToolDecision } from '@deepseek-ai/dsh-tools'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import * as FsPolicy from '@deepseek-ai/dsh-fs-observation-policy'
-import LocalAttachmentStore from '@deepseek-ai/dsh-attachment-local'
-import { AttachmentError, type AttachmentId, AttachmentStore } from '@deepseek-ai/dsh-attachment'
-import { FsError } from '@deepseek-ai/dsh-fs'
-import type { ImageAttachmentLimits, ImageAttachmentRef, SaveImageAttachment, StoredImageAttachment } from '@deepseek-ai/dsh-attachment'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@cinlan/cordis'
+import { PtcImage, PtcRuntime } from '@cinlan/clh-ptc-runtime'
+import type { PtcRunRequest, PtcRunResult } from '@cinlan/clh-ptc-runtime'
+import { type ToolCallId, LlmAdapter, LlmRuntime } from '@cinlan/clh-llm'
+import type { GenerateOptions, LlmModelInfo, LlmResolvedModelInfo, Message, StreamChunk } from '@cinlan/clh-llm'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import ToolRuntime, { RUN_CODE_NAME } from '@cinlan/clh-tools'
+import type { PostToolDecision } from '@cinlan/clh-tools'
+import LocalFileSystem from '@cinlan/clh-fs-local'
+import * as FsPolicy from '@cinlan/clh-fs-observation-policy'
+import LocalAttachmentStore from '@cinlan/clh-attachment-local'
+import { AttachmentError, type AttachmentId, AttachmentStore } from '@cinlan/clh-attachment'
+import { FsError } from '@cinlan/clh-fs'
+import type { ImageAttachmentLimits, ImageAttachmentRef, SaveImageAttachment, StoredImageAttachment } from '@cinlan/clh-attachment'
+import * as ToolFs from '@cinlan/clh-tool-fs'
+import { brandString } from '@cinlan/clh-brand'
 import {
   applyReadImageTool,
   formatImageReadOutput,
@@ -79,7 +79,7 @@ class CatalogAdapter extends LlmAdapter {
 
 /** In-process PTC mode seam fake that invokes the real registry bindings. */
 class FakeRuntime extends PtcRuntime {
-  resolve(request: import('@deepseek-ai/dsh-ptc-runtime').PtcRunRequest): import('@deepseek-ai/dsh-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
+  resolve(request: import('@cinlan/clh-ptc-runtime').PtcRunRequest): import('@cinlan/clh-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
 
   readonly language = 'typescript'
   readonly isolation = 'fake'
@@ -126,7 +126,7 @@ async function setup(options: SetupOptions = {}) {
   await ctx.plugin(LocalFileSystem, { cwd: dir })
   await ctx.plugin(FsPolicy)
   if (options.attachments !== false) {
-    await ctx.plugin(LocalAttachmentStore, { dshHome: home, ...options.storeConfig })
+    await ctx.plugin(LocalAttachmentStore, { clhHome: home, ...options.storeConfig })
   }
   if (options.llm !== false) {
     await ctx.plugin(LlmRuntime)
@@ -941,13 +941,13 @@ describe('registration surface', () => {
       await ctx.plugin(ToolRuntime)
       await ctx.plugin(NativeToolRegistry)
       await ctx.plugin(LocalFileSystem, { cwd: dir })
-      const attachment = await ctx.plugin(LocalAttachmentStore, { dshHome: home })
+      const attachment = await ctx.plugin(LocalAttachmentStore, { clhHome: home })
       const plugin = await ctx.plugin(ToolFs, { read: false, write: false, edit: false })
       const names = () => ctx.tools.getAll().map(tool => tool.name).sort()
       expect(names()).toEqual(['read_image'])
       await attachment.dispose()
       expect(names()).toEqual([])
-      await ctx.plugin(LocalAttachmentStore, { dshHome: home })
+      await ctx.plugin(LocalAttachmentStore, { clhHome: home })
       expect(names()).toEqual(['read_image'])
       await plugin.dispose()
       expect(names()).toEqual([])
@@ -965,7 +965,7 @@ describe('registration surface', () => {
     await ctx.plugin(NativeToolRegistry)
     await ctx.plugin(LocalFileSystem, { cwd: dir })
     await ctx.plugin(FsPolicy)
-    const attachmentsFiber = await ctx.plugin(LocalAttachmentStore, { dshHome: home })
+    const attachmentsFiber = await ctx.plugin(LocalAttachmentStore, { clhHome: home })
     const toolFsFiber = await ctx.plugin(ToolFs)
     const names = () => ctx.tools.getAll().map(schema => schema.name).sort()
     expect(names()).toEqual(['apply_patch', 'edit', 'read', 'read_image', 'write'])
@@ -976,7 +976,7 @@ describe('registration surface', () => {
     expect(names()).toEqual(['apply_patch', 'edit', 'read', 'write'])
 
     // Remounting the store restores the conditional registration.
-    const remounted = await ctx.plugin(LocalAttachmentStore, { dshHome: home })
+    const remounted = await ctx.plugin(LocalAttachmentStore, { clhHome: home })
     expect(names()).toEqual(['apply_patch', 'edit', 'read', 'read_image', 'write'])
 
     // Disposing the whole plugin withdraws every tool, read_image included.

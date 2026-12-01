@@ -3,13 +3,13 @@
  * registry records, the pull sources it pumps, and the ring read a foreground
  * call renders when it stops waiting.
  *
- * @module @deepseek-ai/dsh-tool-bash/background
+ * @module @cinlan/clh-tool-bash/background
  */
 
-import type { SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import { escalationHintMarker, sandboxDenialMarker } from '@deepseek-ai/dsh-sandbox'
-import type { ShellProcess, ShellSandboxInfo } from '@deepseek-ai/dsh-shell'
-import type { JobChunk, JobHooks, JobOutcome, JobOutputSource } from '@deepseek-ai/dsh-jobs'
+import type { SandboxMode } from '@cinlan/clh-sandbox'
+import { escalationHintMarker, sandboxDenialMarker } from '@cinlan/clh-sandbox'
+import type { ShellProcess, ShellSandboxInfo } from '@cinlan/clh-shell'
+import type { JobChunk, JobHooks, JobOutcome, JobOutputSource } from '@cinlan/clh-jobs'
 
 /** Job hooks plus the original error of a job that failed before its process produced an outcome. */
 export interface ProcessJobHooks extends JobHooks {

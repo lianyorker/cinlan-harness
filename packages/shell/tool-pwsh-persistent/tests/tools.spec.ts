@@ -1,14 +1,14 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { executeToolFixture } from '@cinlan/clh-tool-testkit'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { Context } from '@deepseek-ai/cordis'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { SESSION_FORMAT_VERSION, Session, type SessionId } from '@deepseek-ai/dsh-session'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import TerminalSessionService from '@deepseek-ai/dsh-terminal'
+import { unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@cinlan/clh-agent-loop-testkit'
+import { Context } from '@cinlan/cordis'
+import type { ToolCallId } from '@cinlan/clh-llm'
+import { SESSION_FORMAT_VERSION, Session, type SessionId } from '@cinlan/clh-session'
+import AgentRegistry from '@cinlan/clh-agent'
+import type { Agent } from '@cinlan/clh-agent'
+import TerminalSessionService from '@cinlan/clh-terminal'
 import type {
   TerminalBackend,
   TerminalBackendSession,
@@ -18,11 +18,11 @@ import type {
   TerminalSessionStatus,
   TerminalSignal,
   TerminalWaitReason,
-} from '@deepseek-ai/dsh-terminal'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRegistry from '@deepseek-ai/dsh-tools'
-import * as ToolPwshPersistent from '@deepseek-ai/dsh-tool-pwsh-persistent'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@cinlan/clh-terminal'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import ToolRegistry from '@cinlan/clh-tools'
+import * as ToolPwshPersistent from '@cinlan/clh-tool-pwsh-persistent'
+import { brandString } from '@cinlan/clh-brand'
 
 const contexts: Context[] = []
 let callNumber = 0
@@ -587,7 +587,7 @@ describe('tool-pwsh-persistent', () => {
     expect(result).toContain('pwsh: syntax error')
     // The backend owns the prompt text, so the fallback retains it verbatim.
     expect(result.endsWith('stub> ')).toBe(true)
-    expect(result).not.toContain('DSH_PERSISTENT_PWSH_START')
+    expect(result).not.toContain('CLH_PERSISTENT_PWSH_START')
   })
 
   it('does not attribute old scrollback truncation to a complete current command', async () => {

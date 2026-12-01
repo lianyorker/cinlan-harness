@@ -1,6 +1,6 @@
 /** Browser-wide Statistics table preferences, shared by every Session and View instance. */
 
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { createSnapshotStore, type SnapshotStore } from '@cinlan/clh-client-store'
 import type { StatsPreferences } from './stats-preferences-contract.ts'
 
 export type { StatsPreferences, ViewMode } from './stats-preferences-contract.ts'

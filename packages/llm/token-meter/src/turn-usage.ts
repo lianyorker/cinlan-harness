@@ -1,7 +1,7 @@
-import { lastAssistantStreamChunk } from '@deepseek-ai/dsh-llm/assistant-stream'
-import type { AssistantMessage, TokenUsage } from '@deepseek-ai/dsh-llm/types'
-import type {} from '@deepseek-ai/dsh-llm-retry/types'
-import type { SessionEvent } from '@deepseek-ai/dsh-session/types'
+import { lastAssistantStreamChunk } from '@cinlan/clh-llm/assistant-stream'
+import type { AssistantMessage, TokenUsage } from '@cinlan/clh-llm/types'
+import type {} from '@cinlan/clh-llm-retry/types'
+import type { SessionEvent } from '@cinlan/clh-session/types'
 
 /** One provider/model route that contributed a billed request attempt. */
 export interface TurnTokenUsageRoute {

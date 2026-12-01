@@ -1,33 +1,33 @@
 /** Shared model configuration and context assertions for real Office workflows. */
 import { expect } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ImageBlock } from '@deepseek-ai/dsh-llm'
-import { Session, type SessionId, type SessionEvent } from '@deepseek-ai/dsh-session'
+import { brandString } from '@cinlan/clh-brand'
+import type { ImageBlock } from '@cinlan/clh-llm'
+import { Session, type SessionId, type SessionEvent } from '@cinlan/clh-session'
 
 /** @returns Model provider patches for the configured development or official API. */
 export function officeModelPatches() {
-  const model = process.env.MODEL_NAME ?? 'deepseek-flash'
-  const completions = process.env.DSH_OFFICE_TEST_API === 'openai-completions'
+  const model = process.env.MODEL_NAME ?? 'cinlan-flash'
+  const completions = process.env.CLH_OFFICE_TEST_API === 'openai-completions'
   return [
     ...completions ? [
-      { id: 'llm-deepseek', disabled: true },
+      { id: 'llm-cinlan', disabled: true },
       { id: 'llm-pi-ai', config: { providers: { 'office-test': {
         api: 'openai-completions', apiKeyEnv: 'DEEPSEEK_API_KEY', baseURL: process.env.DEEPSEEK_BASE_URL,
-        compat: { thinkingFormat: 'deepseek' },
+        compat: { thinkingFormat: 'cinlan' },
         models: [{ id: model, contextWindow: 128000, maxTokens: 8192, input: ['text', 'image'] }],
       } } } },
-    ] : [{ id: 'llm-deepseek', config: { thinking: 'enabled', reasoningEffort: 'high', maxTokens: 8192,
+    ] : [{ id: 'llm-cinlan', config: { thinking: 'enabled', reasoningEffort: 'high', maxTokens: 8192,
       models: [{ id: model, contextWindow: 128000, maxTokens: 8192, inputModalities: ['text', 'image'] }],
     } }],
-    { id: 'agent-default-model', config: { provider: completions ? 'office-test' : 'deepseek-official', model } },
+    { id: 'agent-default-model', config: { provider: completions ? 'office-test' : 'cinlan-official', model } },
   ]
 }
 
 /** @returns Patches mounting the Office kit and tools, which the headless profile does not compose. */
 export function officeToolPatches() {
   return [{ insert: [
-    { id: 'office-kit', name: '@deepseek-ai/dsh-office-kit' },
-    { id: 'tool-document', name: '@deepseek-ai/dsh-tool-document' },
+    { id: 'office-kit', name: '@cinlan/clh-office-kit' },
+    { id: 'tool-document', name: '@cinlan/clh-tool-document' },
   ] }]
 }
 

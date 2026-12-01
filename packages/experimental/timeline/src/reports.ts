@@ -1,9 +1,9 @@
 // Scheduler and auxiliary-call mechanism adapted from kermanx/dsh-progress-check (MIT).
 import assert from 'node:assert/strict'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { GenerateOptions } from '@deepseek-ai/dsh-llm'
+import type { Context } from '@cinlan/cordis'
+import type {} from '@cinlan/cordis-plugin-loader'
+import type { Agent } from '@cinlan/clh-agent'
+import type { GenerateOptions } from '@cinlan/clh-llm'
 import { newId, reportId } from './records.ts'
 import type { IntervalReport, StoredRequest } from './records.ts'
 import type { Config } from './config.ts'

@@ -1,7 +1,7 @@
-import type { Context } from '@deepseek-ai/cordis'
-import type { AgentOptions } from '@deepseek-ai/dsh-agent'
+import type { Context } from '@cinlan/cordis'
+import type { AgentOptions } from '@cinlan/clh-agent'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 import type {
   WebhookDeliveryId,
   WebhookRuleId,

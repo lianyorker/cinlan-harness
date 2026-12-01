@@ -4,14 +4,14 @@
  * startup budget, and the per-Fiber lookup's registration lifecycle.
  * Isolated file so vi.mock of the MCP SDK doesn't pollute other test suites.
  */
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
 import { describe, expect, it, vi, beforeEach, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@cinlan/cordis'
 import type { Transport } from '@modelcontextprotocol/client'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { NativeToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
-import type { Config, McpConnectionStatus } from '@deepseek-ai/dsh-mcp-client'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import ToolRuntime from '@cinlan/clh-tools'
+import { NativeToolRegistry } from '@cinlan/clh-tools/pipeline'
+import type { Config, McpConnectionStatus } from '@cinlan/clh-mcp-client'
 
 const { mockConnect, mockClose, mockListTools, mockSetNotificationHandler, MockClient, instances } = vi.hoisted(() => {
   const mockConnect = vi.fn<(_options?: { signal?: AbortSignal }) => Promise<void>>()
@@ -66,10 +66,10 @@ vi.mock('@modelcontextprotocol/client/stdio', () => ({
   }),
 }))
 
-import * as McpClient from '@deepseek-ai/dsh-mcp-client/src/index.ts'
-import { Config as ConfigSchema, apply } from '@deepseek-ai/dsh-mcp-client/src/index.ts'
-import { connectionStatusIn as connectionStatusOf } from '@deepseek-ai/dsh-mcp-client/src/status.ts'
-import { McpStatusCell } from '@deepseek-ai/dsh-mcp-client/src/status.ts'
+import * as McpClient from '@cinlan/clh-mcp-client/src/index.ts'
+import { Config as ConfigSchema, apply } from '@cinlan/clh-mcp-client/src/index.ts'
+import { connectionStatusIn as connectionStatusOf } from '@cinlan/clh-mcp-client/src/status.ts'
+import { McpStatusCell } from '@cinlan/clh-mcp-client/src/status.ts'
 
 async function mountRegistry(): Promise<Context> {
   const ctx = new Context()

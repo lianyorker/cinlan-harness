@@ -2,21 +2,21 @@
  * Test harness of the session-commands plugin: the sessions host from `packages/experimental/im/tests/support/sessions-harness.ts`
  * (real AgentLoop, scripted model, JSONL persistence, memory storage) plus a FakeAdapter-fed intake, so a command
  * arrives through the production `im/message` waterfall — including the core's outcome recording that makes
- * redelivery a no-op — and the dsh command registry the passthrough executes against.
+ * redelivery a no-op — and the clh command registry the passthrough executes against.
  */
-import type { Context } from '@deepseek-ai/cordis'
-import { Satori, h } from '@deepseek-ai/cordis-plugin-im-core'
-import { FakeAdapter, createTextMode } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
-import type { ChatRef, Fragment, InboundMessage } from '@deepseek-ai/cordis-plugin-im-core'
-import CommandRuntime from '@deepseek-ai/dsh-commands'
+import type { Context } from '@cinlan/cordis'
+import { Satori, h } from '@cinlan/cordis-plugin-im-core'
+import { FakeAdapter, createTextMode } from '@cinlan/cordis-plugin-im-core/src/testing.ts'
+import type { ChatRef, Fragment, InboundMessage } from '@cinlan/cordis-plugin-im-core'
+import CommandRuntime from '@cinlan/clh-commands'
 import {
   ImMessageKey, type ImConfig, type ImMessage, type ImMessageEvent, type ImOutcome, type ImSendResult,
   type ImSourceConfig,
-} from '@deepseek-ai/dsh-im/src/api.ts'
-import { Config as ImConfigSchema } from '@deepseek-ai/dsh-im/src/config.ts'
-import { ImError } from '@deepseek-ai/dsh-im/src/error.ts'
-import { ImIntake } from '@deepseek-ai/dsh-im/src/intake.ts'
-import { ImStore } from '@deepseek-ai/dsh-im/src/store.ts'
+} from '@cinlan/clh-im/src/api.ts'
+import { Config as ImConfigSchema } from '@cinlan/clh-im/src/config.ts'
+import { ImError } from '@cinlan/clh-im/src/error.ts'
+import { ImIntake } from '@cinlan/clh-im/src/intake.ts'
+import { ImStore } from '@cinlan/clh-im/src/store.ts'
 import {
   boot, cleanRoots, type BootOptions, type SessionsHarness,
 } from '../../../im/tests/support/sessions-harness.ts'

@@ -3,13 +3,13 @@
  * timestamps, goal lifecycle clocks, and hook duration while preserving semantic payload values.
  * The prompt-text and tool-schema scrubbers stay composable so one scenario per header class can
  * pin prompt and tool-schema sidecars.
- * @module @deepseek-ai/dsh-session-snapshot/normalize
+ * @module @cinlan/clh-session-snapshot/normalize
  */
 
 import {
   decodeSeqRanges,
-} from '@deepseek-ai/dsh-session'
-import { prepareSessionSnapshotFixtureForComparison } from '@deepseek-ai/dsh-llm-replay'
+} from '@cinlan/clh-session'
+import { prepareSessionSnapshotFixtureForComparison } from '@cinlan/clh-llm-replay'
 import { redactSessionSnapshotIds } from './identity.ts'
 import { sessionHeaderVersion } from './session-files.ts'
 
@@ -517,7 +517,7 @@ export function normalizeSessionFormatMetadata(rawLog: string, sourceVersion?: n
     const record = JSON.parse(line) as Record<string, unknown>
     if (record.type === 'session' && Object.hasOwn(record, 'version')) {
       delete record.version
-    } else if (sourceVersion !== undefined && record.type === 'session-log-deepseek/delivery-accepted') {
+    } else if (sourceVersion !== undefined && record.type === 'session-log-cinlan/delivery-accepted') {
       const data = record.data as Record<string, unknown> | undefined
       if (data?.sessionFormatVersion !== sourceVersion) return line
       data.sessionFormatVersion = SOURCE_SESSION_FORMAT

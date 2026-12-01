@@ -65,7 +65,7 @@ export async function verifySshTransport(argv: string[]): Promise<void> {
     const knownHosts = join(temporary, 'known_hosts')
     await writeFile(knownHosts, `[127.0.0.1]:${port} ${publicKey}\n`, { mode: 0o600 })
     const sshConfig = join(temporary, 'ssh_config')
-    await writeFile(sshConfig, `Host artifact\n  HostName 127.0.0.1\n  Port ${port}\n  User dsh\n  IdentityFile "${identity}"\n  IdentitiesOnly yes\n  UserKnownHostsFile "${knownHosts}"\n  GlobalKnownHostsFile /dev/null\n`, { mode: 0o600 })
+    await writeFile(sshConfig, `Host artifact\n  HostName 127.0.0.1\n  Port ${port}\n  User clh\n  IdentityFile "${identity}"\n  IdentitiesOnly yes\n  UserKnownHostsFile "${knownHosts}"\n  GlobalKnownHostsFile /dev/null\n`, { mode: 0o600 })
     const bin = join(temporary, 'bin')
     await mkdir(bin)
     const quote = (value: string): string => `'${value.replaceAll("'", "'\\''")}'`
@@ -73,7 +73,7 @@ export async function verifySshTransport(argv: string[]): Promise<void> {
     await chmod(join(bin, 'ssh'), 0o755)
     const workspace = '/home/dsh/workspace'
     const config = join(temporary, 'cordis.yml')
-    await writeFile(config, artifactComposition({ id: 'ssh', name: '@deepseek-ai/dsh-ssh', config: {
+    await writeFile(config, artifactComposition({ id: 'ssh', name: '@cinlan/clh-ssh', config: {
       host: 'artifact', launch: { kind: 'executable' }, helper: '/opt/dsh-helper/dsh-ssh-helper',
       helperHash: await fileDigest(join(installed, 'dsh-ssh-helper')), workspace,
     } }, workspace))
@@ -81,8 +81,8 @@ export async function verifySshTransport(argv: string[]): Promise<void> {
     await mkdir(home)
     const report = join(temporary, 'report.json')
     await runArtifactDriver(config, report, 'portable', {
-      HOME: home, PATH: `${bin}:${process.env.PATH ?? '/usr/bin:/bin'}`, DSH_HOME: join(home, 'dsh'),
-      TSX_TSCONFIG_PATH: join(root, 'tsconfig.base.json'), DSH_TELEMETRY_DISABLED: '1', DSH_VERIFY_NO_NODE: '1',
+      HOME: home, PATH: `${bin}:${process.env.PATH ?? '/usr/bin:/bin'}`, CLH_HOME: join(home, 'clh'),
+      TSX_TSCONFIG_PATH: join(root, 'tsconfig.base.json'), CLH_TELEMETRY_DISABLED: '1', CLH_VERIFY_NO_NODE: '1',
     })
     const evidence = { manifest, runtime: runtimeReportSchema.parse(JSON.parse(await readFile(report, 'utf8'))), glibc: await docker('exec', container, 'getconf', 'GNU_LIBC_VERSION') }
     assert.equal(evidence.glibc, 'glibc 2.28')

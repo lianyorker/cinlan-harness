@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-session-title",
-  "description": "Log-backed session title service and provider registry for the DeepSeek Harness",
+  "name": "@cinlan/clh-session-title",
+  "description": "Log-backed session title service and provider registry for the Cinlan Harness",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/session/session-title"
   },
   "type": "module",
@@ -41,25 +41,25 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-session-projection": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@cinlan/clh-util-values": "workspace:*",
+    "@cinlan/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-agent-loop": "workspace:*",
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-session-persistence-jsonl": "workspace:*",
+    "@cinlan/clh-session-projection": "workspace:*"
   }
 }

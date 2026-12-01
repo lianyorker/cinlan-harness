@@ -29,7 +29,7 @@ const FEED_HEADER_NAMES = [
 
 async function main() {
   await app.whenReady()
-  const root = process.env.DSH_CHANNEL_TEST_ROOT
+  const root = process.env.CLH_CHANNEL_TEST_ROOT
   assert.ok(root)
   const requests = []
   let percentage
@@ -74,7 +74,7 @@ async function main() {
       channel,
       channelSource,
       clientVersion: adapter.version,
-      bundledDshVersion: '0.2.3-alpha.2',
+      bundledClhVersion: '0.2.3-alpha.2',
     }))
     target.quitAndInstall = forbidden
     target.on('error', () => {}) // Awaited check/download promises report failures.
@@ -178,7 +178,7 @@ async function main() {
       channel: 'stable',
       channelSource: 'default',
       clientVersion: adapter.version,
-      bundledDshVersion: '0.2.3-alpha.2',
+      bundledClhVersion: '0.2.3-alpha.2',
     }))
     recovered.quitAndInstall = forbidden
     recovered.on('error', () => {})

@@ -1,7 +1,7 @@
 /** React-free contracts between the slot host and an installed renderer. */
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@cinlan/cordis'
 import type { ReactNode } from 'react'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+import type { ObservableSnapshot } from '@cinlan/clh-client-store'
 import type {
   SessionAreaProps, SlotEntryDef, SlotScope, SlotSpec, StoredEntry, StoredFactory, Translate,
 } from './index.ts'

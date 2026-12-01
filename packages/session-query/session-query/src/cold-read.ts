@@ -1,9 +1,9 @@
 /** One-shot cold session read through the handle-based persistence seam. */
 
-import { interruptedTurnClosers, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader, SessionId, SessionSeedEventState } from '@deepseek-ai/dsh-session'
-import type SessionPersistence from '@deepseek-ai/dsh-session-persistence'
-import type { SessionHandleReadResult } from '@deepseek-ai/dsh-session-persistence'
+import { interruptedTurnClosers, SessionLogOffset } from '@cinlan/clh-session'
+import type { SessionEvent, SessionHeader, SessionId, SessionSeedEventState } from '@cinlan/clh-session'
+import type SessionPersistence from '@cinlan/clh-session-persistence'
+import type { SessionHandleReadResult } from '@cinlan/clh-session-persistence'
 
 /** A stored session log balanced for read-only viewing. */
 export interface ColdSessionLog {

@@ -425,7 +425,7 @@ it('renders the Token form and pairing as separate sign-in actions in the same d
   const fixture = authenticationPage({ tokenLoginEnabled: true, pairingEnabled: true })
   enterAuthenticationPage(loginLocales)
   expect(fixture.form.querySelector('dsh-device-pairing')).toBeNull()
-  expect(fixture.form.nextElementSibling?.tagName).toBe('DSH-DEVICE-PAIRING')
+  expect(fixture.form.nextElementSibling?.tagName).toBe('CLH-DEVICE-PAIRING')
   expect(document.querySelectorAll('script[src]')).toHaveLength(1)
   expect(renderAuthenticationPage({ tokenLoginEnabled: true, pairingEnabled: true }))
     .toContain(`<dsh-device-pairing><noscript><p>${loginLocales.en.pairingScriptRequired}</p></noscript></dsh-device-pairing>`)

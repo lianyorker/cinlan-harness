@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-translator",
+  "name": "@cinlan/clh-experimental-translator",
   "description": "Machine translation with reusable Session results",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/experimental/translator"
   },
   "type": "module",
@@ -37,40 +37,40 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-timeout": "workspace:*",
+    "@cinlan/clh-util-values": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-session-persistence": "workspace:*",
+    "@cinlan/cordis-plugin-loader": "workspace:~",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-credentials": "workspace:*",
+    "@cinlan/clh-launch-environment": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek-api-key": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-llm-api-extensions": "workspace:*",
-    "@deepseek-ai/dsh-session-log-deepseek": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-query-sqlite": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-auth": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-app-boot": "workspace:*",
+    "@cinlan/clh-timeout": "workspace:*",
+    "@cinlan/clh-util-values": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-session-persistence": "workspace:*",
+    "@cinlan/clh-session-persistence-jsonl": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/cordis-plugin-loader": "workspace:~",
+    "@cinlan/clh-credentials": "workspace:*",
+    "@cinlan/clh-launch-environment": "workspace:*",
+    "@cinlan/clh-llm-cinlan": "workspace:*",
+    "@cinlan/clh-llm-cinlan-api-key": "workspace:*",
+    "@cinlan/clh-llm-cinlan-account": "workspace:*",
+    "@cinlan/clh-cinlan-account": "workspace:*",
+    "@cinlan/clh-cinlan-llm-api-extensions": "workspace:*",
+    "@cinlan/clh-session-log-cinlan": "workspace:*",
+    "@cinlan/clh-session-projection": "workspace:*",
+    "@cinlan/clh-session-query-sqlite": "workspace:*",
+    "@cinlan/clh-cinlan-auth": "workspace:*"
   }
 }

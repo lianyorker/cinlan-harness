@@ -2,19 +2,19 @@
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage, isAgentLoopRequest, LlmAdapter, ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { LlmModelReasoningInfo } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
-import { pluginRecordOf, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { Context } from '@cinlan/cordis'
+import { createUserMessage, isAgentLoopRequest, LlmAdapter, ToolCallId } from '@cinlan/clh-llm'
+import type { LlmModelReasoningInfo } from '@cinlan/clh-llm'
+import type { GenerateOptions, StreamChunk } from '@cinlan/clh-llm'
+import { pluginRecordOf, SessionId } from '@cinlan/clh-session'
+import type { SessionEvent } from '@cinlan/clh-session'
+import { defineTool } from '@cinlan/clh-tools'
 import {
   mountAgentLoopTestDependencies,
   mountAgentLoopTestHarness,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import * as Jsonl from '@deepseek-ai/dsh-session-persistence-jsonl'
-import type {} from '@deepseek-ai/dsh-session-persistence'
+} from '@cinlan/clh-agent-loop-testkit'
+import * as Jsonl from '@cinlan/clh-session-persistence-jsonl'
+import type {} from '@cinlan/clh-session-persistence'
 import * as Timeline from '../src/index.ts'
 
 export const textOutput = {

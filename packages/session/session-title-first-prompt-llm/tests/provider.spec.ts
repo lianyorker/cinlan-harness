@@ -1,13 +1,13 @@
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import { Context } from '@deepseek-ai/cordis'
+import AgentRegistry from '@cinlan/clh-agent'
+import { Context } from '@cinlan/cordis'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import LlmRuntime, { createUserMessage, LlmAdapter, type ReasoningEffortId, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@deepseek-ai/dsh-llm'
-import SessionStore, { Session, type SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SessionTitleService, { type SessionTitleProvider } from '@deepseek-ai/dsh-session-title'
-import * as providerPlugin from '@deepseek-ai/dsh-session-title-first-prompt-llm'
+import LlmRuntime, { createUserMessage, LlmAdapter, type ReasoningEffortId, type ToolCallId } from '@cinlan/clh-llm'
+import { brandString } from '@cinlan/clh-brand'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@cinlan/clh-llm'
+import SessionStore, { Session, type SessionId } from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import SessionTitleService, { type SessionTitleProvider } from '@cinlan/clh-session-title'
+import * as providerPlugin from '@cinlan/clh-session-title-first-prompt-llm'
 
 class RecordingAdapter extends LlmAdapter {
   readonly requests: GenerateOptions[] = []

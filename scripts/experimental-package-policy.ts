@@ -6,49 +6,49 @@
  * experimental name only through this map.
  */
 export const EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS: Readonly<Record<string, string>> = {
-  'packages/experimental/environment-local': '@deepseek-ai/dsh-environment-local',
-  'packages/experimental/environment-ssh-config': '@deepseek-ai/dsh-environment-ssh-config',
-  'packages/experimental/environment': '@deepseek-ai/dsh-environment',
-  'packages/experimental/environment-ssh': '@deepseek-ai/dsh-environment-ssh',
-  'packages/experimental/cua': '@deepseek-ai/dsh-cua',
-  'packages/experimental/cua-bundle': '@deepseek-ai/dsh-cua-bundle',
-  'packages/experimental/cua-macos': '@deepseek-ai/dsh-cua-macos',
-  'packages/experimental/cua-mcp': '@deepseek-ai/dsh-cua-mcp',
-  'packages/experimental/cua-windows': '@deepseek-ai/dsh-cua-windows',
-  'packages/experimental/timeline': '@deepseek-ai/dsh-timeline',
-  'packages/experimental/frame-forwarding': '@deepseek-ai/dsh-frame-forwarding',
-  'packages/experimental/client-ui-office-frame-forwarding': '@deepseek-ai/dsh-client-ui-office-frame-forwarding',
-  'packages/experimental/office-frame-forwarding-bundle': '@deepseek-ai/dsh-office-frame-forwarding-bundle',
-  'packages/experimental/tool-session-query': '@deepseek-ai/dsh-tool-session-query',
-  'packages/experimental/session-title-all-prompts-llm': '@deepseek-ai/dsh-session-title-all-prompts-llm',
-  'packages/experimental/tool-terminal': '@deepseek-ai/dsh-tool-terminal',
-  'packages/experimental/terminal-panel': '@deepseek-ai/dsh-terminal-panel',
-  'packages/experimental/tool-ralph': '@deepseek-ai/dsh-tool-ralph',
-  'packages/experimental/skill-badge': '@deepseek-ai/dsh-skill-badge',
-  'packages/experimental/hook-protocol': '@deepseek-ai/dsh-hook-protocol',
-  'packages/experimental/hooks-claude-code': '@deepseek-ai/dsh-hooks-claude-code',
-  'packages/experimental/hooks-codex': '@deepseek-ai/dsh-hooks-codex',
-  'packages/experimental/webhook': '@deepseek-ai/dsh-webhook',
-  'packages/experimental/webhook-github': '@deepseek-ai/dsh-webhook-github',
-  'packages/experimental/forge-gitlab': '@deepseek-ai/dsh-forge-gitlab',
-  'packages/experimental/deepseek-chat-import': '@deepseek-ai/dsh-deepseek-chat-import',
-  'packages/experimental/im': '@deepseek-ai/dsh-im',
-  'packages/experimental/im-bundle': '@deepseek-ai/dsh-im-bundle',
-  'packages/experimental/im-session-commands': '@deepseek-ai/dsh-im-session-commands',
-  'packages/experimental/speech-to-text-deepseek': '@deepseek-ai/dsh-speech-to-text-deepseek',
-  'packages/experimental/sandbox-policy-git': '@deepseek-ai/dsh-sandbox-policy-git',
-  'packages/experimental/client-ui-connectors': '@deepseek-ai/dsh-client-ui-connectors',
-  'packages/experimental/text-to-speech': '@deepseek-ai/dsh-text-to-speech',
-  'packages/experimental/text-to-speech-deepseek': '@deepseek-ai/dsh-text-to-speech-deepseek',
-  'packages/experimental/read-aloud': '@deepseek-ai/dsh-read-aloud',
-  'packages/experimental/client-ui-read-aloud': '@deepseek-ai/dsh-client-ui-read-aloud',
-  'packages/experimental/read-aloud-bundle': '@deepseek-ai/dsh-read-aloud-bundle',
-  'packages/experimental/client-ui-sidechat': '@deepseek-ai/dsh-client-ui-sidechat',
-  'packages/experimental/llm-mock': '@deepseek-ai/dsh-llm-mock',
-} satisfies Record<`packages/experimental/${string}`, `@deepseek-ai/dsh-${string}`>
+  'packages/experimental/environment-local': '@cinlan/clh-environment-local',
+  'packages/experimental/environment-ssh-config': '@cinlan/clh-environment-ssh-config',
+  'packages/experimental/environment': '@cinlan/clh-environment',
+  'packages/experimental/environment-ssh': '@cinlan/clh-environment-ssh',
+  'packages/experimental/cua': '@cinlan/clh-cua',
+  'packages/experimental/cua-bundle': '@cinlan/clh-cua-bundle',
+  'packages/experimental/cua-macos': '@cinlan/clh-cua-macos',
+  'packages/experimental/cua-mcp': '@cinlan/clh-cua-mcp',
+  'packages/experimental/cua-windows': '@cinlan/clh-cua-windows',
+  'packages/experimental/timeline': '@cinlan/clh-timeline',
+  'packages/experimental/frame-forwarding': '@cinlan/clh-frame-forwarding',
+  'packages/experimental/client-ui-office-frame-forwarding': '@cinlan/clh-client-ui-office-frame-forwarding',
+  'packages/experimental/office-frame-forwarding-bundle': '@cinlan/clh-office-frame-forwarding-bundle',
+  'packages/experimental/tool-session-query': '@cinlan/clh-tool-session-query',
+  'packages/experimental/session-title-all-prompts-llm': '@cinlan/clh-session-title-all-prompts-llm',
+  'packages/experimental/tool-terminal': '@cinlan/clh-tool-terminal',
+  'packages/experimental/terminal-panel': '@cinlan/clh-terminal-panel',
+  'packages/experimental/tool-ralph': '@cinlan/clh-tool-ralph',
+  'packages/experimental/skill-badge': '@cinlan/clh-skill-badge',
+  'packages/experimental/hook-protocol': '@cinlan/clh-hook-protocol',
+  'packages/experimental/hooks-claude-code': '@cinlan/clh-hooks-claude-code',
+  'packages/experimental/hooks-codex': '@cinlan/clh-hooks-codex',
+  'packages/experimental/webhook': '@cinlan/clh-webhook',
+  'packages/experimental/webhook-github': '@cinlan/clh-webhook-github',
+  'packages/experimental/forge-gitlab': '@cinlan/clh-forge-gitlab',
+  'packages/experimental/cinlan-chat-import': '@cinlan/clh-cinlan-chat-import',
+  'packages/experimental/im': '@cinlan/clh-im',
+  'packages/experimental/im-bundle': '@cinlan/clh-im-bundle',
+  'packages/experimental/im-session-commands': '@cinlan/clh-im-session-commands',
+  'packages/experimental/speech-to-text-cinlan': '@cinlan/clh-speech-to-text-cinlan',
+  'packages/experimental/sandbox-policy-git': '@cinlan/clh-sandbox-policy-git',
+  'packages/experimental/client-ui-connectors': '@cinlan/clh-client-ui-connectors',
+  'packages/experimental/text-to-speech': '@cinlan/clh-text-to-speech',
+  'packages/experimental/text-to-speech-cinlan': '@cinlan/clh-text-to-speech-cinlan',
+  'packages/experimental/read-aloud': '@cinlan/clh-read-aloud',
+  'packages/experimental/client-ui-read-aloud': '@cinlan/clh-client-ui-read-aloud',
+  'packages/experimental/read-aloud-bundle': '@cinlan/clh-read-aloud-bundle',
+  'packages/experimental/client-ui-sidechat': '@cinlan/clh-client-ui-sidechat',
+  'packages/experimental/llm-mock': '@cinlan/clh-llm-mock',
+} satisfies Record<`packages/experimental/${string}`, `@cinlan/clh-${string}`>
 
 /** Legacy npm namespace, allowed only in `LEGACY_PREFIXED_EXPERIMENTAL_PACKAGE_DIRECTORIES`. */
-export const EXPERIMENTAL_PACKAGE_NAME_PREFIX = '@deepseek-ai/dsh-experimental-'
+export const EXPERIMENTAL_PACKAGE_NAME_PREFIX = '@cinlan/clh-experimental-'
 
 /** Existing experimental packages that keep the legacy prefix until a rename; this list must not grow. */
 export const LEGACY_PREFIXED_EXPERIMENTAL_PACKAGE_DIRECTORIES: readonly string[] = [
@@ -111,7 +111,7 @@ export function isExperimentalPackageName(name: string): boolean {
  */
 export function hasExperimentalPackageReference(reference: string): boolean {
   const normalized = reference.replaceAll('\\', '/')
-  return [...normalized.matchAll(/(?:^|[/:\u0000])(@deepseek-ai\/[^/@?#:\s]+)(?=$|[/@?#:])/g)]
+  return [...normalized.matchAll(/(?:^|[/:\u0000])(@cinlan-ai\/[^/@?#:\s]+)(?=$|[/@?#:])/g)]
     .some(([, name]) => name !== undefined && isExperimentalPackageName(name))
 }
 
@@ -122,7 +122,7 @@ export function hasExperimentalPackageReference(reference: string): boolean {
  */
 export function experimentalPackageRecordNamespace(name: string): string | undefined {
   if (!isExperimentalPackageName(name)) return undefined
-  return name.slice(name.startsWith(EXPERIMENTAL_PACKAGE_NAME_PREFIX) ? EXPERIMENTAL_PACKAGE_NAME_PREFIX.length : '@deepseek-ai/dsh-'.length)
+  return name.slice(name.startsWith(EXPERIMENTAL_PACKAGE_NAME_PREFIX) ? EXPERIMENTAL_PACKAGE_NAME_PREFIX.length : '@cinlan/clh-'.length)
 }
 
 /** Experimental packages excluded from public releases and npm baselines. */
@@ -132,7 +132,7 @@ export const PRIVATE_EXPERIMENTAL_PACKAGE_DIRECTORIES: readonly string[] = []
  * Whether an experimental package publishes under the default-public policy.
  * @param directory - repository-relative package directory.
  * @param privateDirectories - experimental directories excluded from publication.
- * @returns Whether the package publishes with the dsh family.
+ * @returns Whether the package publishes with the clh family.
  */
 export function isPublicExperimentalPackageDirectory(
   directory: string,

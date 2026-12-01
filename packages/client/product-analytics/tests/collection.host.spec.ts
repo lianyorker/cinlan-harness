@@ -1,12 +1,12 @@
-import OTel from '@deepseek-ai/dsh-otel'
-import { Context } from '@deepseek-ai/cordis'
+import OTel from '@cinlan/clh-otel'
+import { Context } from '@cinlan/cordis'
 import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import ProductTelemetry, { Config as TelemetryConfig, type ProductTelemetryRecord } from '@deepseek-ai/dsh-host-product-telemetry-otel'
-import { Session, type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
+import ProductTelemetry, { Config as TelemetryConfig, type ProductTelemetryRecord } from '@cinlan/clh-host-product-telemetry-otel'
+import { Session, type SessionId, SessionSeq } from '@cinlan/clh-session'
+import { brandString } from '@cinlan/clh-brand'
+import type { CompactionId } from '@cinlan/clh-compaction/types'
 import Analytics from '../src/index.ts'
 import { collectEnvironment, type EnvironmentAttributes } from '../src/environment.ts'
 
@@ -27,7 +27,7 @@ async function setup(enabled: boolean) {
   cleanup.push(() => ctx.fiber.dispose())
   const getDeviceIdentity = vi.fn().mockResolvedValue({ deviceId: 'login-device', userId: 'user-1', osVersion: 'fixture-os', ignored: 'private-field' })
   const emit = vi.fn<(record: ProductTelemetryRecord) => void>()
-  ctx.provide('deepseekAccount', { getDeviceIdentity } as never)
+  ctx.provide('cinlanAccount', { getDeviceIdentity } as never)
   ctx.provide('webServer', {} as never)
   ctx.provide('productTelemetry', { emit } as never)
   const fiber = await ctx.plugin(Analytics, { enabled, appVersion: 'test-version' })
@@ -88,7 +88,7 @@ it('writes the selected event through the real exporter to an isolated collector
   const ctx = new Context()
   cleanup.push(() => ctx.fiber.dispose())
   ctx.provide('credentials', { readRecord: async () => undefined } as never)
-  ctx.provide('deepseekAccount', { getDeviceIdentity: async () => undefined } as never)
+  ctx.provide('cinlanAccount', { getDeviceIdentity: async () => undefined } as never)
   ctx.provide('webServer', {} as never)
   await ctx.plugin(OTel)
   const exporter = await ctx.plugin(ProductTelemetry, TelemetryConfig({ endpoint: `http://127.0.0.1:${address.port}/v1/logs`, serviceName: 'test', serviceVersion: '1', compression: 'none' }))
@@ -142,7 +142,7 @@ it('omits an unavailable account and isolates exporter submission failure', asyn
 it('requires the exporter even when collection is disabled', async () => {
   const ctx = new Context()
   cleanup.push(() => ctx.fiber.dispose())
-  ctx.provide('deepseekAccount', { getDeviceIdentity: async () => undefined } as never)
+  ctx.provide('cinlanAccount', { getDeviceIdentity: async () => undefined } as never)
   const fiber = ctx.plugin(Analytics, { enabled: false })
   await Promise.resolve()
   expect(ctx.get('productAnalytics')).toBeUndefined()

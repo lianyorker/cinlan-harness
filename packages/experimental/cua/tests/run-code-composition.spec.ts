@@ -3,29 +3,29 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@deepseek-ai/cordis'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import AgentPresets from '@deepseek-ai/dsh-agent-preset-registry'
-import LocalAttachmentStore from '@deepseek-ai/dsh-attachment-local'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import FileSystem from '@deepseek-ai/dsh-fs-local'
-import LlmRuntime, { createUserMessage, LlmAdapter, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@deepseek-ai/dsh-llm'
-import NodeRuntime from '@deepseek-ai/dsh-ptc-runtime-node'
-import Sandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import SessionStore, { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import Subprocess from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as PtcToolRegistry from '@deepseek-ai/dsh-tool-registry-ptc'
-import type {} from '@deepseek-ai/dsh-tool-registry-ptc/types'
-import ToolRuntime, { defineTool } from '@deepseek-ai/dsh-tools'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
+import { Context } from '@cinlan/cordis'
+import Include from '@cinlan/cordis-plugin-include'
+import Loader from '@cinlan/cordis-plugin-loader'
+import AgentRegistry from '@cinlan/clh-agent'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import AgentPresets from '@cinlan/clh-agent-preset-registry'
+import LocalAttachmentStore from '@cinlan/clh-attachment-local'
+import ComputerUseRegistry from '@cinlan/clh-computer-use'
+import FileSystem from '@cinlan/clh-fs-local'
+import LlmRuntime, { createUserMessage, LlmAdapter, type ToolCallId } from '@cinlan/clh-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@cinlan/clh-llm'
+import NodeRuntime from '@cinlan/clh-ptc-runtime-node'
+import Sandbox from '@cinlan/clh-sandbox-local'
+import SandboxPolicy from '@cinlan/clh-sandbox-policy'
+import SessionStore, { type SessionId } from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import Subprocess from '@cinlan/clh-subprocess-local'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
+import * as PtcToolRegistry from '@cinlan/clh-tool-registry-ptc'
+import type {} from '@cinlan/clh-tool-registry-ptc/types'
+import ToolRuntime, { defineTool } from '@cinlan/clh-tools'
+import WorkingDirectory from '@cinlan/clh-working-directory'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { z } from 'zod'
 import { createNativeFixture, png } from '../../../../snapshots/session/cua-run-code/native-channel.mjs'
@@ -33,7 +33,7 @@ import { CuaConfig, installCua } from '../src/index.ts'
 import { COMMON_GUIDANCE } from '../src/guidance.ts'
 import { Request } from '../src/protocol.ts'
 import { NativeClient } from '../src/native-client.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 const programs = [
   'globalThis.visits = 1; var initialCua = cua; var app = await cua.getApp("test.fixture"); var win = await app.getWindow("7"); await win.getAccessibilityTree(); await win.click("0"); var screenshot = await win.getScreenshot(); inspect(JSON.stringify({ visits, bindings: Object.keys(tools), app: app.appHandle, window: win.windowId, pid: process.pid })); inspect(screenshot)',
@@ -126,7 +126,7 @@ async function setup(programs: readonly string[], platform = 'macos', selectorPi
     ...name === 'agentPresets' ? { config: { default: 'standard' } } : {},
     ...name === 'sandboxPolicy' ? { config: { mode: 'danger-full-access', workspaceRoot: directory } } : {},
     ...name === 'sharedRuntime' ? { config: { executionMode: 'per-call' } } : {},
-    ...name === 'attachments' ? { config: { dshHome: directory } } : {},
+    ...name === 'attachments' ? { config: { clhHome: directory } } : {},
     ...name === 'cua' ? { config: { timeoutMs, allowedApps: [{ id: 'a'.repeat(64), name: 'Fixture', executablePath: '/fixture/app' }] } } : {},
   }))
   const configPath = join(directory, 'cordis.yml')
@@ -386,7 +386,7 @@ it('forwards per-read accessibility limits to the Windows backend', async () => 
 const holdProgram = 'var app = await cua.getApp("test.fixture"); await app.sendKeyEvent("w", "down")'
 const holdWindowProgram = 'var app = await cua.getApp("test.fixture"); var win = await app.getWindow("7"); await win.sendKeyEvent("w", "down")'
 
-function reminders(agent: { session: { snapshotEvents(): readonly import('@deepseek-ai/dsh-session').SessionEvent[] } },
+function reminders(agent: { session: { snapshotEvents(): readonly import('@cinlan/clh-session').SessionEvent[] } },
   kind: 'cua-held-inputs' | 'cua-inputs-released' = 'cua-held-inputs') {
   return agent.session.snapshotEvents().filter(event => event.type === 'user/message' && event.data.source.kind === kind)
     .flatMap(event => event.type === 'user/message' ? event.data.content.filter(block => block.type === 'text').map(block => block.text) : [])

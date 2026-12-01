@@ -5,9 +5,9 @@
 | UI/交互点 | Orca | Harness | 视觉证据 |
 |---|---|---|---|
 | 命令体系 | README 描述 worktree create/snapshot/click/fill；CommandSpec 有 flags/alias/destructive/identity 角色 | runCli 分发 profile/plugin/dump-config；args/help 使用 clh，模型工具经 Harness 运行 | 未截图 |
-| 桌面注册 | CliSection 检查 install status，提供注册/移除及 WSL 入口 | Desktop 有 fingerprint/receipt/rollback 管理源码；对应注册 UI 尚未证实，收据/backup/pending 仍用 .dsh-* | 未截图 |
-| 二开命令与发布身份 | Orca 是独立产品，不使用 Harness 的 CLI 命名 | apps/cli/package.json 同时注册 clh、cinlan-harness、dsh，package name 仍为 @deepseek-ai/dsh；未完成与官方命令/发布坐标隔离 | 未截图 |
-| 用户数据根目录 | Orca 路径不能直接映射为 Harness 用户根目录 | 默认 ~/.clh，CLH_HOME/CINLAN_HARNESS_HOME 优先，但仍自动回退 DSH_HOME；不能视为官方与 CLH 数据已隔离 | 未截图 |
+| 桌面注册 | CliSection 检查 install status，提供注册/移除及 WSL 入口 | Desktop 有 fingerprint/receipt/rollback 管理源码；对应注册 UI 尚未证实，收据/backup/pending 仍用 .clh-* | 未截图 |
+| 二开命令与发布身份 | Orca 是独立产品，不使用 Harness 的 CLI 命名 | apps/cli/package.json 同时注册 clh、cinlan-harness、clh，package name 仍为 @cinlan/clh；未完成与官方命令/发布坐标隔离 | 未截图 |
+| 用户数据根目录 | Orca 路径不能直接映射为 Harness 用户根目录 | 默认 ~/.clh，CLH_HOME/CINLAN_HARNESS_HOME 优先，但仍自动回退 CLH_HOME；不能视为官方与 CLH 数据已隔离 | 未截图 |
 
 ## 尚需运行的检查
 
@@ -27,7 +27,7 @@
 
 ## 专项验收
 
-参数错误、caller 伪造、危险动作无确认、profile 解析、版本不符、路径注册权限、WSL 场景和 SDK 取消；官方与 CLH 并存、DSH_HOME-only 环境、独立数据写入、命令安装/修复/卸载与收据所有权保护。
+参数错误、caller 伪造、危险动作无确认、profile 解析、版本不符、路径注册权限、WSL 场景和 SDK 取消；官方与 CLH 并存、CLH_HOME-only 环境、独立数据写入、命令安装/修复/卸载与收据所有权保护。
 
 截图与操作收据使用 `artifacts/orca-migration/exports/ui/cli-control/`；记录 profile、版本、viewport、动作、结果和错误。Orca Electron 仅在明确授权启动后按上游隐藏窗口/CDP 规则验证，不抢用户焦点。
 

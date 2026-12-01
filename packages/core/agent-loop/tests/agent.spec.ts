@@ -1,20 +1,20 @@
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
+import { createUserMessage } from '@cinlan/clh-llm'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import type { MessageSource } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import SessionStore, { type SessionId } from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import { Context } from '@cinlan/cordis'
+import AgentRegistry, { type Agent } from '@cinlan/clh-agent'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import LlmRuntime from '@cinlan/clh-llm'
+import type { MessageSource } from '@cinlan/clh-llm'
+import type { ContextFormed } from '@cinlan/clh-llm'
+import SessionStore, { type SessionId } from '@cinlan/clh-session'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import ToolRuntime from '@cinlan/clh-tools'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@cinlan/clh-llm' {
   interface MessageSourceMap {
     'p': { kind: 'p' } & ContextFormed
     'test': { kind: 'test' } & ContextFormed

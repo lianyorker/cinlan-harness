@@ -1,9 +1,9 @@
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@cinlan/cordis'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import SessionStore, { Session, SessionLogOffset, type SessionEvent, type SessionEventMap, type SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { brandString } from '@cinlan/clh-brand'
+import { createUserMessage } from '@cinlan/clh-llm'
+import SessionStore, { Session, SessionLogOffset, type SessionEvent, type SessionEventMap, type SessionId } from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
 import { inboxProjectionDefinition as projection, type InboxProjectionState } from '../src/inbox.ts'
 
 function message(text: string) {

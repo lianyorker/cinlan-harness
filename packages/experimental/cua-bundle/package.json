@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-cua-bundle",
+  "name": "@cinlan/clh-cua-bundle",
   "description": "Optional Computer Use for macOS and Windows",
   "version": "0.2.3-alpha.3",
   "icon": "./icon.svg",
@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/experimental/cua-bundle"
   },
   "type": "module",
@@ -36,7 +36,7 @@
     "src"
   ],
   "license": "MIT",
-  "dsh": {
+  "clh": {
     "bundle": {
       "patch": "./cordis.patch.yml",
       "platforms": [
@@ -46,19 +46,19 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-computer-use": "workspace:*",
-    "@deepseek-ai/dsh-cua": "workspace:*"
+    "@cinlan/clh-computer-use": "workspace:*",
+    "@cinlan/clh-cua": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@cinlan/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/cordis-plugin-include": "workspace:~",
+    "@cinlan/cordis-plugin-loader": "workspace:~"
   },
   "optionalDependencies": {
-    "@deepseek-ai/dsh-cua-macos": "workspace:*",
-    "@deepseek-ai/dsh-cua-windows": "workspace:*"
+    "@cinlan/clh-cua-macos": "workspace:*",
+    "@cinlan/clh-cua-windows": "workspace:*"
   }
 }

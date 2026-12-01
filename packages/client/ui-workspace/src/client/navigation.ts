@@ -1,8 +1,8 @@
 /** Workspace archive and directory UI capability. */
 
-import { Service, type Context } from '@deepseek-ai/cordis'
-import type { AccessEffect, RemoteEndpoint } from '@deepseek-ai/dsh-api-remote-access/client'
-import type { ClientRemote, DirectoryListing, RemoteFailure } from '@deepseek-ai/dsh-api-remotes/client'
+import { Service, type Context } from '@cinlan/cordis'
+import type { AccessEffect, RemoteEndpoint } from '@cinlan/clh-api-remote-access/client'
+import type { ClientRemote, DirectoryListing, RemoteFailure } from '@cinlan/clh-api-remotes/client'
 import type {
   ISessions,
   SessionCreateError,
@@ -10,18 +10,18 @@ import type {
   SessionReference,
   SessionTarget,
   SessionListState,
-} from '@deepseek-ai/dsh-api-session-controller/client'
+} from '@cinlan/clh-api-session-controller/client'
 // Type-only: pulls the `agentPreset` Session projection value into this program.
-import type {} from '@deepseek-ai/dsh-agent-preset-registry/types'
-import { createSnapshotStore, type ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type {} from '@deepseek-ai/dsh-client-ui-session-status/client'
-import type { SubagentAddress } from '@deepseek-ai/dsh-subagent/client'
+import type {} from '@cinlan/clh-agent-preset-registry/types'
+import { createSnapshotStore, type ObservableSnapshot } from '@cinlan/clh-client-store'
+import type {} from '@cinlan/clh-client-ui-session-status/client'
+import type { SubagentAddress } from '@cinlan/clh-subagent/client'
 import type {
   IWorkspaces, WorkspaceId, WorkspaceSnapshot, WorkspaceView,
-} from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
-import type { DraftInitializationOptions } from '@deepseek-ai/dsh-client-ui-conversation/client'
+} from '@cinlan/clh-api-workspace-controller/client'
+import type { SessionId } from '@cinlan/clh-session/types'
+import type {} from '@cinlan/clh-client-ui-layout/client'
+import type { DraftInitializationOptions } from '@cinlan/clh-client-ui-conversation/client'
 import type { RowToast } from './contract/slots.ts'
 import { pinOrderAccounts, pinOrderSource } from './pin-order.ts'
 import { RecentSessionViews } from './recent-views.ts'
@@ -147,7 +147,7 @@ export interface UiWorkspace {
   whenAccess(workspaceId: WorkspaceId, action: RemoteEndpoint, callback: () => AccessEffect): () => void
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@cinlan/cordis' {
   interface Context {
     /** Cross-Controller Workspace navigation and directory UI capability. */
     uiWorkspace: UiWorkspace

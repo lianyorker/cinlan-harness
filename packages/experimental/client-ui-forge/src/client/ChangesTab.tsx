@@ -21,12 +21,12 @@ import {
   IconWrapFillRegular,
   Menu, Modal, Tooltip,
   type MenuEntry,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { HostObservable, InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SidebarRightTabInfo } from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import { fileAddressFor, pathPartsOf } from '@deepseek-ai/dsh-util-workspace-path'
+} from '@cinlan/clh-client-ui-primitives/client'
+import type { HostObservable, InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore } from '@cinlan/clh-client-ui-slots/client'
+import type { SidebarRightTabInfo } from '@cinlan/clh-client-ui-sidebar-right/client'
+import type { RemoteResult } from '@cinlan/clh-typert-protocol'
+import { assertNever } from '@cinlan/clh-util-values'
+import { fileAddressFor, pathPartsOf } from '@cinlan/clh-util-workspace-path'
 import type {
   ForgeBaseBranch, ForgeBaseBranches, ForgeChangeRequestDiff, ForgeCommitRange, ForgeDiffFile, ForgeExtensionState, ForgeLensFrame,
   ForgeLensKeep, ForgeLensRequest, ForgeLocalCommits, ForgeLocalDiff, ForgeLocalScope, ForgeLocalWrite, ForgeLocalWriteResult,
@@ -36,7 +36,7 @@ import { lensVersion } from '../lens-version.ts'
 import type {
   ForgeCommitList, ForgeReviewData, ForgeReviewRequest, ForgeReviewResult, ForgeReviewThread, ForgeReviewWrite, ForgeReviewWriteResult,
   ForgeThreadId, ForgeViewedFiles, ForgeViewedRequest,
-} from '@deepseek-ai/dsh-experimental-forge/types'
+} from '@cinlan/clh-experimental-forge/types'
 import { sameReviewSource, type RemovedRecord, type ReviewQueue } from './review-queue.ts'
 import { ReviewThread, useFileReview } from './ReviewThread.tsx'
 import type { ReviewActions } from './ReviewComposer.tsx'

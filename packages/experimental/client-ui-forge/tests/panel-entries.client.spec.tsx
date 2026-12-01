@@ -6,14 +6,14 @@
  */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { RemoteHostFacts } from '@deepseek-ai/dsh-api-remotes/client'
-import type { MergeRequest } from '@deepseek-ai/dsh-experimental-forge/types'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { bindSnapshotSelector, contextMenuHook, makeTranslate, responsiveHooks } from '@deepseek-ai/dsh-client-test-runtime'
-import type { ContextMenuTarget } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type { PanelFoldProps } from '@deepseek-ai/dsh-client-ui-session-panel/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { RemoteHostFacts } from '@cinlan/clh-api-remotes/client'
+import type { MergeRequest } from '@cinlan/clh-experimental-forge/types'
+import { createSnapshotStore } from '@cinlan/clh-client-store'
+import { bindSnapshotSelector, contextMenuHook, makeTranslate, responsiveHooks } from '@cinlan/clh-client-test-runtime'
+import type { ContextMenuTarget } from '@cinlan/clh-client-ui-context-menu/client'
+import type { PanelFoldProps } from '@cinlan/clh-client-ui-session-panel/client'
+import type { SessionId } from '@cinlan/clh-session/types'
+import { brandString } from '@cinlan/clh-brand'
 import {
   ChangeRequestsActions, ChangeRequestsSection, type ChangeRequestsActionsProps, type ChangeRequestsSectionProps,
 } from '../src/client/ChangeRequestsSection.tsx'

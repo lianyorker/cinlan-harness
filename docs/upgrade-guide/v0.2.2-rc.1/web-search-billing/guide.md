@@ -1,15 +1,15 @@
 ---
 kind: upgrade-guide
-description: "DeepSeek Search and Fetch add per-capability billing and replace provider authentication fields with ordered credential sources."
+description: "Cinlan Search and Fetch add per-capability billing and replace provider authentication fields with ordered credential sources."
 ---
 
-# DeepSeek web search and fetch choose their credential by billing
+# Cinlan web search and fetch choose their credential by billing
 
 English | [中文](guide.zh.md)
 
 ## Change
 
-The DeepSeek Search and Fetch APIs (`web-deepseek-api`) previously used the signed-in account only in `deepseek-account` conversations; other conversations required an API key. New `searchBilling` and `fetchBilling` settings accept `auto` (default), `account`, or `api-key`. With `auto`, DeepSeek model routes behave as before; other conversations and operations outside a Session now use the signed-in account when no key exists. `account` uses only the account; `api-key` only the key. Non-empty `*BaseURL` or `*ApiKeyEnv` settings still take precedence. Other providers, including local HTTP fetch, are unaffected.
+The Cinlan Search and Fetch APIs (`web-cinlan-api`) previously used the signed-in account only in `cinlan-account` conversations; other conversations required an API key. New `searchBilling` and `fetchBilling` settings accept `auto` (default), `account`, or `api-key`. With `auto`, Cinlan model routes behave as before; other conversations and operations outside a Session now use the signed-in account when no key exists. `account` uses only the account; `api-key` only the key. Non-empty `*BaseURL` or `*ApiKeyEnv` settings still take precedence. Other providers, including local HTTP fetch, are unaffected.
 
 In TypeScript, `DeepSeekSearchApiOptions` and `DeepSeekFetchApiOptions` lose their top-level `baseURL`. Their `auth` becomes `{ sources, missingCredentialMessage? }`. Each account or API-key source carries its own address; list order replaces the implicit account-first order. Direct provider constructors must migrate.
 
@@ -17,10 +17,10 @@ With an `AbortSignal`, credential-read errors now retain the original `Error` as
 
 ## Migration
 
-1. To disable the new account fallback, set both capabilities to `api-key` on the `web-deepseek-api` row, or choose **DeepSeek API key** under **Plugins > Built-in plugin settings > Web search and fetch** when each DeepSeek API is selected:
+1. To disable the new account fallback, set both capabilities to `api-key` on the `web-cinlan-api` row, or choose **Cinlan API key** under **Plugins > Built-in plugin settings > Web search and fetch** when each Cinlan API is selected:
 
    ```yaml
-   - name: '@deepseek-ai/dsh-web-deepseek-api'
+   - name: '@cinlan/clh-web-cinlan-api'
      config:
        searchBilling: api-key
        fetchBilling: api-key
@@ -38,4 +38,4 @@ With an `AbortSignal`, credential-read errors now retain the original `Error` as
    | `auth.invalidRoute` | `{ kind: 'misconfigured', message }` at the position of the invalid source; it fails only when reached. |
 
 3. Update error handling to recognize resolver `AbortError` as cancellation. Do not depend on the extra error wrapper or its diagnostic prefix.
-4. Confirm migrated constructors type-check. With the DeepSeek APIs selected and `api-key` billing, missing keys withhold their tools; configured keys allow requests. Local HTTP fetch remains unaffected.
+4. Confirm migrated constructors type-check. With the Cinlan APIs selected and `api-key` billing, missing keys withhold their tools; configured keys allow requests. Local HTTP fetch remains unaffected.

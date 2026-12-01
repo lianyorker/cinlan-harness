@@ -1,21 +1,21 @@
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { provideWorkingDirectoryFixture, mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { createUserMessage } from '@cinlan/clh-llm'
+import { provideWorkingDirectoryFixture, mountAgentLoopTestDependencies } from '@cinlan/clh-agent-loop-testkit'
 import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import * as AgentInstructions from '@deepseek-ai/dsh-agent-instructions'
+import { Context } from '@cinlan/cordis'
+import type { SessionId } from '@cinlan/clh-session'
+import type { Agent } from '@cinlan/clh-agent'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import * as LlmDeepSeek from '@cinlan/clh-llm-cinlan-api-key'
+import DeepSeekAuth from '@cinlan/clh-cinlan-auth'
+import * as AgentInstructions from '@cinlan/clh-agent-instructions'
 import { candidateScopeKey } from '../src/render.ts'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import LocalFileSystem from '@cinlan/clh-fs-local'
+import * as ToolFs from '@cinlan/clh-tool-fs'
+import type { SessionEvent } from '@cinlan/clh-session'
+import { brandString } from '@cinlan/clh-brand'
 
 const PROBE = 'banana-271828'
 const NESTED_PROBE = 'papaya-314159'
@@ -43,17 +43,17 @@ async function harness(): Promise<{ ctx: Context; agent: Agent }> {
   })
   await ctx.plugin(LocalFileSystem, { cwd: '/' })
   await ctx.plugin(ToolFs)
-  // Keep the developer's real ~/.dsh and ~/.agents out of the model-visible baseline.
-  vi.stubEnv('DSH_HOME', join(workdir, 'absent-dsh'))
-  vi.stubEnv('DSH_AGENTS_HOME', join(workdir, 'absent-agents'))
+  // Keep the developer's real ~/.clh and ~/.agents out of the model-visible baseline.
+  vi.stubEnv('CLH_HOME', join(workdir, 'absent-dsh'))
+  vi.stubEnv('CLH_AGENTS_HOME', join(workdir, 'absent-agents'))
   await ctx.plugin(AgentInstructions, { maxBytes: 65536 })
   await ctx.plugin(AgentLoop, { agents: [] })
   await ctx.plugin(DeepSeekAuth)
-  await ctx.plugin(LlmDeepSeek, { models: [{ id: 'deepseek-v4-flash' }] })
+  await ctx.plugin(LlmDeepSeek, { models: [{ id: 'cinlan-v4-flash' }] })
   const handle = await ctx.agents.create({
     sessionId: brandString<SessionId>('workspace-context-e2e-session'),
     meta: { cwd: workdir },
-    agentOptions: { provider: 'deepseek-official', model: 'deepseek-v4-flash' },
+    agentOptions: { provider: 'cinlan-official', model: 'cinlan-v4-flash' },
   })
   return { ctx, agent: handle.agent }
 }

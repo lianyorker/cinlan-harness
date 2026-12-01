@@ -1,11 +1,11 @@
 /** Directory discovery and exact queries through one model-facing tool. */
-import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { CordisInspectRegistryService } from '@deepseek-ai/dsh-cordis-host-runner'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRegistry, { type ToolRunContext } from '@deepseek-ai/dsh-tools'
-import { NativeToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
+import { Context } from '@cinlan/cordis'
+import type { Agent } from '@cinlan/clh-agent'
+import { CordisInspectRegistryService } from '@cinlan/clh-cordis-host-runner'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import ToolRegistry, { type ToolRunContext } from '@cinlan/clh-tools'
+import { NativeToolRegistry } from '@cinlan/clh-tools/pipeline'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import * as ToolCordis from '../src/index.ts'
 

@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { SharedTextureIngressBindings, SharedTextureIngressEvent, SharedTextureIngressReply } from '../src/shared-texture/ingress.ts'
-import type { SharedTextureMainCapabilities } from '@deepseek-ai/dsh-desktop-host/types'
+import type { SharedTextureMainCapabilities } from '@cinlan/clh-desktop-host/types'
 
 const f = vi.hoisted(() => ({
   ownerAvailable: true, destroyed: false, rendererDestroyed: false,
@@ -59,7 +59,7 @@ const openIngress = vi.fn<SharedTextureIngressBindings['open']>((peerPid, onEven
   ingressPeer = peerPid
   ingressEvents = onEvent
   return {
-    endpoint: 'ai.deepseek.shared-texture.test',
+    endpoint: 'ai.cinlan.shared-texture.test',
     reply: (requestId, reply) => { replies.push([requestId, reply]) },
     close: ingressClose,
   }
@@ -116,7 +116,7 @@ describe('capabilities', () => {
     setPlatform(value)
     expect(await capabilities()).toEqual({
       supported: true, pid: process.pid, hop: { addon: '/app/lib/native/shared-texture-hop.node' },
-      ingress: { endpoint: 'ai.deepseek.shared-texture.test' },
+      ingress: { endpoint: 'ai.cinlan.shared-texture.test' },
     })
     expect(ingressPeer).toBe(4321)
     await capabilities()
@@ -484,7 +484,7 @@ describe('ingress binding', () => {
         close: (value: object) => { calls.push(['close', value]); return close },
         adapterLuid: (handle: Buffer) => { calls.push(['adapter', handle]); return '0:42' },
       }
-      const key = '__dshSharedTextureIngressFixture'
+      const key = '__clhSharedTextureIngressFixture'
       Object.assign(globalThis, { [key]: fake })
       const path = join(directory, 'ingress.cjs')
       writeFileSync(path, `module.exports = globalThis.${key}\n`)

@@ -1,10 +1,10 @@
 /** WebApp collects provider entry URLs and owns browser handoff. */
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import * as AppBoot from '@deepseek-ai/dsh-app-boot'
+import { Context } from '@cinlan/cordis'
+import Loader from '@cinlan/cordis-plugin-loader'
+import * as AppBoot from '@cinlan/clh-app-boot'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
-import { createLaunchEnvironmentSnapshot, DSH_LAUNCH_ENVIRONMENT_KEY } from '@deepseek-ai/dsh-launch-environment'
-import type { WebServer } from '@deepseek-ai/dsh-host-webserver'
+import { createLaunchEnvironmentSnapshot, CLH_LAUNCH_ENVIRONMENT_KEY } from '@cinlan/clh-launch-environment'
+import type { WebServer } from '@cinlan/clh-host-webserver'
 import { apply, type Config, internals } from '../src/index.ts'
 
 const originalOpen = internals.openBrowser
@@ -13,7 +13,7 @@ afterEach(() => { internals.openBrowser = originalOpen; vi.restoreAllMocks() })
 async function setup(options: { origin?: string; ssh?: 'SSH_CONNECTION' | 'SSH_TTY'; settle?: () => Promise<void> } = {}) {
   const ctx = new Context()
   onTestFinished(() => ctx.fiber.dispose())
-  ctx.provide(DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([
+  ctx.provide(CLH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([
     { source: 'process', values: options.ssh === undefined ? {} : { [options.ssh]: 'remote-launch' } },
     { source: 'project-env', path: '/project/.env', values: { SSH_TTY: 'project-setting' } },
   ]))
@@ -151,12 +151,12 @@ it('collects an entry registered while application readiness is pending', async 
   publishStartup(ctx, { printUrl: true, openBrowser: true }, baseUrl)
   expect(collect).not.toHaveBeenCalled()
   ctx.on('webserver/entry-url', (_base, entries) => {
-    entries.push({ label: 'dsh late', url: 'https://late.test/', open: true })
+    entries.push({ label: 'clh late', url: 'https://late.test/', open: true })
   })
   gate.resolve(undefined)
   await vi.waitFor(() => { expect(open).toHaveBeenCalledOnce() })
   expect(collect).toHaveBeenCalledOnce()
-  expect(log).toHaveBeenCalledWith('dsh late: https://late.test/')
+  expect(log).toHaveBeenCalledWith('clh late: https://late.test/')
 })
 
 it('does not announce failed Loader startup', async () => {
@@ -215,17 +215,17 @@ it('prints all contributed entries and opens only the first eligible entry', asy
   removeEntry()
   ctx.on('webserver/entry-url', (base, entries) => {
     expect(base).toBe(baseUrl())
-    entries.push({ label: 'dsh remote', url: 'https://remote.test/invite', open: false })
+    entries.push({ label: 'clh remote', url: 'https://remote.test/invite', open: false })
   })
   ctx.on('webserver/entry-url', (_base, entries) => {
     entries.push({ label: 'clh web', url: 'https://web.test/?token=first', open: true })
-    entries.push({ label: 'dsh other', url: 'https://other.test/', open: true })
+    entries.push({ label: 'clh other', url: 'https://other.test/', open: true })
   })
   publishStartup(ctx, { printUrl: true, openBrowser: true }, baseUrl)
   expect(log.mock.calls.map(call => String(call[0]))).toEqual([
-    'dsh remote: https://remote.test/invite',
+    'clh remote: https://remote.test/invite',
     'clh web: https://web.test/?token=first',
-    'dsh other: https://other.test/',
+    'clh other: https://other.test/',
     'clh web: opening the default browser; pass --no-open to disable',
   ])
   expect(open).toHaveBeenCalledOnce()
@@ -237,7 +237,7 @@ it.each(['absent', 'not-openable'] as const)('does not invent a browser URL when
   removeEntry()
   if (mode === 'not-openable') {
     ctx.on('webserver/entry-url', (_base, entries) => {
-      entries.push({ label: 'dsh remote', url: 'https://remote.test/invite', open: false })
+      entries.push({ label: 'clh remote', url: 'https://remote.test/invite', open: false })
     })
   }
   publishStartup(ctx, { printUrl: true, openBrowser: true }, baseUrl)

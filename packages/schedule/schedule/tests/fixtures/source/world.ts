@@ -1,10 +1,10 @@
 /** Deterministic observations and model adapter surrounding real task and Session services. */
-import { Service, type Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-loop'
-import { LlmAdapter, type GenerateOptions, type LlmResolvedModelInfo, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import type { AutomationCandidate, ScheduleCatalogEntry } from '@deepseek-ai/dsh-schedule'
+import { Service, type Context } from '@cinlan/cordis'
+import type { Agent } from '@cinlan/clh-agent'
+import type {} from '@cinlan/clh-agent-loop'
+import { LlmAdapter, type GenerateOptions, type LlmResolvedModelInfo, type StreamChunk } from '@cinlan/clh-llm'
+import { SessionId } from '@cinlan/clh-session'
+import type { AutomationCandidate, ScheduleCatalogEntry } from '@cinlan/clh-schedule'
 
 /** Explicit observation producer; its owner supplies admission and drains accepted submissions. */
 export class ObservationSource {
@@ -90,7 +90,7 @@ export default class SourceComposition extends Service {
   }
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@cinlan/cordis' {
   interface Context {
     /** Test-owned ordinary producers and their real persisted target tasks. */
     sourceComposition: SourceComposition

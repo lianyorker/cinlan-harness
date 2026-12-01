@@ -1,10 +1,10 @@
 /** Host Remote of the forge panel: checkout, code host, sign-in, change request, and worktree state per Session. */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-api-remote-access'
-import { changeRequestKey } from '@deepseek-ai/dsh-experimental-forge'
+import { Context, Service } from '@cinlan/cordis'
+import z from '@cinlan/schemastery'
+import type { Agent } from '@cinlan/clh-agent'
+import type {} from '@cinlan/clh-api-remote-access'
+import { changeRequestKey } from '@cinlan/clh-experimental-forge'
 import type {
   AutoMergeRequest, BranchUpdateMethod, ChangeRequestActivity, ChangeRequestDescription, ChangeRequestKey, ChangeRequestRef,
   ChangeRequestReviewer,
@@ -12,17 +12,17 @@ import type {
   ForgeFailure,
   ForgeLineComment, ForgeReadiness, ForgeRerunRequest, ForgeReviewChange, ForgeReviewData, ForgeReviewerCandidate, ForgeReviewRequest,
   ForgeReviewResult, ForgeReviewWrite, ForgeReviewWriteResult, ForgeViewedFiles, ForgeViewedRequest, MergeMethod,
-} from '@deepseek-ai/dsh-experimental-forge'
-import type { SessionChangeRequest } from '@deepseek-ai/dsh-experimental-forge-session'
-import type { WorktreeCleanup } from '@deepseek-ai/dsh-experimental-worktree/types'
-import { appendPluginRecord } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent, SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-session-projection-cache'
-import type {} from '@deepseek-ai/dsh-session-query'
-import { deadline, MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@cinlan/clh-experimental-forge'
+import type { SessionChangeRequest } from '@cinlan/clh-experimental-forge-session'
+import type { WorktreeCleanup } from '@cinlan/clh-experimental-worktree/types'
+import { appendPluginRecord } from '@cinlan/clh-session'
+import type { Session, SessionEvent, SessionId, UserMessage } from '@cinlan/clh-session'
+import type { ProjectionHandle } from '@cinlan/clh-session-projection'
+import type {} from '@cinlan/clh-session-projection-cache'
+import type {} from '@cinlan/clh-session-query'
+import { deadline, MAX_TIMER_DELAY_MS } from '@cinlan/clh-timeout'
+import { Remote, RemoteError, TypertRemoteService } from '@cinlan/clh-typert-protocol'
+import { assertNever } from '@cinlan/clh-util-values'
 import { gitIn, hasBranch, inspectCheckout } from './git.ts'
 import type { Inspection } from './git.ts'
 import { branchNameProblem, LOCAL_REF_PREFIX } from './branch-name.ts'
@@ -57,7 +57,7 @@ import type { HeldWork } from './worktree.ts'
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@cinlan/cordis' {
   interface Context {
     /** Remote that serves the forge panel of the GUI. */
     forgePanel: ForgePanelController

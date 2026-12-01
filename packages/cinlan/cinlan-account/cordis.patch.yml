@@ -33,18 +33,18 @@
         api: openai-completions
         baseURL: https://sub2api.example.invalid/v1
         compat:
-          # The gateway forwards DeepSeek's own thinking field.
-          thinkingFormat: deepseek
+          # The gateway forwards Cinlan's own thinking field.
+          thinkingFormat: cinlan
         models:
-          - id: deepseek-v4
-            name: DeepSeek V4 (gateway)
+          - id: cinlan-v4
+            name: Cinlan V4 (gateway)
             contextWindow: 262144
             maxTokens: 32768
             reasoningEfforts:
               off:
               high: high
-          - id: deepseek-v4-fast
-            name: DeepSeek V4 Fast (gateway)
+          - id: cinlan-v4-fast
+            name: Cinlan V4 Fast (gateway)
             contextWindow: 131072
             maxTokens: 16384
             reasoningEfforts: false

@@ -9,8 +9,8 @@
  * It is a receipt, not a test: it prints what it observed and exits non-zero on
  * the first failure, so a CI job can consume it later.
  */
-import { Context } from '@deepseek-ai/cordis'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
+import { Context } from '@cinlan/cordis'
+import LocalSubprocessRuntime from '@cinlan/clh-subprocess-local'
 import LocalGitRuntime from '../src/index.ts'
 
 const ctx = new Context()

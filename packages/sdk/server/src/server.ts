@@ -2,32 +2,32 @@
  * JSON-RPC methods and notifications for out-of-process harness SDKs.
  * The surrounding context owns plugins, persistence, and configured adapters.
  *
- * @module @deepseek-ai/dsh-sdk-jsonrpc-server/server
+ * @module @cinlan/clh-sdk-jsonrpc-server/server
  */
 
-import type {} from '@deepseek-ai/dsh-fs'
-import { FiberState, type Context, type Fiber } from '@deepseek-ai/cordis'
+import type {} from '@cinlan/clh-fs'
+import { FiberState, type Context, type Fiber } from '@cinlan/cordis'
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { resolve } from 'node:path'
 import { QueryActivity } from './query-activity.ts'
 import { SdkUserQuestionBridge } from './user-questions.ts'
 import { queryCommand } from './query-input.ts'
 import { queryCommandImages, queryContent } from './query-content.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Agent, AgentHandle } from '@deepseek-ai/dsh-agent'
-import { admitEncodedImages, type EncodedImageAttachment, type ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import { createUserMessage, type ReasoningEffortId, type ContentBlock, type LlmRuntime } from '@deepseek-ai/dsh-llm'
-import type { SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import { canonicalClientTimeZone } from '@deepseek-ai/dsh-util-time'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-user-approval'
-import type {} from '@deepseek-ai/dsh-permission-presets'
+import { brandString } from '@cinlan/clh-brand'
+import type { Agent, AgentHandle } from '@cinlan/clh-agent'
+import { admitEncodedImages, type EncodedImageAttachment, type ImageAttachmentRef } from '@cinlan/clh-attachment'
+import { createUserMessage, type ReasoningEffortId, type ContentBlock, type LlmRuntime } from '@cinlan/clh-llm'
+import type { SessionId, SessionLogOffset } from '@cinlan/clh-session'
+import { canonicalClientTimeZone } from '@cinlan/clh-util-time'
+import type {} from '@cinlan/clh-working-directory'
+import type {} from '@cinlan/clh-user-approval'
+import type {} from '@cinlan/clh-permission-presets'
 
-import type {} from '@deepseek-ai/dsh-schedule'
-import type {} from '@deepseek-ai/dsh-mcp-manager'
-import type { SubagentRunEndInfo } from '@deepseek-ai/dsh-subagent'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
+import type {} from '@cinlan/clh-schedule'
+import type {} from '@cinlan/clh-mcp-manager'
+import type { SubagentRunEndInfo } from '@cinlan/clh-subagent'
+import DeepSeekAuth from '@cinlan/clh-cinlan-auth'
+import * as LlmDeepSeek from '@cinlan/clh-llm-cinlan-api-key'
 import type {
   ApprovalRequestParams,
   CommandExecution,
@@ -47,9 +47,9 @@ import type {
   SdkEncodedImageBlock,
   SubagentFinishedNotification,
   SubagentStartedNotification,
-} from '@deepseek-ai/dsh-sdk-protocol'
+} from '@cinlan/clh-sdk-protocol'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@cinlan/clh-llm' {
   interface MessageSourceMap {
     /** SDK prompt with its canonical user time zone, when one was reported or sampled. */
     'sdk-user': { kind: 'user'; clientTimeZone?: string }
@@ -141,8 +141,8 @@ function successStatus(reason: string, options: HarnessSdkJsonRpcServerOptions):
  */
 export class HarnessSdkJsonRpcServer {
   private cwd = process.cwd()
-  private provider = 'deepseek-official'
-  private model = 'deepseek-official'
+  private provider = 'cinlan-official'
+  private model = 'cinlan-official'
   private reasoningEffort: ReasoningEffortId | undefined
   private maxTokens: number | undefined
   private llmFiber: { dispose(): Promise<void> } | undefined
@@ -278,7 +278,7 @@ export class HarnessSdkJsonRpcServer {
   }
 
   /**
-   * Validate and configure the SDK route, mounting the DeepSeek fallback only when unowned, then hold the answer for
+   * Validate and configure the SDK route, mounting the Cinlan fallback only when unowned, then hold the answer for
    * startup work for at most the configured `startupWaitMs`.
    * @param params - SDK handshake parameters.
    * @returns server identity for the handshake.
@@ -302,9 +302,9 @@ export class HarnessSdkJsonRpcServer {
       ? undefined
       : brandString<ReasoningEffortId>(params.reasoningEffort)
     if (!this.hasAdapterFor(provider)) {
-      if (provider !== 'deepseek-official') throw new Error(`no adapter registered for provider "${provider}"`)
-      // The route requires the DeepSeek authentication service; a composition without one gets it with the fallback route.
-      if (this.ctx.get('deepseekAuth') === undefined) this.authFiber = await this.ctx.plugin(DeepSeekAuth)
+      if (provider !== 'cinlan-official') throw new Error(`no adapter registered for provider "${provider}"`)
+      // The route requires the Cinlan authentication service; a composition without one gets it with the fallback route.
+      if (this.ctx.get('cinlanAuth') === undefined) this.authFiber = await this.ctx.plugin(DeepSeekAuth)
       try {
         this.llmFiber = await this.ctx.plugin(LlmDeepSeek)
       } catch (error: unknown) {
@@ -333,7 +333,7 @@ export class HarnessSdkJsonRpcServer {
     this.userQuestions.enabled = params.capabilities?.userQuestions === true
     this.initialized = true
     this.initialization.resolve()
-    return { serverInfo: { name: 'deepseek-harness-sdk-runtime', version: '0.0.1' } }
+    return { serverInfo: { name: 'cinlan-harness-sdk-runtime', version: '0.0.1' } }
   }
 
   /**
@@ -681,7 +681,7 @@ export class HarnessSdkJsonRpcServer {
       case 'shutdown':
         return this.shutdown()
       default:
-        throw new Error(`unknown DeepSeek Harness SDK runtime method: ${method}`)
+        throw new Error(`unknown Cinlan Harness SDK runtime method: ${method}`)
     }
   }
 
@@ -717,7 +717,7 @@ export class HarnessSdkJsonRpcServer {
     // No preset composition: this server's compositions keep the model-facing
     // rows in the host plane, so this agent reads them from the global layer. A
     // deployment that configures a roster has to join one here first
-    // (@deepseek-ai/dsh-agent-preset-registry README, "Composing a child agent").
+    // (@cinlan/clh-agent-preset-registry README, "Composing a child agent").
     const agentOptions = {
       provider: this.provider,
       model: this.model,

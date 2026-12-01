@@ -5,14 +5,14 @@
  * non-owner Peer only to the actions this package's `share-viewer` policy binds, so the Owner's
  * configuration services never run for it.
  */
-import { Context } from '@deepseek-ai/cordis'
-import RemoteAccessService from '@deepseek-ai/dsh-api-remote-access'
-import TypertGateway from '@deepseek-ai/dsh-api-gateway'
-import SettingsController from '@deepseek-ai/dsh-api-settings-controller'
-import { Peer, type ConnectionRpcResult } from '@deepseek-ai/dsh-client-connection'
-import type { SettingsDescriptor } from '@deepseek-ai/dsh-settings'
-import { Remote, TypertRemoteService, type PeerScope, type Principal } from '@deepseek-ai/dsh-typert-protocol'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
+import { Context } from '@cinlan/cordis'
+import RemoteAccessService from '@cinlan/clh-api-remote-access'
+import TypertGateway from '@cinlan/clh-api-gateway'
+import SettingsController from '@cinlan/clh-api-settings-controller'
+import { Peer, type ConnectionRpcResult } from '@cinlan/clh-client-connection'
+import type { SettingsDescriptor } from '@cinlan/clh-settings'
+import { Remote, TypertRemoteService, type PeerScope, type Principal } from '@cinlan/clh-typert-protocol'
+import TypertRegistry from '@cinlan/clh-typert-registry'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { createViewerAccessPolicy } from '../src/host/viewer-access-policy.ts'
 import type { ForkShareState } from '../src/host/fork-policy.ts'

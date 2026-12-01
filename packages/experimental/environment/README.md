@@ -3,7 +3,7 @@ description: "Run self-contained functions in provider-contributed execution env
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-environment
+# @cinlan/clh-environment
 
 English | [中文](README.zh.md)
 
@@ -30,8 +30,8 @@ Mount the registry and one or more providers, then define each function once and
 ### Configuration
 
 ```yaml
-- name: '@deepseek-ai/dsh-environment'
-- name: '@deepseek-ai/dsh-environment-ssh'
+- name: '@cinlan/clh-environment'
+- name: '@cinlan/clh-environment-ssh'
   config:
     handle: ssh-build
     displayName: Build machine
@@ -49,7 +49,7 @@ The dependency-free `lib/daemon.js` bundle is exported as `./daemon.js` and requ
 | `killGraceMs` | 2000 | Time between SIGTERM and SIGKILL for remaining execution-process groups |
 | `connectTimeoutMs` | 30000 | Connection and handshake deadline, excluding human trust confirmation |
 
-Both byte limits are at least 1024, and `maxFrameBytes` is at most `maxMessageBytes`. The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-environment) owns the exhaustive field reference.
+Both byte limits are at least 1024, and `maxFrameBytes` is at most `maxMessageBytes`. The generated [configuration catalog](../../../docs/config-catalog.md#cinlan-aidsh-environment) owns the exhaustive field reference.
 
 ### Registry and execution
 
@@ -60,9 +60,9 @@ The payload-free `environments/change` event fires once per registration and onc
 `ctx.environments.define(fn, options)` binds a function, its result validation and its origin handlers and returns an `EnvironmentRunner`. The origin method names are the own property names of `options.handlers` when defining; names added to that object later are neither exposed nor served, while each origin call looks its handler up on the object when the call arrives. Calling the runner with an environment handle, arguments and `{ signal }` runs the function at most once in that environment. Defining contacts no environment and requires no registration, so a definition made when a plugin loads serves every later call in every environment. The registry reuses one connection per registration and opens different environments independently. Unregistering a provider removes its metadata and closes its connection. A later call of the same definition with the same handle resolves the handle's new registration; a run already in progress never switches to a replacement registration.
 
 ```ts
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-environment'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@cinlan/cordis'
+import type {} from '@cinlan/clh-environment'
+import { defineTool } from '@cinlan/clh-tools'
 import { z } from 'zod'
 
 export const inject = ['environments', 'tools']
@@ -96,7 +96,7 @@ export function apply(ctx: Context): void {
 }
 ```
 
-The registry and handlers run in the originating dsh process. Only the function's source and the handler names, which `define` reads and hashes once, and each call's arguments travel to the execution process. `EnvironmentContext` provides that process's `fs`, `path`, `cwd`, `platform`, shell-free `exec`, `signal`, `limits` and `origin`. A function must reference only its arguments, `EnvironmentContext` and the globals of its `node:vm` context. Each run gets a fresh context in a worker thread, without `require`, `import` or `process`; besides JavaScript built-ins, the context supplies `setTimeout`, `clearTimeout`, `setInterval`, `clearInterval`, `queueMicrotask`, `Buffer`, `TextEncoder`, `TextDecoder`, `URL`, `URLSearchParams`, `structuredClone`, `AbortController`, `AbortSignal`, `atob`, `btoa` and `performance`. These utilities, the function's arguments and the values that `env` returns come from the worker's realm, so `instanceof` checks against the context's own intrinsics, such as `Uint8Array`, can be false for their objects. A worker serves its runs one at a time, and every run on it shares the same worker-realm objects, such as `Buffer`, `URL`, `env.fs` and `env.path`; a function that modifies them, for example by assigning a property, changes them for the worker's later runs. Timers that the run starts with `setTimeout`, `setInterval` or `AbortSignal.timeout` and that are still pending when the run ends never fire. The context also supplies a no-op `__name` for esbuild `keepNames`; other emitted helpers must be self-contained.
+The registry and handlers run in the originating clh process. Only the function's source and the handler names, which `define` reads and hashes once, and each call's arguments travel to the execution process. `EnvironmentContext` provides that process's `fs`, `path`, `cwd`, `platform`, shell-free `exec`, `signal`, `limits` and `origin`. A function must reference only its arguments, `EnvironmentContext` and the globals of its `node:vm` context. Each run gets a fresh context in a worker thread, without `require`, `import` or `process`; besides JavaScript built-ins, the context supplies `setTimeout`, `clearTimeout`, `setInterval`, `clearInterval`, `queueMicrotask`, `Buffer`, `TextEncoder`, `TextDecoder`, `URL`, `URLSearchParams`, `structuredClone`, `AbortController`, `AbortSignal`, `atob`, `btoa` and `performance`. These utilities, the function's arguments and the values that `env` returns come from the worker's realm, so `instanceof` checks against the context's own intrinsics, such as `Uint8Array`, can be false for their objects. A worker serves its runs one at a time, and every run on it shares the same worker-realm objects, such as `Buffer`, `URL`, `env.fs` and `env.path`; a function that modifies them, for example by assigning a property, changes them for the worker's later runs. Timers that the run starts with `setTimeout`, `setInterval` or `AbortSignal.timeout` and that are still pending when the run ends never fire. The context also supplies a no-op `__name` for esbuild `keepNames`; other emitted helpers must be self-contained.
 
 The type of the function's first parameter fixes each call's arguments; interfaces work as well as type literals, and an unannotated parameter accepts any `EnvironmentValue`. The own methods of `env.origin` come from the definition's `handlers`, which serve every call and receive only the parameters the function sends. Host state that belongs to one call, such as a tool call's background job, therefore needs a definition made for that call; defining per call only reads the handler names and hashes the function source with them, and definitions with identical source and handler names in the same order share a connection's definition cache. The methods' parameter and awaited result types are inferred; detached calls work without a receiver. Annotate every inline handler parameter, including `signal: AbortSignal` when used, so TypeScript can infer handlers before checking the function. A `void` return annotation permits discarded values in TypeScript, so its call result is `EnvironmentValue`. Handlers receiving untrusted input accept `unknown` and validate it themselves.
 

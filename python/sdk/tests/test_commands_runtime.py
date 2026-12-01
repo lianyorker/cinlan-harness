@@ -23,14 +23,14 @@ from typing import Callable, Iterator, TypeVar
 import pytest
 from pydantic import BaseModel
 
-from deepseek_harness.models import CommandExecution
-from deepseek_harness import DeepSeekHarness, Notification, RunResult, Session
-from deepseek_harness.client import UserQuestionHandler
+from cinlan_harness.models import CommandExecution
+from cinlan_harness import DeepSeekHarness, Notification, RunResult, Session
+from cinlan_harness.client import UserQuestionHandler
 
 
 _WAIT_SECONDS = 30
 _SESSION_ID = "commands-runtime"
-_MODEL = "deepseek-v4-flash"
+_MODEL = "cinlan-v4-flash"
 _HISTORY_MARKER = "DSH_COMMANDS_OLD_USER_INPUT"
 _FIRST_REPLY = "SDK_COMPACT_READY"
 _CHECKPOINT = "## Primary Request and Intent\n- DSH_COMMANDS_CHECKPOINT: retain the earlier task."
@@ -463,7 +463,7 @@ def run_compaction_scenario(tmp_path: Path, *, capture_patch: Path | None = None
         summary = summaries[0]
         assert summary["seq"] == execution.result.source_event_seq
         assert summary["data"]["llmStreamCall"] is True
-        assert summary["data"]["provider"] == "deepseek-official"
+        assert summary["data"]["provider"] == "cinlan-official"
         assert summary["data"]["model"] == _MODEL
         for event in [starts[0], summary, ends[0]]:
             assert event["data"]["sourceCommandId"] == execution.command_id

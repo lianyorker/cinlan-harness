@@ -24,17 +24,17 @@
  */
 
 import { posix, win32 } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-fs'
-import type { FsDirEntry, FsInfo, FsPathInfo, FsTarget } from '@deepseek-ai/dsh-fs'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import type {} from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-session-persistence'
-import type {} from '@deepseek-ai/dsh-session-projection-cache'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { Remote, RemoteError, TypertRemoteService, type TypertLookup } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type { Context } from '@cinlan/cordis'
+import z from '@cinlan/schemastery'
+import type {} from '@cinlan/clh-fs'
+import type { FsDirEntry, FsInfo, FsPathInfo, FsTarget } from '@cinlan/clh-fs'
+import type {} from '@cinlan/clh-sandbox-policy'
+import type {} from '@cinlan/clh-session'
+import type {} from '@cinlan/clh-session-persistence'
+import type {} from '@cinlan/clh-session-projection-cache'
+import type { SessionId } from '@cinlan/clh-session/types'
+import { Remote, RemoteError, TypertRemoteService, type TypertLookup } from '@cinlan/clh-typert-protocol'
+import type {} from '@cinlan/clh-working-directory'
 import { WorkspaceChangeFeed } from './changes.ts'
 import { workspaceDescent } from './descent.ts'
 import { searchWorkspace, type SearchLimits } from './search.ts'
@@ -54,7 +54,7 @@ import type {
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@cinlan/cordis' {
   interface Context {
     /** Host owner of the `workspaceFiles` Remote namespace. */
     workspaceFiles: WorkspaceFiles
@@ -93,7 +93,7 @@ async function workspaceFileScopeOf(
   return { sessionId, workspaceRoot: cached ?? stored.header.cwd ?? ctx.sandboxPolicy.workspaceRoot }
 }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@cinlan/clh-typert-protocol' {
   interface TypertLookupMap {
     /** Resolve a Session id to its workspace root without loading its event body or activating an Agent. */
     workspaceFileScope: TypertLookup<WorkspaceFileScope, SessionId>
@@ -247,8 +247,8 @@ export class WorkspaceFiles extends TypertRemoteService {
         parameter: 'workspaceFileScope',
         wire: 'workspaceFileScopeId',
         resource: 'session',
-        hostTypeSymbol: '@deepseek-ai/dsh-api-workspace-files#WorkspaceFileScope',
-        wireTypeSymbol: '@deepseek-ai/dsh-session/types#SessionId',
+        hostTypeSymbol: '@cinlan/clh-api-workspace-files#WorkspaceFileScope',
+        wireTypeSymbol: '@cinlan/clh-session/types#SessionId',
         resolve: sessionId => workspaceFileScopeOf(scope, sessionId),
       })
     })

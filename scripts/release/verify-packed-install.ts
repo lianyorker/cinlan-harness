@@ -8,7 +8,7 @@
  * verification: the harness packages declare the vendored framework as a peer,
  * those packages live in another release sequence, and this job must not depend
  * on the registry already carrying versions that match — one pull request may
- * bump both families before either publishes — so a dsh verification passes the
+ * bump both families before either publishes — so a clh verification passes the
  * vendored family's pack output too, while publishing only its own
  * ([rationale](../../.agents/notes/implemented/process/2026-08-10-npm-release-sequences.md)).
  *
@@ -29,7 +29,7 @@ import { packedManifest } from './tarball.ts'
 import { verifyInstalledProductIsolation } from './installed-product-isolation.ts'
 
 /**
- * Environment for the installed artifact: no host Node hooks, no host DeepSeek
+ * Environment for the installed artifact: no host Node hooks, no host Cinlan
  * Harness home, and no ambient npm user agent that would confuse npm.
  * @param consumerRoot - the throwaway consumer directory.
  * @returns The child environment.
@@ -40,9 +40,9 @@ function consumerEnvironment(consumerRoot: string): NodeJS.ProcessEnv {
   delete environment.NPM_CONFIG_USER_AGENT
   delete environment.NODE_OPTIONS
   delete environment.NODE_PATH
-  environment.DSH_HOME = resolve(consumerRoot, '.dsh')
-  environment.DSH_AGENTS_HOME = resolve(consumerRoot, '.agents')
-  environment.DSH_TELEMETRY_DISABLED = '1'
+  environment.CLH_HOME = resolve(consumerRoot, '.clh')
+  environment.CLH_AGENTS_HOME = resolve(consumerRoot, '.agents')
+  environment.CLH_TELEMETRY_DISABLED = '1'
   return environment
 }
 
@@ -79,7 +79,7 @@ function main(): void {
     allowPositionals: false,
   })
   if (values.family === undefined || values.from === undefined || values.from.length === 0) {
-    throw new Error('usage: verify-packed-install.ts --family <dsh|vendor> --from <packed directory> [--from ...]')
+    throw new Error('usage: verify-packed-install.ts --family <clh|vendor> --from <packed directory> [--from ...]')
   }
 
   const family = releaseFamily(values.family)

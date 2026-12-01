@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-headless",
-  "description": "The dsh one-shot bundle: a direct core Agent/Session runner over dsh-base with no Host, HTTP, or browser layer",
+  "name": "@cinlan/clh-headless",
+  "description": "The clh one-shot bundle: a direct core Agent/Session runner over dsh-base with no Host, HTTP, or browser layer",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/bundle/headless"
   },
   "type": "module",
@@ -39,57 +39,57 @@
     "src"
   ],
   "license": "MIT",
-  "dsh": {
+  "clh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-agent-preset-registry": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-cmdline": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@cinlan/clh-agent-preset-registry": "workspace:*",
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/clh-cmdline": "workspace:*",
+    "@cinlan/clh-util-values": "workspace:*",
+    "@cinlan/schemastery": "workspace:~",
     "commander": "^15.0.0"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-default-model": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-query": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-permission-presets": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-user-approval": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/cordis-plugin-loader": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-agent-default-model": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-session-query": "workspace:*",
+    "@cinlan/clh-fs": "workspace:*",
+    "@cinlan/clh-permission-presets": "workspace:*",
+    "@cinlan/clh-sandbox-policy": "workspace:*",
+    "@cinlan/clh-subagent": "workspace:*",
+    "@cinlan/clh-user-approval": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-default-model": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-query": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-permission-presets": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-user-approval": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/cordis-plugin-loader": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-agent-default-model": "workspace:*",
+    "@cinlan/clh-agent-loop": "workspace:*",
+    "@cinlan/clh-agent-loop-testkit": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-session-query": "workspace:*",
+    "@cinlan/clh-fs": "workspace:*",
+    "@cinlan/clh-permission-presets": "workspace:*",
+    "@cinlan/clh-sandbox-policy": "workspace:*",
+    "@cinlan/clh-subagent": "workspace:*",
+    "@cinlan/clh-user-approval": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-permission-presets": {
+    "@cinlan/clh-permission-presets": {
       "optional": true
     },
-    "@deepseek-ai/dsh-sandbox-policy": {
+    "@cinlan/clh-sandbox-policy": {
       "optional": true
     },
-    "@deepseek-ai/dsh-subagent": {
+    "@cinlan/clh-subagent": {
       "optional": true
     }
   }

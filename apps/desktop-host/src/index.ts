@@ -3,13 +3,13 @@
 import { delimiter, isAbsolute, join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { randomUUID } from 'node:crypto'
-import type { PluginOperationRunId } from '@deepseek-ai/dsh-plugin-manager/diagnostic'
+import type { PluginOperationRunId } from '@cinlan/clh-plugin-manager/diagnostic'
 import { formatFatalDiagnostic } from './fatal-diagnostic.ts'
-import { loadLayeredEnv, loadProfileDirectory, reportSkippedBundles } from '@deepseek-ai/dsh-app-boot'
-import { runProfile } from '@deepseek-ai/dsh/profile-boot'
-import type {} from '@deepseek-ai/dsh-client-connection'
-import type {} from '@deepseek-ai/dsh-host-webserver'
-import type {} from '@deepseek-ai/dsh-deepseek-account'
+import { loadLayeredEnv, loadProfileDirectory, reportSkippedBundles } from '@cinlan/clh-app-boot'
+import { runProfile } from '@cinlan/clh/profile-boot'
+import type {} from '@cinlan/clh-client-connection'
+import type {} from '@cinlan/clh-host-webserver'
+import type {} from '@cinlan/clh-cinlan-account'
 import { localDragResource } from './file-drag.ts'
 import * as sharedTexture from './shared-texture.ts'
 
@@ -18,7 +18,7 @@ import { installDesktopQuitInspection } from './quit-inspection.ts'
 import { installPlatformSessionPublisher } from './platform-session.ts'
 import { installOperationDiagnostics } from './operation-diagnostics.ts'
 import { DesktopAuthenticationEnd, receiveDesktopSecret } from './authentication.ts'
-import * as DesktopAuthentication from '@deepseek-ai/dsh-host-authentication-desktop'
+import * as DesktopAuthentication from '@cinlan/clh-host-authentication-desktop'
 
 async function main(): Promise<void> {
   const runId = randomUUID() as PluginOperationRunId
@@ -50,12 +50,12 @@ async function main(): Promise<void> {
   const receiverPath = values['frame-receiver-path']
   if (receiverPath !== undefined && !isAbsolute(receiverPath)) throw new Error('--frame-receiver-path must be absolute')
   // Set before the launch-environment snapshot and profile evaluation; empty means the payload sits beside the runtime directory.
-  process.env.DSH_PRIMARY_RUNTIME = process.argv[4] || join(runtimeDir, '..', 'runtime', 'primary-runtime')
-  const installAnchor = join(runtimeDir, 'node_modules', '@deepseek-ai', 'dsh', 'package.json')
-  const profile = loadProfileDirectory('dsh', projectDir, installAnchor)
-  reportSkippedBundles('dsh', profile)
+  process.env.CLH_PRIMARY_RUNTIME = process.argv[4] || join(runtimeDir, '..', 'runtime', 'primary-runtime')
+  const installAnchor = join(runtimeDir, 'node_modules', '@cinlan-ai', 'clh', 'package.json')
+  const profile = loadProfileDirectory('clh', projectDir, installAnchor)
+  reportSkippedBundles('clh', profile)
   const application = runProfile({
-    environment: loadLayeredEnv('dsh'),
+    environment: loadLayeredEnv('clh'),
     profile: 'desktop',
     resolvedProfile: { profile, installAnchor },
     patchFiles: [],
@@ -66,7 +66,7 @@ async function main(): Promise<void> {
         args: ['--expose-internals', pnpm],
         env: {
           ELECTRON_RUN_AS_NODE: '1',
-          DSH_DESKTOP_NODE_EXECUTABLE: process.execPath,
+          CLH_DESKTOP_NODE_EXECUTABLE: process.execPath,
           PATH: `${nodeBin ?? ''}${delimiter}${process.env.PATH ?? ''}`,
         },
       },

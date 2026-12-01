@@ -1,6 +1,6 @@
 /** Structured result delivery after a parent correction reaches the child. */
-import type { Context } from '@deepseek-ai/cordis'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import type { Context } from '@cinlan/cordis'
+import { defineContentToolFixture } from '@cinlan/clh-tool-testkit'
 
 export const name = 'subagent-structured-parent'
 export const inject = ['subagents', 'tools']

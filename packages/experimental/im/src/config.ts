@@ -1,5 +1,5 @@
 /** Operator configuration of dsh-im: admission sources, deployment limits, and the default dispatcher. */
-import z from '@deepseek-ai/schemastery'
+import z from '@cinlan/schemastery'
 import type { ImConfig } from './api.ts'
 
 export type { ImConfig, ImDispatcherConfig, ImSourceConfig } from './api.ts'
@@ -67,7 +67,7 @@ export const Config = z.object({
     maxHistoryItems: z.natural().min(1).max(200).default(50),
     maxMembers: z.natural().min(1).max(1000).default(200),
     maxMemberPages: z.natural().min(1).max(100).default(10),
-    fileDir: z.string().default('.dsh/im'),
+    fileDir: z.string().default('.clh/im'),
   }),
   defaultDispatch: z.union([Dispatcher, z.const(undefined)]),
 })

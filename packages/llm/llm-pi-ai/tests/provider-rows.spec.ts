@@ -1,11 +1,11 @@
 /** Provider rows add routes to the adapter row, which serves each route from the declaration placed last. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader, { Group, type Entry, type EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
-import LlmRuntime, { LlmAdapter } from '@deepseek-ai/dsh-llm'
-import * as LlmPiAi from '@deepseek-ai/dsh-llm-pi-ai'
-import * as ProviderRow from '@deepseek-ai/dsh-llm-pi-ai/provider'
-import type { PiAiProviderRegistration } from '@deepseek-ai/dsh-llm-pi-ai'
+import { Context } from '@cinlan/cordis'
+import Loader, { Group, type Entry, type EntryOptions } from '@cinlan/cordis-plugin-loader'
+import LlmRuntime, { LlmAdapter } from '@cinlan/clh-llm'
+import * as LlmPiAi from '@cinlan/clh-llm-pi-ai'
+import * as ProviderRow from '@cinlan/clh-llm-pi-ai/provider'
+import type { PiAiProviderRegistration } from '@cinlan/clh-llm-pi-ai'
 import { PiAiProviderRegistry, type PiAiRowRoutes } from '../src/registry.ts'
 
 class StubAdapter extends LlmAdapter {
@@ -92,7 +92,7 @@ describe('a provider row', () => {
     expect(names(ctx).toSorted()).toEqual(['anthropic=anthropic', 'openai=openai'])
     // A later row still registers: the refused one left the route set as it was.
     await ctx.plugin(ProviderRow, { provider: 'deepseek' })
-    expect(names(ctx).toSorted()).toEqual(['anthropic=anthropic', 'deepseek=deepseek', 'openai=openai'])
+    expect(names(ctx).toSorted()).toEqual(['anthropic=anthropic', 'cinlan=cinlan', 'openai=openai'])
   })
 
   it('keeps unknown config keys as profile fields, so a removed field is still refused', async () => {
@@ -182,16 +182,16 @@ describe('one route that several declarations name', () => {
     expect(address(ctx, 'openai')).toBe('llm-pi-ai @ providers.openai')
     // A route that only a preceding row declares is served by that row.
     await row('before-own', 'deepseek', { displayName: 'Before only' }, null, 0)
-    expect(names(ctx).toSorted()).toEqual(['anthropic=Dict only', 'deepseek=Before only', 'openai=Dict'])
+    expect(names(ctx).toSorted()).toEqual(['anthropic=Dict only', 'cinlan=Before only', 'openai=Dict'])
     expect(address(ctx, 'deepseek')).toBe('before-own @ (the row)')
 
     await row('after', 'openai', { displayName: 'After' })
-    expect(names(ctx).toSorted()).toEqual(['anthropic=Dict only', 'deepseek=Before only', 'openai=After'])
+    expect(names(ctx).toSorted()).toEqual(['anthropic=Dict only', 'cinlan=Before only', 'openai=After'])
     expect(address(ctx, 'openai')).toBe('after @ (the row)')
     expect(address(ctx, 'anthropic')).toBe('llm-pi-ai @ providers.anthropic')
 
     await remove('after')
-    expect(names(ctx).toSorted()).toEqual(['anthropic=Dict only', 'deepseek=Before only', 'openai=Dict'])
+    expect(names(ctx).toSorted()).toEqual(['anthropic=Dict only', 'cinlan=Before only', 'openai=Dict'])
     expect(address(ctx, 'openai')).toBe('llm-pi-ai @ providers.openai')
   })
 

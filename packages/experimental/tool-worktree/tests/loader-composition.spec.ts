@@ -1,5 +1,5 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import { executeToolFixture } from '@cinlan/clh-tool-testkit'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
 import { execFile } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -7,23 +7,23 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LlmRuntime, { type ToolCallId } from '@deepseek-ai/dsh-llm'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import SessionStore, { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import WorkingDirectoryService from '@deepseek-ai/dsh-working-directory'
-import WorktreeService from '@deepseek-ai/dsh-experimental-worktree'
+import { Context } from '@cinlan/cordis'
+import Loader from '@cinlan/cordis-plugin-loader'
+import Include from '@cinlan/cordis-plugin-include'
+import AgentRegistry from '@cinlan/clh-agent'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import LocalFileSystem from '@cinlan/clh-fs-local'
+import { brandString } from '@cinlan/clh-brand'
+import LlmRuntime, { type ToolCallId } from '@cinlan/clh-llm'
+import LocalSandbox from '@cinlan/clh-sandbox-local'
+import SandboxPolicyService from '@cinlan/clh-sandbox-policy'
+import SessionStore, { type SessionId } from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import LocalSubprocessRuntime from '@cinlan/clh-subprocess-local'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import ToolRuntime from '@cinlan/clh-tools'
+import WorkingDirectoryService from '@cinlan/clh-working-directory'
+import WorktreeService from '@cinlan/clh-experimental-worktree'
 import * as ToolWorktree from '../src/index.ts'
 
 const exec = promisify(execFile)
@@ -54,27 +54,27 @@ describe('worktree tool through real Loader composition', () => {
     const baseCommit = (await git('rev-parse', 'HEAD')).stdout.trim()
 
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/dsh-agent', AgentRegistry],
-      ['@deepseek-ai/dsh-session', SessionStore],
-      ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
+      ['@cinlan/clh-agent', AgentRegistry],
+      ['@cinlan/clh-session', SessionStore],
+      ['@cinlan/clh-session-projection', SessionProjectionRegistry],
 
-      ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
-      ['@deepseek-ai/dsh-llm', LlmRuntime],
-      ['@deepseek-ai/dsh-tools', ToolRuntime],
-      ['@deepseek-ai/dsh-tool-registry-native', NativeToolRegistry],
-      ['@deepseek-ai/dsh-fs-local', LocalFileSystem],
-      ['@deepseek-ai/dsh-subprocess-local', LocalSubprocessRuntime],
-      ['@deepseek-ai/dsh-sandbox-local', LocalSandbox],
-      ['@deepseek-ai/dsh-sandbox-policy', SandboxPolicyService],
-      ['@deepseek-ai/dsh-working-directory', WorkingDirectoryService],
-      ['@deepseek-ai/dsh-experimental-worktree', WorktreeService],
-      ['@deepseek-ai/dsh-experimental-tool-worktree', ToolWorktree],
-      ['@deepseek-ai/dsh-agent-loop', AgentLoop],
+      ['@cinlan/clh-system-prompt', SystemPrompt],
+      ['@cinlan/clh-llm', LlmRuntime],
+      ['@cinlan/clh-tools', ToolRuntime],
+      ['@cinlan/clh-tool-registry-native', NativeToolRegistry],
+      ['@cinlan/clh-fs-local', LocalFileSystem],
+      ['@cinlan/clh-subprocess-local', LocalSubprocessRuntime],
+      ['@cinlan/clh-sandbox-local', LocalSandbox],
+      ['@cinlan/clh-sandbox-policy', SandboxPolicyService],
+      ['@cinlan/clh-working-directory', WorkingDirectoryService],
+      ['@cinlan/clh-experimental-worktree', WorktreeService],
+      ['@cinlan/clh-experimental-tool-worktree', ToolWorktree],
+      ['@cinlan/clh-agent-loop', AgentLoop],
     ])
     const config = [...modules.keys()].flatMap(name => [
       `- name: 'cordis:${name}'`,
-      ...name === '@deepseek-ai/dsh-sandbox-policy' ? ['  config:', '    mode: danger-full-access'] : [],
-      ...name === '@deepseek-ai/dsh-agent-loop' ? ['  config:', '    agents: []'] : [],
+      ...name === '@cinlan/clh-sandbox-policy' ? ['  config:', '    mode: danger-full-access'] : [],
+      ...name === '@cinlan/clh-agent-loop' ? ['  config:', '    agents: []'] : [],
     ]).join('\n') + '\n'
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, config)
@@ -169,7 +169,7 @@ describe('worktree tool through real Loader composition', () => {
     expect(generated.value).toMatchObject({ baseCommit, repositoryRoot: repository, created: true })
     expect(create).toHaveBeenCalledOnce()
 
-    const entry = [...context.loader.entries()].find(candidate => candidate.options.name === 'cordis:@deepseek-ai/dsh-experimental-tool-worktree')
+    const entry = [...context.loader.entries()].find(candidate => candidate.options.name === 'cordis:@cinlan/clh-experimental-tool-worktree')
     await entry!.fiber!.dispose()
     expect(context.tools.getAll().some(tool => tool.name.endsWith('_worktree'))).toBe(false)
   })

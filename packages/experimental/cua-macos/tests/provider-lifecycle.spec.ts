@@ -1,45 +1,45 @@
 /** Native helper replacement is synchronized with Agent and provider disposal. */
 import { randomUUID } from 'node:crypto'
-import { executeModelToolFixture, executeDefinitionFixture, executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
+import { executeModelToolFixture, executeDefinitionFixture, executeToolFixture } from '@cinlan/clh-tool-testkit'
+import type { ToolDefinition } from '@cinlan/clh-tools'
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { setImmediate } from 'node:timers/promises'
-import { Context, FiberState } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Timer from '@deepseek-ai/cordis-plugin-timer'
-import { initProfile, mountRootInclude, readProfilePatches, type ProfileContext } from '@deepseek-ai/dsh-app-boot'
-import ConfigEditor from '@deepseek-ai/dsh-config-editor'
-import Settings from '@deepseek-ai/dsh-settings'
-import Storage from '@deepseek-ai/dsh-storage'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
-import Hmr from '@deepseek-ai/dsh-hmr'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import { COMMON_GUIDANCE } from '@deepseek-ai/dsh-cua/guidance'
-import { CuaConfig, installCua } from '@deepseek-ai/dsh-cua'
-import { createConfigProjector } from '@deepseek-ai/dsh-app-boot/src/config-schema/projector.ts'
-import LocalAttachmentStore from '@deepseek-ai/dsh-attachment-local'
-import FileSystem from '@deepseek-ai/dsh-fs-local'
-import UserQuestions, { UserQuestionError } from '@deepseek-ai/dsh-user-questions'
-import NodeRuntime, { type Config as NodeRuntimeConfig } from '@deepseek-ai/dsh-ptc-runtime-node'
-import { PtcToolRegistry } from '@deepseek-ai/dsh-tool-registry-ptc'
-import Sandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import { LlmAdapter, LlmError, type ToolCallId, type LlmResolvedModelInfo, type StreamChunk, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import Subprocess from '@deepseek-ai/dsh-subprocess'
-import SubprocessLocal from '@deepseek-ai/dsh-subprocess-local'
+import { Context, FiberState } from '@cinlan/cordis'
+import Loader from '@cinlan/cordis-plugin-loader'
+import Timer from '@cinlan/cordis-plugin-timer'
+import { initProfile, mountRootInclude, readProfilePatches, type ProfileContext } from '@cinlan/clh-app-boot'
+import ConfigEditor from '@cinlan/clh-config-editor'
+import Settings from '@cinlan/clh-settings'
+import Storage from '@cinlan/clh-storage'
+import * as StorageJson from '@cinlan/clh-storage-json'
+import * as StorageDomain from '@cinlan/clh-storage-domain'
+import Hmr from '@cinlan/clh-hmr'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@cinlan/clh-agent-loop-testkit'
+import ComputerUseRegistry from '@cinlan/clh-computer-use'
+import { COMMON_GUIDANCE } from '@cinlan/clh-cua/guidance'
+import { CuaConfig, installCua } from '@cinlan/clh-cua'
+import { createConfigProjector } from '@cinlan/clh-app-boot/src/config-schema/projector.ts'
+import LocalAttachmentStore from '@cinlan/clh-attachment-local'
+import FileSystem from '@cinlan/clh-fs-local'
+import UserQuestions, { UserQuestionError } from '@cinlan/clh-user-questions'
+import NodeRuntime, { type Config as NodeRuntimeConfig } from '@cinlan/clh-ptc-runtime-node'
+import { PtcToolRegistry } from '@cinlan/clh-tool-registry-ptc'
+import Sandbox from '@cinlan/clh-sandbox-local'
+import SandboxPolicy from '@cinlan/clh-sandbox-policy'
+import { LlmAdapter, LlmError, type ToolCallId, type LlmResolvedModelInfo, type StreamChunk, createUserMessage } from '@cinlan/clh-llm'
+import type { SessionId } from '@cinlan/clh-session'
+import Subprocess from '@cinlan/clh-subprocess'
+import SubprocessLocal from '@cinlan/clh-subprocess-local'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import sharp from 'sharp'
-import type { ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
+import type { ImageAttachmentRef } from '@cinlan/clh-attachment'
 import * as NativeProvider from '../src/index.ts'
-import { NativeError, type NativeClient } from '@deepseek-ai/dsh-cua/native-client'
+import { NativeError, type NativeClient } from '@cinlan/clh-cua/native-client'
 import type { NativeBuildSpec } from '../src/native-build.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 const native = vi.hoisted(() => ({
   connect: vi.fn<typeof import('../src/shared-native.ts')['createSharedNativeChannel']>(),
@@ -55,8 +55,8 @@ vi.mock('../src/native-build.ts', async importOriginal => ({
   nativeHostArchitecture: native.architecture,
   prepareNativeExecutable: native.prepare,
 }))
-vi.mock('@deepseek-ai/dsh-cua/native-client', async importOriginal => ({
-  ...await importOriginal<typeof import('@deepseek-ai/dsh-cua/native-client')>(),
+vi.mock('@cinlan/clh-cua/native-client', async importOriginal => ({
+  ...await importOriginal<typeof import('@cinlan/clh-cua/native-client')>(),
   NativeClient: class {
     disposed = false
     constructor(...args: ConstructorParameters<typeof NativeClient>) {
@@ -199,7 +199,7 @@ async function setup(
 async function thinkingTurn(f: Awaited<ReturnType<typeof setup>>) {
   const entered: PromiseWithResolvers<void> = Promise.withResolvers()
   class WaitingModel extends LlmAdapter {
-    async * stream(options: import('@deepseek-ai/dsh-llm').GenerateOptions): AsyncIterable<StreamChunk> {
+    async * stream(options: import('@cinlan/clh-llm').GenerateOptions): AsyncIterable<StreamChunk> {
       entered.resolve()
       await new Promise<void>((resolve) => {
         if (options.signal?.aborted) resolve()
@@ -669,7 +669,7 @@ it('preserves screenshot attachments and invalidates pixel coordinates when wind
   f.ctx.llm.registerAdapter(['image-fixture'], new ImageAdapter())
   const root = await mkdtemp(join(tmpdir(), 'dsh-cua-image-'))
   onTestFinished(async () => { await f.ctx.fiber.dispose(); await rm(root, { recursive: true, force: true }) })
-  await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  await f.ctx.plugin(LocalAttachmentStore, { clhHome: root })
   const data = imageData
   const metadata = imageMetadata
   native.request.mockResolvedValue({ ...metadata, mimeType: 'image/png', data })
@@ -724,7 +724,7 @@ it.each([100_000, 300])('maps final request-image pixels to native points under 
   f.ctx.llm.registerAdapter(['image-fixture'], new ResizingAdapter())
   const root = await mkdtemp(join(tmpdir(), 'dsh-cua-coordinate-image-'))
   onTestFinished(async () => { await f.ctx.fiber.dispose(); await rm(root, { recursive: true, force: true }) })
-  await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  await f.ctx.plugin(LocalAttachmentStore, { clhHome: root })
   const save = vi.spyOn(f.ctx.attachments, 'saveImages')
   const pixels = Buffer.alloc(40 * 20 * 3)
   let state = 0x2545f491
@@ -772,7 +772,7 @@ it('rejects a screenshot from another window before attachment admission', async
   f.ctx.llm.registerAdapter(['image-fixture'], new ImageAdapter())
   const root = await mkdtemp(join(tmpdir(), 'dsh-cua-wrong-window-'))
   onTestFinished(async () => { try { await f.ctx.fiber.dispose() } finally { await rm(root, { recursive: true, force: true }) } })
-  await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  await f.ctx.plugin(LocalAttachmentStore, { clhHome: root })
   const save = vi.spyOn(f.ctx.attachments, 'saveImages')
   native.request.mockResolvedValueOnce({ ...imageMetadata, windowId: '8', mimeType: 'image/png', data: imageData })
   const result = await f.execute('screenshot', { appHandle: 'app-one', windowId: '7' })
@@ -787,7 +787,7 @@ it.each([{ pixelWidth: 2 }, { pixelHeight: 2 }])('rejects native screenshot dime
   f.ctx.llm.registerAdapter(['image-fixture'], new ImageAdapter())
   const root = await mkdtemp(join(tmpdir(), 'dsh-cua-image-metadata-'))
   onTestFinished(async () => { await f.ctx.fiber.dispose(); await rm(root, { recursive: true, force: true }) })
-  await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  await f.ctx.plugin(LocalAttachmentStore, { clhHome: root })
   native.request.mockResolvedValue({ ...imageMetadata, ...invalid, mimeType: 'image/png', data: imageData })
   const result = await f.execute('screenshot', { appHandle: 'app-one', windowId: '7' })
   expect(result.isError).toBe(true)
@@ -812,7 +812,7 @@ it('captures screenshots through a configured target without resolving a model r
   await selectApplication(f)
   const root = await mkdtemp(join(tmpdir(), 'dsh-cua-fixed-target-'))
   onTestFinished(async () => { await f.ctx.fiber.dispose(); await rm(root, { recursive: true, force: true }) })
-  await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  await f.ctx.plugin(LocalAttachmentStore, { clhHome: root })
   const resolve = vi.spyOn(f.ctx.llm, 'resolveModelInfo')
   const image = await sharp({ create: { width: 40, height: 20, channels: 3, background: '#4488cc' } }).png().toBuffer()
   native.request.mockResolvedValue({ ...imageMetadata, bounds: { x: 10, y: 20, width: 400, height: 200 },
@@ -847,7 +847,7 @@ it.each(['unresolved', 'unknown', 'text-only', 'provider-error'] as const)(
     await selectApplication(f)
     const root = await mkdtemp(join(tmpdir(), 'dsh-cua-image-route-'))
     onTestFinished(async () => { await f.ctx.fiber.dispose(); await rm(root, { recursive: true, force: true }) })
-    await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+    await f.ctx.plugin(LocalAttachmentStore, { clhHome: root })
     const saved = vi.spyOn(f.ctx.attachments, 'saveImages')
     const resolve = vi.spyOn(f.ctx.llm, 'resolveModelInfo')
     if (route === 'provider-error') resolve.mockRejectedValue(new LlmError('model lookup failed', 'UNKNOWN_MODEL'))
@@ -876,7 +876,7 @@ it.each([
   f.ctx.llm.registerAdapter(['image-fixture'], new ImageAdapter())
   const root = await mkdtemp(join(tmpdir(), 'dsh-cua-image-preparation-'))
   onTestFinished(async () => { try { await f.ctx.fiber.dispose() } finally { await rm(root, { recursive: true, force: true }) } })
-  await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  await f.ctx.plugin(LocalAttachmentStore, { clhHome: root })
   vi.spyOn(f.ctx.attachments, 'readImageRequest').mockRejectedValue(failure)
   native.request.mockResolvedValue({ ...imageMetadata, mimeType: 'image/png', data: imageData })
   const result = await f.execute('screenshot', { appHandle: 'app-one', windowId: '7' })
@@ -893,7 +893,7 @@ it('returns an image-admission failure without emitting a successful screenshot'
   f.ctx.llm.registerAdapter(['image-fixture'], new ImageAdapter())
   const root = await mkdtemp(join(tmpdir(), 'dsh-cua-image-invalid-'))
   onTestFinished(async () => { await f.ctx.fiber.dispose(); await rm(root, { recursive: true, force: true }) })
-  await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  await f.ctx.plugin(LocalAttachmentStore, { clhHome: root })
   native.request.mockResolvedValue({ ...imageMetadata, mimeType: 'image/png', data: 'AQ==' })
   const result = await f.execute('screenshot', { appHandle: 'app-one', windowId: '7' })
   expect(result.isError).toBe(true)
@@ -914,7 +914,7 @@ it.each([
   f.ctx.llm.registerAdapter(['image-fixture'], new ImageAdapter())
   const root = await mkdtemp(join(tmpdir(), 'dsh-cua-image-disposal-'))
   onTestFinished(async () => { try { await f.ctx.fiber.dispose() } finally { await rm(root, { recursive: true, force: true }) } })
-  await f.ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  await f.ctx.plugin(LocalAttachmentStore, { clhHome: root })
   native.request.mockResolvedValue({ ...imageMetadata, mimeType: 'image/png', data: imageData })
   const entered: PromiseWithResolvers<void> = Promise.withResolvers()
   const release: PromiseWithResolvers<void> = Promise.withResolvers()
@@ -939,7 +939,7 @@ it.each([
     let closed = false
     closing = (owner === 'provider' ? f.provider.dispose()
       : owner === 'agent' ? f.handle.dispose()
-        : f.ctx.cuaAccess.revoke('a'.repeat(64) as import('@deepseek-ai/dsh-cua/types').CuaApplicationId)).then(() => { closed = true })
+        : f.ctx.cuaAccess.revoke('a'.repeat(64) as import('@cinlan/clh-cua/types').CuaApplicationId)).then(() => { closed = true })
     await setImmediate()
     expect(admissionSignal?.aborted).toBe(true)
     expect(closed).toBe(false)
@@ -1049,7 +1049,7 @@ async function permissionProfile(allowedApps: Array<{ id: string; name: string; 
   await mkdir(bundle, { recursive: true })
   await writeFile(join(home, 'package.json'), '{"name":"test-installation"}\n')
   await writeFile(join(bundle, 'package.json'), JSON.stringify({ name: 'permission-fixture-bundle', version: '1.0.0',
-    dsh: { bundle: { patch: 'cordis.patch.yml' } } }))
+    clh: { bundle: { patch: 'cordis.patch.yml' } } }))
   await writeFile(join(bundle, 'cordis.patch.yml'), JSON.stringify([{ insert: [{ id: 'cua', name: 'cordis:cua', config: { ...config, allowedApps } }] }]))
   await writeFile(join(dir, 'cordis.yml'), '[]\n')
   const profile: ProfileContext = { name: 'test', startedBundles: ['permission-fixture-bundle'], dir,
@@ -1084,7 +1084,7 @@ it('stores revocation without entering the HMR configuration queue', async () =>
   onTestFinished(() => { release.resolve(undefined) })
   const blocked = f.ctx.hmr.runExclusive(async () => { acquired.resolve(undefined); await release.promise })
   await acquired.promise
-  await f.ctx.cuaAccess.revoke(grant.id as import('@deepseek-ai/dsh-cua/types').CuaApplicationId)
+  await f.ctx.cuaAccess.revoke(grant.id as import('@cinlan/clh-cua/types').CuaApplicationId)
   expect((await f.ctx.cuaAccess.applications()).allowedApps).toEqual([])
   expect(await readFile(f.profile.patchPath, 'utf8')).toBe(before)
   release.resolve(undefined)

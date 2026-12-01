@@ -272,7 +272,7 @@ describe('reasoning-level validation', () => {
     expect(validateReasoningEfforts(undefined)).toBeUndefined()
   })
 
-  it('stays out of the shared model checker that DeepSeek and catalog rows use', () => {
+  it('stays out of the shared model checker that Cinlan and catalog rows use', () => {
     expect(validateDeepSeekModels([{ id: 'chat', reasoningEfforts: { off: null } }])).toBeUndefined()
   })
 })

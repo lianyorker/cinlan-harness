@@ -470,7 +470,7 @@
           ]
         }
       },
-      "$id": "urn:deepseek-harness:cua:request:performAction"
+      "$id": "urn:cinlan-harness:cua:request:performAction"
     },
     {
       "type": "object",
@@ -916,7 +916,7 @@
           ]
         }
       },
-      "$id": "urn:deepseek-harness:cua:request:setValue"
+      "$id": "urn:cinlan-harness:cua:request:setValue"
     },
     {
       "type": "object",

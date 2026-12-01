@@ -1,16 +1,16 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import { Context } from '@cinlan/cordis'
+import type { SessionId } from '@cinlan/clh-session'
 
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import SubagentRuntime from '@deepseek-ai/dsh-subagent'
-import * as Spawn from '@deepseek-ai/dsh-subagent-spawn-in-process'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import { mountAgentLoopTestDependencies } from '@cinlan/clh-agent-loop-testkit'
+import * as LlmDeepSeek from '@cinlan/clh-llm-cinlan-api-key'
+import SubagentRuntime from '@cinlan/clh-subagent'
+import * as Spawn from '@cinlan/clh-subagent-spawn-in-process'
 import PtcWorkflowEngine from '../src/index.ts'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
+import DeepSeekAuth from '@cinlan/clh-cinlan-auth'
 import { mountPtcRuntime } from './setup.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 let ctx: Context | undefined
 
@@ -53,7 +53,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('PTC workflow engine with-key e2e
     ctx = await harness()
     const parentHandle = await ctx.agents.create({
       sessionId: 'wf-ptc-e2e-session' as never,
-      agentOptions: { provider: 'deepseek-official', model: 'deepseek-v4-flash' },
+      agentOptions: { provider: 'cinlan-official', model: 'cinlan-v4-flash' },
     })
 
     const events: string[] = []

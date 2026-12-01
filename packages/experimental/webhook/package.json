@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-webhook",
-  "description": "Fire-and-forget webhook rule runtime that creates Workspace-backed DeepSeek Harness Sessions",
+  "name": "@cinlan/clh-webhook",
+  "description": "Fire-and-forget webhook rule runtime that creates Workspace-backed Cinlan Harness Sessions",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/experimental/webhook"
   },
   "type": "module",
@@ -37,31 +37,31 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-default-model": "workspace:*",
-    "@deepseek-ai/dsh-agent-preset-registry": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-permission-presets": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-title": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-agent-default-model": "workspace:*",
+    "@cinlan/clh-agent-preset-registry": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-permission-presets": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-session-title": "workspace:*",
+    "@cinlan/clh-workspace": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-default-model": "workspace:*",
-    "@deepseek-ai/dsh-agent-preset-registry": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-permission-presets": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-title": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/cordis-plugin-include": "workspace:~",
+    "@cinlan/cordis-plugin-loader": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-agent-default-model": "workspace:*",
+    "@cinlan/clh-agent-preset-registry": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-permission-presets": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-session-title": "workspace:*",
+    "@cinlan/clh-workspace": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/clh-util-values": "workspace:*"
   }
 }

@@ -6,33 +6,33 @@
  * tool-specific spill code, and the model-facing text changes ONLY by the
  * deliberate spill notice (the full formatted result lands in the spill file).
  */
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import { executeToolFixture } from '@cinlan/clh-tool-testkit'
 
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import { AddressInfo } from 'node:net'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import { estimateContent } from '@deepseek-ai/dsh-token-meter/estimate'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
-import AgentRegistry, { agentEvents, type Agent, type ModelSelection } from '@deepseek-ai/dsh-agent'
+import { Context } from '@cinlan/cordis'
+import { estimateContent } from '@cinlan/clh-token-meter/estimate'
+import { brandString } from '@cinlan/clh-brand'
+import type { ToolCallId } from '@cinlan/clh-llm/types'
+import type { SessionId } from '@cinlan/clh-session'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import ToolRuntime from '@cinlan/clh-tools'
+import { ToolStep } from '@cinlan/clh-tools/pipeline'
+import type { ToolExecution } from '@cinlan/clh-tools'
+import AgentRegistry, { agentEvents, type Agent, type ModelSelection } from '@cinlan/clh-agent'
 
 const testToolSignal = new AbortController().signal
-import WebRuntime from '@deepseek-ai/dsh-web'
-import * as WebFetchLocal from '@deepseek-ai/dsh-web-fetch-http'
-import LocalSpillStore from '@deepseek-ai/dsh-spill-local'
-import * as SpillPolicy from '@deepseek-ai/dsh-spill-policy'
-import * as ToolWeb from '@deepseek-ai/dsh-tool-web'
+import WebRuntime from '@cinlan/clh-web'
+import * as WebFetchLocal from '@cinlan/clh-web-fetch-http'
+import LocalSpillStore from '@cinlan/clh-spill-local'
+import * as SpillPolicy from '@cinlan/clh-spill-policy'
+import * as ToolWeb from '@cinlan/clh-tool-web'
 
 type Handler = (req: IncomingMessage, res: ServerResponse) => void
 

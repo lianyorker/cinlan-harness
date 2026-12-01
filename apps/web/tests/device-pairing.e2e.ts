@@ -164,7 +164,7 @@ it('lets a paired mobile browser approve another device and keeps denied or canc
     expect((await applicant.context().cookies()).filter(cookie => /^dsh-(?:auth|remote)-/u.test(cookie.name))).toEqual([])
     expect(await applicant.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 
-    const screenshotDirectory = process.env.DSH_PAIRING_SCREENSHOT_DIR
+    const screenshotDirectory = process.env.CLH_PAIRING_SCREENSHOT_DIR
     if (screenshotDirectory !== undefined) {
       await applicant.emulateMedia({ colorScheme: 'light' })
       await expect.poll(() => applicant.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(250, 250, 250)')
@@ -520,7 +520,7 @@ it('keeps Token and pairing usable on the same page after a QR exchange fails', 
     expect(await token.isEnabled()).toBe(true)
     expect(await applicant.locator('#token-submit').isEnabled()).toBe(true)
     expect(await applicant.getByRole('button', { name: '申请配对', exact: true }).isEnabled()).toBe(true)
-    const screenshotDirectory = process.env.DSH_PAIRING_SCREENSHOT_DIR
+    const screenshotDirectory = process.env.CLH_PAIRING_SCREENSHOT_DIR
     if (screenshotDirectory !== undefined) await mkdir(screenshotDirectory, { recursive: true })
     for (const scene of [
       { name: 'mobile-light', width: 390, height: 844, colorScheme: 'light' },

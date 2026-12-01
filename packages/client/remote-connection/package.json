@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-remote-connection",
+  "name": "@cinlan/clh-client-remote-connection",
   "description": "QR login, private login links, and owner-approved browser pairing",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/client/remote-connection"
   },
   "type": "module",
@@ -37,15 +37,15 @@
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json"
   },
-  "dsh": {
+  "clh": {
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-settings-general",
-        "@deepseek-ai/dsh-api-remote-access",
-        "@deepseek-ai/dsh-client-resources"
+        "@cinlan/clh-api-remotes",
+        "@cinlan/clh-client-locale",
+        "@cinlan/clh-client-ui-settings-general",
+        "@cinlan/clh-api-remote-access",
+        "@cinlan/clh-client-resources"
       ]
     }
   },
@@ -69,42 +69,42 @@
     "src"
   ],
   "dependencies": {
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@cinlan/clh-typert-protocol": "workspace:*",
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-credentials": "workspace:*",
+    "@cinlan/clh-error": "workspace:*",
+    "@cinlan/clh-host-webserver": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-web-app": "workspace:*",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-layout": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-remote-mock": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
+    "@cinlan/clh-client-connection": "workspace:*",
+    "@cinlan/clh-host-webserver": "workspace:*",
+    "@cinlan/clh-web-app": "workspace:*",
+    "@cinlan/clh-api-remotes": "workspace:*",
+    "@cinlan/clh-client-locale": "workspace:*",
+    "@cinlan/clh-client-store": "workspace:*",
+    "@cinlan/clh-client-ui-primitives": "workspace:*",
+    "@cinlan/clh-client-ui-slots": "workspace:*",
+    "@cinlan/clh-client-ui-renderer": "workspace:*",
+    "@cinlan/clh-client-ui-layout": "workspace:*",
+    "@cinlan/clh-client-test-runtime": "workspace:*",
+    "@cinlan/clh-remote-mock": "workspace:*",
+    "@cinlan/clh-credentials": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
     "react": "^19.3.1",
     "qrcode.react": "^4.2.0",
-    "@deepseek-ai/dsh-client-ui-settings": "workspace:*",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-typert-registry": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-settings-general": "workspace:*",
-    "@deepseek-ai/dsh-host-authentication-token": "workspace:*",
-    "@deepseek-ai/dsh-host-frontend-static": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-client-resources": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*"
+    "@cinlan/clh-client-ui-settings": "workspace:*",
+    "@cinlan/clh-api-gateway": "workspace:*",
+    "@cinlan/clh-typert-registry": "workspace:*",
+    "@cinlan/clh-client-ui-settings-general": "workspace:*",
+    "@cinlan/clh-host-authentication-token": "workspace:*",
+    "@cinlan/clh-host-frontend-static": "workspace:*",
+    "@cinlan/clh-api-remote-access": "workspace:*",
+    "@cinlan/clh-client-resources": "workspace:*",
+    "@cinlan/clh-error": "workspace:*"
   }
 }

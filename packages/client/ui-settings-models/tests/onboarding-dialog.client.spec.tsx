@@ -1,17 +1,17 @@
 // @vitest-environment jsdom
-import { contextMenuHook, responsiveHooks, themeHooks } from '@deepseek-ai/dsh-client-test-runtime'
-/** First-run DeepSeek prompt behavior over the shared Models join. */
-import type { GlobalStandardProps } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { contextMenuHook, responsiveHooks, themeHooks } from '@cinlan/clh-client-test-runtime'
+/** First-run Cinlan prompt behavior over the shared Models join. */
+import type { GlobalStandardProps } from '@cinlan/clh-client-ui-slots/client'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import Schema from '@deepseek-ai/schemastery'
-import type { SettingsNamespaceView } from '@deepseek-ai/dsh-api-remotes/client'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import { allowAllAccess, bindSnapshotSelector, RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import Schema from '@cinlan/schemastery'
+import type { SettingsNamespaceView } from '@cinlan/clh-api-remotes/client'
+import type { JsonValue } from '@cinlan/clh-util-values'
+import { allowAllAccess, bindSnapshotSelector, RemoteError } from '@cinlan/clh-client-test-runtime'
+import { createSnapshotStore } from '@cinlan/clh-client-store'
 import { DeepSeekOnboardingDialog } from '../src/client/DeepSeekOnboardingDialog.tsx'
 import type { DeepSeekOnboardingDialogProps } from '../src/client/DeepSeekOnboardingDialog.tsx'
-import { SettingsDescribeMirror } from '@deepseek-ai/dsh-client-ui-settings/src/client/settings-mirror.ts'
+import { SettingsDescribeMirror } from '@cinlan/clh-client-ui-settings/src/client/settings-mirror.ts'
 import { ModelsSettingsStore } from '../src/client/store.ts'
 import { createModelsOperations } from '../src/client/operations.ts'
 import { en } from '../src/client/locales.ts'
@@ -54,7 +54,7 @@ const useSessionStatus: DeepSeekOnboardingDialogProps['useSessionStatus'] = sele
 function deepSeekNamespace(apiKeyEnv: string | null): SettingsNamespaceView {
   const value = apiKeyEnv === null ? {} : { apiKeyEnv }
   return {
-    ns: 'llm-deepseek',
+    ns: 'llm-cinlan',
     schema: JSON.parse(JSON.stringify(DeepSeekConfig.toJSON())) as JsonValue,
     value,
     base: value,
@@ -100,16 +100,16 @@ function harness(options: {
         return Promise.resolve(remoteOk(
           options.provider === false || options.providerActive === false
             ? []
-            : [{ id: 'deepseek-official', name: 'DeepSeek' }],
+            : [{ id: 'cinlan-official', name: 'Cinlan' }],
         ))
       },
       listConfigurableProviders: () => Promise.resolve(remoteOk(
         options.provider === false
           ? []
           : [{
-            provider: 'deepseek-official',
-            displayName: 'DeepSeek',
-            settingsNs: options.providerSettingsNs ?? 'llm-deepseek',
+            provider: 'cinlan-official',
+            displayName: 'Cinlan',
+            settingsNs: options.providerSettingsNs ?? 'llm-cinlan',
             settingsPath: [],
           }],
       )),
@@ -147,7 +147,7 @@ function harness(options: {
   const unusedHook = (() => { throw new Error('unused standard hook') }) as never
   const automatic = createSnapshotStore(options.automatic ?? true)
   const props: DeepSeekOnboardingDialogProps = {
-    stepId: 'deepseek-official',
+    stepId: 'cinlan-official',
     complete,
     openSection,
     renderSlot: (_name, _props, options) => options?.fallback,
@@ -247,7 +247,7 @@ describe('DeepSeekOnboardingDialog', () => {
     expect(h.mutate).not.toHaveBeenCalled()
   })
 
-  it('does not block the product when DeepSeek setup is unavailable', async () => {
+  it('does not block the product when Cinlan setup is unavailable', async () => {
     for (const h of [
       harness({ describeFailure: 'credentials service is absent' }),
       harness({ credential: { writable: false } }),

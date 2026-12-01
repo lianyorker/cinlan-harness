@@ -1,12 +1,12 @@
 /** Tool additions bind to one historical request header across Session lifecycle paths. */
 import { describe, expect, it } from 'vitest'
-import { createDeveloperMessage } from '@deepseek-ai/dsh-llm'
-import type { ToolSchema } from '@deepseek-ai/dsh-llm'
-import { Session, type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import { buildForkSeed } from '@deepseek-ai/dsh-session/fork'
+import { createDeveloperMessage } from '@cinlan/clh-llm'
+import type { ToolSchema } from '@cinlan/clh-llm'
+import { Session, type SessionId, SessionLogOffset, SessionSeq } from '@cinlan/clh-session'
+import type { SessionEvent } from '@cinlan/clh-session'
+import { buildForkSeed } from '@cinlan/clh-session/fork'
 import { foldSurface } from '../src/surface.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 const first: ToolSchema = { name: 'search', description: 'First', parameters: { type: 'object' } }
 const second: ToolSchema = { name: 'search', description: 'Second', parameters: { properties: { query: { type: 'string' } } } }

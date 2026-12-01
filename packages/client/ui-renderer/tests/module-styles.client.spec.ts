@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createClientModuleSystem, type ClientModuleLoaderTarget, type ClientModuleRecord } from '@deepseek-ai/dsh-client-modules/client'
-import type { DshClientModuleManifest } from '@deepseek-ai/dsh-package-manifest'
+import { createClientModuleSystem, type ClientModuleLoaderTarget, type ClientModuleRecord } from '@cinlan/clh-client-modules/client'
+import type { ClhClientModuleManifest } from '@cinlan/clh-package-manifest'
 import { DocumentStyles } from '../src/client/styles/document-styles.ts'
 import { scopeStylesheet } from '../src/client/styles/style-scope.ts'
 
@@ -13,7 +13,7 @@ afterEach(() => {
 })
 
 function fixture(
-  staticModules: readonly DshClientModuleManifest[] = [], resolveAsset?: (reference: string) => string, scoped: string[] = [],
+  staticModules: readonly ClhClientModuleManifest[] = [], resolveAsset?: (reference: string) => string, scoped: string[] = [],
 ) {
   const target: ClientModuleLoaderTarget = {
     mode: 'queue', pendingQueue: [], load: () => {},
@@ -24,7 +24,7 @@ function fixture(
   const modules = target.create({ boot: { rev: '0', entries, batches }, staticModules,
     ...(resolveAsset === undefined ? {} : { resolveAsset }) })
   const register = (id: string, css: string, dependency?: string) => {
-    const manifest: DshClientModuleManifest = {
+    const manifest: ClhClientModuleManifest = {
       id,
       factory: (require) => { if (dependency !== undefined) require(dependency); return {} },
       meta: () => ({ stylesheets: { [id]: { text: () => css } } }),

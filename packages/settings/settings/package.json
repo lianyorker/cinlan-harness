@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-settings",
-  "description": "Abstract user-settings seam (ctx.settings) for the DeepSeek Harness",
+  "name": "@cinlan/clh-settings",
+  "description": "Abstract user-settings seam (ctx.settings) for the Cinlan Harness",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/settings/settings"
   },
   "type": "module",
@@ -37,27 +37,27 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/cordis-plugin-timer": "workspace:~",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-hmr": "workspace:*",
-    "@deepseek-ai/dsh-agent-default-model": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/schemastery": "workspace:~",
+    "@cinlan/cordis-plugin-timer": "workspace:~",
+    "@cinlan/clh-app-boot": "workspace:*",
+    "@cinlan/clh-hmr": "workspace:*",
+    "@cinlan/clh-agent-default-model": "workspace:*",
     "yaml": "^2.8.1"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-config-editor": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/cosmokit": "workspace:~",
+    "@cinlan/clh-util-values": "workspace:*",
+    "@cinlan/clh-config-editor": "workspace:*",
+    "@cinlan/cordis-plugin-loader": "workspace:~",
+    "@cinlan/cosmokit": "workspace:~",
     "yaml": "^2.8.1"
   }
 }

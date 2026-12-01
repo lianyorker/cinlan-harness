@@ -15,13 +15,13 @@ One provider's spawn working directories, executable paths, ordinary processes, 
 `DSH_*` variables are Harness-owned child-process facts; implementations discard ambient `DSH_*` names before the caller's explicit `env` merges, so a current fact arrives only as a deliberate string entry, while an explicit `undefined` tombstone removes an ordinary ambient value. Each collected stream reports its truncation and spill-recovery state through `CollectedOutput`.
 
 ```ts type-equiv
-/** One environment key inside the managed {@link DSH_ENV_PREFIX} namespace. */
-type DshEnvironmentKey = `${typeof DSH_ENV_PREFIX}${string}`
+/** One environment key inside the managed {@link CLH_ENV_PREFIX} namespace. */
+type ClhEnvironmentKey = `${typeof CLH_ENV_PREFIX}${string}`
 ```
 
 ```ts type-equiv
-/** Trusted DeepSeek Harness variables for one child-process execution. */
-type DshEnvironment = Readonly<Record<DshEnvironmentKey, string>>
+/** Trusted Cinlan Harness variables for one child-process execution. */
+type ClhEnvironment = Readonly<Record<ClhEnvironmentKey, string>>
 ```
 
 ```ts type-equiv

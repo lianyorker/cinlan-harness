@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-workspace-changes",
-  "description": "Per-turn workspace file changes recorded from git working-tree snapshots and whole-file captures, with per-file comparisons, for the DeepSeek Harness",
+  "name": "@cinlan/clh-workspace-changes",
+  "description": "Per-turn workspace file changes recorded from git working-tree snapshots and whole-file captures, with per-file comparisons, for the Cinlan Harness",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/deliverables/workspace-changes"
   },
   "type": "module",
@@ -37,40 +37,40 @@
     "src"
   ],
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@cinlan/schemastery": "workspace:~",
     "diff": "^9.0.0"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-working-directory": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-fs": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-subprocess": "workspace:*",
+    "@cinlan/clh-tools": "workspace:*",
+    "@cinlan/clh-working-directory": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-fs-observation-policy": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tool-registry-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-fs": "workspace:*",
-    "@deepseek-ai/dsh-tool-str-replace-editor": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-working-directory": "workspace:*"
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/cordis-plugin-include": "workspace:~",
+    "@cinlan/cordis-plugin-loader": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-agent-loop": "workspace:*",
+    "@cinlan/clh-agent-loop-testkit": "workspace:*",
+    "@cinlan/clh-fs": "workspace:*",
+    "@cinlan/clh-fs-local": "workspace:*",
+    "@cinlan/clh-fs-observation-policy": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-subprocess": "workspace:*",
+    "@cinlan/clh-subprocess-local": "workspace:*",
+    "@cinlan/clh-system-prompt": "workspace:*",
+    "@cinlan/clh-tool-registry-native": "workspace:*",
+    "@cinlan/clh-tool-fs": "workspace:*",
+    "@cinlan/clh-tool-str-replace-editor": "workspace:*",
+    "@cinlan/clh-session-projection": "workspace:*",
+    "@cinlan/clh-tool-testkit": "workspace:*",
+    "@cinlan/clh-tools": "workspace:*",
+    "@cinlan/clh-working-directory": "workspace:*"
   }
 }

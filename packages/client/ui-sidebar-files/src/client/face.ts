@@ -13,15 +13,15 @@
  * its inputs: the Remote listing and watch bindings, and `canOpenOf`; the
  * search's binding lives in `search-workspace.ts`.
  */
-import type { ClientRemote, RemoteResult } from '@deepseek-ai/dsh-api-remotes/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { PaneId, TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import type { SidebarRightTabDefinition, SidebarRightTabNavigation } from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { ClientRemote, RemoteResult } from '@cinlan/clh-api-remotes/client'
+import { createSnapshotStore, type SnapshotStore } from '@cinlan/clh-client-store'
+import type { PaneId, TabId } from '@cinlan/clh-client-ui-dockkit/client'
+import type { SidebarRightTabDefinition, SidebarRightTabNavigation } from '@cinlan/clh-client-ui-sidebar-right/client'
+import type { HostObservable } from '@cinlan/clh-client-ui-slots/client'
+import type { SessionId } from '@cinlan/clh-session/types'
 import { childPath, locateFile, relativeFileOf, type DirLevel, type FilesSearchResult, type FilesStoreInstance } from './store.ts'
-import type { WorkspaceFileWatchFrame } from '@deepseek-ai/dsh-api-workspace-files/types'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
+import type { WorkspaceFileWatchFrame } from '@cinlan/clh-api-workspace-files/types'
+import { RemoteError, remoteErrorOf } from '@cinlan/clh-typert-protocol'
 import { DirectoryNode } from './directory-node.ts'
 import { FILL_BELOW, FULLSCREEN_QUERY } from './navigator-layout.ts'
 import type { WorkspaceSearchPreferenceBook } from './search-preferences.ts'

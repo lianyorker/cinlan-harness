@@ -10,18 +10,18 @@
  */
 
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import SessionStore, { type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as SessionTurnOutlinePlugin from '@deepseek-ai/dsh-session-turn-outline'
-import { turnOutlineProjectionDefinition } from '@deepseek-ai/dsh-session-turn-outline/src/projection.ts'
-import type { TurnOutlineEntry, TurnOutlineState } from '@deepseek-ai/dsh-session-turn-outline/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@cinlan/cordis'
+import { createAssistantMessage, createUserMessage } from '@cinlan/clh-llm'
+import type { ContextFormed } from '@cinlan/clh-llm'
+import SessionStore, { type SessionId, SessionLogOffset, SessionSeq } from '@cinlan/clh-session'
+import type { Session, SessionEvent } from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import * as SessionTurnOutlinePlugin from '@cinlan/clh-session-turn-outline'
+import { turnOutlineProjectionDefinition } from '@cinlan/clh-session-turn-outline/src/projection.ts'
+import type { TurnOutlineEntry, TurnOutlineState } from '@cinlan/clh-session-turn-outline/types'
+import { brandString } from '@cinlan/clh-brand'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@cinlan/clh-llm' {
   interface MessageSourceMap {
     'test-injector': { kind: 'test-injector' } & ContextFormed
   }
@@ -51,7 +51,7 @@ function appendAssistant(session: Session, turn: number, step: number, text: str
     step,
     message: createAssistantMessage({
       content: [{ type: 'text', text }],
-      source: { provider: 'deepseek-official', model: 'deepseek-v4-flash' },
+      source: { provider: 'cinlan-official', model: 'cinlan-v4-flash' },
     }),
   }, { surfaceOp: 'append' })
 }

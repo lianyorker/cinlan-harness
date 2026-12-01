@@ -5,11 +5,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { onTestFinished } from 'vitest'
-import type { Context } from '@deepseek-ai/cordis'
-import Loader, { type Entry, type EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
-import { initProfile, mountRootInclude, readProfilePatches, type ProfileContext } from '@deepseek-ai/dsh-app-boot'
-import ConfigEditor from '@deepseek-ai/dsh-config-editor'
-import Settings from '@deepseek-ai/dsh-settings'
+import type { Context } from '@cinlan/cordis'
+import Loader, { type Entry, type EntryOptions } from '@cinlan/cordis-plugin-loader'
+import { initProfile, mountRootInclude, readProfilePatches, type ProfileContext } from '@cinlan/clh-app-boot'
+import ConfigEditor from '@cinlan/clh-config-editor'
+import Settings from '@cinlan/clh-settings'
 import McpServerManager from '../src/index.ts'
 import * as McpServerRow from '../src/server-row.ts'
 
@@ -55,7 +55,7 @@ export async function managerProfile(
   const bundle = join(dir, 'node_modules', 'test-mcp-bundle')
   mkdirSync(bundle, { recursive: true })
   writeFileSync(join(home, 'package.json'), '{"name":"test-installation"}\n')
-  writeFileSync(join(bundle, 'package.json'), JSON.stringify({ name: 'test-mcp-bundle', version: '1.0.0', dsh: { bundle: { patch: 'cordis.patch.yml' } } }))
+  writeFileSync(join(bundle, 'package.json'), JSON.stringify({ name: 'test-mcp-bundle', version: '1.0.0', clh: { bundle: { patch: 'cordis.patch.yml' } } }))
   const id = options.id ?? 'mcp'
   writeFileSync(join(bundle, 'cordis.patch.yml'), JSON.stringify([{ insert: [
     { id, name: 'cordis:mcp-manager', config: options.base ?? {} },

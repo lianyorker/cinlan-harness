@@ -1,7 +1,7 @@
 /** Pure patch call previews and known applied diff metadata for Host and Web replay. */
-import { parsePatch, PatchParseError } from '@deepseek-ai/dsh-fs-patch'
-import type { DiffCallView, DiffResultView, FileDiff, ToolResult } from '@deepseek-ai/dsh-tools'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { parsePatch, PatchParseError } from '@cinlan/clh-fs-patch'
+import type { DiffCallView, DiffResultView, FileDiff, ToolResult } from '@cinlan/clh-tools'
+import { assertNever } from '@cinlan/clh-util-values'
 import { diffsFromMeta, stoppedFromMeta } from './diff.ts'
 
 /**

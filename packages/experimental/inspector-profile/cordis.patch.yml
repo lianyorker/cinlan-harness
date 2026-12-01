@@ -1,10 +1,10 @@
 - insert:
     - id: experimental-inspector
-      name: '@deepseek-ai/dsh-experimental-inspector'
+      name: '@cinlan/clh-experimental-inspector'
       disabled: false
       config:
         captureFetch: true
     - id: session-inspector
-      name: '@deepseek-ai/dsh-experimental-session-inspector'
+      name: '@cinlan/clh-experimental-session-inspector'
     - id: client-ui-stats
-      name: '@deepseek-ai/dsh-experimental-client-ui-stats'
+      name: '@cinlan/clh-experimental-client-ui-stats'

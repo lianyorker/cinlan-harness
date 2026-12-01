@@ -7,7 +7,7 @@ import { z } from 'zod'
 /** Architectures carried by each published macOS provider package. */
 export const CUA_ARCHITECTURES = ['arm64', 'x64'] as const
 /** Native application name shared with the provider receipt. */
-export const CUA_APPLICATION = 'DSH Computer Use.app'
+export const CUA_APPLICATION = 'CLH Computer Use.app'
 /** Completion record written only after both applications pass distribution checks. */
 export const CUA_MANIFEST = 'cua-helper.json'
 const Digest = z.string().regex(/^[a-f0-9]{64}$/u)

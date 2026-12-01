@@ -5,12 +5,12 @@
  * implementation through the seam's constructor, so it holds for each of
  * them through the abstract `list` and `kill` alone.
  *
- * @module @deepseek-ai/dsh-jobs
+ * @module @cinlan/clh-jobs
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionActivity } from '@deepseek-ai/dsh-workspace'
+import type { Context } from '@cinlan/cordis'
+import type { SessionId } from '@cinlan/clh-session'
+import type { SessionActivity } from '@cinlan/clh-workspace'
 import type { JobRegistry } from './index.ts'
 import type { JobView } from './view.ts'
 

@@ -3,9 +3,9 @@
 import { useId, useState } from 'react'
 import {
   CodeBlock, DisclosureRow, IconCodeOutlineRegular, InspectButton,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ToolCallViewProps } from '@deepseek-ai/dsh-client-ui-tool/client'
+} from '@cinlan/clh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale } from '@cinlan/clh-client-ui-slots/client'
+import type { ToolCallViewProps } from '@cinlan/clh-client-ui-tool/client'
 import { cordisDefineCard, type CordisToolState } from './card-model.ts'
 import type { CordisCardFace } from './slots.ts'
 import { cordisVisibleStatus, type CordisVisibleStatus } from './status.ts'

@@ -1,11 +1,11 @@
 /**
  * Fixed browser Hooks for hand-built component props and the Slot test renderer.
- * @module @deepseek-ai/dsh-client-test-runtime/src/responsive
+ * @module @cinlan/clh-client-test-runtime/src/responsive
  */
-import { Service, type Context } from '@deepseek-ai/cordis'
-import type { GlobalStandardProps } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-responsive/client'
+import { Service, type Context } from '@cinlan/cordis'
+import type { GlobalStandardProps } from '@cinlan/clh-client-ui-slots/client'
+import type {} from '@cinlan/clh-client-ui-renderer/client'
+import type {} from '@cinlan/clh-client-ui-responsive/client'
 
 /** The responsive Hooks every Slot component receives. */
 export type ResponsiveStandardProps = Pick<GlobalStandardProps,

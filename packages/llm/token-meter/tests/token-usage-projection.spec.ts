@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { TokenUsage } from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session'
-import type { Session, SessionSeq } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import type { ContextPressureProjection, TokenUsageProjection } from '@deepseek-ai/dsh-token-meter/client'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { RetryId } from '@deepseek-ai/dsh-llm-retry/types'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
+import { Context } from '@cinlan/cordis'
+import { createMessage, createUserMessage } from '@cinlan/clh-llm'
+import type { TokenUsage } from '@cinlan/clh-llm'
+import SessionStore from '@cinlan/clh-session'
+import type { Session, SessionSeq } from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import TokenMeter from '@cinlan/clh-token-meter'
+import type { ContextPressureProjection, TokenUsageProjection } from '@cinlan/clh-token-meter/client'
+import { brandString } from '@cinlan/clh-brand'
+import type { RetryId } from '@cinlan/clh-llm-retry/types'
+import type { ContextFormed } from '@cinlan/clh-llm'
+import type { CompactionId } from '@cinlan/clh-compaction/types'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@cinlan/clh-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

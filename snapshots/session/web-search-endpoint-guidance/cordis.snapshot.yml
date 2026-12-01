@@ -1,40 +1,40 @@
 # Keyless replay counterpart: the failed search remains real; only the
 # conversation model adapter is replaced by replay.
-- id: llm-deepseek
-  name: '@deepseek-ai/dsh-llm-deepseek-api-key'
+- id: llm-cinlan
+  name: '@cinlan/clh-llm-cinlan-api-key'
   disabled: true
 
-- id: plugin-package-inventory-deepseek
+- id: plugin-package-inventory-cinlan
   disabled: true
 
 - insert:
     - id: llm-replay
-      name: '@deepseek-ai/dsh-llm-replay'
+      name: '@cinlan/clh-llm-replay'
       config:
         providers:
-          - id: deepseek-official
-            name: DeepSeek
+          - id: cinlan-official
+            name: Cinlan
             models:
-              - id: deepseek-v4-flash
+              - id: cinlan-v4-flash
                 contextWindow: 1000000
                 defaultMaxTokens: 256000
                 reasoningEfforts: ['off', 'low', 'high', 'max']
                 defaultReasoningEffort: max
-              - id: deepseek-v4-pro
+              - id: cinlan-v4-pro
 
     - id: web-search-error-fixture
       name: './web-search-error-fixture.mjs'
 
-- id: web-deepseek-api
-  name: '@deepseek-ai/dsh-web-deepseek-api'
+- id: web-cinlan-api
+  name: '@cinlan/clh-web-cinlan-api'
   config:
-    searchApiKeyEnv: DSH_SNAPSHOT_SEARCH_KEY
+    searchApiKeyEnv: CLH_SNAPSHOT_SEARCH_KEY
     # The fixture maps this recorded authority to its OS-assigned listener.
     searchBaseURL: http://127.0.0.1:43118/api/v1/tools
 
-# The conversation runs on a DeepSeek model route, where an unconfigured search selects Messages search.
+# The conversation runs on a Cinlan model route, where an unconfigured search selects Messages search.
 - id: web
-  name: '@deepseek-ai/dsh-web'
+  name: '@cinlan/clh-web'
   config:
-    searchProvider: deepseek-search-api
+    searchProvider: cinlan-search-api
     fetchProvider: http

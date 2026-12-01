@@ -1,12 +1,12 @@
-import { unsupportedModel } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { unsupportedModel } from '@cinlan/clh-agent-loop-testkit'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { Session, type SessionId } from '@deepseek-ai/dsh-session'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentCancelCause, AgentStatus, CancelOptions } from '@deepseek-ai/dsh-agent'
-import type { SessionActivity } from '@deepseek-ai/dsh-workspace'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@cinlan/cordis'
+import { Session, type SessionId } from '@cinlan/clh-session'
+import AgentRegistry from '@cinlan/clh-agent'
+import type { Agent, AgentCancelCause, AgentStatus, CancelOptions } from '@cinlan/clh-agent'
+import type { SessionActivity } from '@cinlan/clh-workspace'
+import { brandString } from '@cinlan/clh-brand'
 
 type CancelCall = [AgentCancelCause, CancelOptions | undefined]
 
@@ -92,7 +92,7 @@ describe('Turn archive admission', () => {
 })
 
 // The registry knows only its own family; this suite merges a second one to observe ordering.
-declare module '@deepseek-ai/dsh-workspace/types' {
+declare module '@cinlan/clh-workspace/types' {
   interface SessionActivityKindMap {
     probe: true
   }

@@ -5,20 +5,20 @@
  * Under the `ask` approval policy a reviewer denial asks the user; under
  * `never` it is final.
  *
- * @module @deepseek-ai/dsh-experimental-auto-review
+ * @module @cinlan/clh-experimental-auto-review
  */
 
-declare module '@deepseek-ai/dsh-llm/types' {
+declare module '@cinlan/clh-llm/types' {
   interface LlmRequestPurposeMap {
     'auto-review': true
   }
 }
 
-import type {} from '@deepseek-ai/dsh-tool-registry-ptc/types'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import { Context, FiberState } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-instructions'
+import type {} from '@cinlan/clh-tool-registry-ptc/types'
+import type {} from '@cinlan/clh-working-directory'
+import { Context, FiberState } from '@cinlan/cordis'
+import type { Agent } from '@cinlan/clh-agent'
+import type {} from '@cinlan/clh-agent-instructions'
 import {
   BlockAssembler,
   type ContentBlock,
@@ -28,17 +28,17 @@ import {
   type StreamChunk,
   type ToolCallId,
   type ToolSchema,
-} from '@deepseek-ai/dsh-llm'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
-import { AUTO_PRESET } from '@deepseek-ai/dsh-permission-presets'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-subagent'
-import type {} from '@deepseek-ai/dsh-user-approval'
+} from '@cinlan/clh-llm'
+import { deepFreeze } from '@cinlan/clh-util-values'
+import { AUTO_PRESET } from '@cinlan/clh-permission-presets'
+import type { Session, SessionEvent } from '@cinlan/clh-session'
+import type {} from '@cinlan/clh-subagent'
+import type {} from '@cinlan/clh-user-approval'
 import {
   RUN_CODE_NAME,
   type PreToolDecision,
   type ToolExecution,
-} from '@deepseek-ai/dsh-tools'
+} from '@cinlan/clh-tools'
 import { deniedDisplayReason } from './locales.ts'
 
 /** Structured error name persisted for every final reviewer denial. */

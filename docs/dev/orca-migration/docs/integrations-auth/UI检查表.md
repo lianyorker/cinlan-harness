@@ -25,7 +25,7 @@
 
 ## 专项验收
 
-已完成：credentials 与 deepseek-account 16 个测试文件、364 项单测 100% 通过。
+已完成：credentials 与 cinlan-account 16 个测试文件、364 项单测 100% 通过。
 
 截图与操作收据使用 `artifacts/orca-migration/exports/ui/integrations-auth/`；记录 profile、版本、viewport、动作、结果和错误。Orca Electron 仅在明确授权启动后按上游隐藏窗口/CDP 规则验证，不抢用户焦点。
 

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Cinlan API poste",
+    "description": "Autorisez d'autres plugins à ajouter des champs d'extension à Cinlan requêtes de modèle."
+  }
+}

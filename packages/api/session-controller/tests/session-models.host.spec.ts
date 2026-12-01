@@ -4,28 +4,28 @@
  * catalog injection, unavailable-model refusals, and the prompt-assembly
  * boundary for a running selection change.
  */
-import { AgentModel, modelSelectionProjectionDefinition } from '@deepseek-ai/dsh-agent'
-import { createInboxStub } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { AgentModel, modelSelectionProjectionDefinition } from '@cinlan/clh-agent'
+import { createInboxStub } from '@cinlan/clh-agent-loop-testkit'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
 
 import { describe, expect, it, vi, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AttachmentStore from '@deepseek-ai/dsh-attachment'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LlmRuntime, { LlmAdapter, type ReasoningEffortId } from '@deepseek-ai/dsh-llm'
+import { Context } from '@cinlan/cordis'
+import AgentRegistry from '@cinlan/clh-agent'
+import type { Agent } from '@cinlan/clh-agent'
+import AttachmentStore from '@cinlan/clh-attachment'
+import { brandString } from '@cinlan/clh-brand'
+import LlmRuntime, { LlmAdapter, type ReasoningEffortId } from '@cinlan/clh-llm'
 import type {
   GenerateOptions, LlmCallConfigAdapterDefaults, LlmModelInfo,
   LlmModelReasoningInfo, LlmProviderInfo, LlmResolvedModelInfo, StreamChunk,
   UserMessage,
-} from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+} from '@cinlan/clh-llm'
+import SessionStore from '@cinlan/clh-session'
+import type { SessionId } from '@cinlan/clh-session'
 import type { SessionPromptRequest, SessionRequestId } from '../src/types.ts'
 import { buildModelCatalog, hasProviderApiKey } from '../src/catalog.ts'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import { RemoteError } from '@cinlan/clh-typert-protocol'
 import { createSessionTestController, createSessionTestRemote } from './test-remote.ts'
 
 function request<P>(payload: P): P {
@@ -101,9 +101,9 @@ async function harness(logged?: {
   await ctx.plugin(SystemPrompt, { personaPrefix: '' })
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(AgentRegistry)
-  ctx.llm.registerAdapter(['deepseek-official'], new CatalogAdapter('DeepSeek', [
-    { provider: 'deepseek-official', id: 'deepseek-chat', name: 'DeepSeek Chat' },
-    { provider: 'deepseek-official', id: 'deepseek-reasoner', name: 'DeepSeek Reasoner', description: 'Reasoning model' },
+  ctx.llm.registerAdapter(['cinlan-official'], new CatalogAdapter('Cinlan', [
+    { provider: 'cinlan-official', id: 'cinlan-chat', name: 'Cinlan Chat' },
+    { provider: 'cinlan-official', id: 'cinlan-reasoner', name: 'Cinlan Reasoner', description: 'Reasoning model' },
   ], REASONING))
   ctx.llm.registerAdapter(['broken'], new CatalogAdapter('Broken Provider', new Error('catalog offline')))
   ctx.llm.registerAdapter(['metadata-broken'], new CatalogAdapter('Metadata Broken', [
@@ -203,7 +203,7 @@ describe('Web session model selection', () => {
     const followup = vi.fn()
     Object.assign(agent, { followup })
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }),
+      defaultModelSelection: () => ({ provider: 'cinlan-official', model: 'cinlan-chat' }),
       cwd: '/tmp',
     })
 
@@ -271,7 +271,7 @@ describe('Web session model selection', () => {
     const followup = vi.fn()
     Object.assign(agent, { steer, followup })
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }),
+      defaultModelSelection: () => ({ provider: 'cinlan-official', model: 'cinlan-chat' }),
       cwd: '/tmp',
     })
 
@@ -300,7 +300,7 @@ describe('Web session model selection', () => {
     const { ctx, agent, sessionId } = await harness()
     registerTextOnly(ctx)
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }),
+      defaultModelSelection: () => ({ provider: 'cinlan-official', model: 'cinlan-chat' }),
       cwd: '/tmp',
     })
     const image = {
@@ -365,24 +365,24 @@ describe('Web session model selection', () => {
     { outcome: 'keeps the default when another API key is configured', configuredKey: true, saved: { provider: 'removed', model: 'saved' }, replaced: false },
     {
       outcome: 'keeps a listed account model with its effort', configuredKey: false, replaced: false,
-      saved: { provider: 'deepseek-account', model: 'second-model', reasoningEffort: brandString<ReasoningEffortId>('max') },
+      saved: { provider: 'cinlan-account', model: 'second-model', reasoningEffort: brandString<ReasoningEffortId>('max') },
     },
     {
       outcome: 'replaces an account model the account no longer lists', configuredKey: false, replaced: true,
-      saved: { provider: 'deepseek-account', model: 'delisted-model', reasoningEffort: brandString<ReasoningEffortId>('max') },
+      saved: { provider: 'cinlan-account', model: 'delisted-model', reasoningEffort: brandString<ReasoningEffortId>('max') },
     },
   ])('account login $outcome', async ({ configuredKey, saved, replaced }) => {
     const { configurationFixture } = await import('../../../settings/settings/tests/configuration-fixture.ts')
     const configured = await configurationFixture({ hmr: false })
     const { ctx } = await harness(undefined, configured.ctx)
-    ctx.effect(() => ctx.llm.registerAdapter(['deepseek-account'], new CatalogAdapter('Account', [
-      { provider: 'deepseek-account', id: 'first-model', name: 'First' },
-      { provider: 'deepseek-account', id: 'second-model', name: 'Second' },
+    ctx.effect(() => ctx.llm.registerAdapter(['cinlan-account'], new CatalogAdapter('Account', [
+      { provider: 'cinlan-account', id: 'first-model', name: 'First' },
+      { provider: 'cinlan-account', id: 'second-model', name: 'Second' },
     ], REASONING)))
     const describe = vi.fn(async () => ({ configured: configuredKey, writable: true }))
     ctx.provide('credentials', { describe } as never)
     ctx.effect(() => ctx.llm.registerConfigurableProviders([
-      { provider: 'deepseek-account', displayName: 'Account', settingsNs: 'account', settingsPath: [] },
+      { provider: 'cinlan-account', displayName: 'Account', settingsNs: 'account', settingsPath: [] },
       { provider: 'removed-model-provider', displayName: 'Custom', settingsNs: 'first', settingsPath: ['providers', 'custom'] },
     ]))
     vi.spyOn(ctx.settings, 'describe').mockReturnValue([{
@@ -396,33 +396,33 @@ describe('Web session model selection', () => {
     await controller.initializeDefaultModel()
     expect(describe).toHaveBeenCalledWith('CUSTOM_API_KEY')
     expect(ctx.agentDefaultModel.currentSelection()).toEqual(replaced
-      ? { provider: 'deepseek-account', model: 'first-model', reasoningEffort: 'high' }
+      ? { provider: 'cinlan-account', model: 'first-model', reasoningEffort: 'high' }
       : saved)
     await ctx.fiber.dispose()
   })
 
   it('groups successful providers and leaves an unlisted current selection out of the catalog', async () => {
     const { ctx, sessionId } = await harness({
-      provider: 'deepseek-official',
+      provider: 'cinlan-official',
       model: 'private-preview',
       reasoningEffort: brandString<ReasoningEffortId>('max'),
     })
-    const remote = await createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }), cwd: '/tmp' })
+    const remote = await createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'cinlan-official', model: 'cinlan-chat' }), cwd: '/tmp' })
 
     const catalog = expectValue(await remote.modelCatalog())
     expect(currentSelection(ctx, sessionId)).toEqual({
-      provider: 'deepseek-official',
+      provider: 'cinlan-official',
       model: 'private-preview',
       reasoningEffort: 'max',
     })
     expect(catalog.groups).toEqual([{
-      id: 'deepseek-official',
-      name: 'DeepSeek',
+      id: 'cinlan-official',
+      name: 'Cinlan',
       models: [
-        { id: 'deepseek-chat', name: 'DeepSeek Chat', reasoning: REASONING },
+        { id: 'cinlan-chat', name: 'Cinlan Chat', reasoning: REASONING },
         {
-          id: 'deepseek-reasoner',
-          name: 'DeepSeek Reasoner',
+          id: 'cinlan-reasoner',
+          name: 'Cinlan Reasoner',
           description: 'Reasoning model',
           reasoning: REASONING,
         },
@@ -458,7 +458,7 @@ describe('Web session model selection', () => {
       }
     }('String Failure', []))
     await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }),
+      defaultModelSelection: () => ({ provider: 'cinlan-official', model: 'cinlan-chat' }),
       cwd: '/tmp',
     })
 
@@ -488,20 +488,20 @@ describe('Web session model selection', () => {
 
   it('rejects unlisted models and records validated selections for the next step', async () => {
     const { ctx, agent, sessionId } = await harness()
-    const remote = await createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }), cwd: '/tmp' })
+    const remote = await createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'cinlan-official', model: 'cinlan-chat' }), cwd: '/tmp' })
 
     expect(currentSelection(ctx, sessionId))
-      .toEqual({ provider: 'deepseek-official', model: 'deepseek-chat' })
+      .toEqual({ provider: 'cinlan-official', model: 'cinlan-chat' })
 
     const selected = expectValue(await remote.selectModel(request({
       sessionId,
-      provider: 'deepseek-official',
-      model: 'deepseek-reasoner',
+      provider: 'cinlan-official',
+      model: 'cinlan-reasoner',
       reasoningEffort: 'max',
     })))
     expect(selected.selected).toEqual({
-      provider: 'deepseek-official',
-      model: 'deepseek-reasoner',
+      provider: 'cinlan-official',
+      model: 'cinlan-reasoner',
       reasoningEffort: 'max',
     })
     expect(agent.model.current()).toEqual(selected.selected)
@@ -511,15 +511,15 @@ describe('Web session model selection', () => {
 
     const unsupported = await remote.selectModel(request({
       sessionId,
-      provider: 'deepseek-official',
-      model: 'deepseek-reasoner',
+      provider: 'cinlan-official',
+      model: 'cinlan-reasoner',
       reasoningEffort: 'medium',
     }))
     expect(unsupported).toMatchObject({
       ok: false,
       error: {
         code: 'session/model-unavailable',
-        message: 'provider "deepseek-official" model "deepseek-reasoner" does not support reasoning effort "medium"',
+        message: 'provider "cinlan-official" model "cinlan-reasoner" does not support reasoning effort "medium"',
       },
     })
 
@@ -549,14 +549,14 @@ describe('Web session model selection', () => {
       },
     })
     expect(currentSelection(ctx, sessionId))
-      .toEqual({ provider: 'deepseek-official', model: 'deepseek-reasoner', reasoningEffort: 'max' })
+      .toEqual({ provider: 'cinlan-official', model: 'cinlan-reasoner', reasoningEffort: 'max' })
     await ctx.fiber.dispose()
   })
 
   it('follows default changes until an explicit selection through the Web create entrypoint', async () => {
     const { ctx, agent: template } = await harness()
     onTestFinished(() => ctx.fiber.dispose())
-    let stored = { provider: 'deepseek-official', model: 'deepseek-chat' }
+    let stored = { provider: 'cinlan-official', model: 'cinlan-chat' }
     const remote = await createSessionTestRemote(ctx, {
       defaultModelSelection: () => stored,
       saveDefaultModelSelection: (selection) => { stored = selection },
@@ -579,7 +579,7 @@ describe('Web session model selection', () => {
     const second = expectValue(await remote.create({ cwd: '/tmp' }))
     const agent = ctx.agents.get(first.sessionId)!
     expect(agent.model.current()).toEqual(stored)
-    stored = { provider: 'deepseek-official', model: 'deepseek-reasoner' }
+    stored = { provider: 'cinlan-official', model: 'cinlan-reasoner' }
     expect(agent.model.current()).toEqual(stored)
     const selection = { ...stored, reasoningEffort: brandString<ReasoningEffortId>('high') }
     // The explicit selection is identical to the live fallback, including effort.
@@ -587,17 +587,17 @@ describe('Web session model selection', () => {
     expectValue(await remote.selectModel({ sessionId: first.sessionId, ...selection }))
     expect(agent.session.snapshotEvents().filter(event => event.type === 'model/selection'))
       .toMatchObject([{ data: selection }])
-    expectValue(await remote.selectModel({ sessionId: second.sessionId, provider: 'deepseek-official', model: 'deepseek-chat' }))
+    expectValue(await remote.selectModel({ sessionId: second.sessionId, provider: 'cinlan-official', model: 'cinlan-chat' }))
     expect(agent.model.current()).toEqual(selection)
     expect(currentSelection(ctx, first.sessionId)).toEqual(selection)
   })
 
   it('keeps a session on its logged selection when the Agent default differs', async () => {
     const { ctx, sessionId } = await harness({
-      provider: 'deepseek-official',
-      model: 'deepseek-chat',
+      provider: 'cinlan-official',
+      model: 'cinlan-chat',
     })
-    let stored = { provider: 'deepseek-official', model: 'deepseek-chat' }
+    let stored = { provider: 'cinlan-official', model: 'cinlan-chat' }
     await createSessionTestRemote(ctx, {
       defaultModelSelection: () => stored,
       cwd: '/tmp',
@@ -605,14 +605,14 @@ describe('Web session model selection', () => {
 
     stored = { provider: 'duplicate', model: 'same' }
     expect(currentSelection(ctx, sessionId))
-      .toEqual({ provider: 'deepseek-official', model: 'deepseek-chat' })
+      .toEqual({ provider: 'cinlan-official', model: 'cinlan-chat' })
     await ctx.fiber.dispose()
   })
 
   it('does not reinterpret an adapter-owned reasoning default as an explicit Web selection', async () => {
     const { ctx, agent } = await harness({
-      provider: 'deepseek-official',
-      model: 'deepseek-chat',
+      provider: 'cinlan-official',
+      model: 'cinlan-chat',
       reasoningEffort: brandString<ReasoningEffortId>('high'),
       adapterDefaults: { reasoningEffort: true },
     })
@@ -622,7 +622,7 @@ describe('Web session model selection', () => {
     })
 
     expect(agent.model.current())
-      .toEqual({ provider: 'deepseek-official', model: 'deepseek-chat' })
+      .toEqual({ provider: 'cinlan-official', model: 'cinlan-chat' })
     await ctx.fiber.dispose()
   })
 
@@ -637,7 +637,7 @@ describe('Web session model selection', () => {
       await ctx.fiber.dispose()
     })
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }),
+      defaultModelSelection: () => ({ provider: 'cinlan-official', model: 'cinlan-chat' }),
       saveDefaultModelSelection: () => {
         saves.push(release.promise)
         return release.promise
@@ -645,13 +645,13 @@ describe('Web session model selection', () => {
       cwd: '/tmp',
     })
 
-    for (const model of ['deepseek-reasoner', 'deepseek-chat']) {
+    for (const model of ['cinlan-reasoner', 'cinlan-chat']) {
       let returned = false
-      const operation = remote.selectModel({ sessionId, provider: 'deepseek-official', model })
+      const operation = remote.selectModel({ sessionId, provider: 'cinlan-official', model })
         .then((result) => { expectValue(result); returned = true })
       operations.push(operation)
       await expect.poll(() => returned).toBe(true)
-      expect(currentSelection(ctx, sessionId)).toMatchObject({ provider: 'deepseek-official', model })
+      expect(currentSelection(ctx, sessionId)).toMatchObject({ provider: 'cinlan-official', model })
     }
     expect(saves).toHaveLength(2)
   })
@@ -663,7 +663,7 @@ describe('Web session model selection', () => {
     const saved: unknown[] = []
     let reject = false
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }),
+      defaultModelSelection: () => ({ provider: 'cinlan-official', model: 'cinlan-chat' }),
       saveDefaultModelSelection: (selection) => {
         saved.push(selection)
         return reject ? Promise.reject(new Error('read-only document')) : Promise.resolve()
@@ -672,10 +672,10 @@ describe('Web session model selection', () => {
     })
 
     expectValue(await remote.selectModel(request({
-      sessionId, provider: 'deepseek-official', model: 'deepseek-reasoner', reasoningEffort: 'max',
+      sessionId, provider: 'cinlan-official', model: 'cinlan-reasoner', reasoningEffort: 'max',
     })))
     expect(saved).toEqual([
-      { provider: 'deepseek-official', model: 'deepseek-reasoner', reasoningEffort: 'max' },
+      { provider: 'cinlan-official', model: 'cinlan-reasoner', reasoningEffort: 'max' },
     ])
 
     // A refused selection never becomes anyone's default.
@@ -686,12 +686,12 @@ describe('Web session model selection', () => {
     // to this session, so the call still succeeds.
     reject = true
     const stillAccepted = expectValue(await remote.selectModel(request({
-      sessionId, provider: 'deepseek-official', model: 'deepseek-chat',
+      sessionId, provider: 'cinlan-official', model: 'cinlan-chat',
     })))
-    expect(stillAccepted.selected).toEqual({ provider: 'deepseek-official', model: 'deepseek-chat' })
+    expect(stillAccepted.selected).toEqual({ provider: 'cinlan-official', model: 'cinlan-chat' })
     expect(currentSelection(ctx, sessionId))
-      .toEqual({ provider: 'deepseek-official', model: 'deepseek-chat' })
-    expect(saved[1]).toEqual({ provider: 'deepseek-official', model: 'deepseek-chat' })
+      .toEqual({ provider: 'cinlan-official', model: 'cinlan-chat' })
+    expect(saved[1]).toEqual({ provider: 'cinlan-official', model: 'cinlan-chat' })
     await expect.poll(() => warn.mock.calls).toContainEqual([
       'session-controller: model selection changed for the Session but the default was not saved: Error: read-only document',
     ])
@@ -703,7 +703,7 @@ describe('Web session model selection', () => {
     const followup = vi.fn()
     Object.assign(agent, { followup })
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }), cwd: '/tmp',
+      defaultModelSelection: () => ({ provider: 'cinlan-official', model: 'cinlan-chat' }), cwd: '/tmp',
     })
     const list = vi.spyOn(ctx.llm, 'listModels')
     list.mockRejectedValueOnce(new Error('credential storage offline'))
@@ -754,16 +754,16 @@ describe('Web session model selection', () => {
     expect(unavailableCatalog.routableProviders.includes(currentSelection(ctx, sessionId).provider)).toBe(false)
 
     expect(await remote.selectModel(request({
-      sessionId, provider: 'deepseek-official', model: 'unlisted-but-served',
+      sessionId, provider: 'cinlan-official', model: 'unlisted-but-served',
     }))).toMatchObject({ ok: false, error: { code: 'session/model-unavailable' } })
     expect(currentSelection(ctx, sessionId)).toEqual({ provider: 'deleted-gateway', model: 'deleted-model' })
     await ctx.fiber.dispose()
   })
 
   it('admits a removed model without changing its saved selection', async () => {
-    const { ctx, sessionId, agent } = await harness({ provider: 'deepseek-official', model: 'removed-model' })
+    const { ctx, sessionId, agent } = await harness({ provider: 'cinlan-official', model: 'removed-model' })
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }), cwd: '/tmp',
+      defaultModelSelection: () => ({ provider: 'cinlan-official', model: 'cinlan-chat' }), cwd: '/tmp',
     })
     const events = [...agent.session.snapshotEvents()]
     const followup = vi.fn()
@@ -772,7 +772,7 @@ describe('Web session model selection', () => {
       .toMatchObject({ ok: true, value: { accepted: true } })
     expect(followup).toHaveBeenCalledOnce()
     expect(agent.session.snapshotEvents()).toEqual(events)
-    expect(currentSelection(ctx, sessionId)).toMatchObject({ provider: 'deepseek-official', model: 'removed-model' })
+    expect(currentSelection(ctx, sessionId)).toMatchObject({ provider: 'cinlan-official', model: 'removed-model' })
     await ctx.fiber.dispose()
   })
 
@@ -781,7 +781,7 @@ describe('Web session model selection', () => {
     const followup = vi.fn()
     Object.assign(agent, { followup })
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }),
+      defaultModelSelection: () => ({ provider: 'cinlan-official', model: 'cinlan-chat' }),
       cwd: '/tmp',
     })
     expectValue(await remote.prompt(promptRequest({
@@ -854,7 +854,7 @@ describe('Web session model selection', () => {
     const followup = vi.fn()
     Object.assign(agent, { followup })
     const remote = await createSessionTestRemote(ctx, {
-      defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }),
+      defaultModelSelection: () => ({ provider: 'cinlan-official', model: 'cinlan-chat' }),
       cwd: '/tmp',
     })
     const image = { type: 'image' as const, mediaType: 'image/png' as const, data: 'AQ==' }
@@ -896,7 +896,7 @@ describe('Web session model selection', () => {
       content: [{ type: 'image', attachment: savedRef }],
     } as never)
     expectValue(await remote.selectModel(request({
-      sessionId, provider: 'deepseek-official', model: 'deepseek-chat',
+      sessionId, provider: 'cinlan-official', model: 'cinlan-chat',
     })))
     expectValue(await remote.selectModel(request({
       sessionId, provider: 'image-capable', model: 'vision',
@@ -921,17 +921,17 @@ it('initializes the account model without reasoning metadata and rejects an empt
   const configured = await configurationFixture({ hmr: false })
   const { ctx } = await harness(undefined, configured.ctx)
   ctx.provide('credentials', { describe: vi.fn() } as never)
-  const dispose = ctx.llm.registerAdapter(['deepseek-account'], new CatalogAdapter('Account', [
-    { provider: 'deepseek-account', id: 'basic', name: 'Basic' },
+  const dispose = ctx.llm.registerAdapter(['cinlan-account'], new CatalogAdapter('Account', [
+    { provider: 'cinlan-account', id: 'basic', name: 'Basic' },
   ]))
   const controller = await createSessionTestController(ctx, {
     defaultModelSelection: () => ctx.agentDefaultModel.currentSelection(), cwd: '/tmp',
   })
   await controller.initializeDefaultModel()
-  expect(ctx.agentDefaultModel.currentSelection()).toEqual({ provider: 'deepseek-account', model: 'basic' })
+  expect(ctx.agentDefaultModel.currentSelection()).toEqual({ provider: 'cinlan-account', model: 'basic' })
   dispose()
   await expect(controller.initializeDefaultModel()).rejects.toMatchObject({
-    code: 'session/provider-models-unavailable', details: { provider: 'deepseek-account' },
+    code: 'session/provider-models-unavailable', details: { provider: 'cinlan-account' },
   })
 })
 
@@ -940,7 +940,7 @@ it.each([new Error('catalog disconnected'), 'catalog disconnected'])('reports ca
   const { modelAvailable } = await import('../src/catalog.ts')
   const read = vi.spyOn(ctx.llm, 'listModels').mockRejectedValueOnce(failure)
   try {
-    await expect(modelAvailable(ctx, { provider: 'deepseek-official', model: 'deepseek-chat' }))
+    await expect(modelAvailable(ctx, { provider: 'cinlan-official', model: 'cinlan-chat' }))
       .rejects.toMatchObject({ code: 'session/model-unavailable', message: 'catalog disconnected' })
   } finally { read.mockRestore(); await ctx.fiber.dispose() }
 })

@@ -1,17 +1,17 @@
 /**
  * Durable session skill catalog and model-facing `skill` loader tool.
  *
- * @module @deepseek-ai/dsh-tool-skill
+ * @module @cinlan/clh-tool-skill
  */
 
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type {} from '@cinlan/clh-working-directory'
 import { createHash } from 'node:crypto'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { defineTool, ToolArgsError } from '@deepseek-ai/dsh-tools'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { SessionSeq, type UserMessage } from '@deepseek-ai/dsh-session'
+import type { Context } from '@cinlan/cordis'
+import z from '@cinlan/schemastery'
+import type { Agent, PreStepDecision } from '@cinlan/clh-agent'
+import { defineTool, ToolArgsError } from '@cinlan/clh-tools'
+import { createUserMessage } from '@cinlan/clh-llm'
+import { SessionSeq, type UserMessage } from '@cinlan/clh-session'
 import {
   escapeText,
   isModelInvocable,
@@ -21,7 +21,7 @@ import {
   SkillError,
   type SkillInvocationSource,
   type SkillSummary,
-} from '@deepseek-ai/dsh-skill'
+} from '@cinlan/clh-skill'
 
 export const name = 'tool-skill'
 export const inject = ['agents', 'tools', 'skills', 'workingDirectory']
@@ -44,7 +44,7 @@ export interface SkillCatalogSource {
   readonly entries: readonly { readonly name: string; readonly description: string }[]
 }
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@cinlan/clh-llm' {
   interface MessageSourceMap {
     'skill-catalog': SkillCatalogSource
   }

@@ -1,25 +1,25 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { useDisclosure } from '@deepseek-ai/dsh-client-ui-chat/src/client/chat/use-disclosure.ts'
+import { useDisclosure } from '@cinlan/clh-client-ui-chat/src/client/chat/use-disclosure.ts'
 import { cleanup, fireEvent, render } from '@testing-library/react'
-import type { StartedToolCall, ToolResultNode } from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { ToolCallOwnerProps } from '@deepseek-ai/dsh-client-ui-tool/client'
-import { IconGlobeOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { StartedToolCall, ToolResultNode } from '@cinlan/clh-client-ui-chat/client'
+import type { ToolCallOwnerProps } from '@cinlan/clh-client-ui-tool/client'
+import { IconGlobeOutlineRegular } from '@cinlan/clh-client-ui-primitives/client'
 import { webCardModel, webFetchHref } from '../src/client/tool/models/web-card-model.ts'
 import { GenericToolCard } from '../src/client/tool/toolviews/GenericToolCard.tsx'
 import { WebRow, webToolview } from '../src/client/tool/toolviews/web-row.tsx'
-import { contextMenuHook, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import { zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/zh.ts'
-import { zh } from '@deepseek-ai/dsh-client-ui-conversation/src/client/locales.ts'
-import { PartialArguments } from '@deepseek-ai/dsh-util-values'
+import { contextMenuHook, makeTranslate } from '@cinlan/clh-client-test-runtime'
+import { zh as commonZh } from '@cinlan/clh-client-locale/src/locales/zh.ts'
+import { zh } from '@cinlan/clh-client-ui-conversation/src/client/locales.ts'
+import { PartialArguments } from '@cinlan/clh-util-values'
 
 afterEach(cleanup)
 
 
 const t = makeTranslate(zh, commonZh)
 
-const SEARCH_ARGS = '{"queries":["deepseek harness"]}'
+const SEARCH_ARGS = '{"queries":["cinlan harness"]}'
 const FETCH_ARGS = '{"url":"https://example.com/page"}'
 
 interface SearchMeta {
@@ -124,7 +124,7 @@ describe('webCardModel', () => {
 
   it('accepts open-root extensions while validating declared web arguments', () => {
     expect(webCardModel(settledSearch({
-      call: { name: 'web_search', argsRaw: '{"queries":["deepseek"],"extension":1}' },
+      call: { name: 'web_search', argsRaw: '{"queries":["cinlan"],"extension":1}' },
     }))).not.toBeNull()
     expect(webCardModel(settledSearch({
       call: { name: 'web_search', argsRaw: '{"queries":[7]}' },
@@ -301,7 +301,7 @@ describe('web toolview registration', () => {
           return () => {}
         },
       },
-    } as unknown as import('@deepseek-ai/cordis').Context
+    } as unknown as import('@cinlan/cordis').Context
     webToolview.apply(ctx)
     expect(registered.map(r => r.key)).toEqual(['web_search', 'web_fetch'])
     // Both keys claim the conversation locale seat ToolRow's body copy needs.

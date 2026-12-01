@@ -3,7 +3,7 @@ description: "通过严格检查主机密钥的 OpenSSH 连接贡献一个执行
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-environment-ssh
+# @cinlan/clh-environment-ssh
 
 [English](README.md) | 中文
 
@@ -28,8 +28,8 @@ kind: "package-reference"
 在本地安装 `ssh` 和 `ssh-keygen`。目标机器需要 SSH 服务端、POSIX shell 和 Node `^24.22.3 || >=26.13.1`。与注册表一起挂载本提供方。首次执行时建立连接并准备守护进程。默认情况下，远程 Node 通过 `os.homedir()` 确定 SSH 用户的主目录，并将守护进程保存到 `~/.cache/dsh/environment/daemon.js`。可将 `daemonPath` 设为远程绝对路径以覆盖此位置。
 
 ```yaml
-- name: '@deepseek-ai/dsh-environment'
-- name: '@deepseek-ai/dsh-environment-ssh'
+- name: '@cinlan/clh-environment'
+- name: '@cinlan/clh-environment-ssh'
   config:
     handle: ssh-build
     displayName: Build machine
@@ -45,12 +45,12 @@ kind: "package-reference"
 | `node` | `node` | 目标机器上的 Node 可执行文件 |
 | `configFile` | OpenSSH 搜索规则 | 通过 `-F` 传给每次 SSH 操作的配置文件 |
 | `hostKeys` | `[]` | 对未知主机接受的已核实 `SHA256:` 指纹 |
-| `knownHostsFile` | `$DSH_HOME/state/environment-ssh/known_hosts` | 写入显式信任密钥的文件 |
+| `knownHostsFile` | `$CLH_HOME/state/environment-ssh/known_hosts` | 写入显式信任密钥的文件 |
 | `ssh`, `sshKeygen` | `ssh`, `ssh-keygen` | 不含选项的可执行文件 argv 前缀 |
 | `killGraceMs` | 2000 | 强制终止 SSH 进程前的宽限时间 |
 | `maxOutputBytes` | 64 KiB | 保留的 helper 输出和 SSH stderr |
 
-[配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-environment-ssh)提供完整字段参考。不同注册项可能冲突时，应设置不同的 handle。展示名称不用于选择环境。
+[配置目录](../../../docs/config-catalog.zh.md#cinlan-aidsh-environment-ssh)提供完整字段参考。不同注册项可能冲突时，应设置不同的 handle。展示名称不用于选择环境。
 
 ### 主机密钥
 
@@ -60,7 +60,7 @@ kind: "package-reference"
 
 ### 守护进程准备
 
-建立主机信任后，提供方检查配置的 `node` 可执行文件是否存在、是否满足受支持的版本范围，以及是否提供所需的 Node 内置模块。提供方通过已安装的 `@deepseek-ai/dsh-environment/daemon.js` 导出解析独立打包文件。只有当已有守护进程是普通文件、首行元数据中的环境包版本和协议版本完全匹配，且整个文件的 SHA-256 摘要与本地打包文件一致时，提供方才复用该文件而不重写。
+建立主机信任后，提供方检查配置的 `node` 可执行文件是否存在、是否满足受支持的版本范围，以及是否提供所需的 Node 内置模块。提供方通过已安装的 `@cinlan/clh-environment/daemon.js` 导出解析独立打包文件。只有当已有守护进程是普通文件、首行元数据中的环境包版本和协议版本完全匹配，且整个文件的 SHA-256 摘要与本地打包文件一致时，提供方才复用该文件而不重写。
 
 如果守护进程不存在，或其可识别的语义版本低于本地打包文件的版本，提供方会通过 SSH stdin 将打包文件发送给远程 Node。Node 在私有的随机临时文件中校验上传内容的摘要，并在发布前取得目录锁。随后重新检查目标，通过排他硬链接创建尚不存在的文件，或原子替换先前检查过的旧版本文件。目标若已变化，必须与请求的打包文件完全匹配，否则安装失败。锁被占用时会报告错误，需在另一安装进程结束后重试。准备过程不需要 `scp`、SFTP、`cat` 或 `mv`。
 

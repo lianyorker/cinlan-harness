@@ -194,7 +194,7 @@
         "content": [
           {
             "type": "text",
-            "text": "<system-reminder>\nThe following information describes your current session:\n\nCurrent working directory: \"{{cwd}}\".\n\nCurrent DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.\n\nApproval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).\n</system-reminder>"
+            "text": "<system-reminder>\nThe following information describes your current session:\n\nCurrent working directory: \"{{cwd}}\".\n\nCurrent CLH file policy: danger-full-access. The CLH file sandbox does not restrict file modifications by available operations.\n\nApproval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).\n</system-reminder>"
           }
         ],
         "source": {
@@ -207,7 +207,7 @@
             },
             {
               "name": "sandbox:policy",
-              "text": "Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations."
+              "text": "Current CLH file policy: danger-full-access. The CLH file sandbox does not restrict file modifications by available operations."
             },
             {
               "name": "approval:policy",
@@ -252,7 +252,7 @@
       "data": {
         "header": {
           "config": {
-            "provider": "deepseek-official",
+            "provider": "cinlan-official",
             "model": "smoke-model",
             "maxTokens": 256000,
             "reasoningEffort": "high"
@@ -273,7 +273,7 @@
       "seq": 15,
       "time": 0,
       "data": {
-        "provider": "deepseek-official",
+        "provider": "cinlan-official",
         "model": "smoke-model",
         "contextWindow": 1000000
       }
@@ -340,7 +340,7 @@
       "data": {
         "header": {
           "config": {
-            "provider": "deepseek-official",
+            "provider": "cinlan-official",
             "model": "smoke-model",
             "maxTokens": 256000,
             "reasoningEffort": "high"
@@ -357,7 +357,7 @@
       }
     },
     {
-      "type": "session-log-deepseek/delivery-accepted",
+      "type": "session-log-cinlan/delivery-accepted",
       "seq": 20,
       "time": 0,
       "data": {
@@ -385,11 +385,11 @@
           ],
           "source": {
             "kind": "model",
-            "provider": "deepseek-official",
+            "provider": "cinlan-official",
             "model": "smoke-model",
             "replayState": {
               "response": {
-                "kind": "deepseek-messages",
+                "kind": "cinlan-messages",
                 "version": 1,
                 "model": "smoke-model"
               },
@@ -474,7 +474,7 @@
               },
               "replayState": {
                 "response": {
-                  "kind": "deepseek-messages",
+                  "kind": "cinlan-messages",
                   "version": 1,
                   "model": "smoke-model"
                 },
@@ -621,7 +621,7 @@
       }
     },
     {
-      "type": "session-log-deepseek/delivery-accepted",
+      "type": "session-log-cinlan/delivery-accepted",
       "seq": 30,
       "time": 0,
       "data": {
@@ -649,11 +649,11 @@
           ],
           "source": {
             "kind": "model",
-            "provider": "deepseek-official",
+            "provider": "cinlan-official",
             "model": "smoke-model",
             "replayState": {
               "response": {
-                "kind": "deepseek-messages",
+                "kind": "cinlan-messages",
                 "version": 1,
                 "model": "smoke-model"
               },
@@ -738,7 +738,7 @@
               },
               "replayState": {
                 "response": {
-                  "kind": "deepseek-messages",
+                  "kind": "cinlan-messages",
                   "version": 1,
                   "model": "smoke-model"
                 },
@@ -854,7 +854,7 @@
       }
     },
     {
-      "type": "session-log-deepseek/delivery-accepted",
+      "type": "session-log-cinlan/delivery-accepted",
       "seq": 38,
       "time": 0,
       "data": {
@@ -880,11 +880,11 @@
           ],
           "source": {
             "kind": "model",
-            "provider": "deepseek-official",
+            "provider": "cinlan-official",
             "model": "smoke-model",
             "replayState": {
               "response": {
-                "kind": "deepseek-messages",
+                "kind": "cinlan-messages",
                 "version": 1,
                 "model": "smoke-model"
               },
@@ -955,7 +955,7 @@
               },
               "replayState": {
                 "response": {
-                  "kind": "deepseek-messages",
+                  "kind": "cinlan-messages",
                   "version": 1,
                   "model": "smoke-model"
                 },
@@ -1324,7 +1324,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "<system-reminder>\nThe following information describes your current session:\n\nCurrent working directory: \"{{cwd}}\".\n\nCurrent DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.\n\nApproval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).\n</system-reminder>"
+                "text": "<system-reminder>\nThe following information describes your current session:\n\nCurrent working directory: \"{{cwd}}\".\n\nCurrent CLH file policy: danger-full-access. The CLH file sandbox does not restrict file modifications by available operations.\n\nApproval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).\n</system-reminder>"
               }
             ],
             "source": {
@@ -1337,7 +1337,7 @@
                 },
                 {
                   "name": "sandbox:policy",
-                  "text": "Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations."
+                  "text": "Current CLH file policy: danger-full-access. The CLH file sandbox does not restrict file modifications by available operations."
                 },
                 {
                   "name": "approval:policy",
@@ -1394,7 +1394,7 @@
           "data": {
             "header": {
               "config": {
-                "provider": "deepseek-official",
+                "provider": "cinlan-official",
                 "model": "smoke-model",
                 "maxTokens": 256000,
                 "reasoningEffort": "high"
@@ -1421,7 +1421,7 @@
           "seq": 15,
           "time": 0,
           "data": {
-            "provider": "deepseek-official",
+            "provider": "cinlan-official",
             "model": "smoke-model",
             "contextWindow": 1000000
           }
@@ -1512,7 +1512,7 @@
           "data": {
             "header": {
               "config": {
-                "provider": "deepseek-official",
+                "provider": "cinlan-official",
                 "model": "smoke-model",
                 "maxTokens": 256000,
                 "reasoningEffort": "high"
@@ -1535,7 +1535,7 @@
       "payload": {
         "sessionId": "{{parent}}",
         "event": {
-          "type": "session-log-deepseek/delivery-accepted",
+          "type": "session-log-cinlan/delivery-accepted",
           "seq": 20,
           "time": 0,
           "data": {
@@ -1569,11 +1569,11 @@
               ],
               "source": {
                 "kind": "model",
-                "provider": "deepseek-official",
+                "provider": "cinlan-official",
                 "model": "smoke-model",
                 "replayState": {
                   "response": {
-                    "kind": "deepseek-messages",
+                    "kind": "cinlan-messages",
                     "version": 1,
                     "model": "smoke-model"
                   },
@@ -1658,7 +1658,7 @@
                   },
                   "replayState": {
                     "response": {
-                      "kind": "deepseek-messages",
+                      "kind": "cinlan-messages",
                       "version": 1,
                       "model": "smoke-model"
                     },
@@ -1859,7 +1859,7 @@
       "payload": {
         "sessionId": "{{parent}}",
         "event": {
-          "type": "session-log-deepseek/delivery-accepted",
+          "type": "session-log-cinlan/delivery-accepted",
           "seq": 30,
           "time": 0,
           "data": {
@@ -1893,11 +1893,11 @@
               ],
               "source": {
                 "kind": "model",
-                "provider": "deepseek-official",
+                "provider": "cinlan-official",
                 "model": "smoke-model",
                 "replayState": {
                   "response": {
-                    "kind": "deepseek-messages",
+                    "kind": "cinlan-messages",
                     "version": 1,
                     "model": "smoke-model"
                   },
@@ -1982,7 +1982,7 @@
                   },
                   "replayState": {
                     "response": {
-                      "kind": "deepseek-messages",
+                      "kind": "cinlan-messages",
                       "version": 1,
                       "model": "smoke-model"
                     },
@@ -2140,7 +2140,7 @@
       "payload": {
         "sessionId": "{{parent}}",
         "event": {
-          "type": "session-log-deepseek/delivery-accepted",
+          "type": "session-log-cinlan/delivery-accepted",
           "seq": 38,
           "time": 0,
           "data": {
@@ -2172,11 +2172,11 @@
               ],
               "source": {
                 "kind": "model",
-                "provider": "deepseek-official",
+                "provider": "cinlan-official",
                 "model": "smoke-model",
                 "replayState": {
                   "response": {
-                    "kind": "deepseek-messages",
+                    "kind": "cinlan-messages",
                     "version": 1,
                     "model": "smoke-model"
                   },
@@ -2247,7 +2247,7 @@
                   },
                   "replayState": {
                     "response": {
-                      "kind": "deepseek-messages",
+                      "kind": "cinlan-messages",
                       "version": 1,
                       "model": "smoke-model"
                     },

@@ -1,22 +1,22 @@
 import { mountWorkingDirectoryFixture } from '../../subagent/tests/working-directory-fixture.ts'
 import { join } from 'node:path'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { LocalBashExecutor } from '@deepseek-ai/dsh-bash-local'
-import * as BashEnvPlugin from '@deepseek-ai/dsh-shell-env'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import * as ToolBash from '@deepseek-ai/dsh-tool-bash'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import SubagentRuntime from '@deepseek-ai/dsh-subagent'
+import * as JsonlSessionPersistence from '@cinlan/clh-session-persistence-jsonl'
+import { Context } from '@cinlan/cordis'
+import type { Agent } from '@cinlan/clh-agent'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import { mountAgentLoopTestDependencies } from '@cinlan/clh-agent-loop-testkit'
+import { LocalBashExecutor } from '@cinlan/clh-bash-local'
+import * as BashEnvPlugin from '@cinlan/clh-shell-env'
+import LocalSubprocessRuntime from '@cinlan/clh-subprocess-local'
+import * as ToolBash from '@cinlan/clh-tool-bash'
+import * as LlmDeepSeek from '@cinlan/clh-llm-cinlan-api-key'
+import SubagentRuntime from '@cinlan/clh-subagent'
 import * as Spawn from '../src/index.ts'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import * as ToolSubagent from '@deepseek-ai/dsh-tool-subagent'
+import DeepSeekAuth from '@cinlan/clh-cinlan-auth'
+import * as ToolSubagent from '@cinlan/clh-tool-subagent'
 
 /**
- * Shared harness for the spawn-backend e2e: the full real stack (DeepSeek
+ * Shared harness for the spawn-backend e2e: the full real stack (Cinlan
  * adapter + real bash tool + the subagent tool bound to the spawn backend), so
  * a real parent agent can delegate to a real in-process child that does real
  * work (writes a file). Lives outside the *.e2e.ts pattern so importing it never

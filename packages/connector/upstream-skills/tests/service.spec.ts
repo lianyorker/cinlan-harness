@@ -5,9 +5,9 @@
 import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import type { ProfileContext } from '@deepseek-ai/dsh-app-boot'
-import SkillRegistry from '@deepseek-ai/dsh-skill'
+import { Context } from '@cinlan/cordis'
+import type { ProfileContext } from '@cinlan/clh-app-boot'
+import SkillRegistry from '@cinlan/clh-skill'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import UpstreamSkills, { type Config, type UpstreamSkillsHandle, type UpstreamSkillSet } from '../src/index.ts'
 import { KEPT, archivePath, pin, repository, serve, startHost, type ArchiveHost } from './harness.ts'
@@ -74,7 +74,7 @@ beforeEach(async () => {
   host.routes = {}
   host.requests.length = 0
   home = await mkdtemp(join(tmpdir(), 'dsh-upstream-skills-home-'))
-  vi.stubEnv('DSH_HOME', home)
+  vi.stubEnv('CLH_HOME', home)
   release = () => {}
 })
 
@@ -386,7 +386,7 @@ describe('register', () => {
 })
 
 describe('register in a profile', () => {
-  /** The Harness home of the profile, which differs from `$DSH_HOME` here. */
+  /** The Harness home of the profile, which differs from `$CLH_HOME` here. */
   const harness = () => join(home, 'harness')
   /** The directory of the `web` profile for the plugin. */
   const pins = () => join(harness(), 'cache', 'vendor', 'web')

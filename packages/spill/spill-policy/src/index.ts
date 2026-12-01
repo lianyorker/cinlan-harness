@@ -3,18 +3,18 @@
  * Post-execute policies settle before retention; canonical program values
  * remain intact. Missing recovery storage or image pricing keeps the original
  * content and reports the reason through the logger.
- * @module @deepseek-ai/dsh-spill-policy
+ * @module @cinlan/clh-spill-policy
  */
-import type {} from '@deepseek-ai/dsh-tool-registry-ptc'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { createUserMessage, resolveImageAttachmentAccess } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, ImageBlock, LlmImageRequestPrice, ToolCallId } from '@deepseek-ai/dsh-llm'
-import { estimateContent } from '@deepseek-ai/dsh-token-meter/estimate'
-import type { SpillRef } from '@deepseek-ai/dsh-spill'
-import type { PostToolDecision, ToolExecution } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-attachment'
-import type {} from '@deepseek-ai/dsh-fs'
+import type {} from '@cinlan/clh-tool-registry-ptc'
+import type { Context } from '@cinlan/cordis'
+import z from '@cinlan/schemastery'
+import { createUserMessage, resolveImageAttachmentAccess } from '@cinlan/clh-llm'
+import type { ContentBlock, ImageBlock, LlmImageRequestPrice, ToolCallId } from '@cinlan/clh-llm'
+import { estimateContent } from '@cinlan/clh-token-meter/estimate'
+import type { SpillRef } from '@cinlan/clh-spill'
+import type { PostToolDecision, ToolExecution } from '@cinlan/clh-tools'
+import type {} from '@cinlan/clh-attachment'
+import type {} from '@cinlan/clh-fs'
 import type { SpillPolicyExec } from './types.ts'
 import { formatSpillNotice } from './notice.ts'
 import { retainContent } from './retention.ts'

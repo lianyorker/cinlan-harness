@@ -1,8 +1,8 @@
 /** Application consent checked before native observations and input. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { Context } from '@cinlan/cordis'
+import type { Agent } from '@cinlan/clh-agent'
 import { isDeepStrictEqual } from 'node:util'
-import { UserQuestionError, type AskUserQuestionAnswer } from '@deepseek-ai/dsh-user-questions'
+import { UserQuestionError, type AskUserQuestionAnswer } from '@cinlan/clh-user-questions'
 import { z } from 'zod'
 import { applicationAccessDisplay, sessionApplicationAccessDisplay } from './locales.ts'
 import { NativeError, type NativeClient } from './native-client.ts'

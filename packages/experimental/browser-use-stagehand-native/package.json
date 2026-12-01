@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-browser-use-stagehand-native",
+  "name": "@cinlan/clh-experimental-browser-use-stagehand-native",
   "description": "Experimental Stagehand browser tools with separately configured native models",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/experimental/browser-use-stagehand-native"
   },
   "type": "module",
@@ -37,42 +37,42 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-browser-use": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-browser-use": "workspace:*",
+    "@cinlan/clh-system-prompt": "workspace:*",
+    "@cinlan/clh-tools": "workspace:*",
+    "@cinlan/clh-error": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
+    "@cinlan/clh-brand": "workspace:*",
     "@browserbasehq/stagehand": "4.4.0",
-    "@deepseek-ai/dsh-experimental-browser-use-runtime": "workspace:*",
-    "@deepseek-ai/dsh-mcp-client": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@cinlan/clh-experimental-browser-use-runtime": "workspace:*",
+    "@cinlan/clh-mcp-client": "workspace:*",
+    "@cinlan/clh-util-values": "workspace:*",
+    "@cinlan/schemastery": "workspace:~",
     "zod": "4.6.6",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
+    "@cinlan/clh-subprocess": "workspace:*",
     "@puppeteer/browsers": "3.2.2"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-attachment-local": "workspace:*",
-    "@deepseek-ai/dsh-browser-use": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tool-registry-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/cordis-plugin-include": "workspace:~",
+    "@cinlan/cordis-plugin-loader": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-agent-loop": "workspace:*",
+    "@cinlan/clh-agent-loop-testkit": "workspace:*",
+    "@cinlan/clh-attachment": "workspace:*",
+    "@cinlan/clh-attachment-local": "workspace:*",
+    "@cinlan/clh-browser-use": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-session-projection": "workspace:*",
+    "@cinlan/clh-system-prompt": "workspace:*",
+    "@cinlan/clh-tool-registry-native": "workspace:*",
+    "@cinlan/clh-tool-testkit": "workspace:*",
+    "@cinlan/clh-tools": "workspace:*",
     "tsx": "^4.23.13",
-    "@deepseek-ai/dsh-error": "workspace:*"
+    "@cinlan/clh-error": "workspace:*"
   }
 }

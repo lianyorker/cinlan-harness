@@ -1,36 +1,36 @@
-import { executeToolFixture, executeModelToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { executeToolFixture, executeModelToolFixture } from '@cinlan/clh-tool-testkit'
 import { mkdtemp, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage, type ToolCallId, HarnessError } from '@deepseek-ai/dsh-llm'
-import SessionStore, { type SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import { RUN_CODE_NAME, defineTool } from '@deepseek-ai/dsh-tools'
-import type { ToolExecutionResult } from '@deepseek-ai/dsh-tools'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import { Context } from '@cinlan/cordis'
+import { brandString } from '@cinlan/clh-brand'
+import { createUserMessage, type ToolCallId, HarnessError } from '@cinlan/clh-llm'
+import SessionStore, { type SessionId } from '@cinlan/clh-session'
+import type { SessionEvent } from '@cinlan/clh-session'
+import { RUN_CODE_NAME, defineTool } from '@cinlan/clh-tools'
+import type { ToolExecutionResult } from '@cinlan/clh-tools'
+import type { Agent } from '@cinlan/clh-agent'
 
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { LocalBashExecutor } from '@deepseek-ai/dsh-bash-local'
-import * as BashEnvPlugin from '@deepseek-ai/dsh-shell-env'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import * as ToolBash from '@deepseek-ai/dsh-tool-bash'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import NodeRuntime, { type Config as NodeRuntimeConfig } from '@deepseek-ai/dsh-ptc-runtime-node'
-import Sandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
-import * as AgentInstructions from '@deepseek-ai/dsh-agent-instructions'
-import LocalJobRegistry from '@deepseek-ai/dsh-jobs-local'
-import * as ToolJobs from '@deepseek-ai/dsh-tool-jobs'
-import CordisHostRunner from '@deepseek-ai/dsh-cordis-host-runner'
-import * as ToolCordis from '@deepseek-ai/dsh-tool-cordis'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import { mountAgentLoopTestDependencies } from '@cinlan/clh-agent-loop-testkit'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import { LocalBashExecutor } from '@cinlan/clh-bash-local'
+import * as BashEnvPlugin from '@cinlan/clh-shell-env'
+import LocalSubprocessRuntime from '@cinlan/clh-subprocess-local'
+import * as ToolBash from '@cinlan/clh-tool-bash'
+import * as LlmDeepSeek from '@cinlan/clh-llm-cinlan-api-key'
+import DeepSeekAuth from '@cinlan/clh-cinlan-auth'
+import NodeRuntime, { type Config as NodeRuntimeConfig } from '@cinlan/clh-ptc-runtime-node'
+import Sandbox from '@cinlan/clh-sandbox-local'
+import SandboxPolicy from '@cinlan/clh-sandbox-policy'
+import LocalFileSystem from '@cinlan/clh-fs-local'
+import * as ToolFs from '@cinlan/clh-tool-fs'
+import * as AgentInstructions from '@cinlan/clh-agent-instructions'
+import LocalJobRegistry from '@cinlan/clh-jobs-local'
+import * as ToolJobs from '@cinlan/clh-tool-jobs'
+import CordisHostRunner from '@cinlan/clh-cordis-host-runner'
+import * as ToolCordis from '@cinlan/clh-tool-cordis'
 
 /**
  * With-key PTC mode proof: a real model receives only `run_code`, composes two
@@ -94,7 +94,7 @@ async function workspacePtcModeHarness(): Promise<Context> {
   await harness.plugin(AgentInstructions, { maxBytes: 65536 })
   await harness.plugin(AgentLoop, { agents: [] })
   await harness.plugin(DeepSeekAuth)
-  await harness.plugin(LlmDeepSeek, { models: [{ id: 'deepseek-v4-flash' }] })
+  await harness.plugin(LlmDeepSeek, { models: [{ id: 'cinlan-v4-flash' }] })
   await mountRuntime(harness, PER_CALL)
   return harness
 }
@@ -397,7 +397,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('PTC mode: real model writes a pr
   it('collapses the wire tool list to [run_code], bridges sub-calls, and returns curated output', async () => {
     workdir = await mkdtemp(join(tmpdir(), 'dsh-ptc-e2e-'))
     ctx = await ptcModeHarness(workdir)
-    const agent = await ctx.agentLoop.create(brandString<SessionId>('e2e-ptc'), { provider: 'deepseek-official', model: 'deepseek-v4-flash' }, { cwd: workdir })
+    const agent = await ctx.agentLoop.create(brandString<SessionId>('e2e-ptc'), { provider: 'cinlan-official', model: 'cinlan-v4-flash' }, { cwd: workdir })
 
     agent.followup(createUserMessage({
       content: [{
@@ -449,7 +449,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('PTC mode: real model writes a pr
     const handle = await ctx.agents.create({
       sessionId: brandString<SessionId>('e2e-ptc-workspace-session'),
       meta: { cwd: workdir },
-      agentOptions: { provider: 'deepseek-official', model: 'deepseek-v4-flash' },
+      agentOptions: { provider: 'cinlan-official', model: 'cinlan-v4-flash' },
     })
 
     handle.agent.followup(createUserMessage({

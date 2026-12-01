@@ -1,6 +1,6 @@
 /** Machine-routable Session working-directory failures. @module */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@cinlan/clh-error'
 
 /**
  * Every {@link WorkingDirectoryError} code:

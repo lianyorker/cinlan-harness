@@ -1,5 +1,5 @@
 /** Provider-neutral speech transcription inputs and registration metadata. */
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import type { Branded } from '@cinlan/clh-brand'
 
 /** Configured identity of one transcription provider. */
 export type SpeechProviderId = Branded<'SpeechProviderId'>
@@ -45,7 +45,7 @@ export interface SpeechDownloadFailure {
 
 /**
  * Why a provider refuses recordings until the user acts; automatic selection skips it. `sign-in-required`: neither a
- * DeepSeek account sign-in nor a DeepSeek API key is available.
+ * Cinlan account sign-in nor a Cinlan API key is available.
  */
 export type SpeechUnavailableReason = 'sign-in-required'
 

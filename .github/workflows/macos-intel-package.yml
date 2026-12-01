@@ -21,7 +21,7 @@ on:
         default: stable
         required: true
       version_mode:
-        description: '版本模式：default 按环境自动选择（test 取 build-number，production 取 follow-dsh）；follow-dsh 跟随 dsh 包版本号；build-number 自动追加构建编号；manual 手填'
+        description: '版本模式：default 按环境自动选择（test 取 build-number，production 取 follow-dsh）；follow-dsh 跟随 clh 包版本号；build-number 自动追加构建编号；manual 手填'
         type: choice
         options: [default, follow-dsh, build-number, manual]
         default: default
@@ -70,16 +70,16 @@ jobs:
       run:
         shell: bash
     env:
-      DSH_DESKTOP_TARGET_PLATFORM: darwin
-      DSH_DESKTOP_TARGET_ARCH: x64
+      CLH_DESKTOP_TARGET_PLATFORM: darwin
+      CLH_DESKTOP_TARGET_ARCH: x64
       PACKAGE_MACOS_ZIP_COMPRESSION_LEVEL: ${{ inputs.compression_level }}
       PACKAGE_SKIP_NOTARIZATION: ${{ inputs.skip_notarization }}
       PACKAGE_SOURCE_REF: ${{ inputs.source_ref }}
       # TODO: Remove this legacy source_ref mode mapping on 2027-01-04 with the parser aliases.
       PACKAGE_VERSION_MODE: ${{ inputs.version_mode == 'follow-dsh' && 'product' || inputs.version_mode == 'build-number' && 'auto' || inputs.version_mode }}
-      DSH_DESKTOP_UPDATE_CHANNEL: ${{ inputs.update_channel }}
-      DSH_TELEMETRY_DISABLED: '1'
-      DSH_PACKAGING_PRESET: ${{ inputs.preset }}
+      CLH_DESKTOP_UPDATE_CHANNEL: ${{ inputs.update_channel }}
+      CLH_TELEMETRY_DISABLED: '1'
+      CLH_PACKAGING_PRESET: ${{ inputs.preset }}
       PACKAGE_TEST_RELEASE_ID: ${{ inputs.test_release_id }}
     steps:
       - uses: actions/checkout@v7.0.1
@@ -91,7 +91,7 @@ jobs:
       - name: Validate selected source and adapter support
         run: >-
           node -e "const fs=require('node:fs'); const ref=process.env.PACKAGE_SOURCE_REF;
-          const cp=require('node:child_process'); const preset=process.env.DSH_PACKAGING_PRESET;
+          const cp=require('node:child_process'); const preset=process.env.CLH_PACKAGING_PRESET;
           if(!['test','production'].includes(preset)) throw Error('Unknown packaging preset');
           const tag=/^dsh-v[0-9][0-9A-Za-z.-]*$/.test(ref);
           if(preset==='production' && ref!=='master' && !tag) throw Error('Production source must be master or dsh-v*');
@@ -116,10 +116,10 @@ jobs:
           node-version: '^24.22.3'
       - name: Configure persistent package caches
         env:
-          DSH_DESKTOP_PACKAGE_CACHE_DIR: ${{ runner.tool_cache }}/dsh-desktop-package-cache
+          CLH_DESKTOP_PACKAGE_CACHE_DIR: ${{ runner.tool_cache }}/dsh-desktop-package-cache
         run: |
-          echo "DSH_DESKTOP_PACKAGE_CACHE_DIR=$DSH_DESKTOP_PACKAGE_CACHE_DIR" >> "$GITHUB_ENV"
-          echo "PNPM_CONFIG_STORE_DIR=$DSH_DESKTOP_PACKAGE_CACHE_DIR/workspace-pnpm-store" >> "$GITHUB_ENV"
+          echo "CLH_DESKTOP_PACKAGE_CACHE_DIR=$CLH_DESKTOP_PACKAGE_CACHE_DIR" >> "$GITHUB_ENV"
+          echo "PNPM_CONFIG_STORE_DIR=$CLH_DESKTOP_PACKAGE_CACHE_DIR/workspace-pnpm-store" >> "$GITHUB_ENV"
       - name: Check Rosetta execution
         run: arch -x86_64 /usr/bin/true
       - name: Install locked dependencies
@@ -141,10 +141,10 @@ jobs:
           if [[ "$PACKAGE_SKIP_NOTARIZATION" = true ]]; then args+=(--skip-notarization); fi
           pnpm run package:desktop:mac:x64 --check --build-version "$PACKAGE_VERSION" "${args[@]}"
       - name: Build and stage notarized Computer Use helpers
-        # A source whose dsh ships the Computer Use bundle packs the workspace provider into the Desktop runtime,
+        # A source whose clh ships the Computer Use bundle packs the workspace provider into the Desktop runtime,
         # which therefore needs the same notarized helper npm publication stages.
         run: |
-          if ! node -e "process.exit(require('./apps/cli/package.json').dependencies?.['@deepseek-ai/dsh-cua-bundle'] ? 0 : 1)"; then
+          if ! node -e "process.exit(require('./apps/cli/package.json').dependencies?.['@cinlan/clh-cua-bundle'] ? 0 : 1)"; then
             echo 'This source does not ship Computer Use in Desktop; no helper is staged.'
             exit 0
           fi
@@ -205,10 +205,10 @@ jobs:
           node-version: '^24.22.3'
       - name: Configure persistent package caches
         env:
-          DSH_DESKTOP_PACKAGE_CACHE_DIR: ${{ runner.tool_cache }}/dsh-desktop-package-cache
+          CLH_DESKTOP_PACKAGE_CACHE_DIR: ${{ runner.tool_cache }}/dsh-desktop-package-cache
         run: |
-          echo "DSH_DESKTOP_PACKAGE_CACHE_DIR=$DSH_DESKTOP_PACKAGE_CACHE_DIR" >> "$GITHUB_ENV"
-          echo "PNPM_CONFIG_STORE_DIR=$DSH_DESKTOP_PACKAGE_CACHE_DIR/workspace-pnpm-store" >> "$GITHUB_ENV"
+          echo "CLH_DESKTOP_PACKAGE_CACHE_DIR=$CLH_DESKTOP_PACKAGE_CACHE_DIR" >> "$GITHUB_ENV"
+          echo "PNPM_CONFIG_STORE_DIR=$CLH_DESKTOP_PACKAGE_CACHE_DIR/workspace-pnpm-store" >> "$GITHUB_ENV"
       - run: pnpm install --frozen-lockfile
         working-directory: artifact-archiver
       - name: Archive verified retained build

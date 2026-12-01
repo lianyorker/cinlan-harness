@@ -36,13 +36,13 @@
       "path": "../../llm/llm"
     },
     {
-      "path": "../../llm/llm-deepseek"
+      "path": "../../llm/llm-cinlan"
     },
     {
-      "path": "../../llm/llm-deepseek-api-key"
+      "path": "../../llm/llm-cinlan-api-key"
     },
     {
-      "path": "../../llm/llm-deepseek-account"
+      "path": "../../llm/llm-cinlan-account"
     },
     {
       "path": "../../credentials/credentials"

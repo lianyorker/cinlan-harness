@@ -4,18 +4,18 @@ import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import EnvironmentRegistry from '@deepseek-ai/dsh-environment'
-import LocalSubprocess from '@deepseek-ai/dsh-subprocess-local'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
+import { Context } from '@cinlan/cordis'
+import Loader from '@cinlan/cordis-plugin-loader'
+import Include from '@cinlan/cordis-plugin-include'
+import EnvironmentRegistry from '@cinlan/clh-environment'
+import LocalSubprocess from '@cinlan/clh-subprocess-local'
+import LocalSandbox from '@cinlan/clh-sandbox-local'
+import SandboxPolicy from '@cinlan/clh-sandbox-policy'
 import * as LocalEnvironment from '../src/index.ts'
 
 let ctx: Context | undefined
 let directory: string | undefined
-const daemon = fileURLToPath(import.meta.resolve('@deepseek-ai/dsh-environment/src/daemon-entry.ts'))
+const daemon = fileURLToPath(import.meta.resolve('@cinlan/clh-environment/src/daemon-entry.ts'))
 /** Run an empty function once in a registered environment. */
 const ping = (ctx: Context, handle: string): Promise<null> =>
   ctx.environments.define(() => null, { result: z.null() })(ctx.environments.handle(handle), null, { signal: new AbortController().signal })

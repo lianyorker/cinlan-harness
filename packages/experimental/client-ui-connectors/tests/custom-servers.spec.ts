@@ -2,14 +2,14 @@
  * The `connectors` service streams the MCP server rows of the profile's composition, changes one as a single Host
  * operation that stops at the first refused step, and shows the account of each OAuth server row that is on.
  */
-import { Context, FiberState } from '@deepseek-ai/cordis'
-import type { ChangeResult } from '@deepseek-ai/dsh-plugin-manager'
+import { Context, FiberState } from '@cinlan/cordis'
+import type { ChangeResult } from '@cinlan/clh-plugin-manager'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import Connectors from '../src/index.ts'
 import { emptyDraft } from '../src/server-form.ts'
 import type { CustomServersList, ServerDraft } from '../src/types.ts'
 
-const SERVER_ROW = '@deepseek-ai/dsh-mcp-manager/server'
+const SERVER_ROW = '@cinlan/clh-mcp-manager/server'
 const DOCS_URL = 'https://docs.example/mcp'
 const DOCS = { serverName: 'docs', transport: 'streamable-http', url: DOCS_URL, headers: { 'X-Old': '${credential:MCP_DOCS_HEADER_X_OLD}' } }
 const OAUTH = { serverName: 'docs', transport: 'streamable-http', url: DOCS_URL, headers: {}, oauth: { credentialKey: 'mcp-client/docs' } }
@@ -177,7 +177,7 @@ it('lists every server row with its state, marking the rows a bundle adds and th
     number: { config: 5 },
     list: { config: [] },
     nothing: { config: null },
-    model: { config: DOCS, module: '@deepseek-ai/dsh-llm-deepseek' },
+    model: { config: DOCS, module: '@cinlan/clh-llm-cinlan' },
   })
   expect(await read(b.service)).toEqual({
     available: true,
@@ -569,7 +569,7 @@ it('switches a row through the plugin manager by its Loader entry id, which chan
 })
 
 it.each<[string, Partial<ChangeResult>, string]>([
-  ['takes effect after a restart', { application: 'restart-required' }, 'the switch is saved and takes effect after DSH restarts'],
+  ['takes effect after a restart', { application: 'restart-required' }, 'the switch is saved and takes effect after CLH restarts'],
   ['another patch decides', { application: 'overridden' }, 'a home patch or command-line overlay decides whether this server is on'],
   ['left the row failed', { application: 'failed', error: { code: 'operation-error', diagnostic: 'connection refused' } }, 'connection refused'],
   ['failed without a diagnostic', { application: 'failed', error: { code: 'operation-error' } }, 'operation-error'],

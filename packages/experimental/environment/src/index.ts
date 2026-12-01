@@ -7,10 +7,10 @@
  * environments; each run of a definition names the handle it runs in.
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import schema from '@deepseek-ai/schemastery'
+import { Context, Service } from '@cinlan/cordis'
+import schema from '@cinlan/schemastery'
 import { z } from 'zod'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+import { HarnessError } from '@cinlan/clh-llm'
 import { EnvironmentError } from './errors.ts'
 import { EnvironmentHandle } from './handle.ts'
 import {
@@ -148,7 +148,7 @@ interface ActiveRun {
   readonly signal: AbortSignal
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@cinlan/cordis' {
   interface Context { environments: EnvironmentRegistry }
 
   interface Events {

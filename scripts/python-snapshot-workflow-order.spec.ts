@@ -1,18 +1,18 @@
 import { getEventListeners } from 'node:events'
-import { Context } from '@deepseek-ai/cordis'
-import { agentEvents, type Agent, type PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { createToolResultMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import SessionStore, { type SessionId } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { WorkflowRunId } from '@deepseek-ai/dsh-workflow/types'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SubagentRuntime from '@deepseek-ai/dsh-subagent'
-import * as spawn from '@deepseek-ai/dsh-subagent-spawn-in-process'
+import { Context } from '@cinlan/cordis'
+import { agentEvents, type Agent, type PreStepDecision } from '@cinlan/clh-agent'
+import { createToolResultMessage, createUserMessage } from '@cinlan/clh-llm'
+import type { ToolCallId } from '@cinlan/clh-llm/types'
+import SessionStore, { type SessionId } from '@cinlan/clh-session'
+import { brandString } from '@cinlan/clh-brand'
+import type { WorkflowRunId } from '@cinlan/clh-workflow/types'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import { mountAgentLoopTestDependencies } from '@cinlan/clh-agent-loop-testkit'
+import SubagentRuntime from '@cinlan/clh-subagent'
+import * as spawn from '@cinlan/clh-subagent-spawn-in-process'
 import { MockAdapter, textResponse } from '../packages/core/agent-loop/tests/mock-adapter.ts'
-import type {} from '@deepseek-ai/dsh-tool-workflow/types'
-import type {} from '@deepseek-ai/dsh-session-log-deepseek'
+import type {} from '@cinlan/clh-tool-workflow/types'
+import type {} from '@cinlan/clh-session-log-cinlan'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 // @ts-expect-error Scenario plugins are runtime JavaScript without declaration artifacts.
 import * as fixtureModule from './fixtures/python-snapshot-workflow-order.mjs'
@@ -126,7 +126,7 @@ describe('advanced Python snapshot workflow ordering', () => {
     h.parent.append('step/start', { turn: 1, step: 2 })
     await Promise.resolve()
     expect(h.next).not.toHaveBeenCalled()
-    h.parent.append('session-log-deepseek/delivery-accepted', {
+    h.parent.append('session-log-cinlan/delivery-accepted', {
       sessionId: h.parent.id, sessionFormatVersion: h.parent.header.version, throughSeq: result.seq,
     })
     expect(await pending).toBe(h.decision)

@@ -3,10 +3,10 @@ import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import type { Entry } from '@deepseek-ai/cordis-plugin-loader'
-import z from '@deepseek-ai/schemastery'
+import { Context } from '@cinlan/cordis'
+import Loader from '@cinlan/cordis-plugin-loader'
+import type { Entry } from '@cinlan/cordis-plugin-loader'
+import z from '@cinlan/schemastery'
 import { afterEach, expect, it, vi } from 'vitest'
 import { ClientModuleRegistry } from '../src/index.ts'
 import type { WebBootGraph } from '../src/client/manifest.ts'
@@ -60,7 +60,7 @@ function writePackage(name: string): void {
   const root = join(dir, 'node_modules', ...name.split('/'))
   mkdirSync(join(root, 'lib'), { recursive: true })
   writeFileSync(join(root, 'package.json'), JSON.stringify({
-    name, exports: { './client': './lib/client.js', './package.json': './package.json' }, dsh: { client: { platform: 'web' } },
+    name, exports: { './client': './lib/client.js', './package.json': './package.json' }, clh: { client: { platform: 'web' } },
   }))
   writeFileSync(join(root, 'lib', 'client.js'), 'module.exports = {}\n')
 }

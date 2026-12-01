@@ -1,31 +1,31 @@
 /** Real Loader, AgentLoop and helper-process transport; only desktop and model responses are fixtures. */
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import { executeToolFixture } from '@cinlan/clh-tool-testkit'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { expect, it, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import LocalAttachmentStore from '@deepseek-ai/dsh-attachment-local'
-import LlmRuntime, { LlmAdapter, type ToolCallId, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@deepseek-ai/dsh-llm'
-import SessionStore, { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import SubprocessLocal from '@deepseek-ai/dsh-subprocess-local'
+import { Context } from '@cinlan/cordis'
+import Loader from '@cinlan/cordis-plugin-loader'
+import Include from '@cinlan/cordis-plugin-include'
+import AgentRegistry from '@cinlan/clh-agent'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import ComputerUseRegistry from '@cinlan/clh-computer-use'
+import LocalAttachmentStore from '@cinlan/clh-attachment-local'
+import LlmRuntime, { LlmAdapter, type ToolCallId, createUserMessage } from '@cinlan/clh-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@cinlan/clh-llm'
+import SessionStore, { type SessionId } from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import ToolRuntime from '@cinlan/clh-tools'
+import SubprocessLocal from '@cinlan/clh-subprocess-local'
 import { z } from 'zod'
 import * as NativeProvider from '../src/index.ts'
-import { createCuaApi } from '@deepseek-ai/dsh-cua/api'
-import type { CuaElementId } from '@deepseek-ai/dsh-cua/api'
+import { createCuaApi } from '@cinlan/clh-cua/api'
+import type { CuaElementId } from '@cinlan/clh-cua/api'
 import { installNativeFixture, startFixtureHost } from './native-fixture.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 /** Element ids are opaque strings; these fixtures use the macOS decimal form. */
 const element = (id: string): CuaElementId => id as CuaElementId
@@ -91,7 +91,7 @@ it.skipIf(process.platform === 'win32')('shares one application between retained
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, Object.keys(modules).flatMap(name => [
     `- name: 'cordis:${name}'`,
-    ...name === 'attachments' ? ['  config:', `    dshHome: ${JSON.stringify(root)}`] : [],
+    ...name === 'attachments' ? ['  config:', `    clhHome: ${JSON.stringify(root)}`] : [],
     ...name === 'cua' ? ['  config:', '    agentPreset: false', `    helperPath: ${JSON.stringify(helperPath)}`, '    allowedApps: [{"id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "name": "Fixture", "executablePath": "/fixture/app"}]'] : [],
   ]).join('\n') + '\n')
   context.baseUrl = pathToFileURL(root).href + '/'

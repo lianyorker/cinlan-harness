@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Cinlan API Erweiterung",
+    "description": "Erlauben Sie anderen Plugins, Erweiterungsfelder zu Cinlan Modellanfragen hinzuzufügen."
+  }
+}

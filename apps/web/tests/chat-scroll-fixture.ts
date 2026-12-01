@@ -2,21 +2,21 @@
 // generated through Session so pagination exercises the same event shapes as
 // persisted conversations, while unique markers identify semantic rows
 // without depending on CSS-module names or virtualizer DOM positions.
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 import {
   type ToolCallId,
   createAssistantMessage,
   createSystemMessage,
   createToolResultMessage,
   createUserMessage,
-} from '@deepseek-ai/dsh-llm'
+} from '@cinlan/clh-llm'
 import {
   SESSION_FORMAT_VERSION,
   Session,
   type SessionId,
-} from '@deepseek-ai/dsh-session'
+} from '@cinlan/clh-session'
 // Carries the session/title event declaration into this fixture builder.
-import type {} from '@deepseek-ai/dsh-session-title'
+import type {} from '@cinlan/clh-session-title'
 
 /** Options for one deterministic long-chat fixture. */
 export interface ChatScrollFixtureOptions {
@@ -77,7 +77,7 @@ function appendSystemPrompt(session: Session, turn: number, step: number): void 
 function appendRequestHeader(session: Session, turn: number, step: number): void {
   session.append('request/header', {
     header: {
-      config: { provider: 'deepseek-official', model: 'deepseek-v4-flash' },
+      config: { provider: 'cinlan-official', model: 'cinlan-v4-flash' },
     },
     reason: turn === 1 && step === 1 ? 'initial' : 'change',
   })
@@ -90,7 +90,7 @@ function appendAssistant(session: Session, turn: number, step: number, body: str
     step,
     message: createAssistantMessage({
       content: text(body),
-      source: { provider: 'deepseek-official', model: 'deepseek-v4-flash' },
+      source: { provider: 'cinlan-official', model: 'cinlan-v4-flash' },
     }),
     usage: {
       inputTokens: 2_000 + turn * 7,
@@ -137,7 +137,7 @@ function appendToolStep(
           arguments: call.args,
         })),
       ],
-      source: { provider: 'deepseek-official', model: 'deepseek-v4-flash' },
+      source: { provider: 'cinlan-official', model: 'cinlan-v4-flash' },
     }),
     usage: { inputTokens: 2_000 + turn * 7, outputTokens: 240, reasoningTokens: 30 },
   }, { surfaceOp: 'append' })

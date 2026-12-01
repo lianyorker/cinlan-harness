@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { StateDot } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { StateDotState } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { StateDot } from '@cinlan/clh-client-ui-primitives/client'
+import type { StateDotState } from '@cinlan/clh-client-ui-primitives/client'
 
 afterEach(cleanup)
 

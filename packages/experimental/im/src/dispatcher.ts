@@ -15,7 +15,7 @@
  *   only.
  */
 import { isAbsolute } from 'node:path'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { Agent } from '@cinlan/clh-agent'
 import type {
   ImBinding, ImChat, ImDispatcherConfig, ImMessageEvent, ImOutcome, ImSessionRecord, ImSessions,
 } from './api.ts'

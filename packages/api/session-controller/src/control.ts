@@ -1,10 +1,10 @@
 /** Live Session projection state with reconnect baselines. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { Deque } from '@deepseek-ai/dsh-deque'
+import type { Context } from '@cinlan/cordis'
+import { Deque } from '@cinlan/clh-deque'
 import type {
   Session, SessionId,
-} from '@deepseek-ai/dsh-session'
+} from '@cinlan/clh-session'
 import type {
   SessionControlBaseline,
   SessionControlFrame,

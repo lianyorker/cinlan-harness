@@ -2,17 +2,17 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
 import type {
   SessionListState, SessionProjectionMap, SessionProjectionSnapshot, SessionSummary,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client'
-import type { SubagentAddress } from '@deepseek-ai/dsh-subagent/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+} from '@cinlan/clh-api-session-controller/client'
+import type { SessionStatusSnapshot } from '@cinlan/clh-client-ui-session-status/client'
+import type { SubagentAddress } from '@cinlan/clh-subagent/client'
+import type { SessionId } from '@cinlan/clh-session/types'
 import {
   HoverCard, IconCheckOutlineRegular, IconChevronRightOutlineRegular, IconRefreshOutlineRegular, StateDot, Tooltip,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PanelDetailsProps } from '@deepseek-ai/dsh-client-ui-session-panel/client'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@cinlan/clh-client-ui-primitives/client'
+import type { PanelDetailsProps } from '@cinlan/clh-client-ui-session-panel/client'
+import type { TranslateNS } from '@cinlan/clh-client-ui-slots/client'
 import type { NS } from './locales.ts'
-import type {} from '@deepseek-ai/dsh-token-meter/client'
+import type {} from '@cinlan/clh-token-meter/client'
 import css from './SubagentCatalog.module.css'
 
 /** One Session's direct subagents with their live activity. */

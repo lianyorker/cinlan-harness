@@ -20,7 +20,7 @@ from .models import CommandExecution, IncomingRequest, InitializeResponse, JsonO
 
 ModelT = TypeVar("ModelT", bound=BaseModel)
 # Every line the runtime writes to stderr, as it arrives. The host's logging configuration decides whether it is shown.
-_runtime_logger = logging.getLogger("deepseek_harness.runtime")
+_runtime_logger = logging.getLogger("cinlan_harness.runtime")
 NotificationFilter: TypeAlias = Callable[[Notification], bool]
 UserQuestionHandler: TypeAlias = Callable[[UserQuestionRequest, threading.Event], UserQuestionAnswer | JsonObject]
 
@@ -610,11 +610,11 @@ class HarnessClient:
     def _default_launch_args(self, env: dict[str, str]) -> tuple[str, ...]:
         if self.config.dsh_bin is None:
             try:
-                from deepseek_harness_runtime import resolve_bundled_launch_args
+                from cinlan_harness_runtime import resolve_bundled_launch_args
             except ImportError as exc:
                 raise FileNotFoundError(
                     "Unable to locate the bundled DeepSeek Harness dsh runtime. "
-                    "Install deepseek-harness-runtime-bin."
+                    "Install cinlan-harness-runtime-bin."
                 ) from exc
             base = resolve_bundled_launch_args()
         else:

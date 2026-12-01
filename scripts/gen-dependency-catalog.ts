@@ -8,7 +8,7 @@ import { parseArgs } from 'node:util'
 import { runCommandWithTimeout } from './benchmark-npm-resolution.ts'
 
 const ROOT = resolve(import.meta.dirname, '..')
-const PACKAGE = '@deepseek-ai/dsh'
+const PACKAGE = '@cinlan/clh'
 const ENTRY = `node_modules/${PACKAGE}`
 const REGISTRY = 'https://registry.npmjs.org/'
 const LOCK = 'scripts/dependency-catalog/package-lock.json'
@@ -96,7 +96,7 @@ function parseEntry(value: unknown, location: string): PackageEntry {
 
 /**
  * Read npm's resolved production tree without substituting workspace or development dependencies.
- * @param input - Parsed npm lockfile v3 from a consumer with only dsh as its dependency.
+ * @param input - Parsed npm lockfile v3 from a consumer with only clh as its dependency.
  * @returns The CLI version and sorted package locations, excluding the synthetic consumer and CLI itself.
  */
 export function collectDependencies(input: unknown): { version: string; rows: DependencyRow[] } {
@@ -236,7 +236,7 @@ export function createNpmResolutionEnvironment(
   const globalConfig = join(temporary, '.npmrc-global')
   writeFileSync(userConfig, '')
   writeFileSync(globalConfig, '')
-  writeFileSync(join(temporary, '.npmrc'), `registry=${REGISTRY}\n@deepseek-ai:registry=${REGISTRY}\ninstall-strategy=hoisted\n`)
+  writeFileSync(join(temporary, '.npmrc'), `registry=${REGISTRY}\n@cinlan-ai:registry=${REGISTRY}\ninstall-strategy=hoisted\n`)
   return {
     ...Object.fromEntries(Object.entries(inherited).filter(([name]) => !name.toLowerCase().startsWith('npm_config_'))),
     npm_config_userconfig: userConfig,

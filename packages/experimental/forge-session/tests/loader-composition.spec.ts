@@ -5,40 +5,40 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import LocalBashExecutor from '@deepseek-ai/dsh-bash-local'
-import ForgeService from '@deepseek-ai/dsh-experimental-forge'
-import * as ForgeGitHub from '@deepseek-ai/dsh-experimental-forge-github'
-import * as ForgeGitLab from '@deepseek-ai/dsh-forge-gitlab'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import LlmRuntime, { createUserMessage, LlmAdapter, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk, ToolCallBlock } from '@deepseek-ai/dsh-llm'
-import NodeRuntime from '@deepseek-ai/dsh-ptc-runtime-node'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import SessionStore, { pluginRecordOf, type SessionId } from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as ShellEnv from '@deepseek-ai/dsh-shell-env'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as ToolBash from '@deepseek-ai/dsh-tool-bash'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as PtcToolRegistry from '@deepseek-ai/dsh-tool-registry-ptc'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import WorkingDirectoryService from '@deepseek-ai/dsh-working-directory'
-import { GH_COMMANDS } from '@deepseek-ai/dsh-experimental-forge-github/src/commands.ts'
-import { GLAB_COMMANDS } from '@deepseek-ai/dsh-forge-gitlab/src/commands.ts'
+import { Context } from '@cinlan/cordis'
+import Loader from '@cinlan/cordis-plugin-loader'
+import Include from '@cinlan/cordis-plugin-include'
+import AgentRegistry from '@cinlan/clh-agent'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import LocalBashExecutor from '@cinlan/clh-bash-local'
+import ForgeService from '@cinlan/clh-experimental-forge'
+import * as ForgeGitHub from '@cinlan/clh-experimental-forge-github'
+import * as ForgeGitLab from '@cinlan/clh-forge-gitlab'
+import LocalFileSystem from '@cinlan/clh-fs-local'
+import LlmRuntime, { createUserMessage, LlmAdapter, type ToolCallId } from '@cinlan/clh-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk, ToolCallBlock } from '@cinlan/clh-llm'
+import NodeRuntime from '@cinlan/clh-ptc-runtime-node'
+import LocalSandbox from '@cinlan/clh-sandbox-local'
+import SandboxPolicy from '@cinlan/clh-sandbox-policy'
+import SessionStore, { pluginRecordOf, type SessionId } from '@cinlan/clh-session'
+import type { Session } from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import * as ShellEnv from '@cinlan/clh-shell-env'
+import LocalSubprocessRuntime from '@cinlan/clh-subprocess-local'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import * as ToolBash from '@cinlan/clh-tool-bash'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
+import * as PtcToolRegistry from '@cinlan/clh-tool-registry-ptc'
+import ToolRuntime from '@cinlan/clh-tools'
+import WorkingDirectoryService from '@cinlan/clh-working-directory'
+import { GH_COMMANDS } from '@cinlan/clh-experimental-forge-github/src/commands.ts'
+import { GLAB_COMMANDS } from '@cinlan/clh-forge-gitlab/src/commands.ts'
 import { compileRules } from '../src/commands.ts'
 import ForgeSessionService from '../src/index.ts'
 import type { SessionChangeRequest, SessionChangeRequestsListener } from '../src/index.ts'
-import type { ShellExecution } from '@deepseek-ai/dsh-shell'
-import type { ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@deepseek-ai/dsh-tools'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { ShellExecution } from '@cinlan/clh-shell'
+import type { ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@cinlan/clh-tools'
+import { brandString } from '@cinlan/clh-brand'
 
 /**
  * GitHub CLI fixture: `pr create` prints PR 8; `pr view` prints PR 9, whose description links PR 6;
@@ -234,10 +234,10 @@ const suite = process.platform === 'win32' ? describe.skip : describe
 
 /** Plugins that replace the native executor in PTC mode, in load order. */
 const PTC_MODULES = [
-  ['@deepseek-ai/dsh-sandbox-local', LocalSandbox],
-  ['@deepseek-ai/dsh-sandbox-policy', SandboxPolicy],
-  ['@deepseek-ai/dsh-ptc-runtime-node', NodeRuntime],
-  ['@deepseek-ai/dsh-tool-registry-ptc', PtcToolRegistry],
+  ['@cinlan/clh-sandbox-local', LocalSandbox],
+  ['@cinlan/clh-sandbox-policy', SandboxPolicy],
+  ['@cinlan/clh-ptc-runtime-node', NodeRuntime],
+  ['@cinlan/clh-tool-registry-ptc', PtcToolRegistry],
 ] as const
 
 /**
@@ -258,34 +258,34 @@ async function load(mode: 'native' | 'ptc' = 'native') {
   await chmod(join(bin, 'git'), 0o755)
 
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-llm', LlmRuntime],
-    ['@deepseek-ai/dsh-session', SessionStore],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
-    ['@deepseek-ai/dsh-fs-local', LocalFileSystem],
-    ['@deepseek-ai/dsh-working-directory', WorkingDirectoryService],
-    ['@deepseek-ai/dsh-tools', ToolRuntime],
-    ...mode === 'native' ? [['@deepseek-ai/dsh-tool-registry-native', NativeToolRegistry] as const] : PTC_MODULES,
-    ['@deepseek-ai/dsh-agent', AgentRegistry],
-    ['@deepseek-ai/dsh-agent-loop', AgentLoop],
-    ['@deepseek-ai/dsh-subprocess-local', LocalSubprocessRuntime],
-    ['@deepseek-ai/dsh-shell-env', ShellEnv],
-    ['@deepseek-ai/dsh-bash-local', LocalBashExecutor],
-    ['@deepseek-ai/dsh-tool-bash', ToolBash],
-    ['@deepseek-ai/dsh-experimental-forge', ForgeService],
-    ['@deepseek-ai/dsh-experimental-forge-github', ForgeGitHub],
-    ['@deepseek-ai/dsh-forge-gitlab', ForgeGitLab],
-    ['@deepseek-ai/dsh-experimental-forge-session', ForgeSessionService],
+    ['@cinlan/clh-llm', LlmRuntime],
+    ['@cinlan/clh-session', SessionStore],
+    ['@cinlan/clh-session-projection', SessionProjectionRegistry],
+    ['@cinlan/clh-system-prompt', SystemPrompt],
+    ['@cinlan/clh-fs-local', LocalFileSystem],
+    ['@cinlan/clh-working-directory', WorkingDirectoryService],
+    ['@cinlan/clh-tools', ToolRuntime],
+    ...mode === 'native' ? [['@cinlan/clh-tool-registry-native', NativeToolRegistry] as const] : PTC_MODULES,
+    ['@cinlan/clh-agent', AgentRegistry],
+    ['@cinlan/clh-agent-loop', AgentLoop],
+    ['@cinlan/clh-subprocess-local', LocalSubprocessRuntime],
+    ['@cinlan/clh-shell-env', ShellEnv],
+    ['@cinlan/clh-bash-local', LocalBashExecutor],
+    ['@cinlan/clh-tool-bash', ToolBash],
+    ['@cinlan/clh-experimental-forge', ForgeService],
+    ['@cinlan/clh-experimental-forge-github', ForgeGitHub],
+    ['@cinlan/clh-forge-gitlab', ForgeGitLab],
+    ['@cinlan/clh-experimental-forge-session', ForgeSessionService],
   ])
   const configs: Record<string, readonly string[]> = {
-    '@deepseek-ai/dsh-agent-loop': ['agents: []'],
-    '@deepseek-ai/dsh-shell-env': [`dshHome: ${JSON.stringify(join(root, 'dsh-home'))}`],
-    '@deepseek-ai/dsh-sandbox-policy': ['mode: danger-full-access'],
-    '@deepseek-ai/dsh-bash-local': ['timeoutMs: 20000'],
-    '@deepseek-ai/dsh-experimental-forge': ['activeIntervalMs: 600000', 'idleIntervalMs: 600000'],
-    '@deepseek-ai/dsh-experimental-forge-github': [`ghCommand: ${JSON.stringify(join(bin, 'gh'))}`],
-    '@deepseek-ai/dsh-forge-gitlab': [`glabCommand: ${JSON.stringify(join(bin, 'glab'))}`, 'hosts: [gitlab.example.test]'],
-    '@deepseek-ai/dsh-experimental-forge-session': [`discoveryTimeoutMs: ${LOOKUP_TIMEOUT_MS}`],
+    '@cinlan/clh-agent-loop': ['agents: []'],
+    '@cinlan/clh-shell-env': [`clhHome: ${JSON.stringify(join(root, 'dsh-home'))}`],
+    '@cinlan/clh-sandbox-policy': ['mode: danger-full-access'],
+    '@cinlan/clh-bash-local': ['timeoutMs: 20000'],
+    '@cinlan/clh-experimental-forge': ['activeIntervalMs: 600000', 'idleIntervalMs: 600000'],
+    '@cinlan/clh-experimental-forge-github': [`ghCommand: ${JSON.stringify(join(bin, 'gh'))}`],
+    '@cinlan/clh-forge-gitlab': [`glabCommand: ${JSON.stringify(join(bin, 'glab'))}`, 'hosts: [gitlab.example.test]'],
+    '@cinlan/clh-experimental-forge-session': [`discoveryTimeoutMs: ${LOOKUP_TIMEOUT_MS}`],
   }
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [...modules.keys()].flatMap(name => [
@@ -319,7 +319,7 @@ async function observerFixture() {
     isError: false, content: [{ type: 'text', text: '{"number":9}' }],
     value: { kind: 'foreground', cwd: root, exitCode: 0, signal: null, timedOut: false, aborted: false },
   }
-  const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@deepseek-ai/dsh-experimental-forge-session')!
+  const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@cinlan/clh-experimental-forge-session')!
   const records = () => handle.agent.session.snapshotEvents().flatMap((event) => {
     const record = pluginRecordOf(event)
     return record?.type === 'plugin:forge-session/binding' ? [record.data] : []
@@ -498,7 +498,7 @@ suite('forge-session through a real cordis.yml Loader composition', () => {
       ? [entry.update.snapshot.title, entry.update.snapshot.checksRollup]
       : null)).toEqual([['Change 7', 'pending'], ['Change 8', 'success'], ['Change 9', 'success']]) })
 
-    const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@deepseek-ai/dsh-experimental-forge-session')
+    const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@cinlan/clh-experimental-forge-session')
     const row = ctx.sessionProjections.checkpoint(agent.session).forgeChangeRequests
     await entry?.fiber?.dispose()
     expect(ctx.sessionProjections.checkpoint(agent.session)).toHaveProperty('forgeChangeRequests', row)

@@ -1,33 +1,33 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import { executeToolFixture } from '@cinlan/clh-tool-testkit'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
 import { mkdtempSync, rmSync } from 'node:fs'
-import { provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { provideWorkingDirectoryFixture } from '@cinlan/clh-agent-loop-testkit'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { ShellExecutor } from '@deepseek-ai/dsh-shell'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@deepseek-ai/dsh-shell'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { TOOL_ABORTED, TOOL_ABORTED_BEFORE_DISPATCH } from '@deepseek-ai/dsh-tools'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import LocalJobRegistry from '@deepseek-ai/dsh-jobs-local'
-import * as ToolJobs from '@deepseek-ai/dsh-tool-jobs'
-import ApprovalService from '@deepseek-ai/dsh-user-approval'
-import type { ApprovalOutcome } from '@deepseek-ai/dsh-user-approval'
-import { LocalBashExecutor } from '@deepseek-ai/dsh-bash-local'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import { escalationHintMarker, sandboxDenialMarker } from '@deepseek-ai/dsh-sandbox'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as ToolBash from '@deepseek-ai/dsh-tool-bash'
-import * as BashEnvPlugin from '@deepseek-ai/dsh-shell-env'
+import { Context } from '@cinlan/cordis'
+import type { ToolCallId } from '@cinlan/clh-llm'
+import { ShellExecutor } from '@cinlan/clh-shell'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@cinlan/clh-shell'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import ToolRuntime, { TOOL_ABORTED, TOOL_ABORTED_BEFORE_DISPATCH } from '@cinlan/clh-tools'
+import AgentRegistry from '@cinlan/clh-agent'
+import type { Agent } from '@cinlan/clh-agent'
+import type { SessionId } from '@cinlan/clh-session'
+import LocalJobRegistry from '@cinlan/clh-jobs-local'
+import * as ToolJobs from '@cinlan/clh-tool-jobs'
+import ApprovalService from '@cinlan/clh-user-approval'
+import type { ApprovalOutcome } from '@cinlan/clh-user-approval'
+import { LocalBashExecutor } from '@cinlan/clh-bash-local'
+import LocalSubprocessRuntime from '@cinlan/clh-subprocess-local'
+import SandboxPolicyService from '@cinlan/clh-sandbox-policy'
+import { escalationHintMarker, sandboxDenialMarker } from '@cinlan/clh-sandbox'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import * as ToolBash from '@cinlan/clh-tool-bash'
+import * as BashEnvPlugin from '@cinlan/clh-shell-env'
 import { processOutcome } from '../src/background.ts'
 import { renderJobRead, renderResult } from '../src/render.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 /** Use the newest id returned by the real registry, including settled jobs. */
 function currentId(ctx: Context, owner?: Agent): string {
@@ -648,7 +648,7 @@ describe('background execution through the job runtime', () => {
       isError: true,
       error: { info: { name: 'ToolContextUnavailableError', code: 'TOOL_CONTEXT_UNAVAILABLE' } },
     })
-    expect(text(result)).toContain('background jobs unavailable: load @deepseek-ai/dsh-jobs and @deepseek-ai/dsh-tool-jobs')
+    expect(text(result)).toContain('background jobs unavailable: load @cinlan/clh-jobs and @cinlan/clh-tool-jobs')
   })
 
   it('a pre-aborted call is skipped before the process starts', async () => {
@@ -1331,7 +1331,7 @@ describe('tool-owned UI presentation (presentCall / presentResult)', () => {
 })
 
 describe('the model-facing bash tool builds its request from named args only (no {...args} forward)', () => {
-  const recordingDshHome = join(spillDir, 'dsh-home')
+  const recordingClhHome = join(spillDir, 'dsh-home')
 
   /**
    * Records every {@link ShellExecRequest} the consumer hands to `resolve()`, so a
@@ -1359,7 +1359,7 @@ describe('the model-facing bash tool builds its request from named args only (no
         ...request.signal ? { signal: request.signal } : {},
         ...request.stdin !== undefined ? { stdin: request.stdin } : {},
         ...request.env !== undefined ? { env: request.env } : {},
-        ...request.dshEnv !== undefined ? { dshEnv: request.dshEnv } : {},
+        ...request.clhEnv !== undefined ? { clhEnv: request.clhEnv } : {},
         sandboxPolicy: request.sandboxPolicy,
       }
     }
@@ -1389,7 +1389,7 @@ describe('the model-facing bash tool builds its request from named args only (no
     await ctx.plugin(AgentRegistry)
     await ctx.plugin(LocalJobRegistry)
     await ctx.plugin(ToolJobs)
-    await ctx.plugin(BashEnvPlugin, { dshHome: recordingDshHome })
+    await ctx.plugin(BashEnvPlugin, { clhHome: recordingClhHome })
     await ctx.plugin(RecordingBashExecutor)
     await ctx.plugin(ToolBash)
     return { ctx, bash: ctx.shell as RecordingBashExecutor }
@@ -1404,7 +1404,7 @@ describe('the model-facing bash tool builds its request from named args only (no
   it('injects built-ins and the stable session id into a foreground request', async () => {
     const { ctx, bash } = await setupRecording()
     const agent = await registerFakeAgent(ctx, 'request-fg', () => undefined)
-    const ambient = process.env.DSH_SESSION_ID
+    const ambient = process.env.CLH_SESSION_ID
 
     await executeToolFixture(ctx, {
       signal: testToolSignal,
@@ -1414,13 +1414,13 @@ describe('the model-facing bash tool builds its request from named args only (no
       agent,
     })
 
-    expect(bash.requests[0]?.dshEnv).toEqual({
-      DSH_HOME: recordingDshHome,
-      DSH_NODE_EXECUTABLE: process.execPath,
-      DSH_SESSION_ID: 'request-fg',
-      DSH_SHELL: '1',
+    expect(bash.requests[0]?.clhEnv).toEqual({
+      CLH_HOME: recordingClhHome,
+      CLH_NODE_EXECUTABLE: process.execPath,
+      CLH_SESSION_ID: 'request-fg',
+      CLH_SHELL: '1',
     })
-    expect(process.env.DSH_SESSION_ID).toBe(ambient)
+    expect(process.env.CLH_SESSION_ID).toBe(ambient)
   })
 
   it('injects the same trusted variables into a background request without forwarding model env', async () => {
@@ -1435,17 +1435,17 @@ describe('the model-facing bash tool builds its request from named args only (no
         command: 'sleep 1',
         description: 'run command',
         run_in_background: true,
-        env: { DSH_SESSION_ID: 'spoofed' },
+        env: { CLH_SESSION_ID: 'spoofed' },
       },
       agent,
     })
 
     expect(bash.requests[0]?.env).toBeUndefined()
-    expect(bash.requests[0]?.dshEnv).toEqual({
-      DSH_HOME: recordingDshHome,
-      DSH_NODE_EXECUTABLE: process.execPath,
-      DSH_SESSION_ID: 'request-bg',
-      DSH_SHELL: '1',
+    expect(bash.requests[0]?.clhEnv).toEqual({
+      CLH_HOME: recordingClhHome,
+      CLH_NODE_EXECUTABLE: process.execPath,
+      CLH_SESSION_ID: 'request-bg',
+      CLH_SHELL: '1',
     })
   })
 
@@ -1464,18 +1464,18 @@ describe('the model-facing bash tool builds its request from named args only (no
       })
     }
 
-    expect(bash.requests.map(request => request.dshEnv)).toEqual([
+    expect(bash.requests.map(request => request.clhEnv)).toEqual([
       {
-        DSH_HOME: recordingDshHome,
-        DSH_NODE_EXECUTABLE: process.execPath,
-        DSH_SESSION_ID: 'request-parent',
-        DSH_SHELL: '1',
+        CLH_HOME: recordingClhHome,
+        CLH_NODE_EXECUTABLE: process.execPath,
+        CLH_SESSION_ID: 'request-parent',
+        CLH_SHELL: '1',
       },
       {
-        DSH_HOME: recordingDshHome,
-        DSH_NODE_EXECUTABLE: process.execPath,
-        DSH_SESSION_ID: 'request-child',
-        DSH_SHELL: '1',
+        CLH_HOME: recordingClhHome,
+        CLH_NODE_EXECUTABLE: process.execPath,
+        CLH_SESSION_ID: 'request-child',
+        CLH_SHELL: '1',
       },
     ])
   })

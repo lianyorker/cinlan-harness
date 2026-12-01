@@ -3,9 +3,9 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createLaunchEnvironmentSnapshot, DSH_LAUNCH_ENVIRONMENT_KEY } from '@deepseek-ai/dsh-launch-environment'
-import { bindUrlHost, type WebServer } from '@deepseek-ai/dsh-host-webserver'
+import { Context } from '@cinlan/cordis'
+import { createLaunchEnvironmentSnapshot, CLH_LAUNCH_ENVIRONMENT_KEY } from '@cinlan/clh-launch-environment'
+import { bindUrlHost, type WebServer } from '@cinlan/clh-host-webserver'
 import { apply, Config, internals } from '../src/index.ts'
 
 let dist: string | undefined
@@ -74,7 +74,7 @@ describe('web-app runtime glue', () => {
     { mode: 'disabled', enabled: false },
   ])('publishes and opens entries with $mode startup flags', async ({ enabled }) => {
     const ctx = context()
-    ctx.provide(DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([{ source: 'process', values: {} }]))
+    ctx.provide(CLH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot([{ source: 'process', values: {} }]))
     const log = vi.spyOn(console, 'log').mockImplementation(() => {})
     const open = vi.spyOn(internals, 'openBrowser').mockResolvedValue(undefined)
     ctx.on('webserver/entry-url', (baseUrl, entries) => {
@@ -110,7 +110,7 @@ describe('web-app runtime glue', () => {
     const url = `http://${advertised}:4567`
     expect(ctx.webApp.getAdvertisedUrl()).toBe(url)
     await vi.waitFor(() => {
-      expect(contributions.find(item => item.name === 'web-runtime')?.resolve()).toEqual({ DSH_WEB_URL: url })
+      expect(contributions.find(item => item.name === 'web-runtime')?.resolve()).toEqual({ CLH_WEB_URL: url })
     })
     expect(warn).not.toHaveBeenCalled()
   })
@@ -122,7 +122,7 @@ describe('web-app runtime glue', () => {
     expect(ctx.webApp.getAdvertisedUrl()).toBe('https://proxy.example:8443/web/')
     await vi.waitFor(() => {
       expect(contributions.find(item => item.name === 'web-runtime')?.resolve()).toEqual({
-        DSH_WEB_URL: 'https://proxy.example:8443/web/',
+        CLH_WEB_URL: 'https://proxy.example:8443/web/',
       })
     })
   })

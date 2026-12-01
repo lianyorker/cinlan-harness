@@ -4,11 +4,11 @@ import { chmod, mkdtemp, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
-import { Context } from '@deepseek-ai/cordis'
-import CliAccounts from '@deepseek-ai/dsh-cli-account'
-import type { ConnectorAccountRegistration } from '@deepseek-ai/dsh-client-ui-connector-account/types'
-import SkillRegistry from '@deepseek-ai/dsh-skill'
-import { SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import { Context } from '@cinlan/cordis'
+import CliAccounts from '@cinlan/clh-cli-account'
+import type { ConnectorAccountRegistration } from '@cinlan/clh-client-ui-connector-account/types'
+import SkillRegistry from '@cinlan/clh-skill'
+import { SubprocessRuntime } from '@cinlan/clh-subprocess'
 import type {
   SubprocessCollectedOutputs,
   SubprocessHandle,
@@ -16,9 +16,9 @@ import type {
   SubprocessOutputReader,
   SubprocessSpawnSpec,
   SubprocessTerminalEnvironment,
-} from '@deepseek-ai/dsh-subprocess'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
+} from '@cinlan/clh-subprocess'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import SystemPrompt from '@cinlan/clh-system-prompt'
 import { executableFileName } from '../src/cli.ts'
 import type { FeishuState } from '../src/types.ts'
 

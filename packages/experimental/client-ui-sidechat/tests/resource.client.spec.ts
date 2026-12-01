@@ -1,10 +1,10 @@
 /** Resource address validation and the independent child-reference lifetime. */
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import type { ISessions, SessionReference } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { apply as applyResources } from '@deepseek-ai/dsh-client-resources/client'
+import { Context } from '@cinlan/cordis'
+import { RemoteError, remoteErrorOf } from '@cinlan/clh-typert-protocol'
+import type { ISessions, SessionReference } from '@cinlan/clh-api-session-controller/client'
+import type { SessionId } from '@cinlan/clh-session/types'
+import { apply as applyResources } from '@cinlan/clh-client-resources/client'
 import { parseSidechatAddress, sidechatAddress, sidechatResourceProvider } from '../src/client/resource.ts'
 
 describe('sidechat resources', () => {

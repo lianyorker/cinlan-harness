@@ -1,11 +1,11 @@
 /** AgentHandle disposal must release blocking browser work before waiting for idle. */
 
-import { Context } from '@deepseek-ai/cordis'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import { Context } from '@cinlan/cordis'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@cinlan/clh-agent-loop-testkit'
+import type { SessionId } from '@cinlan/clh-session'
 import { expect, it, vi } from 'vitest'
 import { SessionResources } from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 it('closes an owned resource during disposed cancellation before the real Agent reaches idle', async () => {
   const ctx = new Context()

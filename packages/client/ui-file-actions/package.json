@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-file-actions",
+  "name": "@cinlan/clh-client-ui-file-actions",
   "description": "Original-file saving and image clipboard actions for Web and Desktop",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/client/ui-file-actions"
   },
   "type": "module",
@@ -29,13 +29,13 @@
       "types": "./lib/types/types.d.ts"
     }
   },
-  "dsh": {
+  "clh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-context-menu",
-        "@deepseek-ai/dsh-api-workspace-files",
-        "@deepseek-ai/dsh-api-session-controller"
+        "@cinlan/clh-client-locale",
+        "@cinlan/clh-client-ui-context-menu",
+        "@cinlan/clh-api-workspace-files",
+        "@cinlan/clh-api-session-controller"
       ],
       "platform": "web"
     }
@@ -46,24 +46,24 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@cinlan/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
+    "@cinlan/clh-brand": "workspace:*",
     "react": "^19.3.1",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-util-file-drag": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-context-menu": "workspace:*",
-    "@deepseek-ai/dsh-api-workspace-files": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-util-workspace-path": "workspace:*",
+    "@cinlan/clh-client-ui-primitives": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-client-ui-slots": "workspace:*",
+    "@cinlan/clh-api-session-controller": "workspace:*",
+    "@cinlan/clh-client-test-runtime": "workspace:*",
+    "@cinlan/clh-util-file-drag": "workspace:*",
+    "@cinlan/clh-client-locale": "workspace:*",
+    "@cinlan/clh-client-ui-context-menu": "workspace:*",
+    "@cinlan/clh-api-workspace-files": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-util-workspace-path": "workspace:*",
     "mime": "^4.1.0",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*"
+    "@cinlan/clh-client-ui-renderer": "workspace:*"
   },
   "files": [
     "locale/*.json",

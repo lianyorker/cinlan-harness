@@ -2,12 +2,12 @@
 
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-api-remote-access'
-import type {} from '@deepseek-ai/dsh-api-session-controller'
-import type {} from '@deepseek-ai/dsh-client-connection'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type {} from '@deepseek-ai/dsh-workspace'
+import type { Context } from '@cinlan/cordis'
+import type {} from '@cinlan/clh-api-remote-access'
+import type {} from '@cinlan/clh-api-session-controller'
+import type {} from '@cinlan/clh-client-connection'
+import type { SessionId } from '@cinlan/clh-session/types'
+import type {} from '@cinlan/clh-workspace'
 import {
   loadOwnerState,
   writeOwnerState,
@@ -44,11 +44,11 @@ import {
 import { readViewerAsset } from './viewer-assets.ts'
 import type { ForkShareState } from './fork-policy.ts'
 import type { ForkToolExecution } from './fork-tool-guard.ts'
-import type { ShareRpcActor } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+import type { ShareRpcActor } from '@cinlan/clh-experimental-liveshare-protocol'
 import {
   identityKeyOf,
   type IdentityActor,
-} from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+} from '@cinlan/clh-experimental-liveshare-protocol'
 
 export const name = 'liveshare-share-host'
 export const inject = ['connection']
@@ -657,7 +657,7 @@ export async function apply(ctx: Context, config: Config): Promise<() => Promise
 /**
  * Take this host's claim on the owner state directory.
  *
- * A second host on the same DSH home reads the shares without publishing them: it must not move the
+ * A second host on the same CLH home reads the shares without publishing them: it must not move the
  * holder's Relay registrations, and a share operation there would otherwise run against a state
  * another process is serving.
  * @param dir - Directory that holds the owner state file.

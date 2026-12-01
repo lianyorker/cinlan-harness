@@ -3,10 +3,10 @@
  * that owns an account, withdrawing them with the account or the plugin.
  */
 import assert from 'node:assert/strict'
-import { Context, Service } from '@deepseek-ai/cordis'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import { RemoteError, type RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import { Context, Service } from '@cinlan/cordis'
+import { LocaleRuntime } from '@cinlan/clh-client-locale/client'
+import { SlotRegistry } from '@cinlan/clh-client-ui-renderer/client'
+import { RemoteError, type RemoteResult } from '@cinlan/clh-typert-protocol'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import {
   ConnectorAccountActivationEntry, ConnectorAccountBadgeEntry, ConnectorAccountSectionEntry, ConnectorAccountToastEntry,

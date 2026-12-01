@@ -104,21 +104,21 @@ function compiledClientStyle(
 /**
  * Contract layers and pure folds a client bundle may inline: browser-safe
  * values with no runtime identity to share (no Symbol/instanceof/singleton state).
- * Everything else under @deepseek-ai/* is either a module-table entry
+ * Everything else under @cinlan/* is either a module-table entry
  * (external) or a leak the purity gate rejects.
  */
-export const INLINE_SAFE = /^(?:@deepseek-ai\/dsh-(?:file-reference|fs-patch|session|llm|tools|brand|error|official-bundles|deque|output-retention|typert-protocol|util-code-language|util-crypto|util-text-search|util-time|util-values|util-workspace-path)(?:\/|$)|@deepseek-ai\/dsh-util-file-drag$|@deepseek-ai\/dsh-token-meter\/client$|@deepseek-ai\/dsh-commands\/builtin$|@deepseek-ai\/dsh-native-command\/types$|@deepseek-ai\/dsh-host-open-in-app\/shared$|@deepseek-ai\/dsh-plugin-manager\/(?:grammar|registry)$|@deepseek-ai\/dsh-plugin-market-index\/source$|@deepseek-ai\/dsh-agent-preset-registry\/display$|@deepseek-ai\/dsh-api-workspace-controller\/default-workspace$|@deepseek-ai\/dsh-api-session-controller\/client\/directories$|@deepseek-ai\/dsh-spill-policy\/notice$)/
+export const INLINE_SAFE = /^(?:@cinlan-ai\/dsh-(?:file-reference|fs-patch|session|llm|tools|brand|error|official-bundles|deque|output-retention|typert-protocol|util-code-language|util-crypto|util-text-search|util-time|util-values|util-workspace-path)(?:\/|$)|@cinlan-ai\/dsh-util-file-drag$|@cinlan-ai\/dsh-token-meter\/client$|@cinlan-ai\/dsh-commands\/builtin$|@cinlan-ai\/dsh-native-command\/types$|@cinlan-ai\/dsh-host-open-in-app\/shared$|@cinlan-ai\/dsh-plugin-manager\/(?:grammar|registry)$|@cinlan-ai\/dsh-plugin-market-index\/source$|@cinlan-ai\/dsh-agent-preset-registry\/display$|@cinlan-ai\/dsh-api-workspace-controller\/default-workspace$|@cinlan-ai\/dsh-api-session-controller\/client\/directories$|@cinlan-ai\/dsh-spill-policy\/notice$)/
 
 /**
- * Vendored framework libraries: rescoped into @deepseek-ai, so the gate below
+ * Vendored framework libraries: rescoped into @cinlan-ai, so the gate below
  * would read them as plugin packages. They carry no cross-plugin runtime
  * identity to share — the framework itself is a requested module-table row
  * (external), while these are ordinary libraries a browser bundle inlines.
  */
-const VENDORED_LIBRARY = /^@deepseek-ai\/(?:(?:cosmokit|schemastery)(?:\/|$)|cordis-plugin-timer$)/
+const VENDORED_LIBRARY = /^@cinlan-ai\/(?:(?:cosmokit|schemastery)(?:\/|$)|cordis-plugin-timer$)/
 
 /** Generated descriptor/codec contribution with no shared runtime identity. */
-const GENERATED_REMOTE = /^@deepseek-ai\/dsh-[a-z0-9]+(?:-[a-z0-9]+)*\/remote$/
+const GENERATED_REMOTE = /^@cinlan-ai\/dsh-[a-z0-9]+(?:-[a-z0-9]+)*\/remote$/
 
 /**
  * Workspace mode replaces an empty config array with the root defaults. A
@@ -167,7 +167,7 @@ export function clientBundle(
   const manifest = readPackageManifest(packageDir)
   const lib = clientLibraryConfig(manifest, libEntry, options.lib)
   return ({ env }) => {
-    const face = buildFace(env?.DSH_BUILD_FACE)
+    const face = buildFace(env?.CLH_BUILD_FACE)
     const clientEntry = face === undefined ? 'src/client/index.ts' : 'lib/types/client/index.js'
     const client = clientConfig(manifest, packageDir, clientEntry, options.clientBanner, options.dualClient === true)
     const node = [lib, ...(options.companions ?? [])]
@@ -247,7 +247,7 @@ export function clientLibrary(packageDir: string, libEntry: readonly string[]): 
  * @returns ENV-selected tsdown config for the Client build face.
  */
 export function clientOnly(configs: readonly UserConfig[]): BuildFaceConfig {
-  return ({ env }) => buildFace(env?.DSH_BUILD_FACE) === 'host'
+  return ({ env }) => buildFace(env?.CLH_BUILD_FACE) === 'host'
     ? [SKIP_WORKSPACE_BUILD]
     : [...configs]
 }
@@ -274,7 +274,7 @@ type BuildFaceConfig = (inlineConfig: Pick<UserConfig, 'env'>) => UserConfig[]
 
 function buildFace(value: unknown): BuildFace {
   if (value === undefined || value === 'host' || value === 'client') return value
-  throw new Error(`tsdown: --env.DSH_BUILD_FACE must be host or client, received ${String(value)}`)
+  throw new Error(`tsdown: --env.CLH_BUILD_FACE must be host or client, received ${String(value)}`)
 }
 
 function clientLibraryConfig(
@@ -415,7 +415,7 @@ function staticManifestConfig(id: string, packageDir: string, entry: string): Us
           const specifier = `${owner.name}/${relative(directory, real).split(sep).join('/')}?url`
           let binding = imports.get(specifier)
           if (binding === undefined) {
-            binding = `__dshStaticAsset${imports.size}`
+            binding = `__clhStaticAsset${imports.size}`
             imports.set(specifier, binding)
           }
           return binding
@@ -450,7 +450,7 @@ function staticManifestConfig(id: string, packageDir: string, entry: string): Us
         if (url.url === '' || url.url.startsWith('#') || url.url.startsWith('/') || URL_SCHEME.test(url.url)) return undefined
         const parts = /^([^?#]+)(.*)$/.exec(url.url)!
         const expression = resource(this, resolvePath(dirname(file), decodeURIComponent(parts[1]!)))
-        const marker = `__dshStaticCss_${nonce}_${references.size}__`
+        const marker = `__clhStaticCss_${nonce}_${references.size}__`
         references.set(marker, parts[2] === '' ? expression : `(${expression} + ${JSON.stringify(parts[2])})`)
         return { ...url, url: marker }
       }
@@ -495,7 +495,7 @@ function staticManifestConfig(id: string, packageDir: string, entry: string): Us
       const table = (specifier: string): void => {
         if (coversRequest(PLATFORM_REQUESTS, specifier)) required.add(specifier)
       }
-      let exportObject = '__dshModuleExports'
+      let exportObject = '__clhModuleExports'
       while (code.includes(exportObject)) exportObject += '_'
       const key = (name: { type: string; name?: string; value?: unknown }): string => name.type === 'Identifier' ? name.name! : String(name.value)
       const getter = (exported: string, value: string): void => {
@@ -511,7 +511,7 @@ function staticManifestConfig(id: string, packageDir: string, entry: string): Us
           let source: string | undefined
           if (statement.source !== null) {
             table(String(statement.source.value))
-            source = `__dshReexport${imported.length}`
+            source = `__clhReexport${imported.length}`
             imported.push(`import * as ${source} from ${JSON.stringify(String(statement.source.value))};`)
           }
           for (const specifier of statement.specifiers) {
@@ -519,7 +519,7 @@ function staticManifestConfig(id: string, packageDir: string, entry: string): Us
           }
         } else if (statement.type === 'ExportAllDeclaration') {
           table(String(statement.source.value))
-          const binding = `__dshReexport${imported.length}`
+          const binding = `__clhReexport${imported.length}`
           imported.push(`import * as ${binding} from ${JSON.stringify(String(statement.source.value))};`)
           if (statement.exported !== null) getter(key(statement.exported), binding)
           else stars.push(binding)
@@ -573,7 +573,7 @@ interface PackageManifest {
   readonly optionalDependencies?: Record<string, string>
   /** Package exports; the browser face emits assets only while `./assets/*` publishes `lib/assets`. */
   readonly exports?: Readonly<Record<string, unknown>>
-  readonly dsh?: { readonly client?: { readonly external?: unknown } }
+  readonly clh?: { readonly client?: { readonly external?: unknown } }
 }
 
 /**
@@ -617,10 +617,10 @@ function productionExternals(manifest: PackageManifest): readonly RegExp[] {
 }
 
 /**
- * Module-table specifiers one `dsh.client` declaration requests, as declared.
+ * Module-table specifiers one `clh.client` declaration requests, as declared.
  * {@link coversRequest} decides which import specifiers a request covers.
  * @param subject - package name, used in diagnostics.
- * @param declaration - the package's `dsh.client` object.
+ * @param declaration - the package's `clh.client` object.
  * @returns the requested specifiers, empty when the package declares none.
  * @throws {Error} when `external` is not a string array.
  */
@@ -628,7 +628,7 @@ export function requestedExternals(
   subject: string,
   declaration: { readonly external?: unknown },
 ): ReadonlySet<string> {
-  return new Set(optionalStringArray(subject, 'dsh.client.external', declaration.external) ?? [])
+  return new Set(optionalStringArray(subject, 'clh.client.external', declaration.external) ?? [])
 }
 
 /**
@@ -646,16 +646,16 @@ export function coversRequest(requested: ReadonlySet<string>, specifier: string)
 
 /**
  * Module-table specifiers one package requests. The shell baseline is implicit
- * for every dynamic bundle; `dsh.client.external` only adds package-specific
+ * for every dynamic bundle; `clh.client.external` only adds package-specific
  * dynamic rows or subpaths.
- * @param manifest - the package's own manifest, whose `dsh.client` declaration adds requests.
+ * @param manifest - the package's own manifest, whose `clh.client` declaration adds requests.
  * @returns the baseline plus the package's explicit requests.
  */
 function clientExternals(manifest: PackageManifest): ReadonlySet<string> {
   return new Set([
     ...PLATFORM_MODULES,
     ...PRELOADED_CLIENT_EXTERNALS,
-    ...requestedExternals(manifest.name, manifest.dsh?.client ?? {}),
+    ...requestedExternals(manifest.name, manifest.clh?.client ?? {}),
   ])
 }
 
@@ -808,7 +808,7 @@ const URL_SCHEME = /^[a-z][a-z\d+.-]*:/i
  * to contain the shorter prefix out of that rewrite, and keeps the source maps
  * that carry the loaded module text byte-stable across builds.
  */
-const PACKAGE_ASSET_CALL = '__dshPackageAsset_5f8e2c1a9b7d'
+const PACKAGE_ASSET_CALL = '__clhPackageAsset_5f8e2c1a9b7d'
 
 /** Compile one asset reference into the resolver call. */
 function packageAssetCall(reference: string): string {
@@ -1040,7 +1040,7 @@ function packageAssets(manifest: PackageManifest, packageDir: string): PackageAs
         if (/[#?]/u.test(url.url)) {
           throw new Error(`tsdown: ${name}: ${stylesheet} references ${JSON.stringify(url.url)}; a package asset url() takes no fragment or query`)
         }
-        const placeholder = `__dshPackageAsset_${nonce}_${String(inserted.size)}__`
+        const placeholder = `__clhPackageAsset_${nonce}_${String(inserted.size)}__`
         inserted.set(placeholder, reference(context, resolvePath(base, url.url), assetBase))
         return { ...url, url: placeholder }
       }
@@ -1156,7 +1156,7 @@ function clientConfig(
   const resolveStylesheet = (source: string, importer: string | undefined): string => isBareSpecifier(source)
     ? packageRequire.resolve(source)
     : importer === undefined ? source : sourceAssetPath(source, importer)
-  const styleMarker = `/*__dshChunkStyles_${randomBytes(16).toString('hex')}__*/`
+  const styleMarker = `/*__clhChunkStyles_${randomBytes(16).toString('hex')}__*/`
   /**
    * Compile one physical stylesheet with its package-asset `url()` rewrite and register it as a watch dependency,
    * which its virtual module id otherwise hides from Rolldown's watch graph.
@@ -1239,18 +1239,18 @@ function clientConfig(
     plugins: [{
       // Bundle purity gate (build-time mirror of the module-edge rules): the
       // baseline and package-specific requests stay external, inline-safe wire layers
-      // inline, and every other @deepseek-ai value import is a build error — a
+      // inline, and every other @cinlan-ai value import is a build error — a
       // cross-plugin value import either inlines a duplicate runtime instance
       // or requires a specifier the module table cannot answer for this package.
       // Cross-plugin collaboration goes through cordis services instead.
       name: 'dsh-client-bundle-purity',
       resolveId(source: string) {
-        if (!source.startsWith('@deepseek-ai/')) return null
+        if (!source.startsWith('@cinlan/')) return null
         if (isRequested(source)) return null // requested module-table row: external wins
         if (VENDORED_LIBRARY.test(source)) return null // vendored library: inline, no shared identity
         if (INLINE_SAFE.test(source) || GENERATED_REMOTE.test(source)) return null // wire contribution: inline is the point
         throw new Error(
-          `client bundle purity: "${source}" is not in the default client externals or ${id}'s dsh.client.external, an inline-safe wire layer, or a generated /remote contribution — `
+          `client bundle purity: "${source}" is not in the default client externals or ${id}'s clh.client.external, an inline-safe wire layer, or a generated /remote contribution — `
           + 'cross-plugin value imports are forbidden; declare a non-default module request or collaborate through cordis services '
           + '(type-only imports are erased and never reach this gate)',
         )

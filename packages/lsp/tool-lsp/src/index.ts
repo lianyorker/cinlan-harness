@@ -7,17 +7,17 @@
  * imports no provider.
  *
  * Namespace plugin (named exports, no default export).
- * @module @deepseek-ai/dsh-tool-lsp
+ * @module @cinlan/clh-tool-lsp
  */
 
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { defineTool } from '@deepseek-ai/dsh-tools'
-import { LspError } from '@deepseek-ai/dsh-lsp'
-import type {} from '@deepseek-ai/dsh-lsp'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type {} from '@cinlan/clh-working-directory'
+import type { Context } from '@cinlan/cordis'
+import z from '@cinlan/schemastery'
+import { defineTool } from '@cinlan/clh-tools'
+import { LspError } from '@cinlan/clh-lsp'
+import type {} from '@cinlan/clh-lsp'
+import { MAX_TIMER_DELAY_MS } from '@cinlan/clh-timeout'
+import { assertNever } from '@cinlan/clh-util-values'
 import {
   DEFAULT_MAX_LOCATIONS,
   DEFAULT_MAX_RESULT_CHARS,

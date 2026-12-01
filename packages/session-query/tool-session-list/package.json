@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-tool-session-list",
+  "name": "@cinlan/clh-tool-session-list",
   "description": "Read-only paginated Workspace and Session metadata tools",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/session-query/tool-session-list"
   },
   "type": "module",
@@ -32,39 +32,39 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-query": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-projection-cache": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*",
-    "@deepseek-ai/dsh-session-title": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-tools": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-session-query": "workspace:*",
+    "@cinlan/clh-session-projection": "workspace:*",
+    "@cinlan/clh-session-projection-cache": "workspace:*",
+    "@cinlan/clh-workspace": "workspace:*",
+    "@cinlan/clh-session-title": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-query": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-projection-cache": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session-title": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-storage": "workspace:*",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tool-registry-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-storage-json": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-tools": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-session-query": "workspace:*",
+    "@cinlan/clh-session-projection": "workspace:*",
+    "@cinlan/clh-session-projection-cache": "workspace:*",
+    "@cinlan/clh-workspace": "workspace:*",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-session-title": "workspace:*",
+    "@cinlan/clh-session-persistence": "workspace:*",
+    "@cinlan/clh-storage": "workspace:*",
+    "@cinlan/clh-storage-domain": "workspace:*",
+    "@cinlan/clh-system-prompt": "workspace:*",
+    "@cinlan/clh-tool-registry-native": "workspace:*",
+    "@cinlan/clh-tool-testkit": "workspace:*",
+    "@cinlan/clh-storage-json": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-session-projection-cache": {
+    "@cinlan/clh-session-projection-cache": {
       "optional": true
     },
-    "@deepseek-ai/dsh-session-title": {
+    "@cinlan/clh-session-title": {
       "optional": true
     }
   }

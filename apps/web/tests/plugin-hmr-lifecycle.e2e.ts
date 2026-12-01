@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium, type Browser, type Locator, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import type { ChangeResult } from '@deepseek-ai/dsh-plugin-manager'
+import type { ChangeResult } from '@cinlan/clh-plugin-manager'
 import { launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts'
 import { PLUGIN_TOGGLE_SETTLE_MS, ZH_BROWSER_LOCALE } from './support.ts'
 
@@ -42,7 +42,7 @@ describe('web e2e: plugin lifecycle with HMR', () => {
     await mkdir(dir, { recursive: true })
     await writeFile(join(dir, 'package.json'), JSON.stringify({
       name: NAME, version: `${label.replace(/\D/gu, '') || '0'}.0.0`, type: 'module', main: './index.mjs',
-      dsh: { bundle: { patch: './cordis.patch.yml' } },
+      clh: { bundle: { patch: './cordis.patch.yml' } },
     }))
     await writeFile(join(dir, 'cordis.patch.yml'), `- insert:\n    - id: ${NAME}\n      name: ${NAME}\n`)
     await writeFile(join(dir, 'index.mjs'), `${body}
@@ -227,7 +227,7 @@ describe('web e2e: plugin installation without HMR', () => {
       const dir = join(scratch, 'addon')
       await mkdir(dir)
       await writeFile(join(dir, 'package.json'), JSON.stringify({
-        name: NAME, version: '1.0.0', type: 'module', main: './index.mjs', dsh: { bundle: { patch: './cordis.patch.yml' } },
+        name: NAME, version: '1.0.0', type: 'module', main: './index.mjs', clh: { bundle: { patch: './cordis.patch.yml' } },
       }))
       await writeFile(join(dir, 'cordis.patch.yml'), `- insert:\n    - id: ${NAME}\n      name: ${NAME}\n`)
       await writeFile(join(dir, 'index.mjs'), `export const name = '${NAME}'\nexport function apply() {}\n`)
@@ -243,7 +243,7 @@ describe('web e2e: plugin installation without HMR', () => {
       const dialog = page.getByRole('dialog')
       await dialog.getByRole('textbox', { name: '包名或地址' }).fill(`file:${dir}`)
       await dialog.getByRole('button', { name: '安装', exact: true }).click()
-      await dialog.getByText('已安装，请重启 DSH 加载它。这个 profile 只在启动时应用更改。', { exact: true }).waitFor({ timeout: 30_000 })
+      await dialog.getByText('已安装，请重启 CLH 加载它。这个 profile 只在启动时应用更改。', { exact: true }).waitFor({ timeout: 30_000 })
     } finally {
       await browser?.close()
       await scaffold?.close()

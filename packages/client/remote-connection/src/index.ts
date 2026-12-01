@@ -1,15 +1,15 @@
 /** Remote-owned QR authentication and an independent shortcut to Token login. */
 import { isIPv4 } from 'node:net'
-import { FiberState, Service, type Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-client-connection'
-import type {} from '@deepseek-ai/dsh-host-webserver'
-import type {} from '@deepseek-ai/dsh-web-app'
-import type {} from '@deepseek-ai/dsh-credentials'
-import type { PeerScope } from '@deepseek-ai/dsh-client-connection'
-import type { WebEntryUrl } from '@deepseek-ai/dsh-host-webserver'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import { FiberState, Service, type Context } from '@cinlan/cordis'
+import z from '@cinlan/schemastery'
+import type {} from '@cinlan/clh-client-connection'
+import type {} from '@cinlan/clh-host-webserver'
+import type {} from '@cinlan/clh-web-app'
+import type {} from '@cinlan/clh-credentials'
+import type { PeerScope } from '@cinlan/clh-client-connection'
+import type { WebEntryUrl } from '@cinlan/clh-host-webserver'
+import { HarnessError } from '@cinlan/clh-error'
+import { Remote, RemoteError, TypertRemoteService } from '@cinlan/clh-typert-protocol'
 import { LoginTickets } from './login-tickets.ts'
 import { handleLogin, isQrLogin } from './host-route.ts'
 import { RemoteBrowserAuth } from './remote-auth.ts'
@@ -22,7 +22,7 @@ import type { PairingDecision, PairingDecisionResult, PairingRequestId, PairingR
 
 export type * from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@cinlan/cordis' {
   interface Context {
     /** QR invitations, private login links, and owner-approved browser pairing. */
     remoteConnection: RemoteConnection

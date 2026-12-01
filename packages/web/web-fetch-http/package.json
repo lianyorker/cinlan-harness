@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-web-fetch-http",
-  "description": "Anonymous HTTP(S) fetch provider for the DeepSeek Harness web capability seam (ctx.web)",
+  "name": "@cinlan/clh-web-fetch-http",
+  "description": "Anonymous HTTP(S) fetch provider for the Cinlan Harness web capability seam (ctx.web)",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/web/web-fetch-http"
   },
   "type": "module",
@@ -32,18 +32,18 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-web": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-timeout": "workspace:*",
+    "@cinlan/clh-web": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@cinlan/schemastery": "workspace:~",
     "undici": "8.12.4"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-web": "workspace:*",
-    "@deepseek-ai/dsh-http-proxy": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-timeout": "workspace:*",
+    "@cinlan/clh-web": "workspace:*",
+    "@cinlan/clh-http-proxy": "workspace:*"
   }
 }

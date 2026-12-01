@@ -103,7 +103,7 @@ import runpy
 import subprocess
 import sys
 import threading
-from deepseek_harness import DeepSeekHarness
+from cinlan_harness import DeepSeekHarness
 
 if sys.platform != "win32":
     import resource

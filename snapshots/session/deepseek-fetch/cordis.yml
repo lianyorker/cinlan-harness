@@ -1,20 +1,20 @@
 - insert:
-    - id: deepseek-fetch-fixture
-      name: './deepseek-fetch-fixture.mjs'
+    - id: cinlan-fetch-fixture
+      name: './cinlan-fetch-fixture.mjs'
 
 - id: web
-  name: '@deepseek-ai/dsh-web'
+  name: '@cinlan/clh-web'
   config:
-    searchProvider: deepseek-search-api
-    fetchProvider: deepseek-fetch-api
+    searchProvider: cinlan-search-api
+    fetchProvider: cinlan-fetch-api
 
-- id: web-deepseek-api
-  name: '@deepseek-ai/dsh-web-deepseek-api'
+- id: web-cinlan-api
+  name: '@cinlan/clh-web-cinlan-api'
   config:
-    fetchApiKeyEnv: DSH_SNAPSHOT_FETCH_KEY
+    fetchApiKeyEnv: CLH_SNAPSHOT_FETCH_KEY
     fetchBaseURL: http://127.0.0.1:43118/api/v1/tools
 
 - id: tool-web
-  name: '@deepseek-ai/dsh-tool-web'
+  name: '@cinlan/clh-tool-web'
   config:
     search: false

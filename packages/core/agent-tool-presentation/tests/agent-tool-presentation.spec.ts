@@ -5,24 +5,24 @@
  * inherited root registry.
  */
 
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import { PtcRuntime } from '@deepseek-ai/dsh-ptc-runtime'
-import type { PtcRunRequest, PtcRunResult } from '@deepseek-ai/dsh-ptc-runtime'
-import ToolRuntime, { RUN_CODE_NAME, defineTool } from '@deepseek-ai/dsh-tools'
-import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { apply, Config, inject, name } from '@deepseek-ai/dsh-agent-tool-presentation'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@cinlan/cordis'
+import { createScope } from '@cinlan/clh-scope'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import { PtcRuntime } from '@cinlan/clh-ptc-runtime'
+import type { PtcRunRequest, PtcRunResult } from '@cinlan/clh-ptc-runtime'
+import ToolRuntime, { RUN_CODE_NAME, defineTool } from '@cinlan/clh-tools'
+import { ToolStep } from '@cinlan/clh-tools/pipeline'
+import type { Agent } from '@cinlan/clh-agent'
+import type { SessionId } from '@cinlan/clh-session'
+import { apply, Config, inject, name } from '@cinlan/clh-agent-tool-presentation'
+import { brandString } from '@cinlan/clh-brand'
 
 /** A runtime that never runs anything: presentation never dispatches. */
 class StubRuntime extends PtcRuntime {
-  resolve(request: import('@deepseek-ai/dsh-ptc-runtime').PtcRunRequest): import('@deepseek-ai/dsh-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
+  resolve(request: import('@cinlan/clh-ptc-runtime').PtcRunRequest): import('@cinlan/clh-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
 
   readonly language: string
 

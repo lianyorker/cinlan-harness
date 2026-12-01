@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import type { Agent, ModelSelection } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ReasoningEffortId } from '@deepseek-ai/dsh-llm/types'
-import { Session, type SessionId } from '@deepseek-ai/dsh-session'
+import type { Agent, ModelSelection } from '@cinlan/clh-agent'
+import { brandString } from '@cinlan/clh-brand'
+import type { ReasoningEffortId } from '@cinlan/clh-llm/types'
+import { Session, type SessionId } from '@cinlan/clh-session'
 import { resolveChildAgentOptions, resolveChildDepth } from '../src/child-agent.ts'
 
 function parentAgent(): Agent {

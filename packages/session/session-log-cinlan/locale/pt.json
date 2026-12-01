@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Cinlan Upload do registro da sessão",
+    "description": "Quando ativado, os logs de sessão são enviados para Cinlan com solicitações de modelo oficial API."
+  }
+}

@@ -11,7 +11,7 @@ pnpm 工作区与编译；用 `--patch` 直接挂载即可生效。补 `package.
 
 ```yaml
 - id: llm-pi-ai
-  name: '@deepseek-ai/dsh-llm-pi-ai'
+  name: '@cinlan/clh-llm-pi-ai'
 ```
 
 注释写明"zero routes (and no extra models in the picker) until a `llm-pi-ai:`
@@ -59,7 +59,7 @@ export CINLAN_SUB2API_KEY=...
 |---|---|---|---|
 | 1 | 配置被消费 | 故意写非法 `api`，启动日志出现 `llm-pi-ai: ValidationError: invalid config: $.providers.<route>.api` | ✅ 已验证 |
 | 2 | 合法配置不报错 | 恢复合法值后启动无 `ValidationError`，服务正常起 | ✅ 已验证 |
-| 3 | 路由出现在模型选择器 | Models 页 / `session-controller` catalog 里能看到 `DeepSeek V4 (gateway)` | ⬜ 待验 |
+| 3 | 路由出现在模型选择器 | Models 页 / `session-controller` catalog 里能看到 `Cinlan V4 (gateway)` | ⬜ 待验 |
 | 4 | 真实对话 | 一轮对话拿到网关返回，`usage` 有值 | ⬜ 待验（缺真实网关与 key） |
 | 5 | 工具读写 | 对话中触发 `pwd` + 写文件，结果回到第二轮请求 | ⬜ 待验 |
 | 6 | 用量可见 | 状态栏/用量页出现该 route 的 token 计数 | ⬜ 待验 |

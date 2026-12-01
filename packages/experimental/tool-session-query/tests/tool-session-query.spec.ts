@@ -1,14 +1,14 @@
-import { ToolExecutionPipeline } from '@deepseek-ai/dsh-tools/pipeline'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import { ToolExecutionPipeline } from '@cinlan/clh-tools/pipeline'
+import { executeToolFixture } from '@cinlan/clh-tool-testkit'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context, type Fiber } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import { createUserMessage, type ToolCallId, HarnessError , createMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { MAX_TIMER_DELAY_MS, TimeoutReason } from '@deepseek-ai/dsh-timeout'
-import * as TimeoutPolicy from '@deepseek-ai/dsh-tool-call-timeout-policy'
+import { Context, type Fiber } from '@cinlan/cordis'
+import { brandString } from '@cinlan/clh-brand'
+import AgentRegistry, { type Agent } from '@cinlan/clh-agent'
+import { createUserMessage, type ToolCallId, HarnessError , createMessage } from '@cinlan/clh-llm'
+import type { ContextFormed } from '@cinlan/clh-llm'
+import { MAX_TIMER_DELAY_MS, TimeoutReason } from '@cinlan/clh-timeout'
+import * as TimeoutPolicy from '@cinlan/clh-tool-call-timeout-policy'
 import SessionStore, {
   SESSION_FORMAT_VERSION,
   type SessionId,
@@ -17,8 +17,8 @@ import SessionStore, {
   type SessionEvent,
   type SessionHeader,
   type SessionId as SessionIdValue,
-} from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+} from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
 import SessionQueryEngine, {
   SessionQueryError,
   type SessionSearchCursor,
@@ -31,13 +31,13 @@ import SessionQueryEngine, {
   type SessionSearchPage,
   type SessionSearchRequest,
   type SessionTitleObservationResult,
-} from '@deepseek-ai/dsh-session-query'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { type ToolExecutionResult } from '@deepseek-ai/dsh-tools'
-import type { Config as ToolSessionQueryConfig } from '@deepseek-ai/dsh-tool-session-query'
-import * as ToolSessionQuery from '@deepseek-ai/dsh-tool-session-query'
+} from '@cinlan/clh-session-query'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import ToolRuntime, { type ToolExecutionResult } from '@cinlan/clh-tools'
+import type { Config as ToolSessionQueryConfig } from '@cinlan/clh-tool-session-query'
+import * as ToolSessionQuery from '@cinlan/clh-tool-session-query'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@cinlan/clh-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

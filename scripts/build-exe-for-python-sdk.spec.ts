@@ -49,13 +49,13 @@ describe('Python runtime executable builder CLI', () => {
     const entrypoint = join(setup, 'pnpm.cjs')
     const commands = join(setup, 'commands.jsonl')
     writeFileSync(entrypoint, [
-      "require('node:fs').appendFileSync(process.env.DSH_PYTHON_BUILD_COMMANDS, JSON.stringify(process.argv.slice(2)) + '\\n')",
+      "require('node:fs').appendFileSync(process.env.CLH_PYTHON_BUILD_COMMANDS, JSON.stringify(process.argv.slice(2)) + '\\n')",
       'process.exit(31)',
       '',
     ].join('\n'))
 
     const result = run(
-      { npm_execpath: entrypoint, DSH_PYTHON_BUILD_COMMANDS: commands },
+      { npm_execpath: entrypoint, CLH_PYTHON_BUILD_COMMANDS: commands },
       '--skip-build',
       '--build-artifacts',
       '--targets=node24-macos-arm64',
@@ -75,14 +75,14 @@ describe('Python runtime executable builder CLI', () => {
     const entrypoint = join(setup, 'pnpm.cjs')
     const commands = join(setup, 'commands.jsonl')
     writeFileSync(entrypoint, [
-      "require('node:fs').appendFileSync(process.env.DSH_PYTHON_BUILD_COMMANDS, JSON.stringify(process.argv.slice(2)) + '\\n')",
+      "require('node:fs').appendFileSync(process.env.CLH_PYTHON_BUILD_COMMANDS, JSON.stringify(process.argv.slice(2)) + '\\n')",
       "if (process.argv.slice(2).join(' ') === 'run verify-runtime-closure') process.exit(31)",
       'process.exit(32)',
       '',
     ].join('\n'))
 
     const result = run(
-      { npm_execpath: entrypoint, DSH_PYTHON_BUILD_COMMANDS: commands },
+      { npm_execpath: entrypoint, CLH_PYTHON_BUILD_COMMANDS: commands },
       '--build-artifacts',
       '--targets=node24-macos-arm64',
     )
@@ -112,12 +112,12 @@ describe('Python runtime executable builder CLI', () => {
     expect(cliConfig).not.toContain('runtime-bootstrap')
     expect(cliConfig).toContain("clean: ['lib/*.js']")
     expect(cliTsconfig).not.toContain('packages/subprocess/subprocess-local')
-    expect(cliManifest.dependencies).not.toHaveProperty('@deepseek-ai/dsh-subprocess-local')
-    expect(cliManifest.devDependencies).toHaveProperty('@deepseek-ai/dsh-subprocess-local')
-    expect(runtimeManifest.dependencies).toHaveProperty('@deepseek-ai/dsh-subprocess-local')
-    expect(bootstrap).toContain("import('@deepseek-ai/dsh/lib/bin.js')")
+    expect(cliManifest.dependencies).not.toHaveProperty('@cinlan/clh-subprocess-local')
+    expect(cliManifest.devDependencies).toHaveProperty('@cinlan/clh-subprocess-local')
+    expect(runtimeManifest.dependencies).toHaveProperty('@cinlan/clh-subprocess-local')
+    expect(bootstrap).toContain("import('@cinlan/clh/lib/bin.js')")
     expect(bootstrap).toContain('await runCli({ packageManager })')
-    expect(bootstrap).toContain("import('@deepseek-ai/dsh-subprocess-local/runner')")
+    expect(bootstrap).toContain("import('@cinlan/clh-subprocess-local/runner')")
     expect(bootstrap).toContain('await runSelectedSubprocessRunner(selection)')
   })
 

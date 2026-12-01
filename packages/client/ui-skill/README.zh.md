@@ -1,9 +1,9 @@
 ---
-description: "dsh Web 客户端的 skill 引用与专属 skill 工具行：/ 触发的 skill source 与 skill 调用卡片。"
+description: "clh Web 客户端的 skill 引用与专属 skill 工具行：/ 触发的 skill source 与 skill 调用卡片。"
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-skill
+# @cinlan/clh-client-ui-skill
 
 [English](README.md) | 中文
 

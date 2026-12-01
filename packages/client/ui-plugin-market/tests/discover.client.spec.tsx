@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { MarketListingEntry, MarketListingVersion, MarketSearchResult } from '@deepseek-ai/dsh-api-remotes/client'
-import { bindSnapshotSelector } from '@deepseek-ai/dsh-client-test-runtime'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { LocaleSnapshot } from '@deepseek-ai/dsh-client-locale/client'
+import type { MarketListingEntry, MarketListingVersion, MarketSearchResult } from '@cinlan/clh-api-remotes/client'
+import { bindSnapshotSelector } from '@cinlan/clh-client-test-runtime'
+import { createSnapshotStore } from '@cinlan/clh-client-store'
+import type { LocaleSnapshot } from '@cinlan/clh-client-locale/client'
 import { DiscoverSection, type DiscoverSectionProps } from '../src/client/DiscoverSection.tsx'
 import type { DetailsState, DiscoverState, ListingState } from '../src/client/market-store.ts'
 import { INITIAL_QUERY, type DiscoverQuery } from '../src/client/presentation.ts'
@@ -28,7 +28,7 @@ function release(name: string, version: string, fields: Partial<MarketListingVer
   }
 }
 
-const INCOMPATIBLE = { compatible: false, runtimeVersion: '0.2.0', requirements: { 'engines.dsh': '0.1.0' } } as const
+const INCOMPATIBLE = { compatible: false, runtimeVersion: '0.2.0', requirements: { 'engines.clh': '0.1.0' } } as const
 
 function entry(
   name: string, fields: Partial<MarketListingEntry> = {}, metadata: Partial<MarketListingEntry['metadata']> = {},
@@ -345,7 +345,7 @@ describe('DiscoverSection', () => {
     expect(openPackage).toHaveBeenCalledWith('dsh-b')
     fireEvent.click(git.getByRole('button', { name: en.backToList }))
     fireEvent.click(card('dsh-g').getByRole('button', { name: 'View dsh-g' }))
-    expect(screen.getAllByText('This version is not compatible with the running DSH 0.2.0; it requires DSH 0.1.0.')).toHaveLength(2)
+    expect(screen.getAllByText('This version is not compatible with the running CLH 0.2.0; it requires CLH 0.1.0.')).toHaveLength(2)
     fireEvent.click(screen.getByRole('button', { name: en.backToList }))
     fireEvent.click(card('dsh-h').getByRole('button', { name: 'View dsh-h' }))
     expect(screen.getAllByText(en.exempted)).toHaveLength(2)
@@ -432,7 +432,7 @@ describe('DiscoverSection', () => {
     expect(update).toHaveBeenLastCalledWith({ packageName: name, version: '1.2.0', spec: 'git+https://git.example/o/w.git#1.2.0' })
   })
 
-  it('marks exempted versions and offers no version of a bundle DSH provides', () => {
+  it('marks exempted versions and offers no version of a bundle CLH provides', () => {
     const name = 'dsh-x'
     const exempted = release(name, '2.0.0', { compatibility: { ...INCOMPATIBLE, exempted: true } })
     const entries: MarketListingEntry[] = [

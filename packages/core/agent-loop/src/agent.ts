@@ -16,26 +16,26 @@ import type {
   InboxTarget,
   PreStepDecision,
   RequestErrorAction,
-} from '@deepseek-ai/dsh-agent'
-import { AgentModel, agentEvents, assembleContextFor } from '@deepseek-ai/dsh-agent'
-import type { GenerateOptions, LlmCallConfig, Message, PreparedLlmCall } from '@deepseek-ai/dsh-llm'
+} from '@cinlan/clh-agent'
+import { AgentModel, agentEvents, assembleContextFor } from '@cinlan/clh-agent'
+import type { GenerateOptions, LlmCallConfig, Message, PreparedLlmCall } from '@cinlan/clh-llm'
 import {
   LlmError,
   createAssistantMessage,
   createDeveloperMessage,
   errorChain,
   markAgentLoopRequest,
-} from '@deepseek-ai/dsh-llm'
-import { assertNever, deepFreeze } from '@deepseek-ai/dsh-util-values'
-import type { Scope } from '@deepseek-ai/dsh-scope'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import type { EpochHeader, RequestContext, Session, SessionId, SessionSeq, TurnEndReason, UserMessage } from '@deepseek-ai/dsh-session'
-import { canonicalHeader, headerEquals, ToolCallRecovery } from '@deepseek-ai/dsh-session'
-import { renderContextSections } from '@deepseek-ai/dsh-system-prompt'
-import type { PromptAssembly } from '@deepseek-ai/dsh-system-prompt'
-import { ToolBatchExecutionError } from '@deepseek-ai/dsh-tools'
-import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
-import type { Context } from '@deepseek-ai/cordis'
+} from '@cinlan/clh-llm'
+import { assertNever, deepFreeze } from '@cinlan/clh-util-values'
+import type { Scope } from '@cinlan/clh-scope'
+import { createScope } from '@cinlan/clh-scope'
+import type { EpochHeader, RequestContext, Session, SessionId, SessionSeq, TurnEndReason, UserMessage } from '@cinlan/clh-session'
+import { canonicalHeader, headerEquals, ToolCallRecovery } from '@cinlan/clh-session'
+import { renderContextSections } from '@cinlan/clh-system-prompt'
+import type { PromptAssembly } from '@cinlan/clh-system-prompt'
+import { ToolBatchExecutionError } from '@cinlan/clh-tools'
+import { ToolStep } from '@cinlan/clh-tools/pipeline'
+import type { Context } from '@cinlan/cordis'
 import { ReactLoopInbox, type InboxProjectionState } from './inbox.ts'
 import { RuntimeContextProjection } from './runtime-context.ts'
 import { AssistantStreamAttempt } from './assistant-stream.ts'

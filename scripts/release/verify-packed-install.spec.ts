@@ -44,7 +44,7 @@ fs.writeFileSync(process.env.CACHE_EVIDENCE, JSON.stringify({ consumer, files,
       writeFileSync(join(source, 'probe.cjs'), probe + (outcome === 'install failure' ? '\nprocess.exit(37)\n' : ''))
       writeFileSync(join(source, 'lib/bin.js'), outcome === 'entry failure' ? 'process.exit(37)\n' : 'console.log("0.0.1")\n')
       writeFileSync(join(source, 'package.json'), JSON.stringify({
-        name: '@deepseek-ai/dsh',
+        name: '@cinlan/clh',
         version: '0.0.1',
         scripts: { postinstall: 'node probe.cjs' },
       }))
@@ -79,7 +79,7 @@ fs.writeFileSync(process.env.CACHE_EVIDENCE, JSON.stringify({ consumer, files,
         TEMP: temporary,
       })
       const result = spawnSync(process.execPath, [
-        '--import', 'tsx', 'scripts/release/verify-packed-install.ts', '--family', 'dsh', '--from', packed,
+        '--import', 'tsx', 'scripts/release/verify-packed-install.ts', '--family', 'clh', '--from', packed,
       ], { cwd: root, env: environment, encoding: 'utf8', timeout: 120_000 })
       expect(result.error).toBeUndefined()
       expect(result.signal).toBeNull()

@@ -1,12 +1,12 @@
 /** What the browser half registers, when, what refreshes the model catalogue, and that it all leaves with the fiber. */
 
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@cinlan/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import { resolveSlotLabel } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import { RemoteError, TestRemote } from '@deepseek-ai/dsh-client-test-runtime'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { apply as settingsApply, inject as settingsInject } from '@deepseek-ai/dsh-client-ui-settings/client'
+import { resolveSlotLabel } from '@cinlan/clh-client-ui-slots/client'
+import { SlotRegistry } from '@cinlan/clh-client-ui-renderer/client'
+import { RemoteError, TestRemote } from '@cinlan/clh-client-test-runtime'
+import { LocaleRuntime } from '@cinlan/clh-client-locale/client'
+import { apply as settingsApply, inject as settingsInject } from '@cinlan/clh-client-ui-settings/client'
 import { apply, inject, NS } from '../src/client/index.ts'
 import type { SubagentCardFace } from '../src/client/index.ts'
 import { SubagentModelSelectionCardController } from '../src/client/subagent-model-selection-card-controller.ts'
@@ -95,7 +95,7 @@ describe('ui-settings-subagent apply', () => {
 
     remote.emit('llm/adapters-updated', [])
     expect(refresh).toHaveBeenCalledTimes(1)
-    remote.emit('settings/document-updated', ['llm-deepseek', 1])
+    remote.emit('settings/document-updated', ['llm-cinlan', 1])
     expect(refresh).toHaveBeenCalledTimes(2)
     ctx.emit('connection/reset')
     expect(reset).toHaveBeenCalledTimes(1)

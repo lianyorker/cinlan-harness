@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-tool-cordis",
+  "name": "@cinlan/clh-tool-cordis",
   "description": "Read-only runtime API inspection for Harness plugin development",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/extensions/tool-cordis"
   },
   "type": "module",
@@ -32,17 +32,17 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-cordis-host-runner": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-cordis-host-runner": "workspace:*",
+    "@cinlan/clh-tools": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-cordis-host-runner": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-cordis-host-runner": "workspace:*",
+    "@cinlan/clh-system-prompt": "workspace:*",
+    "@cinlan/clh-tools": "workspace:*",
+    "@cinlan/clh-session-projection": "workspace:*"
   }
 }

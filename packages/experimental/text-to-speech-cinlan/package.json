@@ -1,0 +1,53 @@
+{
+  "name": "@cinlan/clh-text-to-speech-cinlan",
+  "description": "Cinlan speech synthesis through the /v1/tools/tts API, authenticated by the Cinlan account or API key",
+  "version": "0.2.3-alpha.3",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
+    "directory": "packages\\experimental\\text-to-speech-cinlan"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@cinlan/schemastery": "workspace:~",
+    "@cinlan/clh-timeout": "workspace:*",
+    "@cinlan/clh-util-values": "workspace:*",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-credentials": "workspace:*",
+    "@cinlan/clh-cinlan-auth": "workspace:*",
+    "@cinlan/clh-text-to-speech": "workspace:*"
+  },
+  "devDependencies": {
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-credentials": "workspace:*",
+    "@cinlan/clh-cinlan-auth": "workspace:*",
+    "@cinlan/clh-text-to-speech": "workspace:*",
+    "@cinlan/clh-cinlan-account": "workspace:*"
+  }
+}

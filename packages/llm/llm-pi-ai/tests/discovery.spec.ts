@@ -2,9 +2,9 @@ import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import type { IncomingMessage, Server, ServerResponse } from 'node:http'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime, { userAgent } from '@deepseek-ai/dsh-llm'
-import * as LlmPiAi from '@deepseek-ai/dsh-llm-pi-ai'
+import { Context } from '@cinlan/cordis'
+import LlmRuntime, { userAgent } from '@cinlan/clh-llm'
+import * as LlmPiAi from '@cinlan/clh-llm-pi-ai'
 import { getBuiltinModels } from '@earendil-works/pi-ai/providers/all'
 import { discoverModels } from '../src/discovery.ts'
 
@@ -147,9 +147,9 @@ describe('draft-provider model discovery', () => {
     const server = await listingServer({
       body: JSON.stringify({
         models: {
-          'lobechat-deepseek-chat': {
-            id: 'deepseek/deepseek-v4-flash',
-            name: 'DeepSeek V4 Flash',
+          'lobechat-cinlan-chat': {
+            id: 'cinlan/cinlan-v4-flash',
+            name: 'Cinlan V4 Flash',
             limit: { context: 1_048_576, output: 384_000 },
           },
           'bare-route': {},
@@ -163,8 +163,8 @@ describe('draft-provider model discovery', () => {
 
     expect(await ctx.llm.discoverModels('llm-pi-ai', { baseURL: server.url })).toEqual([
       {
-        id: 'lobechat-deepseek-chat',
-        name: 'DeepSeek V4 Flash',
+        id: 'lobechat-cinlan-chat',
+        name: 'Cinlan V4 Flash',
         contextWindow: 1_048_576,
         maxTokens: 384_000,
       },
@@ -350,7 +350,7 @@ describe('draft-provider model discovery', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     Reflect.deleteProperty(process.env, 'ABSENT_FOR_DISCOVERY')
-    await ctx.plugin(LlmPiAi, { providers: { deepseek: { apiKeyEnv: 'ABSENT_FOR_DISCOVERY' } } })
+    await ctx.plugin(LlmPiAi, { providers: { cinlan: { apiKeyEnv: 'ABSENT_FOR_DISCOVERY' } } })
 
     await expect(ctx.llm.discoverModels('llm-pi-ai', { provider: 'deepseek' })).resolves.not.toHaveLength(0)
   })
@@ -477,7 +477,7 @@ describe('draft-provider model discovery', () => {
     const ctx = await harness()
 
     await expect(ctx.llm.discoverModels('llm-pi-ai', { provider: 'openai' })).resolves.not.toHaveLength(0)
-    await expect(ctx.llm.discoverModels('llm-deepseek', { baseURL: 'https://api.deepseek.com' }))
+    await expect(ctx.llm.discoverModels('llm-cinlan', { baseURL: 'https://api.cinlan.com' }))
       .rejects.toMatchObject({ code: 'NO_DISCOVERY' })
     await expect(ctx.llm.discoverModels('llm-pi-ai', { baseURL: '' }))
       .rejects.toMatchObject({ code: 'INVALID_DISCOVERY' })
@@ -553,7 +553,7 @@ const RECORDED_LISTINGS = [
       { id: 'anthropic/claude-fable-5.1', name: 'Anthropic: Claude Fable 5.1', contextWindow: 1_000_000, maxTokens: 128_000 },
       // The router's own aggregate route reports no completion cap.
       { id: 'openrouter/auto-beta', name: 'Auto Router (Beta)', contextWindow: 2_000_000 },
-      { id: 'deepseek/deepseek-v4-flash', name: 'DeepSeek: DeepSeek V4 Flash 0423', contextWindow: 1_048_576, maxTokens: 384_000 },
+      { id: 'cinlan/cinlan-v4-flash', name: 'Cinlan: Cinlan V4 Flash 0423', contextWindow: 1_048_576, maxTokens: 384_000 },
     ],
   },
   {
@@ -567,13 +567,13 @@ const RECORDED_LISTINGS = [
     ],
   },
   {
-    name: 'DeepSeek GET /models',
-    file: 'deepseek-2026-09-02.json',
+    name: 'Cinlan GET /models',
+    file: 'cinlan-2026-09-02.json',
     api: 'openai-completions',
     models: [
-      { id: 'deepseek-v4-flash', name: 'deepseek-v4-flash' },
-      { id: 'deepseek-v4-pro', name: 'deepseek-v4-pro' },
-      { id: 'deepseek-v4-flash-vision-exp', name: 'deepseek-v4-flash-vision-exp' },
+      { id: 'cinlan-v4-flash', name: 'cinlan-v4-flash' },
+      { id: 'cinlan-v4-pro', name: 'cinlan-v4-pro' },
+      { id: 'cinlan-v4-flash-vision-exp', name: 'cinlan-v4-flash-vision-exp' },
     ],
   },
   {

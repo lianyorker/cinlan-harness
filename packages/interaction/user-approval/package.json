@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-user-approval",
-  "description": "User-approval seam (ctx.approval) for the DeepSeek Harness: one-shot permission decisions dispatched to composed answerers over the approval/request waterfall, fail-closed by default",
+  "name": "@cinlan/clh-user-approval",
+  "description": "User-approval seam (ctx.approval) for the Cinlan Harness: one-shot permission decisions dispatched to composed answerers over the approval/request waterfall, fail-closed by default",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/interaction/user-approval"
   },
   "type": "module",
@@ -37,26 +37,26 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-projection": "workspace:*"
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-scope": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-system-prompt": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-session-projection": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-projection": "workspace:*"
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-scope": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-system-prompt": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-session-projection": "workspace:*"
   }
 }

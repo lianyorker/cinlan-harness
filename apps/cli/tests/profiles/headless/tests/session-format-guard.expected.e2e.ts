@@ -8,23 +8,23 @@
 import { join, dirname } from 'node:path'
 import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { Context } from '@deepseek-ai/cordis'
-import { LOADER_SMOKE_TEST_TIMEOUT_MS, runLoaderSmoke } from '@deepseek-ai/dsh-loader-smoke'
+import { Context } from '@cinlan/cordis'
+import { LOADER_SMOKE_TEST_TIMEOUT_MS, runLoaderSmoke } from '@cinlan/clh-loader-smoke'
 import {
   SESSION_FORMAT_VERSION,
   type SessionId,
   SessionSeq,
   type SessionEvent,
   type SessionHeader,
-} from '@deepseek-ai/dsh-session'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
+} from '@cinlan/clh-session'
+import * as JsonlSessionPersistence from '@cinlan/clh-session-persistence-jsonl'
 import {
   generationLogFilename,
   generationLogPath,
   logPath,
 } from '../../../../../../packages/session/session-persistence-jsonl/src/format.ts'
 import { describe, expect, it } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 const fixtureDir = join(dirname(fileURLToPath(import.meta.url)), 'expected/workspace-context-resume/offline-edit')
 const replayFixture = join(fixtureDir, 'replay.jsonl')
@@ -34,8 +34,8 @@ const tsconfigPath = fileURLToPath(new URL('../../../../../../tsconfig.json', im
 // The resumed-agent fixture in the shared config resumes exactly this id.
 const sessionId = brandString<SessionId>('workspace-context-resume')
 const fixtureEnv = {
-  DSH_SNAPSHOT_FILE: replayFixture,
-  DSH_LOADER_SMOKE_REQUIRED_ENTRY_ID: 'resumed-agent',
+  CLH_SNAPSHOT_FILE: replayFixture,
+  CLH_LOADER_SMOKE_REQUIRED_ENTRY_ID: 'resumed-agent',
 }
 
 /** Persist one session with the given header version and events, returning its log path. */

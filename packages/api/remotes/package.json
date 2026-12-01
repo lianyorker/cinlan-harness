@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-api-remotes",
+  "name": "@cinlan/clh-api-remotes",
   "description": "Remote BFF assembly for application-selected Host capabilities",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/api/remotes"
   },
   "type": "module",
@@ -30,10 +30,10 @@
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json"
   },
-  "dsh": {
+  "clh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-gateway"
+        "@cinlan/clh-api-gateway"
       ],
       "platform": "web",
       "immediately": true
@@ -55,59 +55,59 @@
     "src"
   ],
   "dependencies": {
-    "@deepseek-ai/dsh-deque": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@cinlan/clh-deque": "workspace:*",
+    "@cinlan/clh-util-values": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-scope": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-scope": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-preset-registry": "workspace:*",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-api-job-controller": "workspace:*",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-api-settings-controller": "workspace:*",
-    "@deepseek-ai/dsh-api-workspace-controller": "workspace:*",
-    "@deepseek-ai/dsh-api-workspace-files": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-client-file-upload": "workspace:*",
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-cordis-host-runner": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-file-reference": "workspace:*",
-    "@deepseek-ai/dsh-goal": "workspace:*",
-    "@deepseek-ai/dsh-host-plugin-inventory": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-message-feedback": "workspace:*",
-    "@deepseek-ai/dsh-permission-presets": "workspace:*",
-    "@deepseek-ai/dsh-schedule": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-reference": "workspace:*",
-    "@deepseek-ai/dsh-settings": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-user-approval": "workspace:*",
-    "@deepseek-ai/dsh-user-questions": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-agent-preset-registry": "workspace:*",
+    "@cinlan/clh-api-gateway": "workspace:*",
+    "@cinlan/clh-api-job-controller": "workspace:*",
+    "@cinlan/clh-api-session-controller": "workspace:*",
+    "@cinlan/clh-api-settings-controller": "workspace:*",
+    "@cinlan/clh-api-workspace-controller": "workspace:*",
+    "@cinlan/clh-api-workspace-files": "workspace:*",
+    "@cinlan/clh-client-connection": "workspace:*",
+    "@cinlan/clh-client-file-upload": "workspace:*",
+    "@cinlan/clh-commands": "workspace:*",
+    "@cinlan/clh-cordis-host-runner": "workspace:*",
+    "@cinlan/clh-credentials": "workspace:*",
+    "@cinlan/clh-file-reference": "workspace:*",
+    "@cinlan/clh-goal": "workspace:*",
+    "@cinlan/clh-host-plugin-inventory": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-message-feedback": "workspace:*",
+    "@cinlan/clh-permission-presets": "workspace:*",
+    "@cinlan/clh-schedule": "workspace:*",
+    "@cinlan/clh-scope": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-session-reference": "workspace:*",
+    "@cinlan/clh-settings": "workspace:*",
+    "@cinlan/clh-subagent": "workspace:*",
+    "@cinlan/clh-typert-protocol": "workspace:*",
+    "@cinlan/clh-user-approval": "workspace:*",
+    "@cinlan/clh-user-questions": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
     "zod": "4.6.6",
-    "@deepseek-ai/dsh-command-feedback": "workspace:*",
-    "@deepseek-ai/dsh-api-terminal-controller": "workspace:*",
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-mcp-manager": "workspace:*",
-    "@deepseek-ai/dsh-plugin-market": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-connector-account": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-office-kit": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-client-product-analytics": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session-status": "workspace:*",
-    "@deepseek-ai/dsh-agent-team": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-trajectory": "workspace:*",
-    "@deepseek-ai/dsh-web": "workspace:*",
-    "@deepseek-ai/dsh-action-cards": "workspace:*",
-    "@deepseek-ai/dsh-plugin-recommendations": "workspace:*"
+    "@cinlan/clh-command-feedback": "workspace:*",
+    "@cinlan/clh-api-terminal-controller": "workspace:*",
+    "@cinlan/clh-plugin-manager": "workspace:*",
+    "@cinlan/clh-mcp-manager": "workspace:*",
+    "@cinlan/clh-plugin-market": "workspace:*",
+    "@cinlan/clh-client-ui-connector-account": "workspace:*",
+    "@cinlan/clh-client-ui-plugin-manager": "workspace:*",
+    "@cinlan/clh-office-kit": "workspace:*",
+    "@cinlan/clh-cinlan-account": "workspace:*",
+    "@cinlan/clh-client-product-analytics": "workspace:*",
+    "@cinlan/clh-client-ui-session-status": "workspace:*",
+    "@cinlan/clh-agent-team": "workspace:*",
+    "@cinlan/clh-client-ui-trajectory": "workspace:*",
+    "@cinlan/clh-web": "workspace:*",
+    "@cinlan/clh-action-cards": "workspace:*",
+    "@cinlan/clh-plugin-recommendations": "workspace:*"
   }
 }

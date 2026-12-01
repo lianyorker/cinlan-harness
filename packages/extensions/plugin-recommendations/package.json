@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-plugin-recommendations",
+  "name": "@cinlan/clh-plugin-recommendations",
   "description": "Official plugin suggestions with explicit user activation and persistent conversation decisions",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/extensions/plugin-recommendations"
   },
   "type": "module",
@@ -37,33 +37,33 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*"
+    "@cinlan/clh-plugin-manager": "workspace:*",
+    "@cinlan/clh-app-boot": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-typert-protocol": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-skill": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*"
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-typert-protocol": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-plugin-manager": "workspace:*",
+    "@cinlan/clh-app-boot": "workspace:*",
+    "@cinlan/clh-package-manifest": "workspace:*",
+    "@cinlan/clh-api-remote-access": "workspace:*",
+    "@cinlan/clh-skill": "workspace:*"
   },
   "dependencies": {
     "zod": "4.6.6",
-    "@deepseek-ai/dsh-client-ui-plugin-recommendations": "workspace:*",
-    "@deepseek-ai/dsh-action-cards": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-action-cards": "workspace:*",
-    "@deepseek-ai/dsh-official-bundles": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@cinlan/clh-client-ui-plugin-recommendations": "workspace:*",
+    "@cinlan/clh-action-cards": "workspace:*",
+    "@cinlan/clh-client-ui-action-cards": "workspace:*",
+    "@cinlan/clh-official-bundles": "workspace:*",
+    "@cinlan/clh-util-values": "workspace:*"
   },
   "files": [
     "icon.svg",

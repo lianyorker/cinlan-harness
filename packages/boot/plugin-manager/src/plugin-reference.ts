@@ -1,13 +1,13 @@
 /** Bounded model context for canonical `@[label](dsh-plugin:…)` plugin references. */
 import { existsSync, realpathSync } from 'node:fs'
 import { isAbsolute, join, relative } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@cinlan/cordis'
 // The `agent/pre-step` event this module listens to.
-import type {} from '@deepseek-ai/dsh-agent'
-import type { ProfileContext } from '@deepseek-ai/dsh-app-boot'
-import type { PluginInventorySnapshot } from '@deepseek-ai/dsh-host-plugin-inventory/types'
-import type { PluginLocalizedMeta } from '@deepseek-ai/dsh-package-manifest'
-import { createUserMessage, type UserMessage } from '@deepseek-ai/dsh-llm'
+import type {} from '@cinlan/clh-agent'
+import type { ProfileContext } from '@cinlan/clh-app-boot'
+import type { PluginInventorySnapshot } from '@cinlan/clh-host-plugin-inventory/types'
+import type { PluginLocalizedMeta } from '@cinlan/clh-package-manifest'
+import { createUserMessage, type UserMessage } from '@cinlan/clh-llm'
 import { parsePluginMentions, type PluginMentionReference, type PluginReferenceInput } from './grammar.ts'
 import type { BundleInfo } from './types.ts'
 
@@ -29,7 +29,7 @@ export interface PluginReferenceSource {
   readonly packages: readonly { readonly packageName: string; readonly label: string }[]
 }
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@cinlan/clh-llm' {
   interface MessageSourceMap {
     'plugin-reference': PluginReferenceSource
   }

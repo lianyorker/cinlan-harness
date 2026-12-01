@@ -4,25 +4,25 @@ import { readFileSync } from 'node:fs'
 import { once } from 'node:events'
 import type { ChildProcess } from 'node:child_process'
 import { setTimeout as delay } from 'node:timers/promises'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@cinlan/cordis'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { NodePtcRuntime, type Config as NodePtcRuntimeConfig } from '@deepseek-ai/dsh-ptc-runtime-node'
-import Lsp from '@deepseek-ai/dsh-lsp'
-import * as LspStdio from '@deepseek-ai/dsh-lsp-stdio'
-import { SessionProjectionRegistry } from '@deepseek-ai/dsh-session-projection'
-import { SandboxPolicyService } from '@deepseek-ai/dsh-sandbox-policy'
-import { SshFileSystem } from '@deepseek-ai/dsh-fs-ssh'
-import { SshSubprocessRuntime } from '@deepseek-ai/dsh-subprocess-ssh'
-import { SshSandboxProvider } from '@deepseek-ai/dsh-sandbox-ssh'
-import type { SandboxPolicy } from '@deepseek-ai/dsh-sandbox'
-import type { SubprocessHandle } from '@deepseek-ai/dsh-subprocess'
+import { NodePtcRuntime, type Config as NodePtcRuntimeConfig } from '@cinlan/clh-ptc-runtime-node'
+import Lsp from '@cinlan/clh-lsp'
+import * as LspStdio from '@cinlan/clh-lsp-stdio'
+import { SessionProjectionRegistry } from '@cinlan/clh-session-projection'
+import { SandboxPolicyService } from '@cinlan/clh-sandbox-policy'
+import { SshFileSystem } from '@cinlan/clh-fs-ssh'
+import { SshSubprocessRuntime } from '@cinlan/clh-subprocess-ssh'
+import { SshSandboxProvider } from '@cinlan/clh-sandbox-ssh'
+import type { SandboxPolicy } from '@cinlan/clh-sandbox'
+import type { SubprocessHandle } from '@cinlan/clh-subprocess'
 import { SshConnection, type Config } from '../src/index.ts'
 import { doneSchema, preparedSchema } from '../src/schemas.ts'
 
-const configPath = process.env.DSH_SSH_TEST_CONFIG
-const bootstrap = process.env.DSH_SSH_TEST_BOOTSTRAP
-const languageServer = process.env.DSH_SSH_TEST_LSP
+const configPath = process.env.CLH_SSH_TEST_CONFIG
+const bootstrap = process.env.CLH_SSH_TEST_BOOTSTRAP
+const languageServer = process.env.CLH_SSH_TEST_LSP
 const enabled = configPath !== undefined && process.platform !== 'win32'
 
 /** Node runtime program formats the remote PTC case runs under; `complete` renders a statement producing the program value. */

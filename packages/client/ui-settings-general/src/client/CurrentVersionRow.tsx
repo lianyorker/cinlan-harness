@@ -1,7 +1,7 @@
 /** Installed release version in General Settings, with hidden 5-click unlock in Desktop. */
 import { useState } from 'react'
-import { Button, Modal } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { Button, Modal } from '@cinlan/clh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@cinlan/clh-client-ui-slots/client'
 import type { DesktopChannelSource } from './desktop-channel-source.ts'
 import css from './CurrentVersionRow.module.css'
 
@@ -28,7 +28,7 @@ export function CurrentVersionRow({ t, useChannel, unlock }: CurrentVersionRowPr
   const snapshot = useChannel(value => value)
   const [clicks, setClicks] = useState(0)
   const [confirming, setConfirming] = useState(false)
-  const version = process.env.DSH_CLIENT_VERSION
+  const version = process.env.CLH_CLIENT_VERSION
   if (version === undefined) return null
   const state = snapshot.state
   const canUnlock = unlock !== undefined

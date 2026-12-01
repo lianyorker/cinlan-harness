@@ -4,33 +4,33 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry, { agentEvents, type Agent } from '@deepseek-ai/dsh-agent'
-import { loadOverlayPatches } from '@deepseek-ai/dsh-app-boot'
-import { provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import { dshHomePath } from '@deepseek-ai/dsh-home-paths'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import OfficeKit from '@deepseek-ai/dsh-office-kit'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { SESSION_FORMAT_VERSION, Session, type SessionId } from '@deepseek-ai/dsh-session'
-import { resolveKitModule } from '@deepseek-ai/dsh-office-kit/src/locate.ts'
-import SkillRegistry from '@deepseek-ai/dsh-skill'
-import * as SkillOffice from '@deepseek-ai/dsh-skill-office'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as ToolDocument from '@deepseek-ai/dsh-tool-document'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import ToolRuntime, { projectToolSchema } from '@deepseek-ai/dsh-tools'
-import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
-import * as WorkspaceDependencies from '@deepseek-ai/dsh-tool-workspace-dependencies'
+import { Context } from '@cinlan/cordis'
+import Loader from '@cinlan/cordis-plugin-loader'
+import AgentRegistry, { agentEvents, type Agent } from '@cinlan/clh-agent'
+import { loadOverlayPatches } from '@cinlan/clh-app-boot'
+import { provideWorkingDirectoryFixture } from '@cinlan/clh-agent-loop-testkit'
+import LocalFileSystem from '@cinlan/clh-fs-local'
+import { clhHomePath } from '@cinlan/clh-home-paths'
+import { brandString } from '@cinlan/clh-brand'
+import type { ToolCallId } from '@cinlan/clh-llm'
+import OfficeKit from '@cinlan/clh-office-kit'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import { SESSION_FORMAT_VERSION, Session, type SessionId } from '@cinlan/clh-session'
+import { resolveKitModule } from '@cinlan/clh-office-kit/src/locate.ts'
+import SkillRegistry from '@cinlan/clh-skill'
+import * as SkillOffice from '@cinlan/clh-skill-office'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
+import * as ToolDocument from '@cinlan/clh-tool-document'
+import { executeToolFixture } from '@cinlan/clh-tool-testkit'
+import ToolRuntime, { projectToolSchema } from '@cinlan/clh-tools'
+import { ToolStep } from '@cinlan/clh-tools/pipeline'
+import * as WorkspaceDependencies from '@cinlan/clh-tool-workspace-dependencies'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
 
 // Kit presence is the deployment fact under test; every other row runs unmodified.
-vi.mock('@deepseek-ai/dsh-office-kit/src/locate.ts', async (original) => {
-  const actual = await original<typeof import('@deepseek-ai/dsh-office-kit/src/locate.ts')>()
+vi.mock('@cinlan/clh-office-kit/src/locate.ts', async (original) => {
+  const actual = await original<typeof import('@cinlan/clh-office-kit/src/locate.ts')>()
   return { ...actual, resolveKitModule: vi.fn(() => ({ kind: 'missing', error: new Error('Cannot find package') })) }
 })
 
@@ -50,8 +50,8 @@ function presetPlugins(preset: string): { id: string; name: string }[] {
 
 it('mounts the Office tools in the standard and PTC presets and omits it from the minimal preset', () => {
   const office = (preset: string) => presetPlugins(preset).filter(row => row.id === 'tool-document').map(row => row.name)
-  expect(office('standard')).toEqual(['@deepseek-ai/dsh-tool-document'])
-  expect(office('ptc')).toEqual(['@deepseek-ai/dsh-tool-document'])
+  expect(office('standard')).toEqual(['@cinlan/clh-tool-document'])
+  expect(office('ptc')).toEqual(['@cinlan/clh-tool-document'])
   expect(office('minimal')).toEqual([])
   const host = loadOverlayPatches('desktop-office', fileURLToPath(new URL('../cordis.patch.yml', import.meta.url)))
     .flatMap(patch => patch.insert ?? []).map(row => row.id)
@@ -61,8 +61,8 @@ it('mounts the Office tools in the standard and PTC presets and omits it from th
 async function boot(profile: string, primaryRuntime: (root: string) => string | undefined, mounted: readonly string[] = ROWS) {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-desktop-office-rows-')))
   onTestFinished(() => rm(root, { recursive: true, force: true }))
-  vi.stubEnv('DSH_HOME', join(root, 'home'))
-  vi.stubEnv('DSH_PRIMARY_RUNTIME', primaryRuntime(root))
+  vi.stubEnv('CLH_HOME', join(root, 'home'))
+  vi.stubEnv('CLH_PRIMARY_RUNTIME', primaryRuntime(root))
   const nodePath = join(root, 'primary-runtime', 'dependencies', 'node', 'bin', process.platform === 'win32' ? 'node.exe' : 'node')
   await mkdir(dirname(nodePath), { recursive: true })
   await writeFile(nodePath, '')
@@ -74,7 +74,7 @@ async function boot(profile: string, primaryRuntime: (root: string) => string | 
     name: profile, dir: '/profile', patchPath: '/profile/cordis.patch.yml', installAnchor: join(root, 'package.json'),
     cwd: workspace, home: '/home', startedBundles: [], overlayPaths: [], telemetryDisabledEnv: undefined,
   })
-  ctx.provide('dshHomePath', dshHomePath)
+  ctx.provide('clhHomePath', clhHomePath)
   provideWorkingDirectoryFixture(ctx, workspace)
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)

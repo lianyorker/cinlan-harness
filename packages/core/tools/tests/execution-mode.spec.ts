@@ -1,15 +1,15 @@
 /** Covers fail-closed per-call classification and model-schema isolation. */
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { ToolExecutionPipeline } from '@deepseek-ai/dsh-tools/pipeline'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import { ToolExecutionPipeline } from '@cinlan/clh-tools/pipeline'
 
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { type ToolDefinition, type ToolExecutionInput, type ToolExecutionMode } from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { Context } from '@cinlan/cordis'
+import { brandString } from '@cinlan/clh-brand'
+import type { ToolCallId } from '@cinlan/clh-llm'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import ToolRuntime, { type ToolDefinition, type ToolExecutionInput, type ToolExecutionMode } from '@cinlan/clh-tools'
+import { defineContentToolFixture } from '@cinlan/clh-tool-testkit'
 
 const testToolSignal = new AbortController().signal
 

@@ -16,16 +16,16 @@
  */
 import { createHash } from 'node:crypto'
 import { basename, extname } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import { h, type Element, type MembersPage } from '@deepseek-ai/cordis-plugin-im-core'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { defineTool, type ToolRunContext } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import { FsError, type FileSystem, type FsInfo, type FsTarget } from '@deepseek-ai/dsh-fs'
-import type {} from '@deepseek-ai/dsh-sandbox'
-import type { SandboxPolicyService } from '@deepseek-ai/dsh-sandbox-policy'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type { Context } from '@cinlan/cordis'
+import { h, type Element, type MembersPage } from '@cinlan/cordis-plugin-im-core'
+import type { Agent } from '@cinlan/clh-agent'
+import type { ContentBlock } from '@cinlan/clh-llm'
+import { defineTool, type ToolRunContext } from '@cinlan/clh-tools'
+import type {} from '@cinlan/clh-system-prompt'
+import { FsError, type FileSystem, type FsInfo, type FsTarget } from '@cinlan/clh-fs'
+import type {} from '@cinlan/clh-sandbox'
+import type { SandboxPolicyService } from '@cinlan/clh-sandbox-policy'
+import type {} from '@cinlan/clh-working-directory'
 import {
   ImChatKey, splitKey, type ImApi, type ImConfig, type ImHistory, type ImMessage, type ImOutputs, type ImSendResult,
   type ImSessionRecord, type ImSessions,

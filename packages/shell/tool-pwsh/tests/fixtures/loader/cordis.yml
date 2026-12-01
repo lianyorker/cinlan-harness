@@ -1,39 +1,39 @@
 # Minimal tool-pwsh composition: real app boot path, real pwsh executor, real
 # foreground + background tool calls; driven by the package's loader.spec.ts.
 - id: system-prompt
-  name: '@deepseek-ai/dsh-system-prompt'
+  name: '@cinlan/clh-system-prompt'
 
 - id: fs
-  name: '@deepseek-ai/dsh-fs-local'
+  name: '@cinlan/clh-fs-local'
 
 - id: session-projections
-  name: '@deepseek-ai/dsh-session-projection'
+  name: '@cinlan/clh-session-projection'
 
 - id: working-directory
-  name: '@deepseek-ai/dsh-working-directory'
+  name: '@cinlan/clh-working-directory'
 
 - id: tools
-  name: '@deepseek-ai/dsh-tools'
+  name: '@cinlan/clh-tools'
 
 - id: tool-registry-native
-  name: '@deepseek-ai/dsh-tool-registry-native'
+  name: '@cinlan/clh-tool-registry-native'
 
 - id: subprocess
-  name: '@deepseek-ai/dsh-subprocess-local'
+  name: '@cinlan/clh-subprocess-local'
 
 - id: bash
-  name: '@deepseek-ai/dsh-pwsh-local'
+  name: '@cinlan/clh-pwsh-local'
   config:
     graceMs: 200
 
 - id: shell-env
-  name: '@deepseek-ai/dsh-shell-env'
+  name: '@cinlan/clh-shell-env'
 
 - id: tasks
-  name: '@deepseek-ai/dsh-jobs-local'
+  name: '@cinlan/clh-jobs-local'
 
 - id: tool-jobs
-  name: '@deepseek-ai/dsh-tool-jobs'
+  name: '@cinlan/clh-tool-jobs'
 
 - id: tool-pwsh
-  name: '@deepseek-ai/dsh-tool-pwsh'
+  name: '@cinlan/clh-tool-pwsh'

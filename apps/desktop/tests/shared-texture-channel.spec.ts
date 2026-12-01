@@ -9,7 +9,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { DesktopHostProcess } from '../src/host-process.ts'
 import { createSharedTextureChannel, parseSharedTextureHostRequest } from '../src/shared-texture/channel.ts'
 import type { SharedTextureHostLink } from '../src/shared-texture/presenter.ts'
-import type { SharedTextureHostRequest } from '@deepseek-ai/dsh-desktop-host/types'
+import type { SharedTextureHostRequest } from '@cinlan/clh-desktop-host/types'
 
 const roots: string[] = []
 const hosts: DesktopHostProcess[] = []
@@ -25,9 +25,9 @@ function hostWith(
 ) {
   const runtime = mkdtempSync(join(tmpdir(), 'dsh-shared-texture-channel-'))
   roots.push(runtime)
-  const packageRoot = join(runtime, 'node_modules', '@deepseek-ai', 'dsh-desktop-host')
+  const packageRoot = join(runtime, 'node_modules', '@cinlan-ai', 'dsh-desktop-host')
   mkdirSync(join(packageRoot, 'lib'), { recursive: true })
-  writeFileSync(join(packageRoot, 'package.json'), '{"name":"@deepseek-ai/dsh-desktop-host","type":"module"}\n')
+  writeFileSync(join(packageRoot, 'package.json'), '{"name":"@cinlan/clh-desktop-host","type":"module"}\n')
   writeFileSync(join(packageRoot, 'lib', 'index.js'), source)
   const host = new DesktopHostProcess(process.execPath, runtime, runtime, {
     onFailure, channels: [createSharedTextureChannel(handle)],
@@ -93,8 +93,8 @@ it.each([
   const failure = vi.fn()
   const request = vi.fn(async () => undefined)
   const host = hostWith(`process.send(${envelope}); setInterval(() => {}, 1000)`, request, failure)
-  await expect(host.start()).rejects.toThrow('dsh desktop host sent invalid shared-texture control')
-  expect(failure).toHaveBeenCalledWith(new Error('dsh desktop host sent invalid shared-texture control'))
+  await expect(host.start()).rejects.toThrow('clh desktop host sent invalid shared-texture control')
+  expect(failure).toHaveBeenCalledWith(new Error('clh desktop host sent invalid shared-texture control'))
   expect(request).not.toHaveBeenCalled()
 })
 

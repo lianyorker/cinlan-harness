@@ -13,7 +13,7 @@ const PAGE_SIZE = 100
 const STATUS_CONTEXT = 'weighted approval'
 const CHECK_NAME = 'weighted approval decision'
 const CHECK_RUN_MARKER = 'weighted-approval-decision'
-export const PUBLISHER_LOGIN = 'deepseek-ai-harness'
+export const PUBLISHER_LOGIN = 'cinlan-ai-harness'
 export const PUBLISHER_USER_ID = 359_032_549
 const WRITABLE_PERMISSIONS = new Set(['admin', 'write'])
 const REVIEW_STATES = new Set(['APPROVED', 'CHANGES_REQUESTED', 'COMMENTED', 'DISMISSED', 'PENDING'])
@@ -96,7 +96,7 @@ export function createGitHubApi({ token, apiUrl = 'https://api.github.com', fetc
         Accept: 'application/vnd.github+json',
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
-        'User-Agent': 'deepseek-harness-weighted-approval',
+        'User-Agent': 'cinlan-harness-weighted-approval',
         'X-GitHub-Api-Version': API_VERSION,
       },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),

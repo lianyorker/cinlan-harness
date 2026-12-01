@@ -1,4 +1,4 @@
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@cinlan/cordis'
 import Sessions, {
   appendPluginRecord,
   pluginRecordOf,
@@ -6,9 +6,9 @@ import Sessions, {
   SessionId,
   SessionLogOffset,
   SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import Projections from '@deepseek-ai/dsh-session-projection'
+} from '@cinlan/clh-session'
+import type { SessionEvent } from '@cinlan/clh-session'
+import Projections from '@cinlan/clh-session-projection'
 import { describe, expect, it } from 'vitest'
 import { createProjection, foldRecord, registerProjection } from '../src/projection.ts'
 import { annotationSchema, failureRecordSchema, reportSchema, treeSchema } from '../src/records.ts'

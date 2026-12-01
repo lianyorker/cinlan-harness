@@ -4,9 +4,9 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { SandboxPolicy } from '@deepseek-ai/dsh-sandbox'
-import { LocalSandboxProvider } from '@deepseek-ai/dsh-sandbox-local'
+import { Context } from '@cinlan/cordis'
+import type { SandboxPolicy } from '@cinlan/clh-sandbox'
+import { LocalSandboxProvider } from '@cinlan/clh-sandbox-local'
 import { seatbeltProfileArgs } from '../src/profiles.ts'
 import { checkExtraWrites, checkRedirectedRoot } from './extra-roots.ts'
 
@@ -134,9 +134,9 @@ describe.skipIf(!seatbeltUsable)('sandbox-local: real Seatbelt confinement throu
       : join(await tempDir(homedir()), 'linked')
     const gitEnv = {
       ...process.env,
-      GIT_AUTHOR_NAME: 'DSH Test',
+      GIT_AUTHOR_NAME: 'CLH Test',
       GIT_AUTHOR_EMAIL: 'dsh-test@example.invalid',
-      GIT_COMMITTER_NAME: 'DSH Test',
+      GIT_COMMITTER_NAME: 'CLH Test',
       GIT_COMMITTER_EMAIL: 'dsh-test@example.invalid',
       GIT_CONFIG_GLOBAL: '/dev/null',
       GIT_CONFIG_SYSTEM: '/dev/null',

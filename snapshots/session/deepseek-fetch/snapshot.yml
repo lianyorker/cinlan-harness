@@ -1,13 +1,13 @@
 version: 1
-scenario: deepseek-fetch
+scenario: cinlan-fetch
 profile: headless
-composition: deepseek-fetch
+composition: cinlan-fetch
 recording: authored
 permission: workspace-write
 header:
-  class: deepseek-fetch
+  class: cinlan-fetch
   pin: true
   systemPromptSource: web-fetch
   toolSchemasSource: web-fetch
 environment:
-  DSH_SNAPSHOT_FETCH_KEY: snapshot-key
+  CLH_SNAPSHOT_FETCH_KEY: snapshot-key

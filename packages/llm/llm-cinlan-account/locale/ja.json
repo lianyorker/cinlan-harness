@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Cinlan アカウントモデル接続",
+    "description": "ログイン済みの Cinlan アカウントでモデルサービスに接続します。"
+  }
+}

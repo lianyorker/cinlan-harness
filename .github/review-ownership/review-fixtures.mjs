@@ -5,7 +5,7 @@ import { evaluateApproval } from './check-approval.mjs'
 const policySource = readFileSync(new URL('approval-policy.json', import.meta.url), 'utf8')
 
 export const HEAD_SHA = '1234567890abcdef1234567890abcdef12345678'
-export const PUBLISHER = { id: 359_032_549, login: 'deepseek-ai-harness' }
+export const PUBLISHER = { id: 359_032_549, login: 'cinlan-ai-harness' }
 /** Marker the pilot writes on its status comments and approving reviews. */
 export const STATUS_MARKER = '<!-- weighted-approval -->'
 /** GitHub Actions bot account that authors status comments with the workflow token. */
@@ -48,7 +48,7 @@ export const accountUser = login => ({ login, id: accountId(login) })
  * @returns {object} Pull-request event.
  */
 export const pullRequestEvent = ({ author = 'author', draft = false } = {}) => ({
-  repository: { full_name: 'deepseek-harness/deepseek-harness' },
+  repository: { full_name: 'cinlan-harness/cinlan-harness' },
   pull_request: {
     number: 42,
     state: 'open',

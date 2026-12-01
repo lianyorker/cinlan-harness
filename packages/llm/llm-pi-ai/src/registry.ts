@@ -9,15 +9,15 @@
  *
  * @module dsh-llm-pi-ai/registry
  */
-import { FiberState, Service } from '@deepseek-ai/cordis'
-import type { Context } from '@deepseek-ai/cordis'
+import { FiberState, Service } from '@cinlan/cordis'
+import type { Context } from '@cinlan/cordis'
 
-import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-app-boot'
+import type {} from '@cinlan/cordis-plugin-loader'
+import type {} from '@cinlan/clh-app-boot'
 import { resolveProfiles } from './config.ts'
 import type { PiAiProviderProfile, ResolvedPiAiProviderProfile } from './config.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@cinlan/cordis' {
   interface Context {
     /** Provider routes of the pi-ai adapter that plugin rows add; each provider row registers its route here. */
     piAiProviders: PiAiProviders

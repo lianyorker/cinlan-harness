@@ -1,9 +1,9 @@
 /** Native SDK adapter for the shared user-questions seam. */
 import { randomUUID } from 'node:crypto'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { UserQuestionError, type AskUserQuestionRequest } from '@deepseek-ai/dsh-user-questions'
-import type { JsonRpcTransportPeer, SdkUserQuestionAnswer, SdkUserQuestionRequest } from '@deepseek-ai/dsh-sdk-protocol'
+import type { Context } from '@cinlan/cordis'
+import type { Agent } from '@cinlan/clh-agent'
+import { UserQuestionError, type AskUserQuestionRequest } from '@cinlan/clh-user-questions'
+import type { JsonRpcTransportPeer, SdkUserQuestionAnswer, SdkUserQuestionRequest } from '@cinlan/clh-sdk-protocol'
 
 /** Owns question forwarding and cancellation for one SDK transport. */
 export class SdkUserQuestionBridge {

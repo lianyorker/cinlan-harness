@@ -1,15 +1,15 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import AgentRegistry, { assembleContextFor } from '@deepseek-ai/dsh-agent'
+import { createScope } from '@cinlan/clh-scope'
+import AgentRegistry, { assembleContextFor } from '@cinlan/clh-agent'
 import { entryListProblem } from '../src/index.ts'
 import { currentKey, harness, declare, contribution, agentOn, liveRegistries, plugin } from './harness.ts'
 import { omitsGeneratedPage } from '../../../settings/settings/tests/live-config.ts'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import Loader from '@cinlan/cordis-plugin-loader'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
 import AgentPresets from '../src/index.ts'
-import { Context } from '@deepseek-ai/cordis'
-import SessionStore, { type SessionId } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@cinlan/cordis'
+import SessionStore, { type SessionId } from '@cinlan/clh-session'
+import { brandString } from '@cinlan/clh-brand'
 
 const contexts: Context[] = []
 afterEach(async () => { for (const ctx of contexts.splice(0)) await ctx.fiber.dispose() })
@@ -406,7 +406,7 @@ it('refuses to inherit a revision owned by a different registry', async () => {
 
 it('validates malformed child YAML at the declaring plugin and retains diagnostics', async () => {
   const ctx = await setup()
-  const { default: Preset } = await import('@deepseek-ai/dsh-agent-preset')
+  const { default: Preset } = await import('@cinlan/clh-agent-preset')
   ctx.loader.builtins.preset = Preset
   await ctx.loader.root.update([{ id: 'invalid', name: 'cordis:preset', config: { id: 'invalid', plugins: [1] } }])
   expect((await ctx.agentPresets.resolve('invalid')).broken).toContain('not a plugin row')

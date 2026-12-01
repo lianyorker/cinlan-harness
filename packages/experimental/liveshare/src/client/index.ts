@@ -9,15 +9,15 @@
  * action, because that action and its dialogs address every share-management call through it.
  */
 
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import liveshareSharesRemote from '@deepseek-ai/dsh-experimental-liveshare/remote'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session/client'
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
+import type { Context as ClientContext } from '@cinlan/cordis'
+import type { SessionId } from '@cinlan/clh-session/types'
+import liveshareSharesRemote from '@cinlan/clh-experimental-liveshare/remote'
+import type {} from '@cinlan/clh-api-remotes/client'
+import type {} from '@cinlan/clh-client-locale/client'
+import type {} from '@cinlan/clh-client-ui-conversation/client'
+import type {} from '@cinlan/clh-client-ui-renderer/client'
+import type {} from '@cinlan/clh-client-ui-session/client'
+import type {} from '@cinlan/clh-client-ui-workspace/client'
 import { LIVESHARE_VIEWER_GLOBAL } from '../viewer-channel.ts'
 import { LiveshareShareAction } from './ShareAction.tsx'
 import type { OwnerShares } from './owner-shares.ts'
@@ -31,7 +31,7 @@ import * as viewerPermission from './viewer-permission.tsx'
 import * as viewerSession from './viewer-session-plugin.ts'
 import * as viewerSessionRow from './viewer-session-row.tsx'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@cinlan/clh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     liveshare: LiveshareKey
   }

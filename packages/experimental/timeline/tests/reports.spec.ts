@@ -1,26 +1,26 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Session, SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import { agentEvents } from '@deepseek-ai/dsh-agent'
-import { bindScopeParent, createScope } from '@deepseek-ai/dsh-scope'
-import { createUserMessage, isAgentLoopRequest, ReasoningEffortId, ToolCallId } from '@deepseek-ai/dsh-llm'
-import { updateVolatile } from '@deepseek-ai/cosmokit'
+import { Session, SessionId, SessionLogOffset } from '@cinlan/clh-session'
+import { agentEvents } from '@cinlan/clh-agent'
+import { bindScopeParent, createScope } from '@cinlan/clh-scope'
+import { createUserMessage, isAgentLoopRequest, ReasoningEffortId, ToolCallId } from '@cinlan/clh-llm'
+import { updateVolatile } from '@cinlan/cosmokit'
 import { textOutput } from './fixture.ts'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { executeToolFixture } from '@cinlan/clh-tool-testkit'
+import { defineTool } from '@cinlan/clh-tools'
 import { Config } from '../src/config.ts'
 import * as Timeline from '../src/index.ts'
 import type { PluginConfig } from '../src/config.ts'
 import { Adapter, setup, summary, settle, untilReleased } from './fixture.ts'
 import { reportSchema, requestRecordSchema, treeSchema } from '../src/records.ts'
 import { languageText, outputLanguages } from '../src/policy.ts'
-import * as Cordis from '@deepseek-ai/cordis'
-import * as DshError from '@deepseek-ai/dsh-error'
-import * as Llm from '@deepseek-ai/dsh-llm'
-import * as Scope from '@deepseek-ai/dsh-scope'
-import * as SessionPackage from '@deepseek-ai/dsh-session'
-import * as Tools from '@deepseek-ai/dsh-tools'
-import * as UtilCrypto from '@deepseek-ai/dsh-util-crypto'
-import * as Schemastery from '@deepseek-ai/schemastery'
+import * as Cordis from '@cinlan/cordis'
+import * as ClhError from '@cinlan/clh-error'
+import * as Llm from '@cinlan/clh-llm'
+import * as Scope from '@cinlan/clh-scope'
+import * as SessionPackage from '@cinlan/clh-session'
+import * as Tools from '@cinlan/clh-tools'
+import * as UtilCrypto from '@cinlan/clh-util-crypto'
+import * as Schemastery from '@cinlan/schemastery'
 import * as Zod from 'zod'
 
 const fixtures: Awaited<ReturnType<typeof setup>>[] = []
@@ -336,9 +336,9 @@ describe('background summaries through a real agent loop', () => {
     async (main) => {
       const f = await running()
       const namespace: unknown = await import(
-        /* @vite-ignore */ `${import.meta.resolve('@deepseek-ai/dsh-llm/src/call-config.ts')}?timeline-independent-runtime`,
+        /* @vite-ignore */ `${import.meta.resolve('@cinlan/clh-llm/src/call-config.ts')}?timeline-independent-runtime`,
       )
-      const independent = namespace as typeof import('@deepseek-ai/dsh-llm/src/call-config.ts')
+      const independent = namespace as typeof import('@cinlan/clh-llm/src/call-config.ts')
       const previous = f.adapter.main.at(-1)
       if (previous?.signal === undefined) throw new Error('The main request signal is missing')
       const request = independent.markAgentLoopRequest({
@@ -1272,9 +1272,9 @@ describe('background summaries through a real agent loop', () => {
  */
 async function secondTimelineCopy(): Promise<typeof Timeline> {
   const shared = new Map<string, object>([
-    ['@deepseek-ai/cordis', Cordis], ['@deepseek-ai/dsh-error', DshError], ['@deepseek-ai/dsh-llm', Llm],
-    ['@deepseek-ai/dsh-scope', Scope], ['@deepseek-ai/dsh-session', SessionPackage], ['@deepseek-ai/dsh-tools', Tools],
-    ['@deepseek-ai/dsh-util-crypto', UtilCrypto], ['@deepseek-ai/schemastery', Schemastery], ['zod', Zod],
+    ['@cinlan/cordis', Cordis], ['@cinlan/clh-error', ClhError], ['@cinlan/clh-llm', Llm],
+    ['@cinlan/clh-scope', Scope], ['@cinlan/clh-session', SessionPackage], ['@cinlan/clh-tools', Tools],
+    ['@cinlan/clh-util-crypto', UtilCrypto], ['@cinlan/schemastery', Schemastery], ['zod', Zod],
   ])
   for (const [id, namespace] of shared) vi.doMock(id, () => namespace)
   vi.resetModules()

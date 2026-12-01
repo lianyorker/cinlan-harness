@@ -8,14 +8,14 @@
  * `--json` record parsing, per-line preview retention, match retention,
  * grouping, and formatting; process concerns stay behind `ctx.subprocess`.
  *
- * @module @deepseek-ai/dsh-tool-fs-search/grep
+ * @module @cinlan/clh-tool-fs-search/grep
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { ToolArgsError, defineTool } from '@deepseek-ai/dsh-tools'
-import type { GenericCallView, SearchResultView, ToolResult } from '@deepseek-ai/dsh-tools'
-import type { RetainedItems } from '@deepseek-ai/dsh-output-retention'
-import type { SpillRef } from '@deepseek-ai/dsh-spill'
+import type { Context } from '@cinlan/cordis'
+import { ToolArgsError, defineTool } from '@cinlan/clh-tools'
+import type { GenericCallView, SearchResultView, ToolResult } from '@cinlan/clh-tools'
+import type { RetainedItems } from '@cinlan/clh-output-retention'
+import type { SpillRef } from '@cinlan/clh-spill'
 import type { GrepMatch } from './search-core.ts'
 import { SearchError, previewLine, retainGrepMatches, runRipgrep, toWorkdirRelative, trySaveFormattedResult } from './search-core.ts'
 import { grepSearchMeta, searchViewFromMeta } from './presentation.ts'

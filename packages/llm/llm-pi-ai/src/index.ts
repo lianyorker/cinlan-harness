@@ -11,7 +11,7 @@
  *
  * ```yaml
  * - id: llm
- *   name: '@deepseek-ai/dsh-llm-pi-ai'
+ *   name: '@cinlan/clh-llm-pi-ai'
  *   config:
  *     providers:
  *       # Catalog route: everything but the credential comes from pi-ai.
@@ -34,7 +34,7 @@
  *         baseURL: https://gateway.acme.example/v1
  *         # Reasoning dialect for a URL pi-ai cannot recognize.
  *         compat:
- *           thinkingFormat: deepseek
+ *           thinkingFormat: cinlan
  *         models:
  *           - id: acme-large
  *             name: Acme Large
@@ -53,7 +53,7 @@
  * ```
  *
  * A composition layer that adds a route without restating this dict writes a
- * row of `@deepseek-ai/dsh-llm-pi-ai/provider` instead: its config is the route
+ * row of `@cinlan/clh-llm-pi-ai/provider` instead: its config is the route
  * key in `provider` and the profile fields beside it. This plugin serves the
  * routes of those rows together with the dict's. Of the declarations that name
  * one route, the one that comes last in the composed entry list is in effect,
@@ -62,7 +62,7 @@
  *
  * ```yaml
  * - id: llm-pi-ai-team-gateway
- *   name: '@deepseek-ai/dsh-llm-pi-ai/provider'
+ *   name: '@cinlan/clh-llm-pi-ai/provider'
  *   config:
  *     provider: team-gateway
  *     displayName: Team Gateway
@@ -73,20 +73,20 @@
  *       - id: team-large
  * ```
  *
- * @module @deepseek-ai/dsh-llm-pi-ai
+ * @module @cinlan/clh-llm-pi-ai
  */
-import type {} from '@deepseek-ai/dsh-settings'
+import type {} from '@cinlan/clh-settings'
 
-import type {} from '@deepseek-ai/cordis-plugin-loader'
+import type {} from '@cinlan/cordis-plugin-loader'
 
-import type { Context } from '@deepseek-ai/cordis'
-import { launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
-import { normalizeApiKey } from '@deepseek-ai/dsh-credentials'
-import type { ApiKeyRejection } from '@deepseek-ai/dsh-credentials'
-import { INVALID_CREDENTIAL_CODE, LlmError, resolveImageAttachmentAccess } from '@deepseek-ai/dsh-llm'
-import type { AdapterRegistrationHandle, DirectoryRegistrationHandle, LlmConfigurableProvider } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-fs'
-import { deepEqualJson } from '@deepseek-ai/dsh-util-values'
+import type { Context } from '@cinlan/cordis'
+import { launchEnvironmentOf } from '@cinlan/clh-launch-environment'
+import { normalizeApiKey } from '@cinlan/clh-credentials'
+import type { ApiKeyRejection } from '@cinlan/clh-credentials'
+import { INVALID_CREDENTIAL_CODE, LlmError, resolveImageAttachmentAccess } from '@cinlan/clh-llm'
+import type { AdapterRegistrationHandle, DirectoryRegistrationHandle, LlmConfigurableProvider } from '@cinlan/clh-llm'
+import type {} from '@cinlan/clh-fs'
+import { deepEqualJson } from '@cinlan/clh-util-values'
 import { PiAiAdapter } from './adapter.ts'
 import { authContextFrom, credentialStoreFrom } from './auth.ts'
 import { catalogProvider, catalogProviderIds } from './catalog.ts'
@@ -122,7 +122,7 @@ export { supportedProtocols } from './provider.ts'
 export const name = 'llm-pi-ai'
 export const inject = ['llm']
 
-declare module '@deepseek-ai/cordis' {
+declare module '@cinlan/cordis' {
   interface Events {
     /**
      * Prepare headers for one pi-ai inference call, excluding model discovery.
@@ -330,7 +330,7 @@ export function apply(ctx: Context, config: Config): void {
     const entries = directoryEntries(profiles(), routes().rows, settingsNs)
     if (deepEqualJson(entries, directoryFacts)) return
     // Atomic replace, never dispose-then-register: a route another adapter
-    // family already declares (a profile keyed `deepseek-official`) would
+    // family already declares (a profile keyed `cinlan-official`) would
     // otherwise leave this plugin's whole directory withdrawn and the Models
     // page empty. The candidate set is validated first, so a collision keeps
     // the previous entries serving and only costs a diagnostic.

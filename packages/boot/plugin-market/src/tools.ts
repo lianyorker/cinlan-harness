@@ -1,8 +1,8 @@
 /** Agent-facing read-only listing of configured plugin market indexes. */
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import type { Context } from '@deepseek-ai/cordis'
-import type { LocalizedText } from '@deepseek-ai/dsh-package-manifest'
-import { defineTool, ToolArgsError } from '@deepseek-ai/dsh-tools'
+import { assertNever } from '@cinlan/clh-util-values'
+import type { Context } from '@cinlan/cordis'
+import type { LocalizedText } from '@cinlan/clh-package-manifest'
+import { defineTool, ToolArgsError } from '@cinlan/clh-tools'
 import type { MarketListingVersion } from './index.ts'
 import { PluginMarketError, pluginMarketToolError } from './error.ts'
 import { normalizeIndexUrl } from './index-url.ts'

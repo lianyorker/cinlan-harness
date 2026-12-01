@@ -8,8 +8,8 @@
  * right-panel show/hide from ui-sidebar-right) — writes stay inside the
  * store's declared action set, shared with the root registration.
  */
-import type { BoundActions, HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import type { BoundActions, HostObservable } from '@cinlan/clh-client-ui-slots/client'
+import type { Branded } from '@cinlan/clh-brand'
 import type { createLayoutStore } from './stores.ts'
 
 /** Identity shared by a sidebar panel entry and its main-slot occupant. */

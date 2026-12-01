@@ -1,13 +1,13 @@
 /** Request header contributions reach the provider without crossing call lifetimes. */
 
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime, { userAgent } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import { Context } from '@cinlan/cordis'
+import LlmRuntime, { userAgent } from '@cinlan/clh-llm'
+import type { SessionId } from '@cinlan/clh-session'
 import * as PiAi from '../src/index.ts'
 import { assemble } from './assemble.ts'
 import { closeMockServers, mockServer, textEvents } from './mock-server.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 afterEach(async () => {
   await closeMockServers()
@@ -19,7 +19,7 @@ async function harness(baseURL: string, otherURL?: string, headers?: Record<stri
   const ctx = new Context()
   onTestFinished(() => ctx.fiber.dispose())
   await ctx.plugin(LlmRuntime)
-  await ctx.plugin(PiAi, { providers: { deepseek: {
+  await ctx.plugin(PiAi, { providers: { cinlan: {
     apiKeyEnv: 'PI_HEADERS_KEY', baseURL,
     headers: { 'X-Company': 'static', 'X-Request-Session': 'static-session', ...headers },
   }, ...otherURL === undefined ? {} : { gateway: {

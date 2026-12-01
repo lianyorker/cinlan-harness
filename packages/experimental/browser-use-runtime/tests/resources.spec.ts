@@ -1,13 +1,13 @@
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { unsupportedModel, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { Session, type SessionId } from '@deepseek-ai/dsh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import { Context } from '@cinlan/cordis'
+import AgentRegistry from '@cinlan/clh-agent'
+import type { Agent } from '@cinlan/clh-agent'
+import { unsupportedModel, unsupportedInbox } from '@cinlan/clh-agent-loop-testkit'
+import { Session, type SessionId } from '@cinlan/clh-session'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BrowserSessionError, SessionResources } from '../src/index.ts'
 import type { BrowserSessionErrorCode } from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 const contexts: Context[] = []
 

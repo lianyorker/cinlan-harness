@@ -54,9 +54,9 @@ afterEach(async () => {
 
 function unsignedWindowsConfig(appId: string, source: string) {
   return createElectronBuilderConfig({
-    DSH_DESKTOP_APP_ID: appId, DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
-    DSH_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }),
-    DSH_DESKTOP_UNSIGNED: '1',
+    CLH_DESKTOP_APP_ID: appId, CLH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
+    CLH_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }),
+    CLH_DESKTOP_UNSIGNED: '1',
   }, 'win32', 'x64', source)
 }
 
@@ -64,7 +64,7 @@ async function fixture(external: boolean) {
   const root = await mkdtemp(join(tmpdir(), 'windows-asar-'))
   roots.push(root)
   const appDir = join(root, 'app')
-  const source = external ? join(root, 'private', 'dsh') : join(appDir, '.desktop-build', 'dsh')
+  const source = external ? join(root, 'private', 'clh') : join(appDir, '.desktop-build', 'clh')
   const resources = join(root, 'output', 'resources')
   await mkdir(resources, { recursive: true })
   await mkdir(appDir, { recursive: true })
@@ -91,7 +91,7 @@ async function fixture(external: boolean) {
     await writeFile(join(directory, 'cli.js'), 'export {}')
   }
   const config = {
-    files: [{ from: source, to: 'dsh', filter: ['**/*'] },
+    files: [{ from: source, to: 'clh', filter: ['**/*'] },
       { from: join(source, 'node_modules'), to: 'dsh/node_modules', filter: ['**/*'] }],
     asarUnpack: ['**/*.node'],
   } satisfies Configuration
@@ -128,7 +128,7 @@ async function packageFixture(input: Awaited<ReturnType<typeof fixture>>) {
   await visit(mapping.from)
   await new AsarPackager({ info: { getWorkspaceRoot: async () => input.root } }, {
     defaultDestination: destination, resourcePath: input.resources, options: {}, unpackPattern: matchers[0]!.createFilter(),
-  }).pack([{ src: mapping.from, destination: join(destination, 'dsh'), files, metadata }])
+  }).pack([{ src: mapping.from, destination: join(destination, 'clh'), files, metadata }])
 }
 
 it('includes the diagnostic worker in the archive selected by the shipping file rules', async () => {
@@ -143,7 +143,7 @@ it('includes the diagnostic worker in the archive selected by the shipping file 
   const excluded = join(appDir, 'lib', 'not-shipped.js')
   await writeFile(worker, 'export {}')
   await writeFile(excluded, 'export {}')
-  const config = unsignedWindowsConfig('com.example.diagnostics', join(root, 'dsh'))
+  const config = unsignedWindowsConfig('com.example.diagnostics', join(root, 'clh'))
   const filesConfig = config.files.map(entry => typeof entry === 'string' ? entry : { ...entry, filter: [...entry.filter] })
   const matchers = getFileMatchers({ files: filesConfig }, 'files', destination, {
     defaultSrc: appDir, globalOutDir: root, customBuildOptions: {}, macroExpander: value => value,
@@ -173,8 +173,8 @@ it.each([false, true])('unpacks PE files through builder source patterns (extern
   await packageFixture(input)
   await verifyWindowsAsarUnpack(input.source, input.resources, files)
   const archive = await readAsar(join(input.resources, 'app.asar'))
-  expect(archive.getFile(join('dsh', 'node_modules', 'foo', 'companion.json')).unpacked).not.toBe(true)
-  expect(archive.getFile(join('dsh', 'node_modules', 'foo', '$xarchy.binary')).unpacked).toBe(true)
+  expect(archive.getFile(join('clh', 'node_modules', 'foo', 'companion.json')).unpacked).not.toBe(true)
+  expect(archive.getFile(join('clh', 'node_modules', 'foo', '$xarchy.binary')).unpacked).toBe(true)
   expect(files).toEqual(input.names.map(name => join('node_modules', 'foo', name)).sort())
   const first = input.config.files[0]!
   const nested = input.config.files[1]!
@@ -194,7 +194,7 @@ it('rejects an inline PE even when a neighboring unpacked copy exists', async ()
   const files = await prepareWindowsAsarUnpack(input.context, input.source)
   input.config.asarUnpack = ['**/*.node']
   await packageFixture(input)
-  const path = join(input.resources, 'app.asar.unpacked', 'dsh', files[0]!)
+  const path = join(input.resources, 'app.asar.unpacked', 'clh', files[0]!)
   await mkdir(dirname(path), { recursive: true })
   await writeFile(path, await readFile(join(input.source, files[0]!)))
   await expect(verifyWindowsAsarUnpack(input.source, input.resources, files)).rejects.toThrow('PE must be unpacked')
@@ -204,7 +204,7 @@ it.each(['changed', 'missing'] as const)('rejects %s unpacked PE bytes', async (
   const input = await fixture(false)
   const files = await prepareWindowsAsarUnpack(input.context, input.source)
   await packageFixture(input)
-  const path = join(input.resources, 'app.asar.unpacked', 'dsh', files[0]!)
+  const path = join(input.resources, 'app.asar.unpacked', 'clh', files[0]!)
   if (state === 'changed') await writeFile(path, 'changed')
   else await rm(path)
   await expect(verifyWindowsAsarUnpack(input.source, input.resources, files)).rejects.toThrow(state === 'changed' ? 'PE bytes changed' : 'ENOENT')
@@ -228,10 +228,10 @@ it.each([true, false])('validates the real builder hook for unsigned=%s', async 
   const certificate = join(input.root, 'certificate.cer')
   await writeFile(certificate, 'fixture public certificate')
   const config = createElectronBuilderConfig({
-    DSH_DESKTOP_APP_ID: 'com.example.unpack', DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
-    DSH_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }),
-    DSH_DESKTOP_TARGET_PLATFORM: 'win32', DSH_DESKTOP_TARGET_ARCH: 'x64', DSH_DESKTOP_UNSIGNED: unsigned ? '1' : '0',
-    DSH_DESKTOP_WINDOWS_CER_FILE: certificate, DOWNLOAD_TEST_ORIGIN: 'https://updates.example.com', DOWNLOAD_TEST_RELEASE_ID: '0123456789abcdef0123456789abcdef',
+    CLH_DESKTOP_APP_ID: 'com.example.unpack', CLH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
+    CLH_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }),
+    CLH_DESKTOP_TARGET_PLATFORM: 'win32', CLH_DESKTOP_TARGET_ARCH: 'x64', CLH_DESKTOP_UNSIGNED: unsigned ? '1' : '0',
+    CLH_DESKTOP_WINDOWS_CER_FILE: certificate, DOWNLOAD_TEST_ORIGIN: 'https://updates.example.com', DOWNLOAD_TEST_RELEASE_ID: '0123456789abcdef0123456789abcdef',
   }, 'win32', 'x64', input.source)
   // Packaging hooks may mutate a separate builder config object during execution.
   input.config.asarUnpack = [...config.asarUnpack]
@@ -239,7 +239,7 @@ it.each([true, false])('validates the real builder hook for unsigned=%s', async 
   await packageFixture(input)
   await config.afterPack(input.context)
   if (!unsigned) await config.afterSign(input.context)
-  const file = join(input.resources, 'app.asar.unpacked', 'dsh', 'node_modules', 'foo', 'custom.binary')
+  const file = join(input.resources, 'app.asar.unpacked', 'clh', 'node_modules', 'foo', 'custom.binary')
   await writeFile(file, 'changed after packaging')
   if (unsigned) await expect(config.afterPack(input.context)).rejects.toThrow('PE bytes changed')
   else {
@@ -261,9 +261,9 @@ it.each([false, true])('unpacks platform ripgrep executables with external sourc
   input.config.asarUnpack = [...config.asarUnpack]
   await packageFixture(input)
   const archive = await readAsar(join(input.resources, 'app.asar'))
-  expect(archive.getFile(join('dsh', 'node_modules', '@vscode', 'ripgrep/lib/index.js')).unpacked).not.toBe(true)
+  expect(archive.getFile(join('clh', 'node_modules', '@vscode', 'ripgrep/lib/index.js')).unpacked).not.toBe(true)
   for (const file of files) {
-    const path = join('dsh', 'node_modules', '@vscode', file)
+    const path = join('clh', 'node_modules', '@vscode', file)
     expect(archive.getFile(path, false).unpacked).toBe(true)
     expect(await readFile(join(input.resources, 'app.asar.unpacked', path), 'utf8')).toBe('ripgrep fixture')
   }
@@ -271,7 +271,7 @@ it.each([false, true])('unpacks platform ripgrep executables with external sourc
 
 it.each([false, true])('keeps the complete Office engine outside ASAR with external source=%s', async (external) => {
   const input = await fixture(external)
-  const engine = join('node_modules', '@deepseek-ai', 'libreoffice-kit-win32-x64')
+  const engine = join('node_modules', '@cinlan-ai', 'libreoffice-kit-win32-x64')
   const files = ['package.json', 'prebuilds.json', 'bin/dsoffice', 'program/registry/main.xcd']
   for (const file of files) {
     const path = join(input.source, engine, file)
@@ -286,13 +286,13 @@ it.each([false, true])('keeps the complete Office engine outside ASAR with exter
   await config.beforePack(input.context)
   await packageFixture(input)
   const archive = await readAsar(join(input.resources, 'app.asar'))
-  expect(archive.getFile(join('dsh', 'node_modules', '@deepseek-ai', 'libreoffice-kit-wasm', 'package.json')).unpacked).not.toBe(true)
+  expect(archive.getFile(join('clh', 'node_modules', '@cinlan-ai', 'libreoffice-kit-wasm', 'package.json')).unpacked).not.toBe(true)
   for (const name of ['@deepseek-ai/libreoffice-kit', 'office-codec']) {
-    expect(archive.getFile(join('dsh', 'node_modules', name, 'cli.js')).unpacked).toBe(true)
+    expect(archive.getFile(join('clh', 'node_modules', name, 'cli.js')).unpacked).toBe(true)
   }
   for (const file of files) {
-    expect(archive.getFile(join('dsh', engine, file), false).unpacked).toBe(true)
-    expect(await readFile(join(input.resources, 'app.asar.unpacked', 'dsh', engine, file), 'utf8')).toBe('{}')
+    expect(archive.getFile(join('clh', engine, file), false).unpacked).toBe(true)
+    expect(await readFile(join(input.resources, 'app.asar.unpacked', 'clh', engine, file), 'utf8')).toBe('{}')
   }
 })
 

@@ -1,22 +1,22 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { agentEvents } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { GoalId } from '@deepseek-ai/dsh-goal/types'
-import GoalService from '@deepseek-ai/dsh-goal'
-import type { GoalView } from '@deepseek-ai/dsh-goal'
-import { createUserMessage, LlmAdapter, LlmError  } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { UserMessage } from '@deepseek-ai/dsh-session'
-import type { SubagentRuntime } from '@deepseek-ai/dsh-subagent'
+import { Context } from '@cinlan/cordis'
+import type { Agent, PreStepDecision } from '@cinlan/clh-agent'
+import { agentEvents } from '@cinlan/clh-agent'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import { mountAgentLoopTestDependencies } from '@cinlan/clh-agent-loop-testkit'
+import { brandString } from '@cinlan/clh-brand'
+import type { GoalId } from '@cinlan/clh-goal/types'
+import GoalService from '@cinlan/clh-goal'
+import type { GoalView } from '@cinlan/clh-goal'
+import { createUserMessage, LlmAdapter, LlmError  } from '@cinlan/clh-llm'
+import type { GenerateOptions, StreamChunk } from '@cinlan/clh-llm'
+import type { ContextFormed } from '@cinlan/clh-llm'
+import type { SessionId } from '@cinlan/clh-session'
+import type { UserMessage } from '@cinlan/clh-session'
+import type { SubagentRuntime } from '@cinlan/clh-subagent'
 import * as goalSession from '../src/index.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@cinlan/clh-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

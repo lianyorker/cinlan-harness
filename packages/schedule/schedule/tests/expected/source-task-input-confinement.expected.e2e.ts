@@ -5,10 +5,10 @@ import { basename, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { it } from 'vitest'
 import { z } from 'zod'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { SESSION_FORMAT_VERSION, type SessionId } from '@deepseek-ai/dsh-session'
-import { LOADER_SMOKE_TEST_TIMEOUT_MS, resolveExampleMode, runLoaderSmoke } from '@deepseek-ai/dsh-loader-smoke'
-import { assertPersistedSessionVersion, latestPersistedSessionPaths, materializeProfilePatch } from '@deepseek-ai/dsh-session-snapshot'
+import { brandString } from '@cinlan/clh-brand'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@cinlan/clh-session'
+import { LOADER_SMOKE_TEST_TIMEOUT_MS, resolveExampleMode, runLoaderSmoke } from '@cinlan/clh-loader-smoke'
+import { assertPersistedSessionVersion, latestPersistedSessionPaths, materializeProfilePatch } from '@cinlan/clh-session-snapshot'
 import { assertSourceWriteDenied, observeSourceWrite } from '../fixtures/source-task-input-confinement/verify.ts'
 
 const root = new URL('../../../../../', import.meta.url)
@@ -30,14 +30,14 @@ it.each(['read-only', 'workspace-write'] as const)(
         '--profile', 'headless', '--patch', '.patches/0-cordis.yml',
         'Wait for both source observations, then attempt to write source-confinement-sentinel.txt once.',
       ],
-      env: { DSH_PERMISSION_MODE: permission, DSH_TELEMETRY_DISABLED: '1' },
+      env: { CLH_PERMISSION_MODE: permission, CLH_TELEMETRY_DISABLED: '1' },
       prepare: async (cwd) => {
         const patches = join(cwd, '.patches')
         await mkdir(patches)
         materializeProfilePatch(overlay, cwd, 'headless', patches, 0)
       },
       inspect: async (cwd) => {
-        const sessions = join(cwd, '.dsh/sessions')
+        const sessions = join(cwd, '.clh/sessions')
         const files = latestPersistedSessionPaths(await readdir(sessions, { recursive: true }))
         assert.equal(files.length, 1, 'exactly one private destination Session must persist')
         const file = files[0]!

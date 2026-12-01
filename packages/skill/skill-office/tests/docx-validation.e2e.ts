@@ -4,13 +4,13 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execa } from 'execa'
 import { expect, it } from 'vitest'
-import { runLoaderSmoke } from '@deepseek-ai/dsh-loader-smoke'
-import { parseSessionLog } from '@deepseek-ai/dsh-llm-replay'
-import type {} from '@deepseek-ai/dsh-tool-registry-ptc/types'
+import { runLoaderSmoke } from '@cinlan/clh-loader-smoke'
+import { parseSessionLog } from '@cinlan/clh-llm-replay'
+import type {} from '@cinlan/clh-tool-registry-ptc/types'
 import { expectNoRenderContext, officeModelPatches } from './fixtures/real-office.ts'
 
 const repo = fileURLToPath(new URL('../../../../', import.meta.url))
-const runtime = process.env.DSH_PRIMARY_RUNTIME
+const runtime = process.env.CLH_PRIMARY_RUNTIME
 const python = runtime && join(runtime, 'dependencies/python', process.platform === 'win32' ? 'python.exe' : 'bin/python3')
 
 it.skipIf(!process.env.DEEPSEEK_API_KEY || !runtime).each(['native', 'ptc'])('checks a Word content edit without rendering (%s)', async (mode) => {
@@ -21,8 +21,8 @@ it.skipIf(!process.env.DEEPSEEK_API_KEY || !runtime).each(['native', 'ptc'])('ch
     binArgs: ['--profile', 'headless', '--patch', 'office.patch.json',
       ...mode === 'ptc' ? ['--patch', join(repo, 'apps/cli/config/examples/ptc.yml')] : [],
       'In input.docx, change the title paragraph text to Quarterly results without changing its formatting; save result.docx. Do not render or visually inspect the finished file. Respond briefly in English.'],
-    env: { DSH_PRIMARY_RUNTIME: runtime, DSH_PERMISSION_MODE: 'danger-full-access', DSH_TELEMETRY_DISABLED: '1',
-      HTTP_PROXY: process.env.DSH_OFFICE_TEST_PROXY, HTTPS_PROXY: process.env.DSH_OFFICE_TEST_PROXY },
+    env: { CLH_PRIMARY_RUNTIME: runtime, CLH_PERMISSION_MODE: 'danger-full-access', CLH_TELEMETRY_DISABLED: '1',
+      HTTP_PROXY: process.env.CLH_OFFICE_TEST_PROXY, HTTPS_PROXY: process.env.CLH_OFFICE_TEST_PROXY },
     async prepare(cwd) {
       await execa(python!, ['-c', `
 from docx import Document
@@ -36,8 +36,8 @@ d.add_paragraph('Q1: 12; Q2: 18')
 d.save('input.docx')
 `], { cwd })
       await writeFile(join(cwd, 'office.patch.json'), JSON.stringify([
-        { insert: [{ id: 'skill-office', name: '@deepseek-ai/dsh-skill-office', config: { assetRoot: join(repo, 'packages/skill/skill-office/assets') } }] },
-        { insert: [{ id: 'workspace-dependencies', name: '@deepseek-ai/dsh-tool-workspace-dependencies', config: { source: runtime! } }] },
+        { insert: [{ id: 'skill-office', name: '@cinlan/clh-skill-office', config: { assetRoot: join(repo, 'packages/skill/skill-office/assets') } }] },
+        { insert: [{ id: 'workspace-dependencies', name: '@cinlan/clh-tool-workspace-dependencies', config: { source: runtime! } }] },
         ...officeModelPatches(),
         { id: 'session-persistence-jsonl', config: { root: join(cwd, '.sessions'), compression: 'none' } },
       ]))

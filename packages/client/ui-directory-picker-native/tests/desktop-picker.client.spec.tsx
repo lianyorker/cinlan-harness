@@ -5,16 +5,16 @@ import { resolve } from 'node:path'
 import { afterEach, expect, vi } from 'vitest'
 import { cleanup, render, waitFor } from '@testing-library/react'
 import type { ComponentType } from 'react'
-import type { DirectoryFlowOwnerProps } from '@deepseek-ai/dsh-client-ui-workspace/client'
-import { ClientRoster, createClientTest, webApp } from '@deepseek-ai/dsh-client-test-runtime/src/assembly/index.ts'
+import type { DirectoryFlowOwnerProps } from '@cinlan/clh-client-ui-workspace/client'
+import { ClientRoster, createClientTest, webApp } from '@cinlan/clh-client-test-runtime/src/assembly/index.ts'
 
 const manifest = JSON.parse(readFileSync(resolve(import.meta.dirname, '../package.json'), 'utf8')) as {
   name: string
-  dsh: { client: { inject: string[] } }
+  clh: { client: { inject: string[] } }
 }
 // Auto mounts the native row dynamically; use that package's actual dependency declaration.
 const test = createClientTest({ roster: ClientRoster.of([...webApp.rows, {
-  name: manifest.name, inject: manifest.dsh.client.inject, immediately: false,
+  name: manifest.name, inject: manifest.clh.client.inject, immediately: false,
 }]) })
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 

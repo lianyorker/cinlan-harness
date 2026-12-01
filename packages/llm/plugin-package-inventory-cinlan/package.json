@@ -1,0 +1,68 @@
+{
+  "name": "@cinlan/clh-plugin-package-inventory-cinlan",
+  "description": "Active Loader-backed plugin package inventory for official Cinlan LLM API requests",
+  "version": "0.2.3-alpha.3",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
+    "directory": "packages\\llm\\plugin-package-inventory-cinlan"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/schemastery": "workspace:~"
+  },
+  "peerDependencies": {
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/cordis-plugin-loader": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-agent-preset-registry": "workspace:*",
+    "@cinlan/clh-cinlan-llm-api-extensions": "workspace:*",
+    "@cinlan/clh-session": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@cinlan/clh-agent-preset-registry": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@cinlan/clh-app-boot": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/cordis-plugin-include": "workspace:~",
+    "@cinlan/cordis-plugin-loader": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-agent-preset-registry": "workspace:*",
+    "@cinlan/clh-cinlan-llm-api-extensions": "workspace:*",
+    "@cinlan/clh-scope": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-session-projection": "workspace:*"
+  }
+}

@@ -1,10 +1,10 @@
 # Live-recording patch: the search key reference names no credential, so the
 # model request withholds web_search while the rest of the tool surface stays.
-- id: web-deepseek-api
-  name: '@deepseek-ai/dsh-web-deepseek-api'
+- id: web-cinlan-api
+  name: '@cinlan/clh-web-cinlan-api'
   config:
-    searchApiKeyEnv: DSH_SNAPSHOT_UNSET_SEARCH_KEY
+    searchApiKeyEnv: CLH_SNAPSHOT_UNSET_SEARCH_KEY
 
-- id: web-search-deepseek
+- id: web-search-cinlan
   config:
-    apiKeyEnv: DSH_SNAPSHOT_UNSET_SEARCH_KEY
+    apiKeyEnv: CLH_SNAPSHOT_UNSET_SEARCH_KEY

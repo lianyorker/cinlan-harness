@@ -1,8 +1,8 @@
 /** Opt-in real desktop admission through the shipped managed subprocess provider. */
-import { Context } from '@deepseek-ai/cordis'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import { NativeClient } from '@deepseek-ai/dsh-cua/native-client'
-import { AppResult, AppsResult, NativeAppsResult, StateResult } from '@deepseek-ai/dsh-cua/protocol'
+import { Context } from '@cinlan/cordis'
+import LocalSubprocessRuntime from '@cinlan/clh-subprocess-local'
+import { NativeClient } from '@cinlan/clh-cua/native-client'
+import { AppResult, AppsResult, NativeAppsResult, StateResult } from '@cinlan/clh-cua/protocol'
 import { spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
 import { once } from 'node:events'
@@ -14,7 +14,7 @@ import { expect, it, onTestFinished } from 'vitest'
 import { Config } from '../src/index.ts'
 import { WindowsNativeRuntime } from '../src/native-runtime.ts'
 
-const helperPath = process.env.DSH_CUA_DESKTOP_TEST_HELPER
+const helperPath = process.env.CLH_CUA_DESKTOP_TEST_HELPER
 
 async function connect() {
   const ctx = new Context()
@@ -99,7 +99,7 @@ it.skipIf(!helperPath)('describes one action argument without an application or 
     .rejects.toMatchObject({ code: 'UNSUPPORTED' })
 }, 60_000)
 
-const fixturePath = process.env.DSH_CUA_DESKTOP_TEST_FIXTURE
+const fixturePath = process.env.CLH_CUA_DESKTOP_TEST_FIXTURE
 const fixtureTest = it.skipIf(process.platform !== 'win32' || !helperPath || !fixturePath)
 fixtureTest('adds permission attributes without merging discovery IDs or changing an admitted HWND', { timeout: 60_000 }, async ({ signal }) => {
   const temporary = await mkdtemp(join(tmpdir(), 'dsh-cua-attributes-'))
@@ -134,7 +134,7 @@ fixtureTest('adds permission attributes without merging discovery IDs or changin
   const params = { appHandle: runtime.appHandle, windowId, maxElements: 20, maxDepth: 5 }
   await expect(client.request('getState', { ...params, appHandle: launcher.appHandle }, signal))
     .rejects.toMatchObject({ code: 'WINDOW_CHANGED' })
-  expect(StateResult.parse(await client.request('getState', params, signal)).tree).toContain('DSH CUA owned test window')
+  expect(StateResult.parse(await client.request('getState', params, signal)).tree).toContain('CLH CUA owned test window')
   const listed = NativeAppsResult.parse(await client.request('listApps', {}, signal))
   expect(listed.filter(app => app.id === runtimePath)).toHaveLength(1)
   const byId = selection.parse(await client.request('getApp', { selector: runtimePath }, signal))
@@ -142,12 +142,12 @@ fixtureTest('adds permission attributes without merging discovery IDs or changin
   const changed = once(reader, 'line')
   fixture.stdin.write('identity\n')
   await changed
-  expect(StateResult.parse(await client.request('getState', params, signal)).tree).toContain('DSH CUA owned test window')
+  expect(StateResult.parse(await client.request('getState', params, signal)).tree).toContain('CLH CUA owned test window')
   expect(await client.request('listWindows', { appHandle: runtime.appHandle }, signal))
     .toEqual(expect.arrayContaining([expect.objectContaining({ windowId })]))
   expect(NativeAppsResult.parse(await client.request('listApps', {}, signal)))
-    .toEqual(expect.arrayContaining([expect.objectContaining({ id: 'DSH.Fixture.' + windowId })]))
-  const changedId = 'DSH.Fixture.' + windowId
+    .toEqual(expect.arrayContaining([expect.objectContaining({ id: 'CLH.Fixture.' + windowId })]))
+  const changedId = 'CLH.Fixture.' + windowId
   const changedApp = selection.parse(await client.request('getApp', { selector: changedId }, signal))
   expect(changedApp.authorization.id).not.toBe(runtime.authorization.id)
   expect(changedApp.authorization.attributes['windows.aumid']).toContain(changedId)

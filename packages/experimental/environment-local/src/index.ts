@@ -1,11 +1,11 @@
 /** Local provider: contributes a managed Node execution process to the shared registry. */
 import { fileURLToPath } from 'node:url'
 import { isAbsolute } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import schema from '@deepseek-ai/schemastery'
+import type { Context } from '@cinlan/cordis'
+import schema from '@cinlan/schemastery'
 import { z } from 'zod'
-import type { EnvironmentTransport } from '@deepseek-ai/dsh-environment'
-import type {} from '@deepseek-ai/dsh-subprocess'
+import type { EnvironmentTransport } from '@cinlan/clh-environment'
+import type {} from '@cinlan/clh-subprocess'
 
 /** Cordis plugin name. */
 export const name = 'environment-local'
@@ -54,7 +54,7 @@ const configSchema = z.object({
  */
 export function apply(ctx: Context, config: Config): void {
   const resolved = configSchema.parse(config)
-  const daemon = resolved.daemon ?? fileURLToPath(import.meta.resolve('@deepseek-ai/dsh-environment/daemon.js'))
+  const daemon = resolved.daemon ?? fileURLToPath(import.meta.resolve('@cinlan/clh-environment/daemon.js'))
   const transport: EnvironmentTransport = {
     async open(context) {
       const executable = await ctx.subprocess.resolveExecutable(resolved.node, undefined, context.signal)

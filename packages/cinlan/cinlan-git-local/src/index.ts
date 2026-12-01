@@ -1,9 +1,9 @@
 /** Local Service Provider for the read-only Git capability. */
-import { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { GitError, GitRepositoryId, GitRuntime } from '@deepseek-ai/dsh-cinlan-git'
-import type { GitDiff, GitDiffRequest, GitLogEntry, GitLogRequest, GitRepository, GitResolveRequest, GitStatus } from '@deepseek-ai/dsh-cinlan-git'
-import type { SubprocessHandle, SubprocessOutputReader } from '@deepseek-ai/dsh-subprocess'
+import { Context } from '@cinlan/cordis'
+import z from '@cinlan/schemastery'
+import { GitError, GitRepositoryId, GitRuntime } from '@cinlan/clh-cinlan-git'
+import type { GitDiff, GitDiffRequest, GitLogEntry, GitLogRequest, GitRepository, GitResolveRequest, GitStatus } from '@cinlan/clh-cinlan-git'
+import type { SubprocessHandle, SubprocessOutputReader } from '@cinlan/clh-subprocess'
 
 /** Deployment-controlled local Git command and observation limits. */
 export interface Config {

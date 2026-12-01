@@ -10,14 +10,14 @@
 
 - insert:
     - id: acp-app-startup
-      name: '@deepseek-ai/dsh-acp-app'
+      name: '@cinlan/clh-acp-app'
 
     - id: acp
-      name: '@deepseek-ai/dsh-acp'
+      name: '@cinlan/clh-acp'
       inject: [acpAppStartup]
       config:
-        provider: deepseek-official
-        model: deepseek-v4-flash
+        provider: cinlan-official
+        model: cinlan-v4-flash
 
 - id: hmr
   disabled: true

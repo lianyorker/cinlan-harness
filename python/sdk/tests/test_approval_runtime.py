@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from pydantic import BaseModel
 
-from deepseek_harness import ApprovalRequestParams, HarnessClient, HarnessConfig
+from cinlan_harness import ApprovalRequestParams, HarnessClient, HarnessConfig
 
 
 class EmptyResponse(BaseModel):
@@ -37,7 +37,7 @@ def test_python_approval_controls_runtime_operation(tmp_path: Path, outcome: str
                                "DSH_TELEMETRY_DISABLED": "1", "DEEPSEEK_API_KEY": "keyless-no-model-call"}),
             _launch_args=(node, str(binary), "--profile", "sdk", "--patch", str(patch)),
         ) as client:
-            client.initialize(cwd=str(tmp_path), provider="deepseek-official", model="deepseek-v4-flash",
+            client.initialize(cwd=str(tmp_path), provider="cinlan-official", model="cinlan-v4-flash",
                               approval_requests=True)
             client.session_prompt("main", [{"type": "text", "text": "Request the marker write."}])
             request = worker.submit(client.next_request).result(timeout=20)

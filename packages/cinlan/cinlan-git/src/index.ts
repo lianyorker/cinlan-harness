@@ -1,11 +1,11 @@
 /** Provider-neutral read-only Git capability (`ctx.git`). */
-import { Context, Service } from '@deepseek-ai/cordis'
+import { Context, Service } from '@cinlan/cordis'
 import type { GitDiff, GitDiffRequest, GitLogEntry, GitLogRequest, GitRepository, GitResolveRequest, GitStatus } from './types.ts'
 
 export { GitError, GitRepositoryId } from './types.ts'
 export type { GitDiff, GitDiffRequest, GitErrorCode, GitLogEntry, GitLogRequest, GitRepository, GitResolveRequest, GitStatus } from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@cinlan/cordis' {
   interface Context { git: GitRuntime }
 }
 

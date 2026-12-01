@@ -1,21 +1,21 @@
-- id: llm-deepseek
-  name: '@deepseek-ai/dsh-llm-deepseek-api-key'
+- id: llm-cinlan
+  name: '@cinlan/clh-llm-cinlan-api-key'
   disabled: true
 
 - id: agent-default-model
-  name: '@deepseek-ai/dsh-agent-default-model'
+  name: '@cinlan/clh-agent-default-model'
   config:
-    provider: deepseek-official
-    model: deepseek-v4-flash
+    provider: cinlan-official
+    model: cinlan-v4-flash
 
 - id: session-persistence-jsonl
-  name: '@deepseek-ai/dsh-session-persistence-jsonl'
+  name: '@cinlan/clh-session-persistence-jsonl'
   config:
-    root: !!js dshHomePath('sessions')
+    root: !!js clhHomePath('sessions')
     compression: none
 
 - id: agent-instructions
-  name: '@deepseek-ai/dsh-agent-instructions'
+  name: '@cinlan/clh-agent-instructions'
   config:
     maxBytes: 65536
 
@@ -26,7 +26,7 @@
   disabled: true
 
 - id: system-prompt
-  name: '@deepseek-ai/dsh-system-prompt'
+  name: '@cinlan/clh-system-prompt'
   config:
     personaPrefix: |
       You are a coding assistant powered by the {{model}} model.
@@ -35,21 +35,21 @@
 
 - insert:
     - id: cordis-host-runner
-      name: '@deepseek-ai/dsh-cordis-host-runner'
+      name: '@cinlan/clh-cordis-host-runner'
       config:
         clientInspectTimeoutMs: 100
     - id: cordis-inspect-providers
-      name: '@deepseek-ai/dsh-tool-cordis/host'
+      name: '@cinlan/clh-tool-cordis/host'
     - id: tool-cordis
-      name: '@deepseek-ai/dsh-tool-cordis'
+      name: '@cinlan/clh-tool-cordis'
     - id: llm-replay
-      name: '@deepseek-ai/dsh-llm-replay'
+      name: '@cinlan/clh-llm-replay'
       config:
         providers:
-          - id: deepseek-official
-            name: DeepSeek
+          - id: cinlan-official
+            name: Cinlan
             models:
-              - id: deepseek-v4-flash
-              - id: deepseek-v4-pro
+              - id: cinlan-v4-flash
+              - id: cinlan-v4-pro
     - id: client-inspect-timeout-fixture
       name: ./client-fixture.mjs

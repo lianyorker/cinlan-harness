@@ -1,26 +1,26 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { executeToolFixture } from '@cinlan/clh-tool-testkit'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { Session, type SessionId } from '@deepseek-ai/dsh-session'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session/types'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { TOOL_ABORTED } from '@deepseek-ai/dsh-tools'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
-import LocalJobRegistry from '@deepseek-ai/dsh-jobs-local'
-import * as ToolTasks from '@deepseek-ai/dsh-tool-jobs'
-import { SandboxPreparationError } from '@deepseek-ai/dsh-sandbox'
-import { ShellExecutor } from '@deepseek-ai/dsh-shell'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess } from '@deepseek-ai/dsh-shell'
+import { Context } from '@cinlan/cordis'
+import type { ToolCallId } from '@cinlan/clh-llm'
+import { Session, type SessionId } from '@cinlan/clh-session'
+import { SESSION_FORMAT_VERSION } from '@cinlan/clh-session/types'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import ToolRuntime, { TOOL_ABORTED } from '@cinlan/clh-tools'
+import AgentRegistry from '@cinlan/clh-agent'
+import type { Agent } from '@cinlan/clh-agent'
+import { unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@cinlan/clh-agent-loop-testkit'
+import LocalJobRegistry from '@cinlan/clh-jobs-local'
+import * as ToolTasks from '@cinlan/clh-tool-jobs'
+import { SandboxPreparationError } from '@cinlan/clh-sandbox'
+import { ShellExecutor } from '@cinlan/clh-shell'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess } from '@cinlan/clh-shell'
 import { renderPwshPromoted } from '../src/render.ts'
-import * as ToolPwsh from '@deepseek-ai/dsh-tool-pwsh'
-import * as BashEnvPlugin from '@deepseek-ai/dsh-shell-env'
+import * as ToolPwsh from '@cinlan/clh-tool-pwsh'
+import * as BashEnvPlugin from '@cinlan/clh-shell-env'
 import { processSources, ringDelta } from '../src/background.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 const testToolSignal = new AbortController().signal
 
@@ -70,7 +70,7 @@ class FakePwsh extends ShellExecutor {
       onExpiry: request.onExpiry ?? 'kill',
       stdoutMaxBytes: request.stdoutMaxBytes ?? 64_000,
       ...request.signal ? { signal: request.signal } : {},
-      ...request.dshEnv !== undefined ? { dshEnv: request.dshEnv } : {},
+      ...request.clhEnv !== undefined ? { clhEnv: request.clhEnv } : {},
       sandboxPolicy: request.sandboxPolicy,
     }
   }

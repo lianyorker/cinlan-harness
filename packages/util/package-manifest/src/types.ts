@@ -1,11 +1,11 @@
 /**
  * Shared declarations for package.json fields and plugin display metadata.
  * Each reader owns JSON validation and resolved defaults.
- * @module @deepseek-ai/dsh-package-manifest/types
+ * @module @cinlan/clh-package-manifest/types
  */
 
 /** Package identity and metadata; local profile readers may accept a partial declaration. */
-export interface DshPackageManifest {
+export interface ClhPackageManifest {
   /** Published npm package name. */
   name: string
   /** Published npm package version. */
@@ -22,22 +22,22 @@ export interface DshPackageManifest {
   optionalDependencies?: Record<string, string>
   /** Compatible versions of packages supplied by the consuming project. */
   peerDependencies?: Record<string, string>
-  /** Runtime requirements; DSH compatibility is declarative until a reader enforces it. */
-  engines?: DshEnginesManifest
-  /** DSH-specific author declarations. */
-  dsh?: DshManifest
+  /** Runtime requirements; CLH compatibility is declarative until a reader enforces it. */
+  engines?: ClhEnginesManifest
+  /** CLH-specific author declarations. */
+  clh?: ClhManifest
 }
 
-/** Public author fields under `package.json.dsh`; a package may declare several roles. */
-export interface DshManifest {
+/** Public author fields under `package.json.clh`; a package may declare several roles. */
+export interface ClhManifest {
   /** Manifest format version, independent of the npm package and Session format versions. */
   manifestVersion?: 1
   /** Bundle metadata consumed by the profile launcher. */
-  bundle?: DshBundleManifest
+  bundle?: ClhBundleManifest
   /** Profile metadata consumed by the profile launcher. */
-  profile?: DshProfileManifest
+  profile?: ClhProfileManifest
   /** Client module loading and build metadata. */
-  client?: DshClientManifest
+  client?: ClhClientManifest
 }
 
 /** Literal text or translations indexed by lowercase language id, with a required English fallback. */
@@ -56,9 +56,9 @@ export interface PluginLocalizedMeta {
 }
 
 /** Runtime version requirements under `package.json.engines`. */
-export interface DshEnginesManifest {
-  /** Compatible DSH versions as a SemVer range, including an exact version. */
-  dsh?: string
+export interface ClhEnginesManifest {
+  /** Compatible CLH versions as a SemVer range, including an exact version. */
+  clh?: string
   /** Compatible Node.js versions. */
   node?: string
   /** Compatible npm versions. */
@@ -68,7 +68,7 @@ export interface DshEnginesManifest {
 }
 
 /** The configuration layer exported by a bundle package. */
-export interface DshBundleManifest {
+export interface ClhBundleManifest {
   /** Supported Node Host platform names; omission allows every operating system. */
   platforms?: string[]
   /** One patch file path, or an ordered list applied in sequence, each relative to the declaring package root. */
@@ -78,13 +78,13 @@ export interface DshBundleManifest {
 }
 
 /** The bundle composition declared by a profile directory. */
-export interface DshProfileManifest {
+export interface ClhProfileManifest {
   /** Ordered bundle layer list, using installed package names. */
   bundles?: string[]
 }
 
 /** Client module declaration read by client-modules and the client build. */
-export interface DshClientManifest {
+export interface ClhClientManifest {
   /** Client platform identifier; the Web consumer selects `web`. */
   platform: string
   /** Informational package-name dependencies, not Cordis service injection. */

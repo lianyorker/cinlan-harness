@@ -1,8 +1,8 @@
 /** Shared Web renderer for Client menu contributions. */
-import { Menu, Toast } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { MenuEntry } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsStore, PropsRenderSlots, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { Shortcuts, ShortcutCatalogEntry } from '@deepseek-ai/dsh-client-shortcuts/client'
+import { Menu, Toast } from '@cinlan/clh-client-ui-primitives/client'
+import type { MenuEntry } from '@cinlan/clh-client-ui-primitives/client'
+import type { InjectFace, PropsStore, PropsRenderSlots, PropsLocale } from '@cinlan/clh-client-ui-slots/client'
+import type { Shortcuts, ShortcutCatalogEntry } from '@cinlan/clh-client-shortcuts/client'
 import type { createMenuStore } from './store.ts'
 import type { MenuActionView } from './types.ts'
 import { isContextMenuTrigger } from './external-trigger.ts'

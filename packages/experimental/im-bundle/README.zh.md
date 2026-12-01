@@ -3,13 +3,13 @@ description: "将飞书/Lark 聊天接入所有已接纳聊天共享的持久化
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-im-bundle
+# @cinlan/clh-im-bundle
 
 [English](README.md) | 中文
 
 ## 概述
 
-在已有的 profile（如 `web`）中加入实验性的 IM 自动化。本组合包插入 Satori IM 核心、飞书/Lark 与 QQ 适配器、IM 宿主（`@deepseek-ai/dsh-im`）以及斜杠命令等 Host 条目。运维人员通过 profile 补丁配置准入聊天、发送者白名单、写权限与共享会话的模型路由。运行需要飞书应用与本地持久化存储；QQ 适配器已内置但默认关闭。安装包不随附本组合包，需显式安装。
+在已有的 profile（如 `web`）中加入实验性的 IM 自动化。本组合包插入 Satori IM 核心、飞书/Lark 与 QQ 适配器、IM 宿主（`@cinlan/clh-im`）以及斜杠命令等 Host 条目。运维人员通过 profile 补丁配置准入聊天、发送者白名单、写权限与共享会话的模型路由。运行需要飞书应用与本地持久化存储；QQ 适配器已内置但默认关闭。安装包不随附本组合包，需显式安装。
 
 ## 目录
 
@@ -25,7 +25,7 @@ kind: "package-bundle"
 <a id="use-this-package"></a>
 ## 使用方式
 
-使用 `dsh plugin --profile web add @deepseek-ai/dsh-im-bundle` 把本组合包安装到常驻运行的 profile 中。IM 条目随该 profile 的进程运行，并随之停止。
+使用 `clh plugin --profile web add @cinlan/clh-im-bundle` 把本组合包安装到常驻运行的 profile 中。IM 条目随该 profile 的进程运行，并随之停止。
 
 ### 配置部署
 
@@ -33,7 +33,7 @@ kind: "package-bundle"
 
 请为每个部署使用独立的飞书应用，并保持单个活动消费进程。飞书[将每个事件投递给单个已连接客户端](https://open.feishu.cn/document/server-docs/event-subscription-guide/event-subscription-configure-/request-url-configuration-case.md)，多个进程共用同一套应用凭据会导致消息被分流。
 
-在进程环境变量中提供 `DSH_FEISHU_APP_ID` 和 `DSH_FEISHU_APP_SECRET`，并编写如下 profile 补丁，填入实际的机器人 id、聊天 id、发送者白名单、模型路由和绝对工作目录路径。`im` 条目定义消息接纳规则（`sources`）与共享会话（`defaultDispatch`）：每条被接纳且提及机器人的消息都会进入同一个服务所有已接纳聊天的会话。省略 `chats` 会接纳所有发往该机器人的聊天；此时应严格限制 `users`。设置 `writable: false` 可将聊天设为只读。默认配置下 `sources` 为空且未设置 `defaultDispatch`，任何消息都不会到达 agent。
+在进程环境变量中提供 `CLH_FEISHU_APP_ID` 和 `CLH_FEISHU_APP_SECRET`，并编写如下 profile 补丁，填入实际的机器人 id、聊天 id、发送者白名单、模型路由和绝对工作目录路径。`im` 条目定义消息接纳规则（`sources`）与共享会话（`defaultDispatch`）：每条被接纳且提及机器人的消息都会进入同一个服务所有已接纳聊天的会话。省略 `chats` 会接纳所有发往该机器人的聊天；此时应严格限制 `users`。设置 `writable: false` 可将聊天设为只读。默认配置下 `sources` 为空且未设置 `defaultDispatch`，任何消息都不会到达 agent。
 
 ```yaml
 - id: im
@@ -46,8 +46,8 @@ kind: "package-bundle"
         writable: true
     defaultDispatch:
       agentPreset: standard
-      provider: deepseek-official
-      model: deepseek-flash
+      provider: cinlan-official
+      model: cinlan-flash
       cwd: /absolute/workspace
 ```
 
@@ -57,15 +57,15 @@ kind: "package-bundle"
 - id: im-feishu
   config:
     platform: feishu
-    appId: !!js process.env.DSH_FEISHU_APP_ID
-    appSecret: !!js process.env.DSH_FEISHU_APP_SECRET
+    appId: !!js process.env.CLH_FEISHU_APP_ID
+    appSecret: !!js process.env.CLH_FEISHU_APP_SECRET
     cardStreaming: true
     callbacks: true
 ```
 
-QQ 适配器条目（`im-qq`）默认关闭。如需启用 QQ，请设置环境变量 `DSH_QQ_APP_ID` 与 `DSH_QQ_APP_SECRET`，将 `im-qq` 设为 `disabled: false`，并在 `im` 中添加对应的 `qq:<appId>` 接纳来源。
+QQ 适配器条目（`im-qq`）默认关闭。如需启用 QQ，请设置环境变量 `CLH_QQ_APP_ID` 与 `CLH_QQ_APP_SECRET`，将 `im-qq` 设为 `disabled: false`，并在 `im` 中添加对应的 `qq:<appId>` 接纳来源。
 
-把这些条目写入该 profile 自己的 `cordis.patch.yml`，或通过 `--patch` 传入。重启时请保持 `$DSH_HOME` 目录不变，使会话日志与 `im_*` 存储域能够一致恢复。共享会话沿用该 profile 的沙箱与审批策略；审批请求由该 profile 自身的审批界面处理。
+把这些条目写入该 profile 自己的 `cordis.patch.yml`，或通过 `--patch` 传入。重启时请保持 `$CLH_HOME` 目录不变，使会话日志与 `im_*` 存储域能够一致恢复。共享会话沿用该 profile 的沙箱与审批策略；审批请求由该 profile 自身的审批界面处理。
 
 每条投递到共享会话的消息都附带标明来源聊天的 `<im-chat key="…" />` 头部，会话通过 `im_reply` 或 `im_send` 在该聊天中作答。会话不会发布其他内容：由于没有挂载轮次渲染器，只有 agent 调用 `im_send`、`im_reply` 或 `im_send_file` 时用户才会看到回答。默认的 `delivery: steer` 会将轮次运行期间收到的新消息在下一步注入当前轮次，`followup` 会排队启动新轮次，`inject` 仅添加上下文而不唤醒空闲会话。聊天成员可发送 `/stop` 停止当前轮次，在共享会话的 home 聊天中发送 `/clear` 或 `/new` 重置会话上下文，发送 `/status` 查看会话状态，发送 `/help` 列出可用命令，发送 `/compact` 压缩会话历史（均由 [`session-commands`](../im-session-commands/README.zh.md) 处理）。
 
@@ -113,7 +113,7 @@ QQ 适配器条目（`im-qq`）默认关闭。如需启用 QQ，请设置环境�
 - **需要手动配置** — 本组合包没有插件页入口或配置表单：凭据来自环境变量，接纳来源来自 profile 补丁。
 - **仅支持 WebSocket 长连接** — 不包含入站 Webhook 服务器或历史消息自动回填。
 - **QQ 适配器默认关闭** — 启用 `im-qq` 需要配置 QQ 机器人凭据与网关事件权限，且每个 QQ 应用同一时间只能运行一个网关连接会话。
-- **单进程独占存储** — 每个 `$DSH_HOME` 及其 IM 存储域同一时间只能由单个进程读写。
+- **单进程独占存储** — 每个 `$CLH_HOME` 及其 IM 存储域同一时间只能由单个进程读写。
 
 <a id="dev-note"></a>
 ### 开发备注

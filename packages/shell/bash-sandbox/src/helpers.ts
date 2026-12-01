@@ -1,7 +1,7 @@
 /** Shell-result projection over shared sandbox diagnostics. */
-import type { ShellRunResult } from '@deepseek-ai/dsh-shell'
-import { matchesSignature } from '@deepseek-ai/dsh-sandbox'
-export { isRunnerSpawnFailure, classifyRunnerFailure, matchesSignature } from '@deepseek-ai/dsh-sandbox'
+import type { ShellRunResult } from '@cinlan/clh-shell'
+import { matchesSignature } from '@cinlan/clh-sandbox'
+export { isRunnerSpawnFailure, classifyRunnerFailure, matchesSignature } from '@cinlan/clh-sandbox'
 
 /**
  * Classify a failed run against the selected backend's denial dialect.

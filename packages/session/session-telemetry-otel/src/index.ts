@@ -1,20 +1,20 @@
 /**
- * OpenTelemetry Service Provider for the DeepSeek Harness telemetry capability.
+ * OpenTelemetry Service Provider for the Cinlan Harness telemetry capability.
  *
  * Authorizes feedback-bounded capture and hands records to the Session-log
  * reporter, either one OTLP record per event or one per contiguous delivery
  * batch. This plugin owns resource identity, optional batch assembly, and an
  * outer shutdown deadline; the reporter owns byte-bounded SDK delivery.
  *
- * @module @deepseek-ai/dsh-session-telemetry-otel
+ * @module @cinlan/clh-session-telemetry-otel
  */
 
 import { createRequire } from 'node:module'
-import z from '@deepseek-ai/schemastery'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-command-feedback'
-import type {} from '@deepseek-ai/dsh-message-feedback'
-import { Session, type SessionEvent } from '@deepseek-ai/dsh-session'
+import z from '@cinlan/schemastery'
+import type { Context } from '@cinlan/cordis'
+import type {} from '@cinlan/clh-command-feedback'
+import type {} from '@cinlan/clh-message-feedback'
+import { Session, type SessionEvent } from '@cinlan/clh-session'
 import {
   SessionTelemetryBackend,
   SessionTelemetryCoordinator,
@@ -22,10 +22,10 @@ import {
   type SessionTelemetryRecord,
   type SessionTelemetrySeverity,
   type SessionTelemetrySharingStatus,
-} from '@deepseek-ai/dsh-session-telemetry'
-import { APP_IDENTITY } from '@deepseek-ai/dsh-llm'
-import { getOrCreateAnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
-import type { LogExporterOptions, SessionLogProcessorOptions, SessionLogReporter } from '@deepseek-ai/dsh-otel'
+} from '@cinlan/clh-session-telemetry'
+import { APP_IDENTITY } from '@cinlan/clh-llm'
+import { getOrCreateAnonymousUserId } from '@cinlan/clh-anonymous-user-id'
+import type { LogExporterOptions, SessionLogProcessorOptions, SessionLogReporter } from '@cinlan/clh-otel'
 import { DEFAULT_RECORD_FORMAT, type SessionLogRecordFormat } from './record-format.ts'
 import { SeverityNumber } from '@opentelemetry/api-logs'
 import {
@@ -306,7 +306,7 @@ export class OpenTelemetrySessionBackend extends SessionTelemetryBackend {
     const batchOptions = recordFormat === 'per-batch' ? resolveBatchOptions(config) : undefined
     const { version } = createRequire(import.meta.url)('../package.json') as { version: string }
     const reporter = ctx.otel.createSessionLogReporter({
-      scope: { name: '@deepseek-ai/dsh-session-telemetry-otel', version },
+      scope: { name: '@cinlan/clh-session-telemetry-otel', version },
       exporter: { ...config.exporter, url },
       ...(config.processor === undefined ? {} : { processor: config.processor }),
       ...(config.maxRequestBytes === undefined ? {} : { maxRequestBytes: config.maxRequestBytes }),

@@ -1,15 +1,15 @@
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import { createUserMessage } from '@cinlan/clh-llm'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@cinlan/cordis'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import SessionStore, { type SessionId } from '@deepseek-ai/dsh-session'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionTitleService, { foldSessionTitle } from '@deepseek-ai/dsh-session-title'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import SessionStore, { type SessionId } from '@cinlan/clh-session'
+import AgentRegistry from '@cinlan/clh-agent'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import * as JsonlSessionPersistence from '@cinlan/clh-session-persistence-jsonl'
+import SessionTitleService, { foldSessionTitle } from '@cinlan/clh-session-title'
+import { brandString } from '@cinlan/clh-brand'
 
 const CONFIG = {
   fallbackMaxWords: 5,

@@ -1,13 +1,13 @@
 /** Session-owned user terminals with the execution environment's system-user permissions. */
 import { randomUUID } from 'node:crypto'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import { Remote, RemoteError, TypertRemoteService, type RemoteStream } from '@deepseek-ai/dsh-typert-protocol'
+import type { Context } from '@cinlan/cordis'
+import z from '@cinlan/schemastery'
+import type { Agent } from '@cinlan/clh-agent'
+import type { SessionId } from '@cinlan/clh-session'
+import type { SandboxExecutionPolicy } from '@cinlan/clh-sandbox'
+import type {} from '@cinlan/clh-sandbox-policy'
+import type {} from '@cinlan/clh-working-directory'
+import { Remote, RemoteError, TypertRemoteService, type RemoteStream } from '@cinlan/clh-typert-protocol'
 import { AgentTerminalHandle, type AgentTerminal, type AgentTerminalRequest } from './agent.ts'
 import { discoverShells, findShell, resolveShell } from './shells.ts'
 import { BrowserTerminal } from './terminal.ts'
@@ -21,7 +21,7 @@ export type * from './types.ts'
 export { AgentTerminalError } from './agent.ts'
 export type { AgentTerminal, AgentTerminalErrorCode, AgentTerminalRequest } from './agent.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@cinlan/cordis' {
   interface Context {
     /** Interactive user terminals, separate from the Agent terminal tool registry. */
     terminalController: TerminalController
@@ -440,7 +440,7 @@ export class TerminalController extends TypertRemoteService {
       : (await this.shells(agent, signal)).find(candidate => candidate.path === request.shellPath)
     if (shell === undefined) throw new Error('Selected shell is not available in this execution environment')
     return {
-      argv: [shell.path, ...shell.args], env: { DSH_SESSION_ID: agent.id },
+      argv: [shell.path, ...shell.args], env: { CLH_SESSION_ID: agent.id },
       info: { id: request.id, shell, title: shell.name, cwd, cols: request.cols, rows: request.rows, state: 'running', exitCode: null, origin: 'user', control: 'user' },
     }
   }
@@ -458,7 +458,7 @@ export class TerminalController extends TypertRemoteService {
     const confined = platform === 'posix' && request.policy.mode !== 'danger-full-access'
     const history = confined ? { HISTFILE: keepsHistory ? historyFile : '' } : {}
     return {
-      argv, env: { ...request.env, DSH_SESSION_ID: agent.id, ...history },
+      argv, env: { ...request.env, CLH_SESSION_ID: agent.id, ...history },
       info: {
         id, shell, title: request.title, cwd, cols: request.cols, rows: request.rows, state: 'running', exitCode: null,
         origin: 'agent', control: 'agent', sandboxMode: request.policy.mode,

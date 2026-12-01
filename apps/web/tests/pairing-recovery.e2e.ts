@@ -81,7 +81,7 @@ it.each(['zh', 'en'])('recovers and replaces a request from the same browser and
         }),
         webSnapshotMode(),
       )
-      const screenshots = process.env.DSH_PAIRING_SCREENSHOT_DIR
+      const screenshots = process.env.CLH_PAIRING_SCREENSHOT_DIR
       if (screenshots !== undefined) {
         await mkdir(screenshots, { recursive: true })
         for (const theme of ['light', 'dark'] as const) {

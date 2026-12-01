@@ -7,8 +7,8 @@ from pathlib import Path
 import pytest
 from pydantic import BaseModel
 
-from deepseek_harness import DeepSeekHarness, HarnessClient, HarnessConfig, UserQuestionRequest
-from deepseek_harness.errors import TransportClosedError
+from cinlan_harness import DeepSeekHarness, HarnessClient, HarnessConfig, UserQuestionRequest
+from cinlan_harness.errors import TransportClosedError
 
 
 class Response(BaseModel):

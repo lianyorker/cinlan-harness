@@ -3,14 +3,14 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PassThrough, Writable } from 'node:stream'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@cinlan/cordis'
 import type { Converter, RenderImagesRequest } from '@deepseek-ai/libreoffice-kit'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 import {
   SubprocessError, SubprocessExecutableNotFoundError, SubprocessRuntime, type SubprocessCollectedOutputs,
   type SubprocessHandle, type SubprocessOutcome, type SubprocessSpawnSpec,
-} from '@deepseek-ai/dsh-subprocess'
+} from '@cinlan/clh-subprocess'
 import OfficeKit, { Config, type OfficeImagesRequest, type OfficeKitSource, type OfficeSourceKey } from '../src/index.ts'
 import { resolveKitModule } from '../src/locate.ts'
 

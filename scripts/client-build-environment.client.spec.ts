@@ -21,12 +21,12 @@ import {
 import { clientBundle } from '../packages/client/tsdown.client.ts'
 
 const root = resolve(import.meta.dirname, '..')
-const PROBE_NAME = 'DSH_CLIENT_BUILD_TEST'
+const PROBE_NAME = 'CLH_CLIENT_BUILD_TEST'
 const COMMIT_HASH = '0123456789abcdef0123456789abcdef01234567'
 const PROBE_KEY = `process.env.${PROBE_NAME}`
 const originalProbe = process.env[PROBE_NAME]
 const roots: string[] = []
-const dshBuildWorkflows = [
+const clhBuildWorkflows = [
   'build-exe-for-python-sdk.yml',
   'ci.yml',
   'ci-python.yml',
@@ -72,7 +72,7 @@ function repositoryFixture(version = '1.2.3-rc.4'): string {
   write(join(fixtureRoot, 'package.json'), `${JSON.stringify({ version })}\n`)
   write(join(fixtureRoot, 'tracked.txt'), 'committed\n')
   git(fixtureRoot, ['init'])
-  git(fixtureRoot, ['config', 'user.name', 'DSH test'])
+  git(fixtureRoot, ['config', 'user.name', 'CLH test'])
   git(fixtureRoot, ['config', 'user.email', 'dsh-test@example.invalid'])
   git(fixtureRoot, ['config', 'commit.gpgsign', 'false'])
   git(fixtureRoot, ['add', 'package.json', 'tracked.txt'])
@@ -83,98 +83,98 @@ function repositoryFixture(version = '1.2.3-rc.4'): string {
 describe('client build environment', () => {
   it('requires an exact public environment for a named artifact profile', () => {
     const expected = {
-      DSH_CLIENT_BUILD_PROFILE: 'official',
-      DSH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      DSH_CLIENT_TITLE: 'DeepSeek Harness',
-      DSH_CLIENT_VERSION: '1.2.3',
+      CLH_CLIENT_BUILD_PROFILE: 'official',
+      CLH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      CLH_CLIENT_TITLE: 'Cinlan Harness',
+      CLH_CLIENT_VERSION: '1.2.3',
     } as const
 
     expect(() => { assertClientBuildEnvironment({ PATH: '/bin', ...expected }, expected) }).not.toThrow()
-    expect(() => { assertClientBuildEnvironment({}, expected) }).toThrow(/DSH_CLIENT_TITLE/)
-    expect(() => { assertClientBuildEnvironment({ DSH_CLIENT_TITLE: 'Other' }, expected) }).toThrow(/DSH_CLIENT_TITLE/)
+    expect(() => { assertClientBuildEnvironment({}, expected) }).toThrow(/CLH_CLIENT_TITLE/)
+    expect(() => { assertClientBuildEnvironment({ CLH_CLIENT_TITLE: 'Other' }, expected) }).toThrow(/CLH_CLIENT_TITLE/)
     expect(() => {
-      assertClientBuildEnvironment({ ...expected, DSH_CLIENT_UNDECLARED: 'value' }, expected)
-    }).toThrow(/DSH_CLIENT_UNDECLARED/)
+      assertClientBuildEnvironment({ ...expected, CLH_CLIENT_UNDECLARED: 'value' }, expected)
+    }).toThrow(/CLH_CLIENT_UNDECLARED/)
   })
 
   it('inherits public values by default and isolates an explicit official profile', () => {
     const parent = {
       PATH: '/bin',
-      DSH_BUILD_CLIENT_PROFILE: 'official',
-      DSH_CLIENT_BUILD_PROFILE: 'local',
-      DSH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      DSH_CLIENT_GIT_DIRTY: 'true',
-      DSH_CLIENT_TITLE: 'Local title',
-      DSH_CLIENT_VERSION: '1.2.3',
-      DSH_CLIENT_EXTRA: 'local-extra',
+      CLH_BUILD_CLIENT_PROFILE: 'official',
+      CLH_CLIENT_BUILD_PROFILE: 'local',
+      CLH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      CLH_CLIENT_GIT_DIRTY: 'true',
+      CLH_CLIENT_TITLE: 'Local title',
+      CLH_CLIENT_VERSION: '1.2.3',
+      CLH_CLIENT_EXTRA: 'local-extra',
     }
 
-    expect(resolveClientBuildEnvironment({ DSH_CLIENT_TITLE: 'Local title' })).toEqual({
-      DSH_CLIENT_TITLE: 'Local title',
+    expect(resolveClientBuildEnvironment({ CLH_CLIENT_TITLE: 'Local title' })).toEqual({
+      CLH_CLIENT_TITLE: 'Local title',
     })
     expect(resolveClientBuildEnvironment(parent)).toEqual({
-      DSH_CLIENT_BUILD_PROFILE: 'official',
-      DSH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      DSH_CLIENT_TITLE: 'DeepSeek Harness',
-      DSH_CLIENT_VERSION: '1.2.3',
+      CLH_CLIENT_BUILD_PROFILE: 'official',
+      CLH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      CLH_CLIENT_TITLE: 'Cinlan Harness',
+      CLH_CLIENT_VERSION: '1.2.3',
     })
     expect(() => {
-      resolveClientBuildEnvironment({ DSH_BUILD_CLIENT_PROFILE: 'official' })
-    }).toThrow(/DSH_CLIENT_COMMIT_HASH/)
+      resolveClientBuildEnvironment({ CLH_BUILD_CLIENT_PROFILE: 'official' })
+    }).toThrow(/CLH_CLIENT_COMMIT_HASH/)
     expect(() => {
       resolveClientBuildEnvironment({
-        DSH_BUILD_CLIENT_PROFILE: 'official',
-        DSH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+        CLH_BUILD_CLIENT_PROFILE: 'official',
+        CLH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
       })
-    }).toThrow(/DSH_CLIENT_VERSION/)
+    }).toThrow(/CLH_CLIENT_VERSION/)
     expect(() => { resolveClientBuildEnvironment({}, 'unknown') }).toThrow(/unknown client build profile/)
     expect(clientBuildProcessEnvironment(parent, {
-      DSH_CLIENT_BUILD_PROFILE: 'official',
-      DSH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      DSH_CLIENT_TITLE: 'DeepSeek Harness',
-      DSH_CLIENT_VERSION: '1.2.3',
+      CLH_CLIENT_BUILD_PROFILE: 'official',
+      CLH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      CLH_CLIENT_TITLE: 'Cinlan Harness',
+      CLH_CLIENT_VERSION: '1.2.3',
     })).toEqual({
       PATH: '/bin',
-      DSH_CLIENT_BUILD_PROFILE: 'official',
-      DSH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      DSH_CLIENT_TITLE: 'DeepSeek Harness',
-      DSH_CLIENT_VERSION: '1.2.3',
+      CLH_CLIENT_BUILD_PROFILE: 'official',
+      CLH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      CLH_CLIENT_TITLE: 'Cinlan Harness',
+      CLH_CLIENT_VERSION: '1.2.3',
     })
-    expect(repositoryCommitHash('/unused', { DSH_CLIENT_COMMIT_HASH: COMMIT_HASH })).toBe(COMMIT_HASH.slice(0, 7))
+    expect(repositoryCommitHash('/unused', { CLH_CLIENT_COMMIT_HASH: COMMIT_HASH })).toBe(COMMIT_HASH.slice(0, 7))
   })
 
   it.each([undefined, 'true', 'false'])('isolates local branding while retaining repository metadata (dirty=%s)', (dirty) => {
     const parent = {
-      DSH_BUILD_CLIENT_PROFILE: 'official',
-      DSH_CLIENT_BUILD_PROFILE: 'official',
-      DSH_CLIENT_TITLE: 'DeepSeek Harness',
-      DSH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      DSH_CLIENT_VERSION: '1.2.3',
-      DSH_CLIENT_GIT_DIRTY: dirty,
-      DSH_CLIENT_EXTRA: 'inherited',
+      CLH_BUILD_CLIENT_PROFILE: 'official',
+      CLH_CLIENT_BUILD_PROFILE: 'official',
+      CLH_CLIENT_TITLE: 'Cinlan Harness',
+      CLH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      CLH_CLIENT_VERSION: '1.2.3',
+      CLH_CLIENT_GIT_DIRTY: dirty,
+      CLH_CLIENT_EXTRA: 'inherited',
     }
     const local = resolveClientBuildEnvironment(parent, 'local')
     expect(local).toEqual({
-      DSH_CLIENT_BUILD_PROFILE: 'local',
-      DSH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      DSH_CLIENT_VERSION: '1.2.3',
-      ...(dirty === 'true' ? { DSH_CLIENT_GIT_DIRTY: 'true' } : {}),
+      CLH_CLIENT_BUILD_PROFILE: 'local',
+      CLH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      CLH_CLIENT_VERSION: '1.2.3',
+      ...(dirty === 'true' ? { CLH_CLIENT_GIT_DIRTY: 'true' } : {}),
     })
     expect(clientBuildProcessEnvironment(parent, local)).toEqual(local)
-    expect(resolveClientBuildEnvironment({ ...parent, DSH_BUILD_CLIENT_PROFILE: 'local' })).toEqual(local)
+    expect(resolveClientBuildEnvironment({ ...parent, CLH_BUILD_CLIENT_PROFILE: 'local' })).toEqual(local)
     expect(resolveClientBuildEnvironment({ ...parent, ...local }, 'official')).toEqual({
-      DSH_CLIENT_BUILD_PROFILE: 'official',
-      DSH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      DSH_CLIENT_TITLE: 'DeepSeek Harness',
-      DSH_CLIENT_VERSION: '1.2.3',
+      CLH_CLIENT_BUILD_PROFILE: 'official',
+      CLH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      CLH_CLIENT_TITLE: 'Cinlan Harness',
+      CLH_CLIENT_VERSION: '1.2.3',
     })
   })
 
   it('requires source metadata for an explicit local build', () => {
-    expect(() => { resolveClientBuildEnvironment({}, 'local') }).toThrow(/DSH_CLIENT_COMMIT_HASH/)
+    expect(() => { resolveClientBuildEnvironment({}, 'local') }).toThrow(/CLH_CLIENT_COMMIT_HASH/)
     expect(() => {
-      resolveClientBuildEnvironment({ DSH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7) }, 'local')
-    }).toThrow(/DSH_CLIENT_VERSION/)
+      resolveClientBuildEnvironment({ CLH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7) }, 'local')
+    }).toThrow(/CLH_CLIENT_VERSION/)
   })
 
   it('owns repository version, commit, and dirty metadata for complete builds', () => {
@@ -184,20 +184,20 @@ describe('client build environment', () => {
     expect(repositoryVersion(fixtureRoot)).toBe('1.2.3-rc.4')
     expect(repositoryGitDirty(fixtureRoot)).toBe(false)
     expect(repositoryClientBuildEnvironment(fixtureRoot, {
-      DSH_CLIENT_COMMIT_HASH: COMMIT_HASH,
-      DSH_CLIENT_EXTRA: 'preserved',
-      DSH_CLIENT_GIT_DIRTY: 'true',
-      DSH_CLIENT_VERSION: 'spoofed',
+      CLH_CLIENT_COMMIT_HASH: COMMIT_HASH,
+      CLH_CLIENT_EXTRA: 'preserved',
+      CLH_CLIENT_GIT_DIRTY: 'true',
+      CLH_CLIENT_VERSION: 'spoofed',
     })).toEqual({
-      DSH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      DSH_CLIENT_EXTRA: 'preserved',
-      DSH_CLIENT_VERSION: '1.2.3-rc.4',
+      CLH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      CLH_CLIENT_EXTRA: 'preserved',
+      CLH_CLIENT_VERSION: '1.2.3-rc.4',
     })
     expect(officialClientBuildEnvironment(fixtureRoot)).toEqual({
-      DSH_CLIENT_BUILD_PROFILE: 'official',
-      DSH_CLIENT_COMMIT_HASH: commit,
-      DSH_CLIENT_TITLE: 'DeepSeek Harness',
-      DSH_CLIENT_VERSION: '1.2.3-rc.4',
+      CLH_CLIENT_BUILD_PROFILE: 'official',
+      CLH_CLIENT_COMMIT_HASH: commit,
+      CLH_CLIENT_TITLE: 'Cinlan Harness',
+      CLH_CLIENT_VERSION: '1.2.3-rc.4',
     })
 
     write(join(fixtureRoot, '.gitignore'), 'ignored.txt\n')
@@ -221,11 +221,11 @@ describe('client build environment', () => {
     write(join(fixtureRoot, 'untracked.txt'), 'untracked\n')
     expect(repositoryGitDirty(fixtureRoot)).toBe(true)
     expect(repositoryClientBuildEnvironment(fixtureRoot, {
-      DSH_CLIENT_COMMIT_HASH: COMMIT_HASH,
+      CLH_CLIENT_COMMIT_HASH: COMMIT_HASH,
     })).toEqual({
-      DSH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      DSH_CLIENT_GIT_DIRTY: 'true',
-      DSH_CLIENT_VERSION: '1.2.3-rc.4',
+      CLH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      CLH_CLIENT_GIT_DIRTY: 'true',
+      CLH_CLIENT_VERSION: '1.2.3-rc.4',
     })
 
     rmSync(join(fixtureRoot, 'untracked.txt'))
@@ -244,25 +244,25 @@ describe('client build environment', () => {
 
     expect(repositoryGitDirty(fixtureRoot)).toBeUndefined()
     expect(repositoryClientBuildEnvironment(fixtureRoot, {
-      DSH_CLIENT_COMMIT_HASH: COMMIT_HASH,
-      DSH_CLIENT_GIT_DIRTY: 'true',
+      CLH_CLIENT_COMMIT_HASH: COMMIT_HASH,
+      CLH_CLIENT_GIT_DIRTY: 'true',
     })).toEqual({
-      DSH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      DSH_CLIENT_VERSION: '2.0.0',
+      CLH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      CLH_CLIENT_VERSION: '2.0.0',
     })
   })
 
   it('defines only public client values over a non-enumerable fallback', () => {
     const environment = {
       PATH: '/bin',
-      DSH_TEST_API_KEY: 'secret',
-      DSH_CLIENT_VARIANT: 'quoted "value"',
-      DSH_CLIENT_EMPTY: '',
-      DSH_CLIENT_UNSET: undefined,
+      CLH_TEST_API_KEY: 'secret',
+      CLH_CLIENT_VARIANT: 'quoted "value"',
+      CLH_CLIENT_EMPTY: '',
+      CLH_CLIENT_UNSET: undefined,
     }
     const values = {
-      'process.env.DSH_CLIENT_EMPTY': '""',
-      'process.env.DSH_CLIENT_VARIANT': '"quoted \\"value\\""',
+      'process.env.CLH_CLIENT_EMPTY': '""',
+      'process.env.CLH_CLIENT_VARIANT': '"quoted \\"value\\""',
     }
     expect(clientBuildEnvironmentDefines(environment)).toEqual({ 'process.env': '{}', ...values })
     // Node faces keep their runtime `process.env` and fix only the public values.
@@ -274,14 +274,14 @@ describe('client build environment', () => {
 
     const configs = clientBundle(join(import.meta.dirname, '../packages/client/ui-sidebar'), [
       'lib/types/index.js',
-    ])({ env: { DSH_BUILD_FACE: 'client' } })
+    ])({ env: { CLH_BUILD_FACE: 'client' } })
     if (!Array.isArray(configs)) throw new TypeError('client bundle config must be an array')
-    const dynamic = configs.find(config => config.name === '@deepseek-ai/dsh-client-ui-sidebar/client')
+    const dynamic = configs.find(config => config.name === '@cinlan/clh-client-ui-sidebar/client')
     expect(dynamic?.define).toMatchObject({
       'process.env': '{}',
       [PROBE_KEY]: '"shared-value"',
     })
-    const node = configs.find(config => config.name === '@deepseek-ai/dsh-client-ui-sidebar')
+    const node = configs.find(config => config.name === '@cinlan/clh-client-ui-sidebar')
     expect(node?.define).toMatchObject({ [PROBE_KEY]: '"shared-value"' })
     expect(node?.define).not.toHaveProperty(['process.env'])
 
@@ -303,16 +303,16 @@ describe('client build environment', () => {
 
   it('binds the recorded environment to a complete set of client artifacts', () => {
     const officialEnvironment = {
-      DSH_CLIENT_BUILD_PROFILE: 'official',
-      DSH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      DSH_CLIENT_TITLE: 'DeepSeek Harness',
-      DSH_CLIENT_VERSION: '1.2.3',
+      CLH_CLIENT_BUILD_PROFILE: 'official',
+      CLH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
+      CLH_CLIENT_TITLE: 'Cinlan Harness',
+      CLH_CLIENT_VERSION: '1.2.3',
     }
     const official = buildFixture(officialEnvironment)
     const defaultBuild = buildFixture({})
 
     expect(readClientBuildRecord(official, officialEnvironment).environment).toEqual(officialEnvironment)
-    expect(() => { readClientBuildRecord(defaultBuild, officialEnvironment) }).toThrow(/DSH_CLIENT_/)
+    expect(() => { readClientBuildRecord(defaultBuild, officialEnvironment) }).toThrow(/CLH_CLIENT_/)
     expect(() => { readClientBuildRecord(join(defaultBuild, 'missing')) }).toThrow(/record.*missing/)
 
     write(join(official, 'apps/web/dist/index.html'), '<main>changed</main>')
@@ -331,13 +331,13 @@ describe('client build environment', () => {
   })
 
   it('keeps public client values out of workflow-wide environments', () => {
-    for (const name of dshBuildWorkflows) {
+    for (const name of clhBuildWorkflows) {
       const path = `.github/workflows/${name}`
       const document: unknown = yaml.load(readFileSync(resolve(root, path), 'utf8'))
       if (typeof document !== 'object' || document === null || Array.isArray(document)) {
         throw new TypeError(`${path} must contain a workflow object`)
       }
-      expect(JSON.stringify(document), path).not.toContain('DSH_CLIENT_')
+      expect(JSON.stringify(document), path).not.toContain('CLH_CLIENT_')
     }
   })
 })

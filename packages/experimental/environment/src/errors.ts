@@ -1,6 +1,6 @@
 /** Failures of execution environment runs. @module */
 
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+import { HarnessError } from '@cinlan/clh-llm'
 import type { EnvironmentRemoteFailure } from './types.ts'
 
 /**

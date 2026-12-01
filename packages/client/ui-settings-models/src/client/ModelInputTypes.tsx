@@ -1,7 +1,7 @@
-/** Input-type declarations shared by the DeepSeek and pi-ai catalog editors. */
+/** Input-type declarations shared by the Cinlan and pi-ai catalog editors. */
 
 import type { ReactNode } from 'react'
-import { Checkbox } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { Checkbox } from '@cinlan/clh-client-ui-primitives/client'
 import type { DeepSeekModelDraft } from './DeepSeekModelsEditor.tsx'
 import type { ModelsKey } from './locales.ts'
 import styles from './ModelsSection.module.css'
@@ -46,7 +46,7 @@ export function ModelInputTypes({ model, field, position, disabled, fallback, t,
               const nextSelected = (['text', 'image'] as const).filter(value =>
                 value === modality ? checked : selected.includes(value))
               const next = { ...model, [field]: nextSelected }
-              // DeepSeek rejects image request limits on a text-only model.
+              // Cinlan rejects image request limits on a text-only model.
               if (field === 'inputModalities' && !nextSelected.includes('image')) {
                 Reflect.deleteProperty(next, 'imagePixelBudget')
                 Reflect.deleteProperty(next, 'imageTargetBytes')

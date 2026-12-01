@@ -3,13 +3,13 @@ import { es, fr, de, ru, pt } from '../src/client/locales.ts'
 /** Section, setup-card, and hand-written editor behavior over a scripted wire face. */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import Schema from '@deepseek-ai/schemastery'
-import { Context } from '@deepseek-ai/cordis'
-import { bindSnapshotSelector, RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
+import Schema from '@cinlan/schemastery'
+import { Context } from '@cinlan/cordis'
+import { bindSnapshotSelector, RemoteError } from '@cinlan/clh-client-test-runtime'
 import type {
   CredentialInfo, RemoteResult, SettingsNamespaceView,
-} from '@deepseek-ai/dsh-api-remotes/client'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+} from '@cinlan/clh-api-remotes/client'
+import type { JsonValue } from '@cinlan/clh-util-values'
 import {
   ModelsSection, needsSetup, providerCopy, providerTargetLabel, removeProviderProfile,
 } from '../src/client/ModelsSection.tsx'
@@ -21,7 +21,7 @@ import {
   DeepSeekModelsEditor, formatCapacity, modelDrafts, modelRowFailures, parseCapacity, validateDeepSeekModels,
 } from '../src/client/DeepSeekModelsEditor.tsx'
 import { apiKeyFailure } from '../src/client/apiKey.ts'
-import { SettingsDescribeMirror } from '@deepseek-ai/dsh-client-ui-settings/src/client/settings-mirror.ts'
+import { SettingsDescribeMirror } from '@cinlan/clh-client-ui-settings/src/client/settings-mirror.ts'
 import { deriveKeyRef, ModelsSettingsStore } from '../src/client/store.ts'
 import { createModelsOperations } from '../src/client/operations.ts'
 import type { ModelsOperations } from '../src/client/operations.ts'
@@ -34,7 +34,7 @@ afterEach(cleanup)
 const t: ModelsSectionInjected['t'] = key => en[key]
 const OPENAI_TARGET = { provider: 'openai', displayName: 'openai' }
 const openaiCopy = (template: string): string => providerCopy(template, OPENAI_TARGET)
-const DEEPSEEK_TARGET = { provider: 'deepseek-official', displayName: 'DeepSeek' }
+const DEEPSEEK_TARGET = { provider: 'cinlan-official', displayName: 'Cinlan' }
 const deepSeekCopy = (template: string): string => providerCopy(template, DEEPSEEK_TARGET)
 
 /** One model row's fold button (1-based, as the labels read). */
@@ -106,14 +106,14 @@ const DeepSeekConfig = Schema.object({
   // composition entry, which is what the restore-defaults path has to read.
   })).default([
     {
-      id: 'deepseek-v4-flash',
-      name: 'DeepSeek-V4-Flash',
+      id: 'cinlan-v4-flash',
+      name: 'Cinlan-V4-Flash',
       description: '',
       contextWindow: 1_000_000,
     },
     {
-      id: 'deepseek-v4-pro',
-      name: 'DeepSeek-V4-Pro',
+      id: 'cinlan-v4-pro',
+      name: 'Cinlan-V4-Pro',
       description: '',
       contextWindow: 1_000_000,
     },
@@ -122,18 +122,18 @@ const DeepSeekConfig = Schema.object({
 
 const DEFAULT_DEEPSEEK_MODELS = [
   {
-    id: 'deepseek-v4-flash',
-    name: 'DeepSeek-V4-Flash',
+    id: 'cinlan-v4-flash',
+    name: 'Cinlan-V4-Flash',
     description: 'Preserved hidden detail',
     contextWindow: 1_000_000,
   },
-  { id: 'deepseek-v4-pro', name: 'DeepSeek-V4-Pro', contextWindow: 1_000_000 },
+  { id: 'cinlan-v4-pro', name: 'Cinlan-V4-Pro', contextWindow: 1_000_000 },
 ]
 
 function wireNamespaces(): SettingsNamespaceView[] {
   return [
     {
-      ns: 'llm-deepseek',
+      ns: 'llm-cinlan',
       schema: JSON.parse(JSON.stringify(DeepSeekConfig.toJSON())) as JsonValue,
       value: {
         apiKeyEnv: 'DEEPSEEK_API_KEY',
@@ -176,7 +176,7 @@ function wireNamespaces(): SettingsNamespaceView[] {
       revision: 4,
     },
     {
-      ns: 'llm-deepseek-account',
+      ns: 'llm-cinlan-account',
       schema: JSON.parse(JSON.stringify(DeepSeekConfig.toJSON())) as JsonValue,
       value: {
         baseURL: 'https://base',
@@ -226,11 +226,11 @@ function scriptedFace(overrides: {
   const face = {
     llm: {
       listProviders: vi.fn((): ReturnType<PageContext['remote']['llm']['listProviders']> => Promise.resolve(remoteOk([
-        { id: 'deepseek-official', name: 'DeepSeek' },
+        { id: 'cinlan-official', name: 'Cinlan' },
         { id: 'openai', name: 'openai' },
       ]))),
       listConfigurableProviders: vi.fn(() => Promise.resolve(remoteOk([
-        { provider: 'deepseek-official', displayName: 'DeepSeek', settingsNs: 'llm-deepseek', settingsPath: [], active: true },
+        { provider: 'cinlan-official', displayName: 'Cinlan', settingsNs: 'llm-cinlan', settingsPath: [], active: true },
         {
           provider: 'openai', displayName: 'openai', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'openai'], active: true,
           defaultBaseURL: 'https://api.openai.com/v1', baseURLEnv: ['FIXTURE_ENDPOINT'], nativeAuth: { env: ['OPENAI_API_KEY'], oauth: false },
@@ -380,7 +380,7 @@ async function mountSection(overrides: Parameters<typeof scriptedFace>[0] = {}) 
 
 /**
  * Mount for a user who cannot reach any provider yet: no credential is stored
- * anywhere, so the whole-section DeepSeek route owns the first-run setup card.
+ * anywhere, so the whole-section Cinlan route owns the first-run setup card.
  */
 async function mountFirstRun(overrides: Parameters<typeof scriptedFace>[0] = {}) {
   const scripted = scriptedFace(overrides)
@@ -392,8 +392,8 @@ async function mountFirstRun(overrides: Parameters<typeof scriptedFace>[0] = {})
 }
 
 /**
- * Mount and open the DeepSeek editor. The shared fixture already has a usable
- * openai route, so DeepSeek is an ordinary row whose card opens through Edit
+ * Mount and open the Cinlan editor. The shared fixture already has a usable
+ * openai route, so Cinlan is an ordinary row whose card opens through Edit
  * rather than by itself.
  */
 async function mountDeepSeekCard(overrides: Parameters<typeof scriptedFace>[0] = {}) {
@@ -524,7 +524,7 @@ describe('ModelsSection', () => {
   it('waits for the current snapshot when a setup surface remounts during refresh', async () => {
     const { view, controller, face, mirror, mutate } = await mountFirstRun()
     view.unmount()
-    const before = controller.store.getSnapshot().namespaces.get('llm-deepseek')!
+    const before = controller.store.getSnapshot().namespaces.get('llm-cinlan')!
     mirror.acceptView({
       ...before,
       value: { apiKeyEnv: 'DEEPSEEK_API_KEY', baseURL: 'https://current.example', models: DEFAULT_DEEPSEEK_MODELS },
@@ -537,7 +537,7 @@ describe('ModelsSection', () => {
     let refreshing: Promise<void> | undefined
     try {
       await act(async () => { refreshing = controller.load(); await started.promise })
-      expect(controller.store.getSnapshot().namespaces.get('llm-deepseek')?.revision).toBe(0)
+      expect(controller.store.getSnapshot().namespaces.get('llm-cinlan')?.revision).toBe(0)
       render(<ModelsSection
         controller={controller}
         useSnapshot={bindSnapshotSelector(controller.store)}
@@ -559,7 +559,7 @@ describe('ModelsSection', () => {
     fireEvent.change(url, { target: { value: 'https://next.example' } })
     fireEvent.click(screen.getByRole('button', { name: en.apply }))
     await waitFor(() => { expect(mutate).toHaveBeenCalledWith(
-      'llm-deepseek', [{ op: 'set', path: ['baseURL'], value: 'https://next.example' }], 1,
+      'llm-cinlan', [{ op: 'set', path: ['baseURL'], value: 'https://next.example' }], 1,
     ) })
     await screen.findByRole('status')
   })
@@ -572,7 +572,7 @@ describe('ModelsSection', () => {
     await act(async () => { await controller.load() })
     expect(screen.queryByLabelText(en.keyInput)).toBeNull()
     expect(screen.getByText(`${en.loadFailed}: directory unavailable`)).toBeTruthy()
-    const before = controller.store.getSnapshot().namespaces.get('llm-deepseek')!
+    const before = controller.store.getSnapshot().namespaces.get('llm-cinlan')!
     mirror.acceptView({
       ...before,
       value: { apiKeyEnv: 'DEEPSEEK_API_KEY', baseURL: 'https://recovered.example', models: DEFAULT_DEEPSEEK_MODELS },
@@ -592,7 +592,7 @@ describe('ModelsSection', () => {
       await act(async () => { await started.promise })
       expect(load).toHaveBeenCalledOnce()
       expect(controller.store.getSnapshot()).toMatchObject({ status: 'loading' })
-      expect(controller.store.getSnapshot().namespaces.get('llm-deepseek')?.revision).toBe(0)
+      expect(controller.store.getSnapshot().namespaces.get('llm-cinlan')?.revision).toBe(0)
       expect(screen.getByRole('heading', { name: en.title })).toBeTruthy()
       expect(screen.queryByLabelText(en.keyInput)).toBeNull()
     } finally {
@@ -608,7 +608,7 @@ describe('ModelsSection', () => {
     fireEvent.change(url, { target: { value: 'https://after-retry.example' } })
     fireEvent.click(screen.getByRole('button', { name: en.apply }))
     await waitFor(() => { expect(mutate).toHaveBeenCalledWith(
-      'llm-deepseek', [{ op: 'set', path: ['baseURL'], value: 'https://after-retry.example' }], 2,
+      'llm-cinlan', [{ op: 'set', path: ['baseURL'], value: 'https://after-retry.example' }], 2,
     ) })
     await screen.findByRole('status')
   })
@@ -798,10 +798,10 @@ describe('ModelsSection', () => {
     const scripted = scriptedFace()
     const failure = 'The provider configuration needs repair'
     scripted.face.llm.listProviders.mockResolvedValue(remoteOk([
-      { id: 'deepseek-official', name: 'DeepSeek' },
+      { id: 'cinlan-official', name: 'Cinlan' },
     ]))
     scripted.face.llm.listConfigurableProviders.mockResolvedValue(remoteOk([
-      { provider: 'deepseek-official', displayName: 'DeepSeek', settingsNs: 'llm-deepseek', settingsPath: [], error: failure },
+      { provider: 'cinlan-official', displayName: 'Cinlan', settingsNs: 'llm-cinlan', settingsPath: [], error: failure },
     ]))
     scripted.face.credentials.describe.mockResolvedValue(remoteOk({
       DEEPSEEK_API_KEY: { configured: false, writable: true },
@@ -818,7 +818,7 @@ describe('ModelsSection', () => {
     const { renderSlot } = await mountFace(await withProviderRows())
     const cards = cardSeatCalls(renderSlot)
     expect(cards).toContainEqual(['openai', true, true, 'llm-pi-ai'])
-    expect(cards).toContainEqual(['deepseek-official', true, false, 'llm-deepseek'])
+    expect(cards).toContainEqual(['cinlan-official', true, false, 'llm-cinlan'])
     // A pi-ai provider row is a namespace of its own, and its card goes to the same registrant as a dict route's.
     expect(cards).toContainEqual(['team-gateway', true, false, 'llm-pi-ai'])
     // The footer seat renders once below the rows and the add controls.
@@ -829,7 +829,7 @@ describe('ModelsSection', () => {
 
   it('dispatches the provider-card seat inside the first-run setup card', async () => {
     const { renderSlot } = await mountFirstRun()
-    expect(cardSeatCalls(renderSlot)).toContainEqual(['deepseek-official', true, false, 'llm-deepseek'])
+    expect(cardSeatCalls(renderSlot)).toContainEqual(['cinlan-official', true, false, 'llm-cinlan'])
   })
 
   it('dispatches the provider-card seat on the add-provider draft with its dormant row', async () => {
@@ -859,7 +859,7 @@ describe('ModelsSection', () => {
     const { renderSlot, face, controller } = await mountSection()
     fireEvent.click(screen.getByRole('button', { name: en.add }))
     const directory = [
-      { provider: 'deepseek-official', displayName: 'DeepSeek', settingsNs: 'llm-deepseek', settingsPath: [], active: true },
+      { provider: 'cinlan-official', displayName: 'Cinlan', settingsNs: 'llm-cinlan', settingsPath: [], active: true },
       { provider: 'openai', displayName: 'openai', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'openai'], active: true },
     ].map(({ active: _active, ...entry }) => entry)
     const answer = Promise.withResolvers<ReturnType<typeof remoteOk<typeof directory>>>()
@@ -878,9 +878,9 @@ describe('ModelsSection', () => {
   })
   it('renders the unkeyed whole-section provider as an open setup card in the first-run posture', async () => {
     await mountFirstRun()
-    // Nothing is reachable yet, and DeepSeek has no configured credential and
+    // Nothing is reachable yet, and Cinlan has no configured credential and
     // no stored apiKey → setup card.
-    expect(screen.getByText('DeepSeek')).toBeTruthy()
+    expect(screen.getByText('Cinlan')).toBeTruthy()
     expect(screen.getByLabelText(en.keyInput)).toBeTruthy()
     expect(screen.getByText('openai')).toBeTruthy()
     expect(screen.queryByText('Active')).toBeNull()
@@ -899,7 +899,7 @@ describe('ModelsSection', () => {
     expect(configured.closest('li')?.textContent).toContain('openai')
     // A missing key is worded beside its dot; the dot alone carries no name.
     const missing = screen.getByText(en.credentialMissing)
-    expect(missing.closest('li')?.textContent).toContain('DeepSeek')
+    expect(missing.closest('li')?.textContent).toContain('Cinlan')
     expect(missing.querySelector('[aria-hidden="true"]')?.className).toContain('credentialDotMissing')
     expect(screen.queryByRole('img', { name: en.credentialMissing })).toBeNull()
     // The card is still one click away.
@@ -954,12 +954,12 @@ describe('ModelsSection', () => {
   })
 
   it('decides setup need from the joined credential state and the first-run posture', () => {
-    const entry = { provider: 'p', displayName: 'p', settingsNs: 'llm-deepseek', settingsPath: [], active: true }
+    const entry = { provider: 'p', displayName: 'p', settingsNs: 'llm-cinlan', settingsPath: [], active: true }
     const row = (credential: ProviderRow['credential']): ProviderRow => ({
       entry,
       configured: true,
       removable: false,
-      adapterNs: 'llm-deepseek',
+      adapterNs: 'llm-cinlan',
       apiKeyEnv: 'X',
       credential,
     })
@@ -981,9 +981,9 @@ describe('ModelsSection', () => {
   })
 
   it('uses one stable provider identity in action copy', () => {
-    const target = { provider: 'deepseek-official', displayName: 'DeepSeek' }
-    expect(providerTargetLabel(target)).toBe('DeepSeek (deepseek-official)')
-    expect(providerCopy(en.deleteTitle, target)).toBe('Delete DeepSeek (deepseek-official)?')
+    const target = { provider: 'cinlan-official', displayName: 'Cinlan' }
+    expect(providerTargetLabel(target)).toBe('Cinlan (cinlan-official)')
+    expect(providerCopy(en.deleteTitle, target)).toBe('Delete Cinlan (cinlan-official)?')
     expect(providerTargetLabel(OPENAI_TARGET)).toBe('openai')
   })
 
@@ -1011,10 +1011,10 @@ describe('ModelsSection', () => {
     // mirror, so the reload shows as a directory read rather than a describe.
     await waitFor(() => { expect(face.llm.listProviders.mock.calls.length).toBeGreaterThan(1) })
     expect((await screen.findByRole('status')).textContent).toBe(
-      providerCopy(en.savedProvider, { provider: 'deepseek-official', displayName: 'DeepSeek' }),
+      providerCopy(en.savedProvider, { provider: 'cinlan-official', displayName: 'Cinlan' }),
     )
     fireEvent.click(screen.getByText(en.add))
-    expect(screen.queryByText(providerCopy(en.savedProvider, { provider: 'deepseek-official', displayName: 'DeepSeek' }))).toBeNull()
+    expect(screen.queryByText(providerCopy(en.savedProvider, { provider: 'cinlan-official', displayName: 'Cinlan' }))).toBeNull()
   })
 
   it('reuses the provider editor as a required credential-only onboarding form', async () => {
@@ -1028,8 +1028,8 @@ describe('ModelsSection', () => {
     const { ProviderEditor } = await import('../src/client/ProviderEditor.tsx')
 
     render(<ProviderEditor
-      provider="deepseek-official"
-      displayName="DeepSeek"
+      provider="cinlan-official"
+      displayName="Cinlan"
       hideTitle
       namespace={wireNamespaces()[0]!}
       schema={settingsSchema}
@@ -1097,28 +1097,28 @@ describe('ModelsSection', () => {
     expect(onClose).toHaveBeenCalledWith(true)
   })
 
-  it('applies customized deepseek fields as path ops', async () => {
+  it('applies customized cinlan fields as path ops', async () => {
     const { mutate } = await mountDeepSeekCard({
       mutate: vi.fn(() => Promise.resolve(remoteOk(wireNamespaces()[0]))),
     })
     fireEvent.click(screen.getByText(en.customized))
     const baseURL = screen.getByLabelText<HTMLInputElement>(en.baseUrl)
-    // The deepseek placeholder is pinned to the public endpoint, not the
+    // The cinlan placeholder is pinned to the public endpoint, not the
     // effective value (which may reflect a launch-environment override).
-    expect(baseURL.placeholder).toBe('https://api.deepseek.com/anthropic (Default to use DEEPSEEK_BASE_URL)')
+    expect(baseURL.placeholder).toBe('https://api.cinlan.com/anthropic (Default to use DEEPSEEK_BASE_URL)')
     fireEvent.change(baseURL, { target: { value: 'https://next2' } })
     fireEvent.click(screen.getByText(en.apply))
     await waitFor(() => { expect(mutate).toHaveBeenCalledTimes(1) })
     // Only the field that actually changed: reasoningEffort was already
     // 'high' in the loaded profile, so it produces no op.
     expect(mutate.mock.calls[0]).toEqual([
-      'llm-deepseek',
+      'llm-cinlan',
       [{ op: 'set', path: ['baseURL'], value: 'https://next2' }],
       0,
     ])
   })
 
-  it('materializes inherited models and adds an arbitrary DeepSeek id', async () => {
+  it('materializes inherited models and adds an arbitrary Cinlan id', async () => {
     const { mutate } = await mountDeepSeekCard({
       mutate: vi.fn(() => Promise.resolve(remoteOk(wireNamespaces()[0]))),
     })
@@ -1126,14 +1126,14 @@ describe('ModelsSection', () => {
     // rows read as text until one is unfolded.
     expect(screen.queryByText(en.modelsCustomized)).toBeNull()
     expect(screen.queryByText(en.resetModels)).toBeNull()
-    expect(foldedModelIds()).toEqual(['deepseek-v4-flash', 'deepseek-v4-pro'])
+    expect(foldedModelIds()).toEqual(['cinlan-v4-flash', 'cinlan-v4-pro'])
     expect(screen.queryByLabelText(new RegExp(en.modelId))).toBeNull()
 
     fireEvent.click(screen.getByText(en.addModel))
     // The row without an ID joins unfolded, since only its fields can name it;
     // the named rows stay folded.
     expect(rowToggle(3).getAttribute('aria-expanded')).toBe('true')
-    expect(foldedModelIds()).toEqual(['deepseek-v4-flash', 'deepseek-v4-pro'])
+    expect(foldedModelIds()).toEqual(['cinlan-v4-flash', 'cinlan-v4-pro'])
     expect(screen.getByText(en.modelsCustomized)).toBeTruthy()
     fireEvent.change(screen.getByLabelText(`${en.modelId} 3`), { target: { value: 'private-preview' } })
     fireEvent.change(screen.getByLabelText(`${en.modelName} 3`), { target: { value: 'Private Preview' } })
@@ -1144,7 +1144,7 @@ describe('ModelsSection', () => {
 
     await waitFor(() => { expect(mutate).toHaveBeenCalledTimes(1) })
     expect(mutate.mock.calls[0]).toEqual([
-      'llm-deepseek',
+      'llm-cinlan',
       [{
         op: 'set',
         path: ['models'],
@@ -1157,10 +1157,10 @@ describe('ModelsSection', () => {
     ])
   })
 
-  it('edits the DeepSeek endpoint and credential without a protocol selection', async () => {
+  it('edits the Cinlan endpoint and credential without a protocol selection', async () => {
     const namespace: SettingsNamespaceView = {
       ...wireNamespaces()[0]!,
-      ns: 'llm-deepseek',
+      ns: 'llm-cinlan',
       value: { apiKeyEnv: 'DEEPSEEK_API_KEY', models: DEFAULT_DEEPSEEK_MODELS },
       user: {},
     }
@@ -1169,8 +1169,8 @@ describe('ModelsSection', () => {
     })
     const { ProviderEditor } = await import('../src/client/ProviderEditor.tsx')
     render(<ProviderEditor
-      provider="deepseek-official"
-      displayName="DeepSeek"
+      provider="cinlan-official"
+      displayName="Cinlan"
       namespace={namespace}
       schema={settingsSchema}
       settingsPath={[]}
@@ -1181,7 +1181,7 @@ describe('ModelsSection', () => {
     />)
     fireEvent.click(screen.getByText(en.customized))
     expect(screen.getByLabelText<HTMLInputElement>(en.baseUrl).placeholder)
-      .toBe('https://api.deepseek.com/anthropic (Default to use DEEPSEEK_BASE_URL)')
+      .toBe('https://api.cinlan.com/anthropic (Default to use DEEPSEEK_BASE_URL)')
     expect(screen.queryByLabelText(en.customApi)).toBeNull()
     expect(screen.getByText(en.deepSeekEndpointHint)).toBeTruthy()
     fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'sk-messages-test' } })
@@ -1191,7 +1191,7 @@ describe('ModelsSection', () => {
     fireEvent.click(screen.getByText(en.apply))
     await waitFor(() => { expect(set).toHaveBeenCalledWith('DEEPSEEK_API_KEY', 'sk-messages-test') })
     expect(mutate.mock.calls).toEqual([[
-      'llm-deepseek',
+      'llm-cinlan',
       [
         { op: 'set', path: ['baseURL'], value: 'https://messages.example/anthropic' },
         { op: 'set', path: ['models'], value: [
@@ -1203,11 +1203,11 @@ describe('ModelsSection', () => {
     ]])
   })
 
-  it('rejects duplicate DeepSeek model ids before writing', async () => {
+  it('rejects duplicate Cinlan model ids before writing', async () => {
     const { mutate } = await mountDeepSeekCard()
     fireEvent.click(screen.getByText(en.addModel))
     const id = screen.getByLabelText<HTMLInputElement>(`${en.modelId} 3`)
-    fireEvent.change(id, { target: { value: 'deepseek-v4-flash' } })
+    fireEvent.change(id, { target: { value: 'cinlan-v4-flash' } })
     // Nothing is marked while the row is typed, and Apply stays available.
     expect(refusalOf(id)).toBeNull()
     expect(screen.queryByText(en.modelIdDuplicate)).toBeNull()
@@ -1223,7 +1223,7 @@ describe('ModelsSection', () => {
     expect(editorFooter().className).toContain('editorFooterSticky')
     expect(mutate).not.toHaveBeenCalled()
 
-    fireEvent.change(id, { target: { value: 'deepseek-v4-max' } })
+    fireEvent.change(id, { target: { value: 'cinlan-v4-max' } })
     expect(refusalOf(id)).toBeNull()
     expect(screen.queryByText(en.modelIdDuplicate)).toBeNull()
     expect(id.closest('[data-row-key]')?.hasAttribute('data-invalid')).toBe(false)
@@ -1242,7 +1242,7 @@ describe('ModelsSection', () => {
     fireEvent.click(rowToggle(2))
     fireEvent.click(screen.getByText(en.addModel))
     fireEvent.click(screen.getByText(en.addModel))
-    fireEvent.change(field(en.modelId, 4), { target: { value: 'deepseek-v4-flash' } })
+    fireEvent.change(field(en.modelId, 4), { target: { value: 'cinlan-v4-flash' } })
     fireEvent.click(screen.getByRole('button', { name: en.models }))
     expect(marked()).toEqual([false, false, false, false])
 
@@ -1270,7 +1270,7 @@ describe('ModelsSection', () => {
     fireEvent.click(screen.getByText(en.apply))
     await waitFor(() => { expect(mutate).toHaveBeenCalledTimes(1) })
     expect(mutate.mock.calls[0]).toEqual([
-      'llm-deepseek',
+      'llm-cinlan',
       [{
         op: 'set',
         path: ['models'],
@@ -1388,7 +1388,7 @@ describe('ModelsSection', () => {
 
     await waitFor(() => { expect(mutate).toHaveBeenCalledTimes(1) })
     expect(mutate.mock.calls[0]).toEqual([
-      'llm-deepseek',
+      'llm-cinlan',
       [{
         op: 'set',
         path: ['models'],
@@ -1437,7 +1437,7 @@ describe('ModelsSection', () => {
     const { face } = scriptedFace()
     const stored = { models: [{ id: 'user-only-model', name: 'User Only' }] }
     const overridden: SettingsNamespaceView = {
-      ns: 'llm-deepseek',
+      ns: 'llm-cinlan',
       schema: JSON.parse(JSON.stringify(DeepSeekConfig.toJSON())) as JsonValue,
       value: { ...stored, defaultContextWindow: 1_000_000 },
       ...base === undefined ? {} : { base },
@@ -1448,8 +1448,8 @@ describe('ModelsSection', () => {
     }
     const { ProviderEditor } = await import('../src/client/ProviderEditor.tsx')
     render(<ProviderEditor
-      provider="deepseek-official"
-      displayName="DeepSeek"
+      provider="cinlan-official"
+      displayName="Cinlan"
       namespace={overridden}
       schema={settingsSchema}
       settingsPath={[]}
@@ -1467,7 +1467,7 @@ describe('ModelsSection', () => {
     expect(screen.queryByText(en.modelsCustomized)).toBeNull()
     expect(screen.queryByText(en.resetModels)).toBeNull()
     expect(foldedModelIds())
-      .toEqual(base === undefined ? ['deepseek-v4-flash', 'deepseek-v4-pro'] : ['pinned-by-deployment'])
+      .toEqual(base === undefined ? ['cinlan-v4-flash', 'cinlan-v4-pro'] : ['pinned-by-deployment'])
   })
 
   it('keeps every row\'s unreadable text, not just the last one edited', async () => {
@@ -1561,12 +1561,12 @@ describe('ModelsSection', () => {
     // A second press folds the row back to its text.
     fireEvent.click(rowToggle(1))
     expect(screen.queryByLabelText(`${en.maxTokens} 1`)).toBeNull()
-    expect(foldedModelIds()).toEqual(['deepseek-v4-pro'])
+    expect(foldedModelIds()).toEqual(['cinlan-v4-pro'])
 
     fireEvent.click(screen.getByText(en.apply))
     await waitFor(() => { expect(mutate).toHaveBeenCalledTimes(1) })
     expect(mutate.mock.calls[0]).toEqual([
-      'llm-deepseek',
+      'llm-cinlan',
       [{
         op: 'set',
         path: ['models'],
@@ -1580,12 +1580,12 @@ describe('ModelsSection', () => {
     await mountDeepSeekCard()
     expandRow(1)
     const id = screen.getByLabelText<HTMLInputElement>(`${en.modelId} 1`)
-    fireEvent.change(id, { target: { value: '  deepseek-v4-flash  ' } })
+    fireEvent.change(id, { target: { value: '  cinlan-v4-flash  ' } })
     fireEvent.blur(id)
-    expect(id.value).toBe('deepseek-v4-flash')
+    expect(id.value).toBe('cinlan-v4-flash')
     // A settled id needs no second trim.
     fireEvent.blur(id)
-    expect(id.value).toBe('deepseek-v4-flash')
+    expect(id.value).toBe('cinlan-v4-flash')
 
     // An id that is only whitespace is as absent as an empty one, and a padded
     // id is a duplicate of its trimmed twin.
@@ -1630,7 +1630,7 @@ describe('ModelsSection', () => {
     fireEvent.click(screen.getByText(en.resetModels))
     expect(screen.queryByText(en.modelsEmpty)).toBeNull()
     expect(screen.queryByText(en.modelsCustomized)).toBeNull()
-    expect(foldedModelIds()).toEqual(['deepseek-v4-flash', 'deepseek-v4-pro'])
+    expect(foldedModelIds()).toEqual(['cinlan-v4-flash', 'cinlan-v4-pro'])
 
     expandRow(1)
     const names = screen.getAllByLabelText(new RegExp(en.modelName))
@@ -1641,12 +1641,12 @@ describe('ModelsSection', () => {
 
     await waitFor(() => { expect(mutate).toHaveBeenCalledTimes(1) })
     expect(mutate.mock.calls[0]).toEqual([
-      'llm-deepseek',
+      'llm-cinlan',
       [{
         op: 'set',
         path: ['models'],
         value: [
-          { id: 'deepseek-v4-flash', description: 'Preserved hidden detail' },
+          { id: 'cinlan-v4-flash', description: 'Preserved hidden detail' },
           DEFAULT_DEEPSEEK_MODELS[1],
         ],
       }],
@@ -1666,16 +1666,16 @@ describe('ModelsSection', () => {
     // This editor clears one field through an unset op so it cannot clobber
     // sibling overrides with a whole-section replacement.
     expect(mutate.mock.calls[0]).toEqual([
-      'llm-deepseek',
+      'llm-cinlan',
       [{ op: 'unset', path: ['baseURL'] }],
       0,
     ])
   })
 
-  it('pins the deepseek placeholder and clears typed input back to inherited', async () => {
+  it('pins the cinlan placeholder and clears typed input back to inherited', async () => {
     const { face } = scriptedFace()
     const bare: SettingsNamespaceView = {
-      ns: 'llm-deepseek',
+      ns: 'llm-cinlan',
       schema: JSON.parse(JSON.stringify(DeepSeekConfig.toJSON())) as JsonValue,
       value: {},
       autoGenerate: true, applies: 'live',
@@ -1684,8 +1684,8 @@ describe('ModelsSection', () => {
     }
     const { ProviderEditor } = await import('../src/client/ProviderEditor.tsx')
     render(<ProviderEditor
-      provider="deepseek-official"
-      displayName="DeepSeek"
+      provider="cinlan-official"
+      displayName="Cinlan"
       namespace={bare}
       schema={settingsSchema}
       settingsPath={[]}
@@ -1696,7 +1696,7 @@ describe('ModelsSection', () => {
     />)
     fireEvent.click(screen.getByText(en.customized))
     const baseURL = screen.getByLabelText<HTMLInputElement>(en.baseUrl)
-    expect(baseURL.placeholder).toBe('https://api.deepseek.com/anthropic (Default to use DEEPSEEK_BASE_URL)')
+    expect(baseURL.placeholder).toBe('https://api.cinlan.com/anthropic (Default to use DEEPSEEK_BASE_URL)')
     fireEvent.change(baseURL, { target: { value: 'https://x' } })
     expect(baseURL.value).toBe('https://x')
     fireEvent.change(baseURL, { target: { value: '' } })
@@ -1922,13 +1922,13 @@ describe('ModelsSection', () => {
   it('surfaces a refused credential write on the card', async () => {
     await mountFirstRun({
       set: vi.fn(() => Promise.resolve(remoteFail(
-        'credentials-local: invalid document at /home/user/.dsh/.credentials.yaml: BAD_INDENT at line 3, column 1',
+        'credentials-local: invalid document at /home/user/.clh/.credentials.yaml: BAD_INDENT at line 3, column 1',
       ))),
     })
     const key = screen.getByLabelText<HTMLInputElement>(en.keyInput)
     fireEvent.change(key, { target: { value: 'sk-live' } })
     fireEvent.click(screen.getByText(en.apply))
-    await screen.findByText(/invalid document at \/home\/user\/\.dsh\/\.credentials\.yaml/)
+    await screen.findByText(/invalid document at \/home\/user\/\.clh\/\.credentials\.yaml/)
     expect(screen.queryByRole('status')).toBeNull()
   })
 
@@ -2044,21 +2044,21 @@ describe('ModelsSection', () => {
     const { mutate } = await mountSection()
     const row = screen.getByRole('button', { name: deepSeekCopy(en.editProvider) }).closest('li')!
     expect(row.className).not.toContain('rowCardOpen')
-    expect(within(row).queryByText('deepseek-official')).toBeNull()
+    expect(within(row).queryByText('cinlan-official')).toBeNull()
 
     fireEvent.click(within(row).getByRole('button', { name: deepSeekCopy(en.editProvider) }))
     // The row head names the card and the route id its settings are stored
     // under, so the editor adds no title of its own and the row no second Edit.
     expect(row.className).toContain('rowCardOpen')
-    expect(within(row).getAllByText('DeepSeek')).toHaveLength(1)
-    expect(within(row).getByText('deepseek-official').className).toContain('editorRoute')
+    expect(within(row).getAllByText('Cinlan')).toHaveLength(1)
+    expect(within(row).getByText('cinlan-official').className).toContain('editorRoute')
     expect(within(row).getByLabelText(en.keyInput)).toBeTruthy()
     expect(within(row).queryByRole('button', { name: deepSeekCopy(en.editProvider) })).toBeNull()
 
     fireEvent.click(within(row).getByText(en.cancel))
     expect(screen.queryByLabelText(en.keyInput)).toBeNull()
     expect(row.className).not.toContain('rowCardOpen')
-    expect(within(row).queryByText('deepseek-official')).toBeNull()
+    expect(within(row).queryByText('cinlan-official')).toBeNull()
     expect(within(row).getByRole('button', { name: deepSeekCopy(en.editProvider) })).toBeTruthy()
     expect(mutate).not.toHaveBeenCalled()
   })
@@ -2203,7 +2203,7 @@ describe('ModelsSection', () => {
   it('opens on the custom mode when every catalog provider is already configured', async () => {
     const scripted = scriptedFace()
     scripted.face.llm.listConfigurableProviders.mockResolvedValue(remoteOk([
-      { provider: 'deepseek-official', displayName: 'DeepSeek', settingsNs: 'llm-deepseek', settingsPath: [] },
+      { provider: 'cinlan-official', displayName: 'Cinlan', settingsNs: 'llm-cinlan', settingsPath: [] },
       { provider: 'openai', displayName: 'openai', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'openai'] },
     ]))
     await mountFace(scripted)
@@ -2256,7 +2256,7 @@ describe('ModelsSection', () => {
   it('picks a catalog target when the catalog becomes addable after the card opened', async () => {
     const scripted = scriptedFace()
     const exhausted = [
-      { provider: 'deepseek-official', displayName: 'DeepSeek', settingsNs: 'llm-deepseek', settingsPath: [] },
+      { provider: 'cinlan-official', displayName: 'Cinlan', settingsNs: 'llm-cinlan', settingsPath: [] },
       { provider: 'openai', displayName: 'openai', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'openai'] },
     ]
     scripted.face.llm.listConfigurableProviders.mockResolvedValue(remoteOk(exhausted))
@@ -2437,10 +2437,10 @@ describe('ModelsSection', () => {
     fireEvent.click(screen.getAllByText(en.cancel)[0] as HTMLElement)
     // The add card kept its draft…
     expect(screen.getByLabelText(en.provider)).toBeTruthy()
-    // …and DeepSeek collapsed to an ordinary row that words its missing key.
+    // …and Cinlan collapsed to an ordinary row that words its missing key.
     expect(screen.getAllByLabelText(en.keyInput)).toHaveLength(1)
     expect(screen.getAllByText(en.credentialMissing)
-      .some(mark => mark.closest('li')?.textContent?.includes('DeepSeek') === true)).toBe(true)
+      .some(mark => mark.closest('li')?.textContent?.includes('Cinlan') === true)).toBe(true)
     // Its card reopens through Edit, which closes the add card as any row does.
     fireEvent.click(screen.getByRole('button', { name: deepSeekCopy(en.editProvider) }))
     expect(screen.getAllByLabelText(en.keyInput)).toHaveLength(1)
@@ -2458,7 +2458,7 @@ describe('ModelsSection', () => {
       t={t}
       renderSlot={() => null}
     />)
-    await screen.findByText('DeepSeek')
+    await screen.findByText('Cinlan')
   })
 
   it('removes by unsetting the profile path, never by rebuilding the section', async () => {
@@ -2625,7 +2625,7 @@ it.each([
   ['openai', `sk-proj-${'•'.repeat(8)}wxyz`],
   ['anthropic', `sk-ant-a${'•'.repeat(8)}wxyz`],
   ['google', `AIzaS${'•'.repeat(8)}wxyz`],
-  ['deepseek', `sk-abcde${'•'.repeat(8)}wxyz`],
+  ['cinlan', `sk-abcde${'•'.repeat(8)}wxyz`],
   ['acme-gateway', `vendor_abcde${'•'.repeat(8)}wxyz`],
 ] as const)('shows the saved %s key read-only and edits its replacement on request', (provider, masked) => {
   renderPiAiEditor(provider, piAiNamespaceWith(provider, { apiKeyEnv: 'TEAM_API_KEY' }), {
@@ -3127,7 +3127,7 @@ it('shows endpoint configuration variables without presenting them as credential
 })
 
 it.each([true, false, undefined])('shows the confirmed fallback state without assuming a connection works: %s', (configured) => {
-  renderPiAiEditor('deepseek', wireNamespaces().find(view => view.ns === 'llm-pi-ai')!, {
+  renderPiAiEditor('cinlan', wireNamespaces().find(view => view.ns === 'llm-pi-ai')!, {
     nativeAuth: { env: ['DEEPSEEK_API_KEY'], oauth: false },
     ...configured === undefined ? {} : { credentialChecks: { DEEPSEEK_API_KEY: { configured, writable: true } } },
   })
@@ -3171,7 +3171,7 @@ it('renders the localized account row as signed in without an edit action', asyn
   const { controller } = await mountFace(scripted)
   const row = controller.store.getSnapshot().rows[0]!
   await act(async () => { controller.store.update((state) => {
-    state.rows = [{ ...row, accountAvailable: true, entry: { ...row.entry, provider: 'deepseek-account' } }]
+    state.rows = [{ ...row, accountAvailable: true, entry: { ...row.entry, provider: 'cinlan-account' } }]
   }) })
   const item = screen.getByText(en.deepSeekAccount).closest('li')!
   expect(within(item).getByText(en.accountSignedIn)).toBeTruthy()

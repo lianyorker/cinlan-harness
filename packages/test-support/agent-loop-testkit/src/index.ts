@@ -2,24 +2,24 @@
  * Shared service mounting, real AgentLoop drivers, and structural Agent stubs
  * for agent-loop tests. Callers retain ownership of their contexts, adapters,
  * optional plugins, agents, and teardown.
- * @module @deepseek-ai/dsh-agent-loop-testkit
+ * @module @cinlan/clh-agent-loop-testkit
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentOptions, Inbox, InboxTarget } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session'
-import type { SessionHeader, SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import type { Config as SystemPromptConfig } from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as PtcToolRegistry from '@deepseek-ai/dsh-tool-registry-ptc'
-import FsLocal from '@deepseek-ai/dsh-fs-local'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
+import type { Context } from '@cinlan/cordis'
+import AgentRegistry from '@cinlan/clh-agent'
+import type { Agent, AgentOptions, Inbox, InboxTarget } from '@cinlan/clh-agent'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import LlmRuntime from '@cinlan/clh-llm'
+import SessionStore from '@cinlan/clh-session'
+import type { SessionHeader, SessionId, UserMessage } from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import type { Config as SystemPromptConfig } from '@cinlan/clh-system-prompt'
+import ToolRuntime from '@cinlan/clh-tools'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
+import * as PtcToolRegistry from '@cinlan/clh-tool-registry-ptc'
+import FsLocal from '@cinlan/clh-fs-local'
+import WorkingDirectory from '@cinlan/clh-working-directory'
 
 export { createInboxStub, unsupportedInbox } from './inbox.ts'
 export { unsupportedModel } from './model.ts'

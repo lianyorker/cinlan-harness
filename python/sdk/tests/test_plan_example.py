@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from deepseek_harness import DeepSeekHarness, Notification
+from cinlan_harness import DeepSeekHarness, Notification
 import test_commands_runtime as runtime_helpers
 from test_commands_runtime import _Completion, _ModelServer, _dsh_bin, _of_type, _read_events
 

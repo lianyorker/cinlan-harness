@@ -1,16 +1,16 @@
 import { getBuiltinModels } from '@earendil-works/pi-ai/providers/all'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@cinlan/cordis'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import LlmRuntime, { LlmAdapter } from '@deepseek-ai/dsh-llm'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import { LocalCredentialProvider } from '@deepseek-ai/dsh-credentials-local'
+import LlmRuntime, { LlmAdapter } from '@cinlan/clh-llm'
+import { credentialRef } from '@cinlan/clh-credentials'
+import { LocalCredentialProvider } from '@cinlan/clh-credentials-local'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
-import * as LlmPiAi from '@deepseek-ai/dsh-llm-pi-ai'
+import * as LlmPiAi from '@cinlan/clh-llm-pi-ai'
 import { recordKeyFor } from '../src/auth.ts'
-import AuthorizationService from '@deepseek-ai/dsh-authorization'
+import AuthorizationService from '@cinlan/clh-authorization'
 import { assemble } from './assemble.ts'
 import { closeMockServers, mockServer, textEvents } from './mock-server.ts'
 
@@ -105,7 +105,7 @@ describe('request-level dynamic profiles', () => {
     const good = await assemble(ctx, { provider: 'openrouter', model: known.id, messages: [] })
     expect(good.message.content).toEqual([{ type: 'text', text: 'hello' }])
 
-    await configurations.get(ctx)!.update({ providers: { deepseek: { apiKeyEnv: 'PI_DYNAMIC_KEY', baseURL: server.url } } })
+    await configurations.get(ctx)!.update({ providers: { cinlan: { apiKeyEnv: 'PI_DYNAMIC_KEY', baseURL: server.url } } })
     expect(ctx.llm.listProviders().map(provider => provider.id)).toEqual(['openrouter', 'deepseek'])
     const beforeRejected: unknown = configurations.get(ctx)!.entry.options.config
     await expect(configurations.get(ctx)!.update({ providers: { openrouter: { displayName: 'Edited' } } })).rejects.toThrow(failure)
@@ -171,7 +171,7 @@ describe('request-level dynamic profiles', () => {
       nativeAuth: { env: ['OPENAI_API_KEY'], oauth: true },
     })
     await configurations.get(ctx)!.update({
-      providers: { deepseek: { apiKeyEnv: 'PI_DYNAMIC_KEY', baseURL: server.url } },
+      providers: { cinlan: { apiKeyEnv: 'PI_DYNAMIC_KEY', baseURL: server.url } },
     })
     expect(ctx.llm.listProviders().map(provider => provider.id)).toEqual(['deepseek'])
     await expect(ctx.llm.listModels('deepseek')).resolves.not.toHaveLength(0)
@@ -199,7 +199,7 @@ describe('request-level dynamic profiles', () => {
 
     expect(ctx.llm.listProviders().map(provider => provider.id)).toEqual(['openai'])
     await configurations.get(ctx)!.update({
-      providers: { deepseek: { apiKeyEnv: 'PI_LIVE_KEY', baseURL: server.url } },
+      providers: { cinlan: { apiKeyEnv: 'PI_LIVE_KEY', baseURL: server.url } },
     })
     expect(ctx.llm.listProviders().map(provider => provider.id)).toEqual(['openai', 'deepseek'])
 
@@ -221,7 +221,7 @@ describe('request-level dynamic profiles', () => {
     await writeFile(join(dir, '.credentials.yaml'), 'version: 1\nrefs:\n  PI_DYNAMIC_KEY: pk-one\n', { mode: 0o600 })
     const server = await mockServer([{ events: textEvents }, { events: textEvents }])
     const ctx = await boot(dir, {
-      providers: { deepseek: { apiKeyEnv: 'PI_DYNAMIC_KEY', baseURL: server.url } },
+      providers: { cinlan: { apiKeyEnv: 'PI_DYNAMIC_KEY', baseURL: server.url } },
     })
 
     await assemble(ctx, { provider: 'deepseek', model: 'deepseek-flash', messages: [] })

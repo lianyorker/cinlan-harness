@@ -8,12 +8,12 @@ import { z } from 'zod'
 import {
   LOADER_SMOKE_TEST_TIMEOUT_MS, resolveExampleLaunch, resolveExampleMode, runLoaderSmoke,
   type ExampleMode, type LoaderSmokeOptions,
-} from '@deepseek-ai/dsh-loader-smoke'
+} from '@cinlan/clh-loader-smoke'
 
 const entriesSchema = z.array(z.looseObject({ name: z.string() }))
 
 it('source controller entries schema rejects missing or non-string names', () => {
-  const entry = { name: '@deepseek-ai/dsh-api-session-controller', id: 'controller' }
+  const entry = { name: '@cinlan/clh-api-session-controller', id: 'controller' }
   expect(entriesSchema.parse(JSON.parse(JSON.stringify([entry])))).toEqual([entry])
   for (const json of ['[{}]', '[{"name":1}]']) {
     expect(() => entriesSchema.parse(JSON.parse(json)), json).toThrow(z.ZodError)
@@ -45,7 +45,7 @@ function smokeOptions(
     binArgs: ['./cordis.yml', kind, phase, disposition, mode],
     tsconfigPath: fileURLToPath(new URL('tsconfig.base.json', root)),
     prepare: async (cwd) => {
-      const entry = (name: string, config?: object, id?: string) => ({ name: `@deepseek-ai/dsh-${name}`, config, id })
+      const entry = (name: string, config?: object, id?: string) => ({ name: `@cinlan/clh-${name}`, config, id })
       await writeFile(join(cwd, 'cordis.yml'), JSON.stringify([
         entry('llm'), entry('session'), entry('session-projection'), entry('agent'),
         entry('system-prompt'), entry('tools'), entry('tool-registry-native'),
@@ -55,8 +55,8 @@ function smokeOptions(
         entry('agent-default-model', { provider: 'lifecycle-fixture', model: 'deterministic' }),
         entry('typert-registry'), entry('api-remote-access'), entry('api-gateway'),
         entry('session-query-sqlite', { path: ':memory:', openAt: 'never' }),
-        entry('attachment-local', { dshHome: join(cwd, '.dsh') }), entry('fs-local', { cwd }),
-        entry('commands'), entry('credentials-local', { dshHome: join(cwd, '.dsh'), watch: false }),
+        entry('attachment-local', { clhHome: join(cwd, '.clh') }), entry('fs-local', { cwd }),
+        entry('commands'), entry('credentials-local', { clhHome: join(cwd, '.clh'), watch: false }),
         entry('client-connection'), entry('client-file-upload'),
         entry('api-session-controller', { nativeOpen: false }, 'controller'),
         { name: scheduleProvider, id: 'schedule' },
@@ -138,10 +138,10 @@ it.each(['src', 'lib'] as const)('selects %s launch and package resolution for t
     const entries = entriesSchema.parse(
       JSON.parse(await readFile(join(cwd, 'cordis.yml'), 'utf8')),
     )
-    expect(entries.map(entry => entry.name)).toContain('@deepseek-ai/dsh-api-session-controller')
+    expect(entries.map(entry => entry.name)).toContain('@cinlan/clh-api-session-controller')
     expect(entries.map(entry => entry.name)).toContain(scheduleProvider)
     for (const { name } of entries) {
-      if (name !== scheduleProvider) expect(name).toMatch(/^@deepseek-ai\/dsh-[a-z0-9-]+$/u)
+      if (name !== scheduleProvider) expect(name).toMatch(/^@cinlan-ai\/dsh-[a-z0-9-]+$/u)
     }
   } finally {
     await rm(cwd, { recursive: true, force: true })

@@ -6,11 +6,11 @@ import { homedir, tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
-import type {} from '@deepseek-ai/dsh-experimental-forge-session'
-import { pluginRecordOf, type SessionEvent } from '@deepseek-ai/dsh-session'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { initialShortcutConfig, type DesktopShortcutInput, type ShortcutRevision } from '@deepseek-ai/dsh-client-shortcuts/protocol'
-import { abbreviateHomePath } from '@deepseek-ai/dsh-util-workspace-path'
+import type {} from '@cinlan/clh-experimental-forge-session'
+import { pluginRecordOf, type SessionEvent } from '@cinlan/clh-session'
+import type { SessionId } from '@cinlan/clh-session/types'
+import { initialShortcutConfig, type DesktopShortcutInput, type ShortcutRevision } from '@cinlan/clh-client-shortcuts/protocol'
+import { abbreviateHomePath } from '@cinlan/clh-util-workspace-path'
 import { chromium, type Browser, type Locator, type Page } from 'playwright'
 import { expect, it, onTestFailed, onTestFinished } from 'vitest'
 import {
@@ -675,7 +675,7 @@ async function launchPanel(failureShot: string, scenario: 'normal' | 'follow-up'
       Object.assign(window, {
         forgeKeyboard: { revision: config.revision,
           deliver: (input: DesktopShortcutInput) => { for (const listener of listeners) listener(input) } },
-        dshDesktop: { protocolVersion: 1,
+        clhDesktop: { protocolVersion: 1,
           shortcuts: { get: async () => config, subscribe: () => () => {}, recording: async () => {}, edit: async () => { throw new Error('Unused preference edit') } },
           keyboard: {
             subscribe: (listener: (input: DesktopShortcutInput) => void) => {
@@ -2954,7 +2954,7 @@ const OVERVIEW = {
   closingIssues: { totalCount: 2, nodes: [
     { number: 6, title: 'Show review progress in the panel', state: 'OPEN', url: 'https://github.com/octo/demo/issues/6',
       repository: { name: 'demo', owner: { login: 'octo' } } },
-    { number: 12, title: 'Rerun failed checks from DSH', state: 'OPEN', url: 'https://github.com/octo/tracker/issues/12',
+    { number: 12, title: 'Rerun failed checks from CLH', state: 'OPEN', url: 'https://github.com/octo/tracker/issues/12',
       repository: { name: 'tracker', owner: { login: 'octo' } } },
   ] },
 }
@@ -3007,7 +3007,7 @@ it.skipIf(MODE === 'record')('summarizes checks, reviewers, and the merge state 
   const issues = card.locator('[data-forge-closing-issues]')
   expect(await issues.textContent()).toBe('关联 issue #6、octo/tracker#12')
   await issues.getByRole('link', { name: '打开 issue #6：Show review progress in the panel', exact: true }).waitFor()
-  await issues.getByRole('link', { name: '打开 issue octo/tracker#12：Rerun failed checks from DSH', exact: true }).waitFor()
+  await issues.getByRole('link', { name: '打开 issue octo/tracker#12：Rerun failed checks from CLH', exact: true }).waitFor()
 
   const update = card.locator('[data-forge-update-branch]')
   await expect.poll(() => update.textContent()).toBe('合并无冲突 · 落后于 main更新分支')

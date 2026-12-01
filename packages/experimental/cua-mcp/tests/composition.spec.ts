@@ -7,30 +7,30 @@ import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 import { PassThrough } from 'node:stream'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@deepseek-ai/cordis'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import AgentPreset from '@deepseek-ai/dsh-agent-preset'
-import AgentPresets from '@deepseek-ai/dsh-agent-preset-registry'
-import LocalAttachmentStore from '@deepseek-ai/dsh-attachment-local'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import { CuaConfig, installCua } from '@deepseek-ai/dsh-cua'
-import type { NativeChannelFactory } from '@deepseek-ai/dsh-cua/native-client'
-import FileSystem from '@deepseek-ai/dsh-fs-local'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import NodeRuntime from '@deepseek-ai/dsh-ptc-runtime-node'
-import Sandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import SessionStore from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import Subprocess from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import UserQuestions from '@deepseek-ai/dsh-user-questions'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
+import { Context } from '@cinlan/cordis'
+import Include from '@cinlan/cordis-plugin-include'
+import Loader from '@cinlan/cordis-plugin-loader'
+import AgentRegistry from '@cinlan/clh-agent'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import AgentPreset from '@cinlan/clh-agent-preset'
+import AgentPresets from '@cinlan/clh-agent-preset-registry'
+import LocalAttachmentStore from '@cinlan/clh-attachment-local'
+import ComputerUseRegistry from '@cinlan/clh-computer-use'
+import { CuaConfig, installCua } from '@cinlan/clh-cua'
+import type { NativeChannelFactory } from '@cinlan/clh-cua/native-client'
+import FileSystem from '@cinlan/clh-fs-local'
+import LlmRuntime from '@cinlan/clh-llm'
+import NodeRuntime from '@cinlan/clh-ptc-runtime-node'
+import Sandbox from '@cinlan/clh-sandbox-local'
+import SandboxPolicy from '@cinlan/clh-sandbox-policy'
+import SessionStore from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import Subprocess from '@cinlan/clh-subprocess-local'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
+import ToolRuntime from '@cinlan/clh-tools'
+import UserQuestions from '@cinlan/clh-user-questions'
+import WorkingDirectory from '@cinlan/clh-working-directory'
 import { Client, InMemoryTransport, type CallToolResult } from '@modelcontextprotocol/client'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { createNativeFixture } from '../../../../snapshots/session/cua-run-code/native-channel.mjs'
@@ -178,7 +178,7 @@ async function setup(options: SetupOptions = {}) {
     ...name === 'preset' ? { config: { id: 'cua-mcp', plugins: [] } } : {},
     ...name === 'sandboxPolicy' ? { config: { mode: 'danger-full-access', workspaceRoot: directory } } : {},
     ...name === 'sharedRuntime' ? { config: { executionMode: 'per-call' } } : {},
-    ...name === 'attachments' ? { config: { dshHome: directory } } : {},
+    ...name === 'attachments' ? { config: { clhHome: directory } } : {},
     ...name === 'cua' ? { config: {
       screenshotTarget: { longEdge: 1, maxBytes: 100_000 },
       allowedApps: options.granted === false ? [] : [{ id: 'a'.repeat(64), name: 'Fixture', executablePath: '/fixture/app' }],
@@ -434,14 +434,14 @@ describe('Computer Use MCP composition', () => {
     expect(lastJson(b)).toEqual(['a', 'b'])
     const failed = await run('throw new Error("boom")')
     expect(failed.isError).toBe(true)
-    // The client marks the error; the text is DSH's failure message without its `Error: ` prefix.
+    // The client marks the error; the text is CLH's failure message without its `Error: ` prefix.
     expect(texts(failed)[0]).toMatch(/^code run failed \(exception\): .*boom/s)
     const controller = new AbortController()
     const hanging = run('await new Promise(resolve => setTimeout(resolve, 60_000))', {}, controller.signal)
     setTimeout(() => { controller.abort() }, 100)
     await expect(hanging).rejects.toThrow()
     expect(lastJson(await run('inspect(1 + 1)'))).toBe(2)
-    // Argument validation belongs to the DSH executor: a program without the required description is refused there.
+    // Argument validation belongs to the CLH executor: a program without the required description is refused there.
     const invalid = await client.callTool({ name: 'cua_run_code', arguments: { code: '1' } })
     expect(invalid.isError).toBe(true)
     expect(texts(invalid)).toEqual(['invalid arguments: missing required property "description"'])
@@ -637,7 +637,7 @@ describe('Computer Use MCP composition', () => {
     const unsupported = await setup({ consent: 'elicit', granted: false })
     const refused = await unsupported.run('var app = await cua.getApp("test.fixture"); app.appHandle')
     expect(refused.isError).toBe(true)
-    expect(texts(refused).join('\n')).toContain('DSH_CUA_CONSENT=allow')
+    expect(texts(refused).join('\n')).toContain('CLH_CUA_CONSENT=allow')
   })
 
   it('lists no program tool on a Host without a CUA provider and releases the connection Agent on disposal', async () => {

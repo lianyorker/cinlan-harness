@@ -12,11 +12,11 @@ import { mkdir, mkdtemp, readFile, realpath, rm, stat, symlink, unlink, utimes, 
 import { tmpdir } from 'node:os'
 import { join, parse, relative } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@deepseek-ai/cordis'
-import { LocalFileSystem } from '@deepseek-ai/dsh-fs-local'
-import type { FsVersion } from '@deepseek-ai/dsh-fs'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { FsTarget } from '@deepseek-ai/dsh-fs'
+import { Context } from '@cinlan/cordis'
+import { LocalFileSystem } from '@cinlan/clh-fs-local'
+import type { FsVersion } from '@cinlan/clh-fs'
+import { brandString } from '@cinlan/clh-brand'
+import type { FsTarget } from '@cinlan/clh-fs'
 
 let dir: string
 let ctx: Context
@@ -711,9 +711,9 @@ describe('writeBytes', () => {
   })
 
   it('creates missing parent directories', async () => {
-    const outcome = await fs.writeBytes(await fs.resolve('.dsh/im/12.2-report.pdf'), BINARY)
+    const outcome = await fs.writeBytes(await fs.resolve('.clh/im/12.2-report.pdf'), BINARY)
     expect(outcome.operation).toBe('create')
-    expect(new Uint8Array(await readFile(join(dir, '.dsh/im/12.2-report.pdf')))).toEqual(BINARY)
+    expect(new Uint8Array(await readFile(join(dir, '.clh/im/12.2-report.pdf')))).toEqual(BINARY)
   })
 
   it('overwrites an existing file and reports its post-write version', async () => {

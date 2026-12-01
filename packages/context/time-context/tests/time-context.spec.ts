@@ -1,20 +1,20 @@
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage, type ToolCallId, LlmAdapter } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { Session, type SessionId, SessionLogOffset, type SessionEvent } from '@deepseek-ai/dsh-session'
-import AgentRegistry, { agentEvents, type Agent } from '@deepseek-ai/dsh-agent'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { unsupportedModel, unsupportedInbox, mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import * as timeContext from '@deepseek-ai/dsh-time-context'
-import type { Config } from '@deepseek-ai/dsh-time-context'
+import { Context } from '@cinlan/cordis'
+import Loader from '@cinlan/cordis-plugin-loader'
+import { brandString } from '@cinlan/clh-brand'
+import { createUserMessage, type ToolCallId, LlmAdapter } from '@cinlan/clh-llm'
+import type { GenerateOptions, StreamChunk } from '@cinlan/clh-llm'
+import type { ContextFormed } from '@cinlan/clh-llm'
+import { Session, type SessionId, SessionLogOffset, type SessionEvent } from '@cinlan/clh-session'
+import AgentRegistry, { agentEvents, type Agent } from '@cinlan/clh-agent'
+import { defineContentToolFixture } from '@cinlan/clh-tool-testkit'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import { unsupportedModel, unsupportedInbox, mountAgentLoopTestDependencies } from '@cinlan/clh-agent-loop-testkit'
+import * as timeContext from '@cinlan/clh-time-context'
+import type { Config } from '@cinlan/clh-time-context'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@cinlan/clh-llm' {
   interface MessageSourceMap {
     'compaction-basic': { kind: 'compaction-basic' } & ContextFormed
     'time-context-test': { kind: 'time-context-test' } & ContextFormed

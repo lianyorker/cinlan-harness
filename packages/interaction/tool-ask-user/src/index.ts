@@ -3,14 +3,14 @@
  * The tool pauses until a UI provider returns a human answer, then feeds that
  * answer back into the agent loop as an ordinary tool result.
  *
- * @module @deepseek-ai/dsh-tool-ask-user
+ * @module @cinlan/clh-tool-ask-user
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { defineTool } from '@deepseek-ai/dsh-tools'
-import z from '@deepseek-ai/schemastery'
+import type { Context } from '@cinlan/cordis'
+import { defineTool } from '@cinlan/clh-tools'
+import z from '@cinlan/schemastery'
 import { registerTimedAskUser, skippedAnswerGuidance } from './timed.ts'
-import '@deepseek-ai/dsh-user-questions'
+import '@cinlan/clh-user-questions'
 
 /** Cordis row selecting the tool schema and its default foreground wait. */
 export interface Config {

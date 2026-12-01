@@ -5,7 +5,7 @@
  *
  * ```yaml
  * - id: mcp-server-docs
- *   name: '@deepseek-ai/dsh-mcp-manager/server'
+ *   name: '@cinlan/clh-mcp-manager/server'
  *   config:
  *     serverName: docs
  *     transport: streamable-http
@@ -19,11 +19,11 @@
  *
  * Function plugin (named exports, no default export).
  *
- * @module @deepseek-ai/dsh-mcp-manager/server
+ * @module @cinlan/clh-mcp-manager/server
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import type { Context } from '@cinlan/cordis'
+import z from '@cinlan/schemastery'
 import { ServerEntrySchema } from './entry.ts'
 import type { McpManagedServerEntry, McpServerRegistration } from './entry.ts'
 // Side-effect type import: declares `ctx.mcpManager`.

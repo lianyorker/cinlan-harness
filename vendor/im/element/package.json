@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/satori-element",
+  "name": "@cinlan/satori-element",
   "description": "Element Manipulation",
   "version": "4.0.1-alpha.2",
   "type": "module",
@@ -29,7 +29,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "vendor/im/element"
   },
   "bugs": {
@@ -45,8 +45,8 @@
     "utilities"
   ],
   "dependencies": {
-    "@deepseek-ai/cordis-element": "workspace:~",
-    "@deepseek-ai/cosmokit": "workspace:~"
+    "@cinlan/cordis-element": "workspace:~",
+    "@cinlan/cosmokit": "workspace:~"
   },
   "publishConfig": {
     "access": "public"

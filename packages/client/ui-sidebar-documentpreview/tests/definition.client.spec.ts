@@ -8,9 +8,9 @@
  * registry's ranking means by it.
  */
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { parseFileAddress, sessionFileAddress } from '@deepseek-ai/dsh-util-workspace-path'
-import { SidebarRightTabRegistry } from '@deepseek-ai/dsh-client-ui-sidebar-right/src/client/tab-registry.ts'
+import { Context } from '@cinlan/cordis'
+import { parseFileAddress, sessionFileAddress } from '@cinlan/clh-util-workspace-path'
+import { SidebarRightTabRegistry } from '@cinlan/clh-client-ui-sidebar-right/src/client/tab-registry.ts'
 import { TEXTPREVIEW_ID, TEXTPREVIEW_KIND, basenameOf, textDefinition } from '../src/client/definition.ts'
 
 describe('basenameOf', () => {
@@ -102,7 +102,7 @@ describe('text type in the registry', () => {
     'dsh-resource://file/session/s-1',
     'dsh-resource://file/session/%/../a.md',
     'dsh-resource://file/session/s-1/../%ZZ.md',
-    'DSH-RESOURCE://file/session/s-1/../a.md',
+    'CLH-RESOURCE://file/session/s-1/../a.md',
     'dsh-resource://File/session/s-1/../a.md',
   ])('keeps the Session parser veto after matching a file prefix: %s', (address) => {
     const tabs = registry()

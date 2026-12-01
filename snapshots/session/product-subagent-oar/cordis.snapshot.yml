@@ -1,24 +1,24 @@
-- id: llm-deepseek
-  name: '@deepseek-ai/dsh-llm-deepseek-api-key'
+- id: llm-cinlan
+  name: '@cinlan/clh-llm-cinlan-api-key'
   disabled: true
 
-- id: plugin-package-inventory-deepseek
+- id: plugin-package-inventory-cinlan
   disabled: true
 
 - insert:
     - id: llm-replay
-      name: '@deepseek-ai/dsh-llm-replay'
+      name: '@cinlan/clh-llm-replay'
       config:
         providers:
-          - id: deepseek-official
-            name: DeepSeek
+          - id: cinlan-official
+            name: Cinlan
             models:
-              - id: deepseek-v4-flash
-              - id: deepseek-v4-pro
+              - id: cinlan-v4-flash
+              - id: cinlan-v4-pro
 
 - insert:
     - id: experimental-subagent-oar-codex
-      name: '@deepseek-ai/dsh-experimental-subagent-oar'
+      name: '@cinlan/clh-experimental-subagent-oar'
       config:
         runtime: codex
         providerName: oar-codex
@@ -26,7 +26,7 @@
           - -c
           - sandbox_mode="workspace-write"
     - id: experimental-subagent-oar-claude
-      name: '@deepseek-ai/dsh-experimental-subagent-oar'
+      name: '@cinlan/clh-experimental-subagent-oar'
       config:
         runtime: claude
         providerName: oar-claude
@@ -36,7 +36,7 @@
           - --permission-prompts
           - none
     - id: tool-subagent-oar
-      name: '@deepseek-ai/dsh-experimental-tool-subagent-oar'
+      name: '@cinlan/clh-experimental-tool-subagent-oar'
       config:
         providers:
           codex: oar-codex

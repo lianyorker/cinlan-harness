@@ -3,14 +3,14 @@
 import { useCallback, useRef, type ReactNode } from 'react'
 import {
   Button, HoverCardGroup, IconWarningTriangleOutlineRegular, MarqueeText, useHoverMarquee,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@cinlan/clh-client-ui-primitives/client'
 import type {
   HostObservable, InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime, PropsStore,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ForgeReadiness, MergeRequest } from '@deepseek-ai/dsh-experimental-forge/types'
-import type { PanelDetailsProps } from '@deepseek-ai/dsh-client-ui-session-panel/client'
+} from '@cinlan/clh-client-ui-slots/client'
+import type { ForgeReadiness, MergeRequest } from '@cinlan/clh-experimental-forge/types'
+import type { PanelDetailsProps } from '@cinlan/clh-client-ui-session-panel/client'
 // Type-only: the `useMediaQuery` standard prop merge.
-import type {} from '@deepseek-ai/dsh-client-ui-responsive/client'
+import type {} from '@cinlan/clh-client-ui-responsive/client'
 import type { ForgePanelState } from '../types.ts'
 import { ChangeRequestCard, type ChangeRequestActions } from './ChangeRequestCard.tsx'
 import type { createChangeRequestsSectionStore } from './change-requests-store.ts'

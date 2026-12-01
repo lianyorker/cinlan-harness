@@ -37,7 +37,7 @@ export interface DaemonBundle {
  */
 export async function loadDaemon(): Promise<DaemonBundle> {
   try {
-    const source = await readFile(new URL(import.meta.resolve('@deepseek-ai/dsh-environment/daemon.js')), 'utf8')
+    const source = await readFile(new URL(import.meta.resolve('@cinlan/clh-environment/daemon.js')), 'utf8')
     const newline = source.indexOf('\n')
     const line = source.slice(0, newline)
     if (newline < 0 || !line.startsWith(metadataPrefix) || Buffer.byteLength(line) > 4096) throw new Error('missing or oversized daemon metadata banner')
@@ -68,7 +68,7 @@ try {
     catch (error) { fail('ENVIRONMENT_SSH_DEPENDENCY_MISSING', 'Node builtin node:' + name + ' is unavailable: ' + error.message); }
   }
   const { fs, path, crypto, os } = dependencies;
-  daemonPath = daemonPath || path.join(os.homedir(), '.cache', 'dsh', 'environment', 'daemon.js');
+  daemonPath = daemonPath || path.join(os.homedir(), '.cache', 'clh', 'environment', 'daemon.js');
   const incompatible = (detail) => fail('ENVIRONMENT_SSH_DAEMON_INCOMPATIBLE', daemonPath + ': ' + detail + '. Choose an absent daemon path or remove the incompatible file after inspection.');
   const inspect = () => {
     let stat;
@@ -173,7 +173,7 @@ export async function bootstrapDaemon(
       previousVersion: previous?.version, previousDigest: previous?.digest,
     })
     const executable = shellQuote(config.node)
-    const command = `command -v ${executable} >/dev/null 2>&1 || { printf '%s\\n' 'DSH_NODE_NOT_FOUND' >&2; exit 127; }; exec ${executable} -e ${shellQuote(remoteScript)} ${shellQuote(request)}`
+    const command = `command -v ${executable} >/dev/null 2>&1 || { printf '%s\\n' 'CLH_NODE_NOT_FOUND' >&2; exit 127; }; exec ${executable} -e ${shellQuote(remoteScript)} ${shellQuote(request)}`
     let result: SshCommandResult
     try {
       result = await run(command, mode === 'upload' ? bundle.source : undefined)
@@ -182,7 +182,7 @@ export async function bootstrapDaemon(
       throw new SshEnvironmentError('ENVIRONMENT_SSH_BOOTSTRAP_FAILED', `SSH daemon bootstrap on ${config.host} failed. Check the SSH connection and destination permissions.`, { cause })
     }
     signal.throwIfAborted()
-    if (result.exitCode === 127 && result.stderr.trim() === 'DSH_NODE_NOT_FOUND') {
+    if (result.exitCode === 127 && result.stderr.trim() === 'CLH_NODE_NOT_FOUND') {
       throw new SshEnvironmentError('ENVIRONMENT_SSH_NODE_NOT_FOUND', `Node executable ${config.node} was not found on ${config.host}. Install Node ${bundle.node} or configure its executable path.`)
     }
     try {

@@ -1,7 +1,7 @@
 /**
  * Two real OS processes writing one fork registry file.
  *
- * One DSH home can be served by several Host processes, and the registry keeps its children, its
+ * One CLH home can be served by several Host processes, and the registry keeps its children, its
  * logical operations, and its withdrawals in that one file. A process that rewrites the file from the
  * snapshot it read earlier drops whatever the other process committed in between, which loses a
  * withdrawal it can no longer enforce or a served request it forks a second time. Each case here

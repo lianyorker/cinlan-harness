@@ -1,5 +1,5 @@
 version: 1
-scenario: deepseek-content-refusal
+scenario: cinlan-content-refusal
 profile: headless
 composition: default
 recording: authored

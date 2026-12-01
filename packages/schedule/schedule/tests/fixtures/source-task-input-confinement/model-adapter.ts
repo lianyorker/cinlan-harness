@@ -1,7 +1,7 @@
 /** Script only the external model; Source delivery and the write executor remain real. */
-import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { LlmAdapter, type GenerateOptions, type LlmResolvedModelInfo, type StreamChunk, type ToolCallId } from '@deepseek-ai/dsh-llm'
+import type { Context } from '@cinlan/cordis'
+import { brandString } from '@cinlan/clh-brand'
+import { LlmAdapter, type GenerateOptions, type LlmResolvedModelInfo, type StreamChunk, type ToolCallId } from '@cinlan/clh-llm'
 
 class SourceConfinementAdapter extends LlmAdapter {
   override async resolveModel(provider: string, model: string): Promise<LlmResolvedModelInfo> {

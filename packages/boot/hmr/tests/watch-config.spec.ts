@@ -5,12 +5,12 @@ import * as fsPromises from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, parse } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@cinlan/cordis'
 import { watchConfig } from '../src/watch-config.ts'
 import Hmr from '../src/index.ts'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Timer from '@deepseek-ai/cordis-plugin-timer'
-import { writeFileAtomic } from '@deepseek-ai/dsh-atomic-write'
+import Loader from '@cinlan/cordis-plugin-loader'
+import Timer from '@cinlan/cordis-plugin-timer'
+import { writeFileAtomic } from '@cinlan/clh-atomic-write'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { FSWatcher, type ChokidarOptions } from 'chokidar'
 
@@ -376,7 +376,7 @@ describe('HMR exact config paths', () => {
 
     // Mirror the real close(): it drops every listener before a pending write-settle poll fires.
     expect(() => watcher.emit('error', Object.assign(
-      new Error("EPERM: operation not permitted, stat 'C:\\Temp\\dsh\\.credentials.yaml'"),
+      new Error("EPERM: operation not permitted, stat 'C:\\Temp\\clh\\.credentials.yaml'"),
       { code: 'EPERM', syscall: 'stat' },
     ))).not.toThrow()
   })

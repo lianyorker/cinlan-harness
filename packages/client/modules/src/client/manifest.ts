@@ -30,18 +30,18 @@
  * composes the wire.
  */
 
-import type { SyncedConfigValues } from '@deepseek-ai/dsh-client-config/types'
-import type {} from '@deepseek-ai/cordis'
+import type { SyncedConfigValues } from '@cinlan/clh-client-config/types'
+import type {} from '@cinlan/cordis'
 import type {
-  DshClientManifest, ClientModuleMetaFactory,
-  DshClientModuleManifest,
-} from '@deepseek-ai/dsh-package-manifest'
-import type { ScriptRealm, ScriptRealmRegistryHost } from '@deepseek-ai/dsh-client-script-realm/client'
-export type { ClientAsyncRequireOptions, ClientBundleRequire } from '@deepseek-ai/dsh-package-manifest'
+  ClhClientManifest, ClientModuleMetaFactory,
+  ClhClientModuleManifest,
+} from '@cinlan/clh-package-manifest'
+import type { ScriptRealm, ScriptRealmRegistryHost } from '@cinlan/clh-client-script-realm/client'
+export type { ClientAsyncRequireOptions, ClientBundleRequire } from '@cinlan/clh-package-manifest'
 import type { ClientEntries } from './entries.ts'
 import type { ClientModuleSystem } from './system.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@cinlan/cordis' {
   interface Context {
     /** The client module system the web shell builds at boot (provided by the `./client` wrapper plugin). */
     modules: ClientModuleLoader
@@ -205,7 +205,7 @@ export interface BootManifest {
 }
 
 /**
- * Validate an optional string-array field read from a `dsh.client` declaration
+ * Validate an optional string-array field read from a `clh.client` declaration
  * or from the boot wire.
  * @param subject - diagnostic prefix naming the package or the wire row.
  * @param field - field name as it appears in the diagnostic.
@@ -222,27 +222,27 @@ export function optionalStringArray(subject: string, field: string, value: unkno
 }
 
 /**
- * Narrow an unknown parsed JSON value to the `dsh.client` declaration. Shared
+ * Narrow an unknown parsed JSON value to the `clh.client` declaration. Shared
  * by the node half's Loader scan and the roster generator, so both read a
  * package's browser declaration through one validator.
  * @param pkgName - package name used as the diagnostic prefix.
- * @param value - the raw `dsh.client` field of the package manifest.
+ * @param value - the raw `clh.client` field of the package manifest.
  * @returns the validated declaration, or undefined when the field is absent.
  * @throws {Error} when the field is present but any member is malformed.
  */
-export function parseDshClient(pkgName: string, value: unknown): DshClientManifest | undefined {
+export function parseClhClient(pkgName: string, value: unknown): ClhClientManifest | undefined {
   if (value === undefined) return undefined
   if (typeof value !== 'object' || value === null) {
-    throw new Error(`client-modules: ${pkgName} has a non-object dsh.client declaration`)
+    throw new Error(`client-modules: ${pkgName} has a non-object clh.client declaration`)
   }
   const decl = value as Record<string, unknown>
   if (typeof decl.platform !== 'string') {
-    throw new Error(`client-modules: ${pkgName} dsh.client.platform must be a string`)
+    throw new Error(`client-modules: ${pkgName} clh.client.platform must be a string`)
   }
-  const inject = optionalStringArray(pkgName, 'dsh.client.inject', decl.inject)
-  const external = optionalStringArray(pkgName, 'dsh.client.external', decl.external)
+  const inject = optionalStringArray(pkgName, 'clh.client.inject', decl.inject)
+  const external = optionalStringArray(pkgName, 'clh.client.external', decl.external)
   if (decl.immediately !== undefined && typeof decl.immediately !== 'boolean') {
-    throw new Error(`client-modules: ${pkgName} dsh.client.immediately must be a boolean`)
+    throw new Error(`client-modules: ${pkgName} clh.client.immediately must be a boolean`)
   }
   return {
     platform: decl.platform,
@@ -420,14 +420,14 @@ export function readRelease(wire: unknown): WebBootRelease | undefined {
 }
 
 /** Registration face of one shared browser artifact manifest. */
-export type ClientBundleRegistration = DshClientModuleManifest
+export type ClientBundleRegistration = ClhClientModuleManifest
 
 /** Inputs passed by the web entry when it creates the client module system. */
 export interface ClientModuleCreateOptions {
   /** Raw Host-injected boot graph; the modules bundle owns validation and projection. */
   boot: unknown
   /** Initially delivered manifests; registration does not evaluate their JavaScript or metadata. */
-  staticModules: readonly DshClientModuleManifest[]
+  staticModules: readonly ClhClientModuleManifest[]
   /** Execution hook for the module system’s Main Realm; defaults to the page script transport. */
   loadBundle?: (url: string) => Promise<void>
   /** Package-asset reference hook behind {@link ClientBundleRequire.asset}. Defaults to returning the reference. */
@@ -455,7 +455,7 @@ export interface ClientModuleLoaderTarget {
 }
 
 /** Window API of the web boot protocol: the host-injected graph and registration facade. */
-export interface DshWindow {
+export interface ClhWindow {
   /** Host-composed entry graph, injected before the shell bundle runs; wire-boundary raw until {@link parseBootManifest}. */
   __DSH_BOOT__?: unknown
   /** HTML-installed facade: a pending registration queue, then the live module-system target. */
@@ -562,7 +562,7 @@ export interface ClientModuleSystemOptions {
   /** Boot graph validated by {@link parseBootManifest}, owned by the resulting module system. */
   manifest: BootManifest
   /** Initially delivered manifests; registration does not evaluate their JavaScript or metadata. */
-  staticModules: readonly DshClientModuleManifest[]
+  staticModules: readonly ClhClientModuleManifest[]
   /** Stable HTML-installed registration facade to switch from queue to live mode. */
   registrationTarget: ClientModuleLoaderTarget
   /** Already-materialized modules bundle consumed while creating the system. */

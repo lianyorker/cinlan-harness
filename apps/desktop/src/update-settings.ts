@@ -21,7 +21,7 @@ export class DesktopUpdateSettings {
   private readonly file: DesktopSettingsFile
   readonly path: string
 
-  /** @param userData - Electron userData, independent of Host and DSH_HOME. */
+  /** @param userData - Electron userData, independent of Host and CLH_HOME. */
   constructor(userData: string) {
     this.file = new DesktopSettingsFile(userData)
     this.path = this.file.path

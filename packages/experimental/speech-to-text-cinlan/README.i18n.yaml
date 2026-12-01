@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/speech-to-text-cinlan/README.md
+/:
+  en: df4e8f04438778b2
+  zh: 829684ff43e6a0fe
+/cinlan-ai-dsh-speech-to-text-cinlan:
+  en: 3f9c968e887d1b0e
+  zh: 87773b1199035b43
+/cinlan-ai-dsh-speech-to-text-cinlan/summary:
+  en: 9cd0b2aa3d1f7f08
+  zh: b6c033e99c49eb28
+/cinlan-ai-dsh-speech-to-text-cinlan/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 364c80ee00a374ff
+/cinlan-ai-dsh-speech-to-text-cinlan/use-this-package:
+  en: e85de8f5e1478da2
+  zh: 6fdef7756a9e9035
+/cinlan-ai-dsh-speech-to-text-cinlan/understand-the-implementation:
+  en: 944db3070462da7c
+  zh: b8dae4037e6ac845
+/cinlan-ai-dsh-speech-to-text-cinlan/further-exploration:
+  en: 5c64426add9d79d6
+  zh: 4e06aa2ead8d2ccd
+/cinlan-ai-dsh-speech-to-text-cinlan/model-experience:
+  en: 889f2ab33ba9864e
+  zh: df7f7faab0fec85a
+/cinlan-ai-dsh-speech-to-text-cinlan/model-experience/kv-cache-effect:
+  en: b5ec79db2e1d0dbc
+  zh: e5aff567ae5ee6fc
+/cinlan-ai-dsh-speech-to-text-cinlan/known-limitations-and-deferred-work:
+  en: bf3943a432d5070f
+  zh: 7bcaa70b595bdf2c
+/cinlan-ai-dsh-speech-to-text-cinlan/known-limitations-and-deferred-work/dev-note:
+  en: 076f363178a0e921
+  zh: 0736025ca2396674

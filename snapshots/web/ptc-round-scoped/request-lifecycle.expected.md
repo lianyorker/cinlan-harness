@@ -3,9 +3,9 @@
 - term: Status
 - definition: Pending
 - term: Provider
-- definition: deepseek-official
+- definition: cinlan-official
 - term: Model
-- definition: deepseek-v4-flash
+- definition: cinlan-v4-flash
 - term: Tool calls
 - definition: "0"
 
@@ -24,9 +24,9 @@
 - term: Status
 - definition: Pending
 - term: Provider
-- definition: deepseek-official
+- definition: cinlan-official
 - term: Model
-- definition: deepseek-v4-flash
+- definition: cinlan-v4-flash
 - term: Tool calls
 - definition: "1"
 - term: Result
@@ -38,9 +38,9 @@
 - term: Status
 - definition: Completed
 - term: Provider
-- definition: deepseek-official
+- definition: cinlan-official
 - term: Model
-- definition: deepseek-v4-flash
+- definition: cinlan-v4-flash
 - term: Tool calls
 - definition: "1"
 - term: Subtool calls

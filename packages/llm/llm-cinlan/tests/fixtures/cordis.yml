@@ -1,0 +1,26 @@
+- name: '@cinlan/clh-llm'
+- name: '@cinlan/clh-session'
+- name: '@cinlan/clh-session-projection'
+- name: '@cinlan/clh-system-prompt'
+- name: '@cinlan/clh-tools'
+- name: '@cinlan/clh-tool-registry-native'
+- name: '@cinlan/clh-agent'
+- name: '@cinlan/clh-agent-loop'
+  config:
+    agents: []
+- name: '@cinlan/clh-credentials-local'
+  config:
+    path: {{credentials}}
+    watch: false
+- name: '@cinlan/clh-cinlan-auth'
+- name: '@cinlan/clh-llm-cinlan-api-key'
+  config:
+    apiKeyEnv: DEEPSEEK_API_KEY
+    baseURL: {{endpoint}}
+    thinking: enabled
+    reasoningEffort: high
+    maxTokens: 256000
+    streamIdleTimeoutMs: 300000
+- name: '@cinlan/clh-llm-cinlan-account'
+  config:
+    baseURL: {{endpoint}}

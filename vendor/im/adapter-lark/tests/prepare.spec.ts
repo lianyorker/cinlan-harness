@@ -7,12 +7,12 @@
  */
 
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Http from '@deepseek-ai/cordis-plugin-http'
+import { Context } from '@cinlan/cordis'
+import Http from '@cinlan/cordis-plugin-http'
 import {
   MemoryResourceCache, PlatformError, prepare, ResourceRef, Satori, type PrepareContext, type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import LarkBot, { Config, type LarkConfig } from '@deepseek-ai/cordis-plugin-im-adapter-lark'
+} from '@cinlan/cordis-plugin-im-core'
+import LarkBot, { Config, type LarkConfig } from '@cinlan/cordis-plugin-im-adapter-lark'
 import {
   FILE_LIMIT_BYTES, IMAGE_LIMIT_BYTES, uploadFileType, uploadResource,
 } from '../src/prepare.ts'

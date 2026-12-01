@@ -1,17 +1,17 @@
 import { mountWorkingDirectoryFixture } from './working-directory-fixture.ts'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentCancelCause, AgentStatus, CancelOptions } from '@deepseek-ai/dsh-agent'
-import { unsupportedModel, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionStore, { type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { SessionActivity } from '@deepseek-ai/dsh-workspace'
+import { Context } from '@cinlan/cordis'
+import AgentRegistry from '@cinlan/clh-agent'
+import type { Agent, AgentCancelCause, AgentStatus, CancelOptions } from '@cinlan/clh-agent'
+import { unsupportedModel, unsupportedInbox } from '@cinlan/clh-agent-loop-testkit'
+import SessionStore, { type SessionId, SessionLogOffset, SessionSeq } from '@cinlan/clh-session'
+import type { Session } from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import type { SessionActivity } from '@cinlan/clh-workspace'
 import SubagentRuntime, { SUBAGENT_DESCRIPTOR_VERSION } from '../src/index.ts'
 import type { SubagentDescriptorData } from '../src/index.ts'
 import { TestSessionQuery } from './test-session-query.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 type CancelCall = [AgentCancelCause, CancelOptions | undefined]
 
@@ -287,7 +287,7 @@ describe('Subagent archive admission: lifetime', () => {
 })
 
 // The runtime knows only its own family; this suite merges a trailing one to observe ordering.
-declare module '@deepseek-ai/dsh-workspace/types' {
+declare module '@cinlan/clh-workspace/types' {
   interface SessionActivityKindMap {
     probe: true
   }

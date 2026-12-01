@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+  "name": "@cinlan/clh-office-frame-forwarding-bundle",
   "description": "Experimental native read-only Office preview; disabled by default, renders only in Desktop",
   "version": "0.2.3-alpha.3",
   "icon": "./icon.svg",
@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/experimental/office-frame-forwarding-bundle"
   },
   "type": "module",
@@ -35,19 +35,19 @@
     "src"
   ],
   "license": "MIT",
-  "dsh": {
+  "clh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-client-ui-office-frame-forwarding": "workspace:*",
-    "@deepseek-ai/dsh-frame-forwarding": "workspace:*"
+    "@cinlan/clh-client-ui-office-frame-forwarding": "workspace:*",
+    "@cinlan/clh-frame-forwarding": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@cinlan/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@cinlan/cordis": "workspace:~"
   }
 }

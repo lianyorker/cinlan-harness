@@ -1,19 +1,19 @@
-import { imageOffloadProjection } from '@deepseek-ai/dsh-compaction-image-offload/projection'
+import { imageOffloadProjection } from '@cinlan/clh-compaction-image-offload/projection'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CommandId } from '@deepseek-ai/dsh-commands/types'
-import { BasicCompactionEngine } from '@deepseek-ai/dsh-compaction-basic'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
-import { isCompactCheckpointSource, ManualCompactionError } from '@deepseek-ai/dsh-compaction'
-import type { CompactionResult } from '@deepseek-ai/dsh-compaction'
+import { Context } from '@cinlan/cordis'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import { mountAgentLoopTestDependencies } from '@cinlan/clh-agent-loop-testkit'
+import { brandString } from '@cinlan/clh-brand'
+import type { CommandId } from '@cinlan/clh-commands/types'
+import { BasicCompactionEngine } from '@cinlan/clh-compaction-basic'
+import type { CompactionId } from '@cinlan/clh-compaction/types'
+import { isCompactCheckpointSource, ManualCompactionError } from '@cinlan/clh-compaction'
+import type { CompactionResult } from '@cinlan/clh-compaction'
 import {
   createAssistantMessage,
   createUserMessage,
   LlmAdapter,
-} from '@deepseek-ai/dsh-llm'
+} from '@cinlan/clh-llm'
 import type {
   ContentBlock,
   LlmResolvedModelInfo,
@@ -21,19 +21,19 @@ import type {
   RequestMessage,
   StreamChunk,
   TokenUsage,
-} from '@deepseek-ai/dsh-llm'
-import SessionStore, { buildForkSeed, Session, type SessionId, type SessionEvent } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+} from '@cinlan/clh-llm'
+import SessionStore, { buildForkSeed, Session, type SessionId, type SessionEvent } from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import LlmRuntime from '@cinlan/clh-llm'
+import type { ContextFormed } from '@cinlan/clh-llm'
+import TokenMeter from '@cinlan/clh-token-meter'
+import type { Agent } from '@cinlan/clh-agent'
 import type {
   SummarizationInput,
   SummaryResult,
-} from '@deepseek-ai/dsh-compaction-basic/src/summarizer.ts'
+} from '@cinlan/clh-compaction-basic/src/summarizer.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@cinlan/clh-llm' {
   interface MessageSourceMap {
     'listener': { kind: 'listener' } & ContextFormed
     'rival': { kind: 'rival' } & ContextFormed

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { SessionId } from '@deepseek-ai/dsh-session'
+import { SessionId } from '@cinlan/clh-session'
 import {
   ImChatKey, ImMessageKey, ImSourceId, splitKey,
   type ImActivity, type ImConfig, type ImOutcome, type ImOutputRenderer,
@@ -34,7 +34,7 @@ describe('dsh-im contracts', () => {
     })
     expect(config.send).toEqual({ maxMediaBytes: 10485760, operationTimeoutMs: 30000 })
     expect(config.tools).toEqual({
-      readOnly: false, maxReadBytes: 65536, maxHistoryItems: 50, maxMembers: 200, maxMemberPages: 10, fileDir: '.dsh/im',
+      readOnly: false, maxReadBytes: 65536, maxHistoryItems: 50, maxMembers: 200, maxMemberPages: 10, fileDir: '.clh/im',
     })
     expect(config.retentionMs).toBe(30 * 86400000)
     expect(config.compositionWarnMs).toBe(30000)

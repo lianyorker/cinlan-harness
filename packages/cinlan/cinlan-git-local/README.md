@@ -1,6 +1,6 @@
 # cinlan-git-local — 本地 Git 提供者
 
-`@deepseek-ai/dsh-cinlan-git` 的本地实现：通过 `ctx.subprocess` 跑 `git`，产出结构化
+`@cinlan/clh-cinlan-git` 的本地实现：通过 `ctx.subprocess` 跑 `git`，产出结构化
 `status` / `diff` / `log`。从 v1 `packages/git/git-local` 回迁，375 行单文件。
 
 ## 设计要点（沿用 v1，均为已踩过的坑）
@@ -28,6 +28,6 @@
 ## 状态
 
 - 源码已落地，`tsconfig.host.json` 已加 reference，别名已生成。
-- 依赖的 `@deepseek-ai/dsh-subprocess` 在 v2 存在，无需改动。
+- 依赖的 `@cinlan/clh-subprocess` 在 v2 存在，无需改动。
 - **未接入任何 bundle**；尚无真实 `git status` 调用收据。接入后第一个验收动作见
   `docs/dev/里程碑.md` 的 Stage 3。

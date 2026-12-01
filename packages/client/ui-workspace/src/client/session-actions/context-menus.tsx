@@ -1,11 +1,11 @@
 /** Structured Session actions over the workspace owner's existing callbacks. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { RemoteEndpoint } from '@deepseek-ai/dsh-api-remote-access/client'
-import type { ShortcutCommandId } from '@deepseek-ai/dsh-client-shortcuts/client'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { MenuAction, MenuContribution, ContextMenuTargetMap } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type {} from '@deepseek-ai/dsh-client-ui-session-status/client'
+import type { Context } from '@cinlan/cordis'
+import type { RemoteEndpoint } from '@cinlan/clh-api-remote-access/client'
+import type { ShortcutCommandId } from '@cinlan/clh-client-shortcuts/client'
+import type { ObservableSnapshot } from '@cinlan/clh-client-store'
+import type { MenuAction, MenuContribution, ContextMenuTargetMap } from '@cinlan/clh-client-ui-context-menu/client'
+import type { SessionId } from '@cinlan/clh-session/types'
+import type {} from '@cinlan/clh-client-ui-session-status/client'
 import type {
   ArchiveSessionInjected, ForkSessionInjected, PinSessionInjected, RenameSessionInjected, SessionIdInjected,
 } from '../contract/slots.ts'

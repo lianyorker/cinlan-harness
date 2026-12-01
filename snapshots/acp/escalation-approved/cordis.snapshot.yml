@@ -2,24 +2,24 @@
 # with recorded JSONL, pin the recorded top-level model, and keep persistence
 # raw for fixture harvesting.
 
-- id: llm-deepseek
-  name: '@deepseek-ai/dsh-llm-deepseek-api-key'
+- id: llm-cinlan
+  name: '@cinlan/clh-llm-cinlan-api-key'
   disabled: true
 
 - id: acp
-  name: '@deepseek-ai/dsh-acp'
+  name: '@cinlan/clh-acp'
   config:
-    provider: deepseek-official
-    model: deepseek-v4-flash
+    provider: cinlan-official
+    model: cinlan-v4-flash
 
 - id: session-persistence-jsonl
-  name: '@deepseek-ai/dsh-session-persistence-jsonl'
+  name: '@cinlan/clh-session-persistence-jsonl'
   config:
-    root: !!js process.env.DSH_SNAPSHOT_SESSIONS_ROOT ?? dshHomePath('sessions')
+    root: !!js process.env.CLH_SNAPSHOT_SESSIONS_ROOT ?? clhHomePath('sessions')
     compression: none
 
 - id: sandbox
-  name: '@deepseek-ai/dsh-sandbox-local'
+  name: '@cinlan/clh-sandbox-local'
   config:
     runnerCommand:
       - bash
@@ -31,14 +31,14 @@
 
 - insert:
     - id: llm-replay
-      name: '@deepseek-ai/dsh-llm-replay'
+      name: '@cinlan/clh-llm-replay'
       config:
         providers:
-          - id: deepseek-official
-            name: DeepSeek
+          - id: cinlan-official
+            name: Cinlan
             models:
-              - id: deepseek-v4-flash
-              - id: deepseek-v4-pro
+              - id: cinlan-v4-flash
+              - id: cinlan-v4-pro
 
     - id: subagent-settlement-marker
       name: './subagent-settlement-marker.ts'
@@ -49,4 +49,4 @@
       config:
         command: "printf 'escalated\\n' > /tmp/dsh-escalated.txt && cat /tmp/dsh-escalated.txt && rm /tmp/dsh-escalated.txt"
         recordedPath: /tmp/dsh-escalated.txt
-        livePath: !!js process.env.DSH_SNAPSHOT_SPILL_ROOT + '/dsh-escalated.txt'
+        livePath: !!js process.env.CLH_SNAPSHOT_SPILL_ROOT + '/dsh-escalated.txt'

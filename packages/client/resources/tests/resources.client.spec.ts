@@ -5,13 +5,13 @@
  * never by timing.
  */
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { RemoteFailure, RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import { RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
+import { Context } from '@cinlan/cordis'
+import type { RemoteFailure, RemoteResult } from '@cinlan/clh-typert-protocol'
+import { RemoteError } from '@cinlan/clh-client-test-runtime'
 import { protocolOf, RESOURCE_SCHEME, ResourceRegistry } from '../src/client/resources.ts'
 import type { ResourceOpenContext, ResourceProvider } from '../src/client/contract.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@cinlan/clh-client-ui-slots/client' {
   interface ResourceProtocolMap {
     feed: string
     counter: number
@@ -95,7 +95,7 @@ function bench() {
 describe('protocolOf', () => {
   it('reads the dsh-resource host, lower-cased, and reports none for any other address', () => {
     expect(protocolOf('dsh-resource://file/session/s1/home/ys/b.txt')).toBe('file')
-    expect(protocolOf('DSH-RESOURCE://File/session/s1/a')).toBe('file')
+    expect(protocolOf('CLH-RESOURCE://File/session/s1/a')).toBe('file')
     expect(protocolOf('dsh-resource://chat/node/1')).toBe('chat')
     // A navigation address is not a resource.
     expect(protocolOf('sidebar://guide')).toBeUndefined()

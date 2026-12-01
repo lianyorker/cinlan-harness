@@ -7,8 +7,8 @@ import os
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
-from deepseek_harness import ApprovalRequestParams, DeepSeekHarness
-from deepseek_harness_runtime import download_primary_runtime
+from cinlan_harness import ApprovalRequestParams, DeepSeekHarness
+from cinlan_harness_runtime import download_primary_runtime
 
 
 def main() -> None:

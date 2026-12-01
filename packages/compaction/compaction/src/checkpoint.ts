@@ -3,16 +3,16 @@
  * every backend uses for its replacement user message, plus the predicate that
  * recognizes persisted checkpoints.
  *
- * The seam itself lives in `@deepseek-ai/dsh-compaction`, which re-exports these
+ * The seam itself lives in `@cinlan/clh-compaction`, which re-exports these
  * contracts; this module is a pure type/value/predicate outlet (no cordis
  * imports, no module augmentation) so client and wire programs can name the
  * checkpoint source without loading the host plugin's Context merges.
  *
- * @module @deepseek-ai/dsh-compaction/checkpoint
+ * @module @cinlan/clh-compaction/checkpoint
  */
 
-import type { MessageSource } from '@deepseek-ai/dsh-llm/message'
-import type { CommandId } from '@deepseek-ai/dsh-commands/types'
+import type { MessageSource } from '@cinlan/clh-llm/message'
+import type { CommandId } from '@cinlan/clh-commands/types'
 import type { CompactionId } from './brand.ts'
 
 const COMPACT_CHECKPOINT_MARKER = Object.freeze({ kind: 'compact-checkpoint' } as const)

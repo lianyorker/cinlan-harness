@@ -14,35 +14,35 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context, type Plugin } from '@deepseek-ai/cordis'
-import Http from '@deepseek-ai/cordis-plugin-http'
-import Include, { parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { Satori, h } from '@deepseek-ai/cordis-plugin-im-core'
-import * as Markdown from '@deepseek-ai/cordis-plugin-im-markdown'
-import { FakeAdapter, createTextMode } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
-import LarkBot from '@deepseek-ai/cordis-plugin-im-adapter-lark'
-import { Config as QQConfig } from '@deepseek-ai/cordis-plugin-im-adapter-qq'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import CommandRuntime from '@deepseek-ai/dsh-commands'
-import ImService, { type ImMessageEvent } from '@deepseek-ai/dsh-im'
-import { ImChatKey, ImMessageKey, ImSourceId, type ImChat } from '@deepseek-ai/dsh-im/src/api.ts'
-import { Config as ImConfig } from '@deepseek-ai/dsh-im/src/config.ts'
-import { sessionIdOf } from '@deepseek-ai/dsh-im/src/hosting.ts'
-import { imSessionsDomain } from '@deepseek-ai/dsh-im/src/sessions.ts'
-import { ImStore } from '@deepseek-ai/dsh-im/src/store.ts'
-import { Config as CommandsConfig } from '@deepseek-ai/dsh-im-session-commands'
-import * as SessionCommands from '@deepseek-ai/dsh-im-session-commands'
-import LlmRuntime, { LlmAdapter, type GenerateOptions, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import Storage from '@deepseek-ai/dsh-storage'
-import { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import { Context, type Plugin } from '@cinlan/cordis'
+import Http from '@cinlan/cordis-plugin-http'
+import Include, { parseEntryYaml, type PatchOptions } from '@cinlan/cordis-plugin-include'
+import Loader from '@cinlan/cordis-plugin-loader'
+import { Satori, h } from '@cinlan/cordis-plugin-im-core'
+import * as Markdown from '@cinlan/cordis-plugin-im-markdown'
+import { FakeAdapter, createTextMode } from '@cinlan/cordis-plugin-im-core/src/testing.ts'
+import LarkBot from '@cinlan/cordis-plugin-im-adapter-lark'
+import { Config as QQConfig } from '@cinlan/cordis-plugin-im-adapter-qq'
+import AgentRegistry from '@cinlan/clh-agent'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import CommandRuntime from '@cinlan/clh-commands'
+import ImService, { type ImMessageEvent } from '@cinlan/clh-im'
+import { ImChatKey, ImMessageKey, ImSourceId, type ImChat } from '@cinlan/clh-im/src/api.ts'
+import { Config as ImConfig } from '@cinlan/clh-im/src/config.ts'
+import { sessionIdOf } from '@cinlan/clh-im/src/hosting.ts'
+import { imSessionsDomain } from '@cinlan/clh-im/src/sessions.ts'
+import { ImStore } from '@cinlan/clh-im/src/store.ts'
+import { Config as CommandsConfig } from '@cinlan/clh-im-session-commands'
+import * as SessionCommands from '@cinlan/clh-im-session-commands'
+import LlmRuntime, { LlmAdapter, type GenerateOptions, type StreamChunk } from '@cinlan/clh-llm'
+import SessionStore from '@cinlan/clh-session'
+import * as JsonlSessionPersistence from '@cinlan/clh-session-persistence-jsonl'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import Storage from '@cinlan/clh-storage'
+import { DomainFacility } from '@cinlan/clh-storage-domain'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
+import ToolRuntime from '@cinlan/clh-tools'
 import { MemoryMediaPool, MemoryStorageBackend } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
 
 /**
@@ -123,13 +123,13 @@ const SCHEMAS: Record<string, Schema> = {
 describe('IM bundle rows', () => {
   it('declares the IM plane: core, markdown, both adapters, host, commands', () => {
     expect(rows().map(row => [row.id, row.name])).toEqual([
-      ['im-http', '@deepseek-ai/cordis-plugin-http'],
-      ['im-core', '@deepseek-ai/cordis-plugin-im-core'],
-      ['im-markdown', '@deepseek-ai/cordis-plugin-im-markdown'],
-      ['im-feishu', '@deepseek-ai/cordis-plugin-im-adapter-lark'],
-      ['im-qq', '@deepseek-ai/cordis-plugin-im-adapter-qq'],
-      ['im', '@deepseek-ai/dsh-im'],
-      ['im-session-commands', '@deepseek-ai/dsh-im-session-commands'],
+      ['im-http', '@cinlan/cordis-plugin-http'],
+      ['im-core', '@cinlan/cordis-plugin-im-core'],
+      ['im-markdown', '@cinlan/cordis-plugin-im-markdown'],
+      ['im-feishu', '@cinlan/cordis-plugin-im-adapter-lark'],
+      ['im-qq', '@cinlan/cordis-plugin-im-adapter-qq'],
+      ['im', '@cinlan/clh-im'],
+      ['im-session-commands', '@cinlan/clh-im-session-commands'],
     ])
   })
 
@@ -143,16 +143,16 @@ describe('IM bundle rows', () => {
 
   it('ships the Lark application with card streaming and the QQ adapter switched off', () => {
     expect(rows().find(row => row.id === 'im-feishu')?.config).toEqual({
-      appId: { __jsExpr: 'process.env.DSH_FEISHU_APP_ID' },
-      appSecret: { __jsExpr: 'process.env.DSH_FEISHU_APP_SECRET' },
+      appId: { __jsExpr: 'process.env.CLH_FEISHU_APP_ID' },
+      appSecret: { __jsExpr: 'process.env.CLH_FEISHU_APP_SECRET' },
       cardStreaming: true,
       callbacks: true,
     })
     expect(rows().find(row => row.id === 'im-qq')).toMatchObject({
       disabled: true,
       config: {
-        appId: { __jsExpr: 'process.env.DSH_QQ_APP_ID' },
-        secret: { __jsExpr: 'process.env.DSH_QQ_APP_SECRET' },
+        appId: { __jsExpr: 'process.env.CLH_QQ_APP_ID' },
+        secret: { __jsExpr: 'process.env.CLH_QQ_APP_SECRET' },
       },
     })
   })
@@ -232,22 +232,22 @@ async function boot(): Promise<Booted> {
     apply: (ctx: Context) => { applied.push(name); apply(ctx) },
   })
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/cordis-plugin-http', {
+    ['@cinlan/cordis-plugin-http', {
       name: 'im-http',
       apply: (child: Context, cfg: Record<string, unknown>) => {
         applied.push('im-http')
         child.plugin(Http, cfg)
       },
     }],
-    ['@deepseek-ai/cordis-plugin-im-core', Satori],
-    ['@deepseek-ai/cordis-plugin-im-markdown', Markdown],
+    ['@cinlan/cordis-plugin-im-core', Satori],
+    ['@cinlan/cordis-plugin-im-markdown', Markdown],
     // The adapter override: the Feishu application module is replaced by the in-memory fake platform.
     ['fixture:fake-adapter', fake('im-feishu', [], (child) => {
       child.plugin(FakeAdapter, { modes: { text: createTextMode() }, selfId: 'cli_fake' })
     })],
-    ['@deepseek-ai/cordis-plugin-im-adapter-qq', fake('im-qq')],
-    ['@deepseek-ai/dsh-im', fake('im', [], (child) => { child.provide('im', im) })],
-    ['@deepseek-ai/dsh-im-session-commands', fake('im-session-commands', ['im'])],
+    ['@cinlan/cordis-plugin-im-adapter-qq', fake('im-qq')],
+    ['@cinlan/clh-im', fake('im', [], (child) => { child.provide('im', im) })],
+    ['@cinlan/clh-im-session-commands', fake('im-session-commands', ['im'])],
   ])
   // The Loader's module map (`internal`) is Node's own surface; this fixture only needs its `import()`.
   Object.defineProperty(ctx.loader, 'internal', {
@@ -412,9 +412,9 @@ describe('IM bundle Loader composition', () => {
     let imReadyAtAdapterConnect = false
 
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/cordis-plugin-http', Http],
-      ['@deepseek-ai/cordis-plugin-im-core', Satori],
-      ['@deepseek-ai/cordis-plugin-im-markdown', Markdown],
+      ['@cinlan/cordis-plugin-http', Http],
+      ['@cinlan/cordis-plugin-im-core', Satori],
+      ['@cinlan/cordis-plugin-im-markdown', Markdown],
       ['fixture:fake-adapter', {
         name: 'im-feishu',
         inject: ['satori'],
@@ -439,9 +439,9 @@ describe('IM bundle Loader composition', () => {
           }))
         },
       }],
-      ['@deepseek-ai/cordis-plugin-im-adapter-qq', { name: 'im-qq', apply: () => {} }],
-      ['@deepseek-ai/dsh-im', ImService],
-      ['@deepseek-ai/dsh-im-session-commands', SessionCommands],
+      ['@cinlan/cordis-plugin-im-adapter-qq', { name: 'im-qq', apply: () => {} }],
+      ['@cinlan/clh-im', ImService],
+      ['@cinlan/clh-im-session-commands', SessionCommands],
     ])
     Object.defineProperty(ctx.loader, 'internal', {
       configurable: true,

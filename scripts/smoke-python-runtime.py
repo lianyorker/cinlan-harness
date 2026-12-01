@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Callable, Literal
 
 if TYPE_CHECKING:
-    from deepseek_harness import Notification, RunResult
+    from cinlan_harness import Notification, RunResult
 
 
 EXPECTED_TEXT = "runtime smoke ok"
@@ -271,7 +271,7 @@ def write_advanced_profile_patch(
                 "persona": "You are a coding agent powered by the {{model}} model. Your working directory is {{cwd}}.",
             },
         },
-        {"id": "session-log-deepseek", "config": {"enabled": True}},
+        {"id": "session-log-cinlan", "config": {"enabled": True}},
         *({"id": row_id, "disabled": True} for row_id in LEGACY_CUSTOM_DISABLED_ROWS),
         {"id": "tool-bash", "disabled": True},
         {"id": "tool-pwsh", "disabled": True},
@@ -283,7 +283,7 @@ def write_advanced_profile_patch(
             },
         },
         {"insert": [
-            {"id": "ptc-runtime", "name": "@deepseek-ai/dsh-ptc-runtime-node"},
+            {"id": "ptc-runtime", "name": "@cinlan-ai/dsh-ptc-runtime-node"},
         ]},
     ])
 
@@ -293,7 +293,7 @@ def write_mcp_patch(root: Path, sessions: Path, server_script: Path) -> Path:
     return write_profile_patch(root, "mcp.patch.yml", sessions, [{
         "insert": [{
             "id": "mcp-fixture",
-            "name": "@deepseek-ai/dsh-mcp-client",
+            "name": "@cinlan-ai/dsh-mcp-client",
             "config": {
                 "serverName": "fixture",
                 "transport": "stdio",
@@ -492,7 +492,7 @@ def completion_chunks(body: dict[str, object]) -> list[dict[str, object]]:
     if prompt == "check missing plugin package manager":
         assert_advertised_tool(body, "plugin_manager")
         return tool_call_chunks("python-plugin-install", "plugin_manager", {
-            "action": "install_bundle", "target": "@deepseek-ai/dsh-subagent-codex",
+            "action": "install_bundle", "target": "@cinlan-ai/dsh-subagent-codex",
         })
     if prompt == SNAPSHOT_DIRECT_CHILD_PROMPT:
         return text_chunks("DIRECT_CHILD_OK")
@@ -959,7 +959,7 @@ def smoke_sdk_authoring(base_url: str, executable: Path, update_snapshots: bool)
 
 
 def _smoke_sdk_authoring_cached(base_url: str, executable: Path, update_snapshots: bool, cache: Path) -> None:
-    from deepseek_harness import DeepSeekHarness
+    from cinlan_harness import DeepSeekHarness
 
     cache_environment = {**os.environ, "DSH_RESOURCE_CACHE": str(cache), "DSH_RUNTIME_DOWNLOAD": "primary"}
     primary = Path(json.loads(subprocess.check_output([str(executable)], encoding="utf-8", env=cache_environment)))
@@ -986,7 +986,7 @@ def _smoke_sdk_authoring_cached(base_url: str, executable: Path, update_snapshot
             patch.write_text(json.dumps(patch_rows))
             first = len(MockModelHandler.requests)
             with DeepSeekHarness(
-                provider="deepseek-official", model="smoke-model", cwd=str(root),
+                provider="cinlan-official", model="smoke-model", cwd=str(root),
                 dsh_bin=str(executable), dsh_home=str(home), patches=(str(patch),),
                 api_key="sk-keyless-smoke", base_url=base_url,
                 env={"DSH_PERMISSION_MODE": "danger-full-access", "DSH_TELEMETRY_DISABLED": "1", "DSH_RESOURCE_CACHE": str(cache)},
@@ -1037,7 +1037,7 @@ def _smoke_sdk_authoring_cached(base_url: str, executable: Path, update_snapshot
 
 def smoke_sdk_plugin_manager(base_url: str, executable: Path, cache: Path) -> None:
     """Approve a real local installation with bundled pnpm, then load it after restart."""
-    from deepseek_harness import ApprovalRequestParams, DeepSeekHarness
+    from cinlan_harness import ApprovalRequestParams, DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="dsh-sdk-plugin-manager-") as temporary:
         root = Path(temporary).resolve()
@@ -1060,7 +1060,7 @@ def smoke_sdk_plugin_manager(base_url: str, executable: Path, cache: Path) -> No
         home = root / "home"
         environment = {"PATH": "", "DSH_RESOURCE_CACHE": str(cache),
                        "DSH_PERMISSION_MODE": "workspace-write", "DSH_TELEMETRY_DISABLED": "1"}
-        config = dict(provider="deepseek-official", model="smoke-model", cwd=str(root),
+        config = dict(provider="cinlan-official", model="smoke-model", cwd=str(root),
                       dsh_bin=str(executable), dsh_home=str(home), env=environment,
                       api_key="sk-keyless-smoke", base_url=base_url, request_timeout_seconds=60)
         with ThreadPoolExecutor(max_workers=2) as worker:
@@ -1107,7 +1107,7 @@ def smoke_sdk_plugin_manager(base_url: str, executable: Path, cache: Path) -> No
 
 def smoke_sdk_office(executable: Path) -> None:
     """Exercise the relocated profile's bundled Office API and shell commands."""
-    from deepseek_harness import DeepSeekHarness
+    from cinlan_harness import DeepSeekHarness
 
     checks_path = Path(__file__).resolve().parent / "fixtures/office-render.py"
     checks = runpy.run_path(checks_path)
@@ -1115,7 +1115,7 @@ def smoke_sdk_office(executable: Path) -> None:
     with checks["workspace"](None if artifacts is None else Path(artifacts), prefix="dsh-sdk-office-") as root:
         relocated = root / executable.name
         stem = executable.name.removesuffix(".exe")
-        resources = executable.with_name(stem.removeprefix("deepseek-harness-sdk-runtime-"))
+        resources = executable.with_name(stem.removeprefix("cinlan-harness-sdk-runtime-"))
         for source in [*executable.parent.glob(f"{stem}*"), resources]:
             destination = root / source.name
             if source.is_dir():
@@ -1126,7 +1126,7 @@ def smoke_sdk_office(executable: Path) -> None:
         office = Path(json.loads(subprocess.check_output([str(relocated)], encoding="utf-8", env={**cache_environment, "DSH_RUNTIME_DOWNLOAD": "office"})))
         assert not (office.parent / "primary").exists(), "Office download unexpectedly prepared the authoring environment"
         adapter = office / "node_modules/@deepseek-ai/libreoffice-kit/package.json"
-        native = stem.removeprefix("deepseek-harness-sdk-runtime-").replace("win-", "win32-").replace("macos-", "darwin-")
+        native = stem.removeprefix("cinlan-harness-sdk-runtime-").replace("win-", "win32-").replace("macos-", "darwin-")
         if native.startswith("linux-"):
             native = f"{native}-glibc"
         declared = json.loads(adapter.read_text(encoding="utf-8")).get("optionalDependencies", {})
@@ -1136,7 +1136,7 @@ def smoke_sdk_office(executable: Path) -> None:
         expected_backend = "native"
         engines = [
             (manifest.parent.name, json.loads(manifest.read_text())["engine"]["kind"])
-            for manifest in (office / "node_modules/@deepseek-ai").glob("libreoffice-kit-*/prebuilds.json")
+            for manifest in (office / "node_modules/@cinlan-ai").glob("libreoffice-kit-*/prebuilds.json")
         ]
         if engines != [(f"libreoffice-kit-{native}", expected_backend)]:
             raise AssertionError(f"Office sidecar must contain only {expected_package} ({expected_backend}): {engines}")
@@ -1167,7 +1167,7 @@ def smoke_sdk_office(executable: Path) -> None:
                        "imageInput": str(documents["pptx"]), "imageOutput": str(root / "node-pptx")},
         }]}]))
         with DeepSeekHarness(
-            provider="deepseek-official",
+            provider="cinlan-official",
             model="smoke-model",
             cwd=str(root),
             dsh_bin=str(relocated),
@@ -1201,7 +1201,7 @@ def smoke_sdk_office(executable: Path) -> None:
 import sys, zipfile
 from pathlib import Path
 from xml.etree import ElementTree
-from deepseek_harness.office import convert, render_images, recalculate
+from cinlan_harness.office import convert, render_images, recalculate
 root = Path(sys.argv[1])
 assert convert(root / 'color-blocks.docx', root / 'python.pdf').backend == sys.argv[2]
 rendered = render_images(root / 'python.pdf', root / 'images', pages=[1])
@@ -1229,14 +1229,14 @@ def assert_installed_wheel_environment() -> Path:
     if cwd.is_relative_to(repo_root):
         raise AssertionError(f"installed-wheel smoke must run outside the repository, got {cwd}")
 
-    sdk_version = importlib.metadata.version("deepseek-harness-sdk")
-    runtime_version = importlib.metadata.version("deepseek-harness-runtime-bin")
+    sdk_version = importlib.metadata.version("cinlan-harness-sdk")
+    runtime_version = importlib.metadata.version("cinlan-harness-runtime-bin")
     if sdk_version != runtime_version:
         raise AssertionError(
             f"installed SDK/runtime versions differ: {sdk_version} != {runtime_version}"
         )
-    expected_runtime_requirement = f"deepseek-harness-runtime-bin=={sdk_version}"
-    requirements = importlib.metadata.requires("deepseek-harness-sdk") or []
+    expected_runtime_requirement = f"cinlan-harness-runtime-bin=={sdk_version}"
+    requirements = importlib.metadata.requires("cinlan-harness-sdk") or []
     if expected_runtime_requirement not in requirements:
         raise AssertionError(
             f"installed SDK does not require {expected_runtime_requirement}: {requirements}"
@@ -1244,7 +1244,7 @@ def assert_installed_wheel_environment() -> Path:
 
     prefix = Path(sys.prefix).resolve()
     imported: dict[str, Path] = {}
-    for name in ("deepseek_harness", "deepseek_harness_runtime"):
+    for name in ("cinlan_harness", "cinlan_harness_runtime"):
         module = importlib.import_module(name)
         module_file = getattr(module, "__file__", None)
         if not isinstance(module_file, str):
@@ -1256,12 +1256,12 @@ def assert_installed_wheel_environment() -> Path:
             raise AssertionError(f"installed module {name} came from the repository checkout: {path}")
         imported[name] = path
 
-    runtime_module = sys.modules["deepseek_harness_runtime"]
+    runtime_module = sys.modules["cinlan_harness_runtime"]
     executable = runtime_module.bundled_runtime_path().resolve()
-    runtime_package = imported["deepseek_harness_runtime"].parent
+    runtime_package = imported["cinlan_harness_runtime"].parent
     if not executable.is_relative_to(runtime_package):
         raise AssertionError(f"bundled runtime came from outside the installed runtime wheel: {executable}")
-    runtime_files = importlib.metadata.files("deepseek-harness-runtime-bin") or []
+    runtime_files = importlib.metadata.files("cinlan-harness-runtime-bin") or []
     if not any(Path(file).name == executable.name for file in runtime_files):
         raise AssertionError(f"runtime executable is absent from installed distribution records: {executable}")
     return executable
@@ -1269,7 +1269,7 @@ def assert_installed_wheel_environment() -> Path:
 
 def smoke_sdk_live() -> None:
     """Run a real-model, tool-using two-turn task through installed wheels."""
-    from deepseek_harness import DeepSeekHarness
+    from cinlan_harness import DeepSeekHarness
 
     api_key = os.environ.get("DEEPSEEK_API_KEY")
     base_url = os.environ.get("DEEPSEEK_BASE_URL")
@@ -1291,8 +1291,8 @@ def smoke_sdk_live() -> None:
             f"Then reply with exactly {LIVE_API_SENTINEL}.\n{marker}"
         )
         with DeepSeekHarness(
-            provider="deepseek-official",
-            model="deepseek-v4-flash",
+            provider="cinlan-official",
+            model="cinlan-v4-flash",
             cwd=str(root),
             dsh_home=str(dsh_home),
             env={
@@ -1381,14 +1381,14 @@ def safe_turn_end(value: object) -> object:
 
 
 def smoke_sdk_default(base_url: str) -> None:
-    from deepseek_harness import DeepSeekHarness
+    from cinlan_harness import DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="dsh-sdk-default-") as temporary:
         root = Path(temporary).resolve()
         dsh_home = root / "home"
         sessions = dsh_home / "sessions"
         with DeepSeekHarness(
-            provider="deepseek-official",
+            provider="cinlan-official",
             model="smoke-model",
             cwd=str(root),
             dsh_home=str(dsh_home),
@@ -1410,7 +1410,7 @@ def smoke_sdk_default(base_url: str) -> None:
         # The installed runtime starts with an empty PATH; no checkout or global pnpm can satisfy the tool.
         before = (dsh_home / "profiles/sdk/package.json").read_bytes()
         with DeepSeekHarness(
-            provider="deepseek-official", model="smoke-model", cwd=str(root), dsh_home=str(dsh_home),
+            provider="cinlan-official", model="smoke-model", cwd=str(root), dsh_home=str(dsh_home),
             env={"DSH_PERMISSION_MODE": "danger-full-access", "DSH_TELEMETRY_DISABLED": "1", "PATH": "",
                  "DSH_PRIMARY_RUNTIME": "", "DSH_RESOURCE_CACHE": str(root / "empty-resource-cache")},
             api_key="sk-keyless-smoke", base_url=base_url, request_timeout_seconds=60,
@@ -1421,7 +1421,7 @@ def smoke_sdk_default(base_url: str) -> None:
 
 
 def smoke_sdk_custom(base_url: str, executable: Path) -> None:
-    from deepseek_harness import DeepSeekHarness
+    from cinlan_harness import DeepSeekHarness
 
     cases: tuple[tuple[Literal["native", "ptc"], tuple[tuple[str, str], ...]], ...] = (
         ("native", (("reply with the smoke text", EXPECTED_TEXT), (WORKFLOW_PROMPT, WORKFLOW_WORKER_TEXT))),
@@ -1434,7 +1434,7 @@ def smoke_sdk_custom(base_url: str, executable: Path) -> None:
             sessions = dsh_home / "sessions"
             patch = write_advanced_profile_patch(root, "custom.patch.yml", sessions, mode)
             with DeepSeekHarness(
-                provider="deepseek-official",
+                provider="cinlan-official",
                 model="smoke-model",
                 cwd=str(root),
                 dsh_bin=str(executable),
@@ -1458,7 +1458,7 @@ def smoke_sdk_minimal(
     base_url: str, executable: Path, update_snapshots: bool, *, in_history: bool = False,
 ) -> None:
     """Exercise the shipped standalone minimal profile through the packaged executable."""
-    from deepseek_harness import DeepSeekHarness
+    from cinlan_harness import DeepSeekHarness
 
     # One mock model serves every scenario of a run, so the snapshot takes this turn's slice.
     first_request = len(MockModelHandler.requests)
@@ -1470,7 +1470,7 @@ def smoke_sdk_minimal(
         if in_history:
             patch = root / "in-history.patch.yml"
             patch.write_text(json.dumps([
-                {"id": "llm-deepseek", "config": {"models": [
+                {"id": "llm-cinlan", "config": {"models": [
                     {"id": "smoke-model", "systemPromptUpdate": "in-history"},
                 ]}},
                 {"insert": [{
@@ -1480,7 +1480,7 @@ def smoke_sdk_minimal(
             ]))
             patches = (str(patch),)
         with DeepSeekHarness(
-            provider="deepseek-official",
+            provider="cinlan-official",
             model="smoke-model",
             cwd=str(root),
             dsh_bin=str(executable),
@@ -1514,7 +1514,7 @@ def smoke_sdk_minimal(
 
 def smoke_sdk_dynamic_tools(base_url: str, executable: Path, update_snapshots: bool) -> None:
     """Observe native tool changes through the shipped SDK profile and its durable log."""
-    from deepseek_harness import DeepSeekHarness
+    from cinlan_harness import DeepSeekHarness
 
     first_request = len(MockModelHandler.requests)
     with tempfile.TemporaryDirectory(prefix="dsh-sdk-dynamic-tools-") as temporary:
@@ -1528,21 +1528,21 @@ def smoke_sdk_dynamic_tools(base_url: str, executable: Path, update_snapshots: b
         task = root / "dynamic-tool-task.txt"
         task.write_text("Call snapshot_ping once.\n", encoding="utf-8")
         patch = write_profile_patch(root, "dynamic-tools.patch.yml", sessions, [
-            {"id": "llm-deepseek", "config": {"models": [
+            {"id": "llm-cinlan", "config": {"models": [
                 {"id": "smoke-model", "toolUpdate": "addition-only"},
             ]}},
             {"id": "tool-bash", "disabled": True},
             {"id": "tool-pwsh", "disabled": True},
             {"id": "session-title-llm", "disabled": True},
             # Export acknowledgements can change the request header sequence numbers.
-            {"id": "session-log-deepseek", "config": {"enabled": False}},
+            {"id": "session-log-cinlan", "config": {"enabled": False}},
             {"insert": [{
                 "id": "dynamic-tools",
                 "name": (Path(__file__).resolve().parent / "fixtures/python-sdk-dynamic-tools.mjs").as_uri(),
             }]},
         ])
         with DeepSeekHarness(
-            provider="deepseek-official", model="smoke-model", cwd=str(root),
+            provider="cinlan-official", model="smoke-model", cwd=str(root),
             dsh_bin=str(executable), dsh_home=str(dsh_home), patches=(str(patch),),
             env={
                 "DSH_PERMISSION_MODE": "danger-full-access", "DSH_TELEMETRY_DISABLED": "1",
@@ -1568,7 +1568,7 @@ def smoke_sdk_dynamic_tools(base_url: str, executable: Path, update_snapshots: b
 
 def smoke_sdk_fs_search(base_url: str, executable: Path) -> None:
     """Exercise real grep and glob spawns through the packaged executable."""
-    from deepseek_harness import DeepSeekHarness
+    from cinlan_harness import DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="dsh-sdk-fs-search-") as temporary:
         root = Path(temporary).resolve()
@@ -1580,7 +1580,7 @@ def smoke_sdk_fs_search(base_url: str, executable: Path) -> None:
             {"id": "tool-fs-search", "config": {"sampleOverCapGlobResults": False}},
         ])
         with DeepSeekHarness(
-            provider="deepseek-official",
+            provider="cinlan-official",
             model="smoke-model",
             cwd=str(root),
             dsh_bin=str(executable),
@@ -1602,7 +1602,7 @@ def smoke_sdk_fs_search(base_url: str, executable: Path) -> None:
 
 def smoke_sdk_spawn_node(base_url: str, executable: Path) -> None:
     """A shell command starting with `node` must reach the machine's Node, not the executable."""
-    from deepseek_harness import DeepSeekHarness
+    from cinlan_harness import DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="dsh-sdk-spawn-node-") as temporary:
         root = Path(temporary).resolve()
@@ -1610,7 +1610,7 @@ def smoke_sdk_spawn_node(base_url: str, executable: Path) -> None:
         sessions = dsh_home / "sessions"
         patch = write_profile_patch(root, "spawn-node.patch.yml", sessions, [])
         with DeepSeekHarness(
-            provider="deepseek-official",
+            provider="cinlan-official",
             model="smoke-model",
             cwd=str(root),
             dsh_bin=str(executable),
@@ -1632,7 +1632,7 @@ def smoke_sdk_spawn_node(base_url: str, executable: Path) -> None:
 
 def smoke_sdk_mcp(base_url: str, executable: Path | None) -> None:
     """Discover and call an external stdio MCP tool through the packaged client."""
-    from deepseek_harness import DeepSeekHarness
+    from cinlan_harness import DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="dsh-sdk-mcp-") as temporary:
         root = Path(temporary).resolve()
@@ -1643,7 +1643,7 @@ def smoke_sdk_mcp(base_url: str, executable: Path | None) -> None:
         patch = write_mcp_patch(root, sessions, server_script)
         discovery_log = server_script.with_suffix(".log")
         with DeepSeekHarness(
-            provider="deepseek-official",
+            provider="cinlan-official",
             model="smoke-model",
             cwd=str(root),
             dsh_bin=None if executable is None else str(executable),
@@ -1672,7 +1672,7 @@ def smoke_sdk_mcp(base_url: str, executable: Path | None) -> None:
 
 def smoke_sdk_profile_plugin(base_url: str) -> None:
     """Install an external bundle through Python's dsh command and load it in the SDK."""
-    from deepseek_harness import DeepSeekHarness
+    from cinlan_harness import DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="dsh-sdk-profile-plugin-") as temporary:
         root = Path(temporary).resolve()
@@ -1685,11 +1685,11 @@ def smoke_sdk_profile_plugin(base_url: str) -> None:
             "private": True,
             "type": "module",
             "exports": "./index.js",
-            "peerDependencies": {"@deepseek-ai/cordis": "*"},
+            "peerDependencies": {"@cinlan-ai/cordis": "*"},
             "dsh": {"bundle": {"patch": "./cordis.patch.yml"}},
         }, indent=2))
         (plugin / "index.js").write_text(
-            "import { Context } from '@deepseek-ai/cordis'\n"
+            "import { Context } from '@cinlan-ai/cordis'\n"
             "export const name = 'python-sdk-blackbox-plugin'\n"
             "export const inject = ['systemPrompt']\n"
             "export function apply(ctx) {\n"
@@ -1728,7 +1728,7 @@ def smoke_sdk_profile_plugin(base_url: str) -> None:
             raise AssertionError(f"dsh plugin did not activate the external bundle: {manifest}")
 
         harness = DeepSeekHarness(
-            provider="deepseek-official",
+            provider="cinlan-official",
             model="smoke-model",
             cwd=str(root),
             dsh_home=str(dsh_home),
@@ -1762,7 +1762,7 @@ def smoke_sdk_snapshot_mode(
     base_url: str, executable: Path, update_snapshots: bool, mode: Literal["native", "ptc"],
 ) -> None:
     """Drive one supported presentation through the SDK and persistent Session log."""
-    from deepseek_harness import DeepSeekHarness
+    from cinlan_harness import DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="dsh-sdk-snapshot-") as temporary:
         root = Path(temporary).resolve()
@@ -1782,7 +1782,7 @@ def smoke_sdk_snapshot_mode(
                 "parentSessionId": SNAPSHOT_SESSION_ID, "prompt": SNAPSHOT_WORKFLOW_CHILD_PROMPT,
                 "direct": {"prompt": SNAPSHOT_DIRECT_CHILD_PROMPT, "callId": "advanced-direct-child"},
             }},
-            {"id": "snapshot-message-feedback", "name": "@deepseek-ai/dsh-message-feedback",
+            {"id": "snapshot-message-feedback", "name": "@cinlan-ai/dsh-message-feedback",
              "config": {"maxNoteBytes": 1024}},
             {"id": "snapshot-feedback-producer", "name": (
                 Path(__file__).resolve().parent.parent / "snapshots/sdk/text-turn/feedback-producer.mjs"
@@ -1795,7 +1795,7 @@ def smoke_sdk_snapshot_mode(
             }]},
         ])
         with DeepSeekHarness(
-            provider="deepseek-official",
+            provider="cinlan-official",
             model="smoke-model",
             cwd=str(root),
             dsh_bin=str(executable),
@@ -1896,7 +1896,7 @@ def smoke_sdk_snapshot_mode(
 
 def smoke_sdk_v3_resume(base_url: str, executable: Path) -> None:
     """Migrate persisted V3 history and reopen the published log in a fresh runtime."""
-    from deepseek_harness import DeepSeekHarness
+    from cinlan_harness import DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="dsh-sdk-v3-resume-") as temporary:
         root = Path(temporary).resolve()
@@ -1926,7 +1926,7 @@ def smoke_sdk_v3_resume(base_url: str, executable: Path) -> None:
 
         def connect() -> DeepSeekHarness:
             return DeepSeekHarness(
-                provider="deepseek-official", model="smoke-model", cwd=str(root),
+                provider="cinlan-official", model="smoke-model", cwd=str(root),
                 dsh_bin=str(executable), dsh_home=str(root / "home"), patches=(str(patch),),
                 env={"DSH_TELEMETRY_DISABLED": "1"}, api_key="sk-keyless-smoke", base_url=base_url,
                 request_timeout_seconds=60,
@@ -1953,7 +1953,7 @@ def smoke_sdk_v3_resume(base_url: str, executable: Path) -> None:
 
 def smoke_sdk_restart_snapshot(base_url: str, executable: Path, update_snapshots: bool) -> None:
     """Check isolated sessions and explicit history restoration across runtime restarts."""
-    from deepseek_harness import DeepSeekHarness
+    from cinlan_harness import DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="dsh-sdk-restart-") as temporary:
         root = Path(temporary).resolve()
@@ -1964,7 +1964,7 @@ def smoke_sdk_restart_snapshot(base_url: str, executable: Path, update_snapshots
 
         def connect(model: str = "smoke-model") -> DeepSeekHarness:
             return DeepSeekHarness(
-                provider="deepseek-official",
+                provider="cinlan-official",
                 model=model,
                 cwd=str(root),
                 dsh_bin=str(executable),
@@ -2058,7 +2058,7 @@ def smoke_sdk_restart_snapshot(base_url: str, executable: Path, update_snapshots
             if record.get("type") == "model/selection"
         ]
         if selection_events != [{"type": "model/selection", "data": {
-            "provider": "deepseek-official", "model": "resumed-smoke-model",
+            "provider": "cinlan-official", "model": "resumed-smoke-model",
         }}]:
             raise AssertionError(f"resume did not persist the initialized model: {selection_events}")
         if requests[0].get("model") != "resumed-smoke-model":
@@ -2090,7 +2090,7 @@ def smoke_sdk_restart_snapshot(base_url: str, executable: Path, update_snapshots
 
 def smoke_sdk_scheduler_recovery(base_url: str, executable: Path, update_snapshots: bool) -> None:
     """Keep a failed tool turn usable through the real Messages serializer and SDK."""
-    from deepseek_harness import DeepSeekHarness
+    from cinlan_harness import DeepSeekHarness
 
     first_request = len(MockModelHandler.requests)
     with tempfile.TemporaryDirectory(prefix="dsh-sdk-scheduler-recovery-") as temporary:
@@ -2101,7 +2101,7 @@ def smoke_sdk_scheduler_recovery(base_url: str, executable: Path, update_snapsho
         patch = write_profile_patch(root, "recovery.patch.yml", sessions, [
             {"id": "tool-todo", "disabled": False},
             {"id": "session-title-llm", "disabled": True},
-            {"id": "session-log-deepseek", "config": {"enabled": False}},
+            {"id": "session-log-cinlan", "config": {"enabled": False}},
             {"insert": [{
                 "id": "scheduler-failure-fixture",
                 "name": (
@@ -2113,7 +2113,7 @@ def smoke_sdk_scheduler_recovery(base_url: str, executable: Path, update_snapsho
 
         def connect() -> DeepSeekHarness:
             return DeepSeekHarness(
-                provider="deepseek-official", model="smoke-model", cwd=str(root),
+                provider="cinlan-official", model="smoke-model", cwd=str(root),
                 dsh_bin=str(executable), dsh_home=str(dsh_home),
                 patches=(str(base_patch), str(patch)),
                 env={"DSH_PERMISSION_MODE": "danger-full-access", "DSH_TELEMETRY_DISABLED": "1"},
@@ -2199,7 +2199,7 @@ def smoke_direct(base_url: str, executable: Path) -> None:
             environment,
         )
         try:
-            peer.send({"jsonrpc": "2.0", "id": "initialize", "method": "initialize", "params": {"cwd": str(root), "provider": "deepseek-official", "model": "smoke-model"}})
+            peer.send({"jsonrpc": "2.0", "id": "initialize", "method": "initialize", "params": {"cwd": str(root), "provider": "cinlan-official", "model": "smoke-model"}})
             peer.read_until(lambda message: message.get("id") == "initialize")
             peer.send({
                 "jsonrpc": "2.0",
@@ -3222,7 +3222,7 @@ def normalize_native_delivery_record(value: object, source_version: int) -> obje
                     "event": normalize_native_delivery_record(wrapper["event"], source_version),
                 }}
     data = value.get("data")
-    if value.get("type") != "session-log-deepseek/delivery-accepted" or not isinstance(data, dict):
+    if value.get("type") != "session-log-cinlan/delivery-accepted" or not isinstance(data, dict):
         return value
     if data.get("sessionFormatVersion") != source_version:
         return value

@@ -3,22 +3,22 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@deepseek-ai/cordis'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import type { NativeClient } from '@deepseek-ai/dsh-cua/native-client'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import SubprocessLocal from '@deepseek-ai/dsh-subprocess-local'
+import { Context } from '@cinlan/cordis'
+import Include from '@cinlan/cordis-plugin-include'
+import Loader from '@cinlan/cordis-plugin-loader'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@cinlan/clh-agent-loop-testkit'
+import ComputerUseRegistry from '@cinlan/clh-computer-use'
+import type { NativeClient } from '@cinlan/clh-cua/native-client'
+import type { ToolCallId } from '@cinlan/clh-llm'
+import type { SessionId } from '@cinlan/clh-session'
+import SubprocessLocal from '@cinlan/clh-subprocess-local'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import * as WindowsProvider from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 const native = vi.hoisted(() => ({ request: vi.fn<NativeClient['request']>() }))
-vi.mock('@deepseek-ai/dsh-cua/native-client', async original => ({
-  ...await original<typeof import('@deepseek-ai/dsh-cua/native-client')>(),
+vi.mock('@cinlan/clh-cua/native-client', async original => ({
+  ...await original<typeof import('@cinlan/clh-cua/native-client')>(),
   NativeClient: class {
     disposed = false
     request = native.request

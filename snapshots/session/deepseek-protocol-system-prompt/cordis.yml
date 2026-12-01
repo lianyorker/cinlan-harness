@@ -1,7 +1,7 @@
-- id: llm-deepseek
+- id: llm-cinlan
   config:
     models:
-      - id: deepseek-v4-flash
+      - id: cinlan-v4-flash
         systemPromptUpdate: in-history
 
 - insert:

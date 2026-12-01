@@ -1,7 +1,7 @@
 /** Native root registry: Agents call every tool their scope offers directly. @module */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-tools'
-import { NativeToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
+import type { Context } from '@cinlan/cordis'
+import type {} from '@cinlan/clh-tools'
+import { NativeToolRegistry } from '@cinlan/clh-tools/pipeline'
 
 export { NativeToolRegistry }
 

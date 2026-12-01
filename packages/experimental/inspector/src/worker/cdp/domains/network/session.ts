@@ -84,16 +84,16 @@ export class NetworkDomain {
         return {
           body: Buffer.from(body.bytes).toString('base64'),
           base64Encoded: true,
-          dshInspectorTruncated: body.truncated,
-          ...(body.captureError === undefined ? {} : { dshInspectorCaptureError: body.captureError }),
+          clhInspectorTruncated: body.truncated,
+          ...(body.captureError === undefined ? {} : { clhInspectorCaptureError: body.captureError }),
         }
       }
       case 'Network.getRequestPostData': {
         const body = this.store.requestBody(params.requestId)
         return {
           postData: Buffer.from(body.bytes).toString('utf8'),
-          dshInspectorTruncated: body.truncated,
-          ...(body.captureError === undefined ? {} : { dshInspectorCaptureError: body.captureError }),
+          clhInspectorTruncated: body.truncated,
+          ...(body.captureError === undefined ? {} : { clhInspectorCaptureError: body.captureError }),
         }
       }
       case 'Network.streamResourceContent': {
@@ -183,7 +183,7 @@ export class NetworkDomain {
           requestId: event.requestId,
           timestamp,
           encodedDataLength: event.encodedDataLength,
-          dshInspectorTruncated: event.truncated,
+          clhInspectorTruncated: event.truncated,
         })
         this.stopRequest(session, event.requestKey)
         return
@@ -214,7 +214,7 @@ export class NetworkDomain {
     session.sendEvent('Network.requestWillBeSent', {
       requestId: event.requestId,
       loaderId: 'dsh-inspector-loader',
-      documentURL: 'dsh://host',
+      documentURL: 'clh://host',
       request: {
         url: event.url,
         method: event.method,

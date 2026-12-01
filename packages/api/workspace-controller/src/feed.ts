@@ -1,15 +1,15 @@
 /** Reconnect-safe Workspace baseline and increment producer. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { WorkspaceId } from '@deepseek-ai/dsh-workspace/types'
-import { Deque } from '@deepseek-ai/dsh-deque'
-import type { DomainChanged } from '@deepseek-ai/dsh-storage-domain'
-import type { Workspace, WorkspaceRecord } from '@deepseek-ai/dsh-workspace'
+import type { Context } from '@cinlan/cordis'
+import { brandString } from '@cinlan/clh-brand'
+import type { WorkspaceId } from '@cinlan/clh-workspace/types'
+import { Deque } from '@cinlan/clh-deque'
+import type { DomainChanged } from '@cinlan/clh-storage-domain'
+import type { Workspace, WorkspaceRecord } from '@cinlan/clh-workspace'
 import {
   workspaceDomainState,
   workspaceRecord,
-} from '@deepseek-ai/dsh-workspace'
+} from '@cinlan/clh-workspace'
 import type {
   WorkspaceBaseline,
   WorkspaceFollowFrame,

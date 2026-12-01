@@ -1,18 +1,18 @@
 // SessionTitleService.rename: user-source acceptance, normalization/rejection
 // boundaries, and the pin (a user-sourced latest title schedules no automatic
 // revision; explicit refresh stays the unpin).
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@cinlan/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import SessionStore, { Session, type SessionId } from '@deepseek-ai/dsh-session'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionTitleProviderId } from '@deepseek-ai/dsh-session-title/types'
+import { createUserMessage } from '@cinlan/clh-llm'
+import SessionStore, { Session, type SessionId } from '@cinlan/clh-session'
+import AgentRegistry from '@cinlan/clh-agent'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import { brandString } from '@cinlan/clh-brand'
+import type { SessionTitleProviderId } from '@cinlan/clh-session-title/types'
 import SessionTitleService, {
   foldSessionTitle,
   type SessionTitleProviderRequest,
-} from '@deepseek-ai/dsh-session-title'
+} from '@cinlan/clh-session-title'
 
 const CONFIG = {
   fallbackMaxWords: 5,

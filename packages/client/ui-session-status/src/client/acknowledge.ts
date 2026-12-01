@@ -1,9 +1,9 @@
 /** Visible main-view acknowledgements over Host reading state. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { ISessions, SessionBinding } from '@deepseek-ai/dsh-api-session-controller/client'
+import type { Context } from '@cinlan/cordis'
+import type { ISessions, SessionBinding } from '@cinlan/clh-api-session-controller/client'
 // Type-only: declares the `mainView` reference source.
-import type {} from '@deepseek-ai/dsh-client-ui-session/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type {} from '@cinlan/clh-client-ui-session/client'
+import type { SessionId } from '@cinlan/clh-session/types'
 import type { SessionReadModel } from './model.ts'
 
 /**

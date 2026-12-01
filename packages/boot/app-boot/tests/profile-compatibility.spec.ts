@@ -3,13 +3,13 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync }
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, onTestFinished } from 'vitest'
-import { getDshRuntimeVersion } from '../src/index.ts'
+import { getClhRuntimeVersion } from '../src/index.ts'
 import {
   PROFILE_COMPATIBILITY_FILENAME, isExactPluginVersion,
   readProfileCompatibility, readProfileVersionExemptions, setProfileVersionExemption, validatePluginVersionExemption,
 } from '../src/profile-compatibility.ts'
 
-const runtime = getDshRuntimeVersion()
+const runtime = getClhRuntimeVersion()
 
 function profileFixture(): string {
   const dir = mkdtempSync(join(tmpdir(), 'dsh-compatibility-'))
@@ -90,7 +90,7 @@ it.each([
 it('requires explicit risk acknowledgement and the running runtime for a grant', async () => {
   const dir = profileFixture()
   await expect(setProfileVersionExemption(dir, 'plugin@1.0.0', runtime, true, false)).rejects.toThrow('crashes or data loss')
-  await expect(setProfileVersionExemption(dir, 'plugin@1.0.0', '9.9.9', true, true)).rejects.toThrow(`runs DSH ${runtime}`)
+  await expect(setProfileVersionExemption(dir, 'plugin@1.0.0', '9.9.9', true, true)).rejects.toThrow(`runs CLH ${runtime}`)
   expect(readProfileVersionExemptions(dir)).toEqual({})
 })
 

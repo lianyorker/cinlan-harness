@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Cinlan API 拡張",
+    "description": "他のプラグインが Cinlan モデルのリクエストに拡張フィールドを追加できます。"
+  }
+}

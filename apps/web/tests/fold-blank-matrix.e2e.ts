@@ -13,16 +13,16 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import type { StreamChunk } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { type ToolCallId, createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ReplayEntry } from '@deepseek-ai/dsh-llm-replay'
+import type { StreamChunk } from '@cinlan/clh-llm'
+import { brandString } from '@cinlan/clh-brand'
+import { type ToolCallId, createAssistantMessage, createUserMessage } from '@cinlan/clh-llm'
+import type { ReplayEntry } from '@cinlan/clh-llm-replay'
 import {
   SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq, type SessionEvent, type SessionHeader,
-} from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import { sessionFixtureName } from '@deepseek-ai/dsh-session-snapshot'
-import { snapshotSubagentDescriptor } from '@deepseek-ai/dsh-subagent'
+} from '@cinlan/clh-session'
+import type {} from '@cinlan/clh-system-prompt'
+import { sessionFixtureName } from '@cinlan/clh-session-snapshot'
+import { snapshotSubagentDescriptor } from '@cinlan/clh-subagent'
 import { createChatScrollFixture, type ChatScrollFixture } from './chat-scroll-fixture.ts'
 import { launchWebScaffold, parseSeedFixture, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage, openSettings, showSessionPanel } from './support.ts'
@@ -568,7 +568,7 @@ async function createChild(scaffold: WebScaffold, parentId: SessionId, scenario:
     { type: 'subagent/descriptor', data: snapshotSubagentDescriptor({
       mode: 'continuable', provider: 'spawn', label: CHILD_LABEL,
     }) },
-    { type: 'model/selection', data: { provider: 'deepseek-official', model: 'deepseek-v4-flash' } },
+    { type: 'model/selection', data: { provider: 'cinlan-official', model: 'cinlan-v4-flash' } },
     ...parsed.events.slice(firstUser + 1),
   ]
   const events = ordered.map((event, seq) => ({ ...event, seq: SessionSeq(seq), time: createdAt + seq })) as SessionEvent[]

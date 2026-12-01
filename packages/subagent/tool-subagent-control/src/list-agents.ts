@@ -1,12 +1,12 @@
 /** Discover the caller's entire subagent tree; the control plugin owns registration. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { defineTool, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { ROOT_AGENT_NAME } from '@deepseek-ai/dsh-subagent'
-import type { SubagentDescendantListEntry } from '@deepseek-ai/dsh-subagent'
+import type { Context } from '@cinlan/cordis'
+import { defineTool, ToolContextUnavailableError } from '@cinlan/clh-tools'
+import type { ToolDefinition } from '@cinlan/clh-tools'
+import type { Agent } from '@cinlan/clh-agent'
+import type { SessionId } from '@cinlan/clh-session'
+import { ROOT_AGENT_NAME } from '@cinlan/clh-subagent'
+import type { SubagentDescendantListEntry } from '@cinlan/clh-subagent'
 
 
 type ListAgentsStatus = 'running' | 'inactive' | 'corrupt' | 'unsupported' | 'unavailable'

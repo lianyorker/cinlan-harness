@@ -10,7 +10,7 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { build, type Rolldown, type TsdownBundle, type UserConfig } from 'tsdown'
-import type { DshClientModuleManifest } from '@deepseek-ai/dsh-package-manifest'
+import type { ClhClientModuleManifest } from '@cinlan/clh-package-manifest'
 import { afterEach, describe, expect, it } from 'vitest'
 import { packageAssetRevision } from '../packages/client/modules/src/assets.ts'
 import { clientBundle } from '../packages/client/tsdown.client.ts'
@@ -42,14 +42,14 @@ interface BundlePlugin {
 
 type PluginName = 'dsh-css-modules-inline' | 'dsh-css-global-inline' | 'dsh-css-text-inline' | 'dsh-package-asset'
 
-const PACKAGE_NAME = '@deepseek-ai/dsh-client-asset-fixture'
+const PACKAGE_NAME = '@cinlan/clh-client-asset-fixture'
 const ASSET_EXPORTS = { './client': './lib/client.js', './assets/*': './lib/assets/*' }
 const WHALE = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3])
 const WHALE_REV = packageAssetRevision(WHALE)
-const WHALE_URL = `plugins/@deepseek-ai/dsh-client-asset-fixture/assets/whale-${WHALE_REV}.png`
+const WHALE_URL = `plugins/@cinlan/clh-client-asset-fixture/assets/whale-${WHALE_REV}.png`
 
 /** The resolver call identifier a compiled module emits before rendering. */
-const RESOLVER_CALL = /__dshPackageAsset_[0-9a-f]{12}(?=\()/u
+const RESOLVER_CALL = /__clhPackageAsset_[0-9a-f]{12}(?=\()/u
 
 /** Read the resolver call identifier from one compiled module. */
 function resolverCall(output: string | { code: string } | null): string {
@@ -80,10 +80,10 @@ function stylesheetText(output: string | null, resolve: (reference: string) => s
 }
 
 /** Capture the actual manifest emitted by the stylesheet render hook. */
-function stylesheetManifest(code: string | null): DshClientModuleManifest {
+function stylesheetManifest(code: string | null): ClhClientModuleManifest {
   if (code === null) throw new Error('stylesheet module was not emitted')
-  let manifest: DshClientModuleManifest | undefined
-  runInNewContext(code, { window: { __ModuleLoader__: { load(value: DshClientModuleManifest) { manifest = value } } } })
+  let manifest: ClhClientModuleManifest | undefined
+  runInNewContext(code, { window: { __ModuleLoader__: { load(value: ClhClientModuleManifest) { manifest = value } } } })
   if (manifest === undefined) throw new Error('stylesheet manifest was not registered')
   return manifest
 }
@@ -120,7 +120,7 @@ async function assetPackage(
 
 /** Client-face configs of one package, as its tsdown.config.ts would return them. */
 function clientFaceConfigs(packageDir: string, dualClient = false): UserConfig[] {
-  return clientBundle(packageDir, ['lib/types/index.js'], { dualClient })({ env: { DSH_BUILD_FACE: 'client' } })
+  return clientBundle(packageDir, ['lib/types/index.js'], { dualClient })({ env: { CLH_BUILD_FACE: 'client' } })
 }
 
 function configPlugin(config: UserConfig | undefined, name: string): BundlePlugin {
@@ -261,7 +261,7 @@ describe('client bundle package asset imports', () => {
     const first = await load.call(context, id)
     const second = await load.call(context, id)
 
-    const expected = `export default ${resolverCall(first)}("plugins/@deepseek-ai/dsh-client-asset-fixture/assets/icons/whale%402x-${WHALE_REV}.png");`
+    const expected = `export default ${resolverCall(first)}("plugins/@cinlan/clh-client-asset-fixture/assets/icons/whale%402x-${WHALE_REV}.png");`
     expect(id).toBe(asset)
     expect([first, second]).toEqual([expected, expected])
     expect(emittedFiles(context)).toEqual([{
@@ -284,7 +284,7 @@ describe('client bundle package asset imports', () => {
     if (renderChunk === undefined) throw new Error('asset plugin has no renderChunk hook')
     const call = resolverCall(await hooks(plugin).load.call(recordingContext(), join(root, 'src/client/assets/whale.png')))
     // Plugin data that only shares the fixed prefix stays as written.
-    const literal = 'const text = "__dshPackageAsset(";\n'
+    const literal = 'const text = "__clhPackageAsset(";\n'
     const code = `const a = ${call}("${WHALE_URL}");\nconst css = "x" + ${call}("${WHALE_URL}") + "y";\n${literal}`
 
     expect(renderChunk(code, {}, { format: 'cjs' })?.toString())
@@ -296,7 +296,7 @@ describe('client bundle package asset imports', () => {
   it('builds an asset import into require.asset and keeps plugin strings that share the prefix', async () => {
     const root = await assetPackage({
       'src/client/assets/whale.png': WHALE,
-      'lib/types/client/index.js': 'import whale from "./assets/whale.png"\nexport const url = whale\nexport const text = "__dshPackageAsset("\n',
+      'lib/types/client/index.js': 'import whale from "./assets/whale.png"\nexport const url = whale\nexport const text = "__clhPackageAsset("\n',
     })
     const config = clientFaceConfigs(root).find(candidate => candidate.platform === 'browser')
     if (config === undefined) throw new Error('browser config missing')
@@ -311,8 +311,8 @@ describe('client bundle package asset imports', () => {
       const code = output?.type === 'chunk' ? output.code : ''
       // The minifier may print either string quote.
       expect(code).toMatch(new RegExp(`require\\.asset\\(["\`]${WHALE_URL.replaceAll('.', '\\.')}["\`]\\)`))
-      expect(code).not.toContain('__dshPackageAsset_')
-      expect(code).toMatch(/["`]__dshPackageAsset\(["`]/)
+      expect(code).not.toContain('__clhPackageAsset_')
+      expect(code).toMatch(/["`]__clhPackageAsset\(["`]/)
     } finally {
       for (const bundle of builds) await bundle[Symbol.asyncDispose]()
     }
@@ -393,7 +393,7 @@ describe('client bundle package asset imports', () => {
     expect(css.split(`url(resolved:${WHALE_URL})`)).toHaveLength(3)
     // lightningcss keeps only the last background, so the placeholder of old.png is missing from the text.
     expect(css).not.toContain('old-')
-    expect(css).not.toContain('__dshPackageAsset')
+    expect(css).not.toContain('__clhPackageAsset')
   })
 
   it('rewrites the urls inside image-set()', async () => {
@@ -414,20 +414,20 @@ describe('client bundle package asset imports', () => {
   it('keeps literal placeholder-like text and resolves only the references the rewrite inserted', async () => {
     const root = await assetPackage({
       'src/client/assets/whale.png': WHALE,
-      'src/client/assets/__dshPackageAsset_logo.png': WHALE,
+      'src/client/assets/__clhPackageAsset_logo.png': WHALE,
       'src/client/theme.css': [
-        '.a::after { content: "__dshPackageAsset0__"; } .b { background: url(./assets/whale.png); }',
-        '.c { background: url(./assets/__dshPackageAsset_logo.png); }',
+        '.a::after { content: "__clhPackageAsset0__"; } .b { background: url(./assets/whale.png); }',
+        '.c { background: url(./assets/__clhPackageAsset_logo.png); }',
       ].join('\n'),
     })
 
     const output = await loadImport(browserPlugins(root)('dsh-css-global-inline'), recordingContext(), './theme.css', join(root, 'src/client/index.ts'))
 
     const css = stylesheetText(output, reference => `resolved:${reference}`)
-    expect(css).toContain('content:"__dshPackageAsset0__"')
+    expect(css).toContain('content:"__clhPackageAsset0__"')
     expect(css).toContain(`url(resolved:${WHALE_URL})`)
     // A real file whose name shares the placeholder prefix is still a package asset.
-    expect(css).toContain(`url(resolved:plugins/@deepseek-ai/dsh-client-asset-fixture/assets/__dshPackageAsset_logo-${WHALE_REV}.png)`)
+    expect(css).toContain(`url(resolved:plugins/@cinlan/clh-client-asset-fixture/assets/__clhPackageAsset_logo-${WHALE_REV}.png)`)
   })
 
   it('rejects an uppercase extension, which the asset import types do not declare', async () => {
@@ -448,7 +448,7 @@ describe('client bundle package asset imports', () => {
     const importer = join(root, 'src/client/index.ts')
 
     const output = await loadImport(plugin, recordingContext(), './View.module.css', importer)
-    const reference = `plugins/@deepseek-ai/dsh-client-asset-fixture/assets/whale%282x%29-${WHALE_REV}.png`
+    const reference = `plugins/@cinlan/clh-client-asset-fixture/assets/whale%282x%29-${WHALE_REV}.png`
     // The served Web app returns the reference unchanged; the text must still parse as one url() declaration.
     const css = stylesheetText(output, asset => asset)
     expect(css).toContain(`url(${reference})`)
@@ -580,7 +580,7 @@ describe('client bundle dependency stylesheets', () => {
 
     const output = await loadImport(browserPlugins(root)(name), context, source, join(root, 'src/client/index.ts'))
 
-    const owner = 'plugins/@deepseek-ai/dsh-client-asset-fixture/assets'
+    const owner = 'plugins/@cinlan/clh-client-asset-fixture/assets'
     const first = `${owner}/vendor/katex/dist/fonts/A-${packageAssetRevision(WOFF2)}.woff2`
     const ttf = `${owner}/vendor/katex/dist/fonts/B-${packageAssetRevision(TTF)}.ttf`
     if (name === 'dsh-css-global-inline') expect(output).toContain(`context.asset(${JSON.stringify(first)})`)
@@ -616,7 +616,7 @@ describe('client bundle dependency stylesheets', () => {
       browserPlugins(root)('dsh-css-modules-inline'), context, 'katex/dist/view.module.css', join(root, 'src/client/index.ts'),
     )
 
-    const first = `plugins/@deepseek-ai/dsh-client-asset-fixture/assets/vendor/katex/dist/fonts/A-${packageAssetRevision(WOFF2)}.woff2`
+    const first = `plugins/@cinlan/clh-client-asset-fixture/assets/vendor/katex/dist/fonts/A-${packageAssetRevision(WOFF2)}.woff2`
     const css = stylesheetText(output, reference => `resolved:${reference}`)
     expect(css).toContain(`src:url(resolved:${first})}`)
     expect(css).not.toContain('A.woff)')
@@ -638,7 +638,7 @@ describe('client bundle dependency stylesheets', () => {
 
     const output = await loadImport(browserPlugins(root)('dsh-css-text-inline'), context, './fonts.css?inline', join(root, 'src/client/index.ts'))
 
-    const owner = 'plugins/@deepseek-ai/dsh-client-asset-fixture/assets'
+    const owner = 'plugins/@cinlan/clh-client-asset-fixture/assets'
     expect(stylesheetText(output, reference => `resolved:${reference}`)).toContain(
       `src:url(resolved:${owner}/A-${packageAssetRevision(WOFF2)}.woff2)format("woff2"),`
       + `url(resolved:${owner}/A-${packageAssetRevision(TTF)}.ttf)format("truetype")`,

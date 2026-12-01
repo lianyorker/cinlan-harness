@@ -3,23 +3,23 @@
  * One child lock orders input acceptance and closure; one activation map owns
  * capacity, runtime ownership, and resource release across all providers.
  *
- * @module @deepseek-ai/dsh-subagent/manager
+ * @module @cinlan/clh-subagent/manager
  */
 
 import { randomUUID } from 'node:crypto'
 import { isAbsolute, resolve } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import { FiberState, type Context } from '@deepseek-ai/cordis'
-import type { Agent, AgentOptions, CreateAgentOptions, ModelSelection } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { contentHasImage, createUserMessage, errorChain } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, MessageId, MessageSource } from '@deepseek-ai/dsh-llm'
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { Session, SessionId, SessionEvent, UserMessage } from '@deepseek-ai/dsh-session'
-import type { SessionPersistence } from '@deepseek-ai/dsh-session-persistence'
-import type { SessionObservation, SessionQueryEngine } from '@deepseek-ai/dsh-session-query'
-import type { ObjectJsonSchema } from '@deepseek-ai/dsh-tools'
+import type {} from '@cinlan/clh-working-directory'
+import { FiberState, type Context } from '@cinlan/cordis'
+import type { Agent, AgentOptions, CreateAgentOptions, ModelSelection } from '@cinlan/clh-agent'
+import { brandString } from '@cinlan/clh-brand'
+import { contentHasImage, createUserMessage, errorChain } from '@cinlan/clh-llm'
+import type { ContentBlock, MessageId, MessageSource } from '@cinlan/clh-llm'
+import { SessionLogOffset } from '@cinlan/clh-session'
+import type { Session, SessionId, SessionEvent, UserMessage } from '@cinlan/clh-session'
+import type { SessionPersistence } from '@cinlan/clh-session-persistence'
+import type { SessionObservation, SessionQueryEngine } from '@cinlan/clh-session-query'
+import type { ObjectJsonSchema } from '@cinlan/clh-tools'
 import {
   appendDelegatedPolicyOverrides, applyChildComposition, captureDelegatedPolicyOverrides,
   childSessionMeta, resolveChildAgentOptions, resolveChildDepth,
@@ -1578,7 +1578,7 @@ export class SubagentManager {
     const query = this.ctx.get('sessionQuery')
     if (query === undefined) {
       throw new SubagentError(
-        'continuable subagents require session query (load @deepseek-ai/dsh-session-query)',
+        'continuable subagents require session query (load @cinlan/clh-session-query)',
         'CONTINUATION_UNAVAILABLE',
       )
     }

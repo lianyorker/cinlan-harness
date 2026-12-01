@@ -4,19 +4,19 @@
  * The gateway worker process carries every share this host publishes, so this module owns its
  * lifetime: the commands sent over IPC, the settlements that resolve a pending registration, the
  * timers that re-register or remove a share, and the credential state each registration presents.
- * @module @deepseek-ai/dsh-experimental-liveshare/src/host/tunnel-supervision
+ * @module @cinlan/clh-experimental-liveshare/src/host/tunnel-supervision
  */
 
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@cinlan/cordis'
 import type {
   IdentityActor,
   LiveshareOwnerPlatform,
   TunnelShareSpec,
   TunnelWorkerEvent,
-} from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+} from '@cinlan/clh-experimental-liveshare-protocol'
 import type {
   ClaimOutcome,
   OwnerIdentityStatus,
@@ -36,7 +36,7 @@ import {
 import type { OwnerShare } from './owner-types.ts'
 import type { RelayAuthority } from './relay-authority.ts'
 import { normalizeRelayUrl } from './relay-url.ts'
-import type { ShareRpcActor } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+import type { ShareRpcActor } from '@cinlan/clh-experimental-liveshare-protocol'
 import type { ViewerReadService } from './viewer-read.ts'
 import { TunnelWorker, type TunnelWorkerInput } from './tunnel-worker.ts'
 import { isRecord } from './wire-json.ts'
@@ -388,7 +388,7 @@ export function createTunnelSupervision(deps: TunnelSupervisionDeps): TunnelSupe
   let worker: TunnelWorker | undefined
   let pendingRemovalTimer: ReturnType<typeof setTimeout> | undefined
   let pendingRemovalWait = PENDING_REMOVAL_RETRY_MS
-  const dshVersion = bundleVersion()
+  const clhVersion = bundleVersion()
 
   const settle = (event: TunnelWorkerEvent): void => {
     if (event.type === 'share-access-state') {
@@ -671,7 +671,7 @@ export function createTunnelSupervision(deps: TunnelSupervisionDeps): TunnelSupe
       ...deps.ownerContext,
       ownerDisplayName: readerFacingOwnerName(relay, credential),
       /* v8 ignore next -- the version is read from the package manifest beside this module. */
-      ...(dshVersion === undefined ? {} : { dshVersion }),
+      ...(clhVersion === undefined ? {} : { clhVersion }),
       ...(platform === undefined ? {} : { platform }),
       ownerInstanceId: deps.instanceId,
     }

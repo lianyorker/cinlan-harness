@@ -4,14 +4,14 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { PluginPackages } from '@deepseek-ai/dsh-app-boot'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
-import * as typertLoader from '@deepseek-ai/dsh-typert-loader'
-import { validateTypertManifest } from '@deepseek-ai/dsh-typert-loader'
-import { isTypertRemoteMethod } from '@deepseek-ai/dsh-typert-protocol/remote-info'
-import type { TypertRemoteInfo } from '@deepseek-ai/dsh-typert-protocol'
+import { Context } from '@cinlan/cordis'
+import Loader from '@cinlan/cordis-plugin-loader'
+import { PluginPackages } from '@cinlan/clh-app-boot'
+import TypertRegistry from '@cinlan/clh-typert-registry'
+import * as typertLoader from '@cinlan/clh-typert-loader'
+import { validateTypertManifest } from '@cinlan/clh-typert-loader'
+import { isTypertRemoteMethod } from '@cinlan/clh-typert-protocol/remote-info'
+import type { TypertRemoteInfo } from '@cinlan/clh-typert-protocol'
 import ts from 'typescript'
 import { z } from 'zod'
 
@@ -21,7 +21,7 @@ let context: Context | undefined
 afterEach(async () => {
   await context?.fiber.dispose()
   context = undefined
-  Reflect.deleteProperty(globalThis, '__dshTypertLoaderGate')
+  Reflect.deleteProperty(globalThis, '__clhTypertLoaderGate')
   if (root !== undefined) await rm(root, { recursive: true, force: true })
   root = undefined
 })
@@ -321,15 +321,15 @@ describe('typert loader', () => {
     const started = new Promise<void>((resolve) => { markStarted = resolve })
     let releaseImport: (() => void) | undefined
     const wait = new Promise<void>((resolve) => { releaseImport = resolve })
-    Reflect.set(globalThis, '__dshTypertLoaderGate', {
+    Reflect.set(globalThis, '__clhTypertLoaderGate', {
       started: (): void => { markStarted?.() },
       wait,
     })
     await writePackage(root, '@fixture/pending', {
       typertSource: [
         'import { z } from \'zod\'',
-        'globalThis.__dshTypertLoaderGate.started()',
-        'await globalThis.__dshTypertLoaderGate.wait',
+        'globalThis.__clhTypertLoaderGate.started()',
+        'await globalThis.__clhTypertLoaderGate.wait',
         'export const Pending = () => z.object({ id: z.string() })',
         'export const TYPERT = {',
         '  package: \'@fixture/pending\',',

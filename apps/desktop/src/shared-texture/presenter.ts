@@ -4,7 +4,7 @@
  * only capability and adapter queries.
  */
 import { app, sharedTexture, type BrowserWindow } from 'electron'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { assertNever } from '@cinlan/clh-util-values'
 import type {
   SharedTextureIngress, SharedTextureIngressBindings, SharedTextureIngressEvent, SharedTextureIngressReply,
 } from './ingress.ts'
@@ -13,7 +13,7 @@ import {
   sendSharedTexture, type SentSharedTexture, type SentSharedTextureSettlement, type SharedTextureNativeHandle,
   type SharedTextureRendererImport,
 } from './transfer.ts'
-import type { SharedTextureHostRequest, SharedTextureMainCapabilities } from '@deepseek-ai/dsh-desktop-host/types'
+import type { SharedTextureHostRequest, SharedTextureMainCapabilities } from '@cinlan/clh-desktop-host/types'
 
 /** The requesting Desktop Host: the only process whose ingress connection Main accepts. */
 export interface SharedTextureHostLink { readonly pid: number }

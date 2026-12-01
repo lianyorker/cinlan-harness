@@ -6,7 +6,7 @@
 - id: headless-runner
   disabled: true
 
-- id: llm-deepseek
+- id: llm-cinlan
   disabled: true
 
 - id: sandbox-policy
@@ -28,7 +28,7 @@
 
 - insert:
     - id: replay
-      name: '@deepseek-ai/dsh-llm-replay'
+      name: '@cinlan/clh-llm-replay'
 
     - id: await-subagents
       name: '../../../../../packages/test-support/session-snapshot/tests/fixtures/subagent-settlement-barrier.ts'
@@ -37,6 +37,6 @@
     - id: resumed-agent
       name: './tests/fixtures/subagent-inheritance-agent.ts'
 
-- id: session-log-deepseek
+- id: session-log-cinlan
   config:
     enabled: false

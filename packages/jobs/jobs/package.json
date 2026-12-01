@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-jobs",
-  "description": "Background job registry (ctx.jobs) for the DeepSeek Harness — shared ids, owner isolation, polling, cancellation, and completion listeners for long-running tool work",
+  "name": "@cinlan/clh-jobs",
+  "description": "Background job registry (ctx.jobs) for the Cinlan Harness — shared ids, owner isolation, polling, cancellation, and completion listeners for long-running tool work",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/jobs/jobs"
   },
   "type": "module",
@@ -39,23 +39,23 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-error": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-workspace": "workspace:*",
+    "@cinlan/cordis": "workspace:~"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-workspace": {
+    "@cinlan/clh-workspace": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/clh-error": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-workspace": "workspace:*",
+    "@cinlan/cordis": "workspace:~"
   }
 }

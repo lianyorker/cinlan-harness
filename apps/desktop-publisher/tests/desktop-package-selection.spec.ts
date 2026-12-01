@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
 import { selectDesktopPackage } from '../src/resolve-desktop-publish-ci.ts'
-import { resolveRetainedDesktopPublication } from '@deepseek-ai/dsh-desktop-publisher/resolve-retained-desktop-publish-ci.ts'
-import { retainDesktopRelease, verifyRetainedDesktopRelease } from '@deepseek-ai/dsh-desktop-publisher/desktop-release-store.ts'
+import { resolveRetainedDesktopPublication } from '@cinlan/clh-desktop-publisher/resolve-retained-desktop-publish-ci.ts'
+import { retainDesktopRelease, verifyRetainedDesktopRelease } from '@cinlan/clh-desktop-publisher/desktop-release-store.ts'
 
 function fixture() {
   const run = { id: 42, run_attempt: 2, head_sha: 'a'.repeat(40), status: 'completed', conclusion: 'success',
@@ -81,7 +81,7 @@ it('resolves an old locally retained package with publishRequested=false without
       target: 'mac-arm64' as const, preset: 'test' as const, productVersion: '1.0.0', version: '1.0.0',
       testReleaseId: 'b'.repeat(32), publishRequested: false, qualification: 'notarized' as const }
     await retainDesktopRelease(join(root, 'releases'), source, [file])
-    const env = { GITHUB_REPOSITORY: 'owner/repo', RUNNER_NAME: 'mini', DSH_PACKAGING_CONFIG_DIR: join(root, 'packaging'),
+    const env = { GITHUB_REPOSITORY: 'owner/repo', RUNNER_NAME: 'mini', CLH_PACKAGING_CONFIG_DIR: join(root, 'packaging'),
       DESKTOP_PACKAGE_SELECTION: JSON.stringify(selection) }
     const apiCalls: string[] = []
     const api = (path: string) => {

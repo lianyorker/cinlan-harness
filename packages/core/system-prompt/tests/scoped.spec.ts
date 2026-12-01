@@ -1,10 +1,10 @@
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { bindScopeParent, createScope, scopeOf } from '@deepseek-ai/dsh-scope'
-import type { Scope, ScopeKey } from '@deepseek-ai/dsh-scope'
-import SystemPrompt, { TOOL_ORDER_REST, renderContextSnapshot, renderPrompt } from '@deepseek-ai/dsh-system-prompt'
-import type { Config, PromptPresentation } from '@deepseek-ai/dsh-system-prompt'
+import { Context } from '@cinlan/cordis'
+import { bindScopeParent, createScope, scopeOf } from '@cinlan/clh-scope'
+import type { Scope, ScopeKey } from '@cinlan/clh-scope'
+import SystemPrompt, { TOOL_ORDER_REST, renderContextSnapshot, renderPrompt } from '@cinlan/clh-system-prompt'
+import type { Config, PromptPresentation } from '@cinlan/clh-system-prompt'
 
 const contexts: Context[] = []
 afterEach(async () => {

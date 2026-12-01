@@ -3,25 +3,25 @@ import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import type { Context } from '@deepseek-ai/cordis'
-import Timer from '@deepseek-ai/cordis-plugin-timer'
-import { boot, initProfile, loadProfileDirectory, readProfilePatches, readProfileManifest, type ProfileContext } from '@deepseek-ai/dsh-app-boot'
-import Hmr from '@deepseek-ai/dsh-hmr'
-import PluginManager from '@deepseek-ai/dsh-plugin-manager'
-import Sessions, { type SessionId } from '@deepseek-ai/dsh-session'
-import Projections from '@deepseek-ai/dsh-session-projection'
-import Agents from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import Llm, { LlmAdapter, createUserMessage, type GenerateOptions, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import Tools from '@deepseek-ai/dsh-tools'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import Skills from '@deepseek-ai/dsh-skill'
-import Access from '@deepseek-ai/dsh-api-remote-access'
-import * as ActionCards from '@deepseek-ai/dsh-action-cards'
+import type { Context } from '@cinlan/cordis'
+import Timer from '@cinlan/cordis-plugin-timer'
+import { boot, initProfile, loadProfileDirectory, readProfilePatches, readProfileManifest, type ProfileContext } from '@cinlan/clh-app-boot'
+import Hmr from '@cinlan/clh-hmr'
+import PluginManager from '@cinlan/clh-plugin-manager'
+import Sessions, { type SessionId } from '@cinlan/clh-session'
+import Projections from '@cinlan/clh-session-projection'
+import Agents from '@cinlan/clh-agent'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import Llm, { LlmAdapter, createUserMessage, type GenerateOptions, type StreamChunk } from '@cinlan/clh-llm'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import Tools from '@cinlan/clh-tools'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
+import Skills from '@cinlan/clh-skill'
+import Access from '@cinlan/clh-api-remote-access'
+import * as ActionCards from '@cinlan/clh-action-cards'
 import * as Recommendations from '../src/index.ts'
 import { ACTION, logProposal } from './fixture.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 class Model extends LlmAdapter {
   readonly requests: GenerateOptions[] = []
@@ -35,7 +35,7 @@ class Model extends LlmAdapter {
 }
 
 /** The shipped optional plugin the cards enable; the installation provides it switched off. */
-const SEARCH = '@deepseek-ai/dsh-experimental-session-search'
+const SEARCH = '@cinlan/clh-experimental-session-search'
 
 /**
  * Boot a profile whose base bundle composes the real services, with {@link SEARCH} in the installation and `connector`,
@@ -54,7 +54,7 @@ async function bootProfile(connector?: string) {
     await mkdir(path, { recursive: true })
     await writeFile(join(path, 'package.json'), JSON.stringify({
       name, version: '1.0.0', description: 'Find previous conversations',
-      dsh: { bundle: { patch: './cordis.patch.yml' } },
+      clh: { bundle: { patch: './cordis.patch.yml' } },
     }))
     await writeFile(join(path, 'cordis.patch.yml'), patch)
     return path
@@ -105,7 +105,7 @@ it.each(['normal', 'consumer-unload'] as const)('enables through the real Loader
   const agent = await ctx.agentLoop.create(brandString<SessionId>('recommendation-live'), { provider: 'mock', model: 'test' })
   const cardId = logProposal(ctx, agent, 'card-live', { title: 'Session search', brief: 'Search saved conversations', details: { name } })
   expect((await ctx.skills.list()).map(skill => skill.name)).toContain('official-plugins')
-  expect(readProfileManifest('test', dir).dsh?.profile?.bundles).not.toContain(name)
+  expect(readProfileManifest('test', dir).clh?.profile?.bundles).not.toContain(name)
   if (scenario === 'consumer-unload') {
     const entered = Promise.withResolvers<undefined>()
     const release = Promise.withResolvers<undefined>()
@@ -128,14 +128,14 @@ it.each(['normal', 'consumer-unload'] as const)('enables through the real Loader
     expect(ctx.get('pluginRecommendations')).toBeUndefined()
     expect(await ctx.skills.list()).toEqual([])
     await ctx.hmr.runExclusive(async () => {})
-    expect(readProfileManifest('test', dir).dsh?.profile?.bundles).toContain(name)
+    expect(readProfileManifest('test', dir).clh?.profile?.bundles).toContain(name)
     expect((await ctx.pluginManager.listBundles()).find(bundle => bundle.name === name)?.enabled).toBe(true)
     expect(model.requests).toHaveLength(0)
     return
   }
   const enabled = { cardId, action: ACTION, phase: 'enabled' }
   expect(await ctx.actionCards.act(agent, cardId, 'enable')).toEqual({ status: 'settled', decision: enabled })
-  expect(readProfileManifest('test', dir).dsh?.profile?.bundles).toContain(name)
+  expect(readProfileManifest('test', dir).clh?.profile?.bundles).toContain(name)
   expect([...ctx.loader.entries()].find(entry => entry.options.id === 'recommendation-probe')?.fiber).toBeDefined()
   expect((await ctx.pluginManager.listBundles()).find(bundle => bundle.name === name)?.enabled).toBe(true)
   // The outcome reaches the model with the next request; enabling starts no turn by itself.
@@ -149,7 +149,7 @@ it.each(['normal', 'consumer-unload'] as const)('enables through the real Loader
 })
 
 it('composes the skill\'s catalog entry from the real profile, and again after a Plugin Manager change', async () => {
-  const linear = '@deepseek-ai/dsh-linear'
+  const linear = '@cinlan/clh-linear'
   const { ctx } = await bootProfile(linear)
   const entry = async () => (await ctx.skills.list()).find(skill => skill.name === 'official-plugins')?.description
   // Linear is installed and switched off, so a card could still offer it beside the six connectors the profile lacks.

@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import type {
   SessionListState, SessionProjectionMap, SessionSummary,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import type { WorkspaceId, WorkspaceView } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { SessionStatus, SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client'
-import type { SessionPendingInteraction } from '@deepseek-ai/dsh-client-ui-session/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import type { SessionProjectionSnapshot } from '@deepseek-ai/dsh-api-session-controller/client'
+} from '@cinlan/clh-api-session-controller/client'
+import type { WorkspaceId, WorkspaceView } from '@cinlan/clh-api-workspace-controller/client'
+import type { SessionStatus, SessionStatusSnapshot } from '@cinlan/clh-client-ui-session-status/client'
+import type { SessionPendingInteraction } from '@cinlan/clh-client-ui-session/client'
+import type { SessionId } from '@cinlan/clh-session/types'
+import type { JsonValue } from '@cinlan/clh-util-values'
+import type { SessionProjectionSnapshot } from '@cinlan/clh-api-session-controller/client'
 import {
   type ArchivedFilter,
   currentRowSessionId, deriveFlat, deriveGroups, deriveSearchResults, orderByRecency, sessionSearchIndex, owningGroupKey,

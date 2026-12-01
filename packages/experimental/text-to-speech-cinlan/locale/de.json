@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Cinlan-Cloud-Synthese",
+    "description": "Erzeugt Sprache mit dem Cinlan-Cloud-Dienst über eine Cinlan-Kontoanmeldung oder einen Cinlan API Key."
+  }
+}

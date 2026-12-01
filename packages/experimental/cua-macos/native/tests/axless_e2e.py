@@ -102,7 +102,7 @@ def main():
                 contents = root / (name + '.app') / 'Contents'
                 (contents / 'MacOS').mkdir(parents=True)
                 (contents / 'Info.plist').write_bytes(plistlib.dumps({
-                    'CFBundleIdentifier': 'org.deepseek-harness.cua.' + root.name + '.' + name,
+                    'CFBundleIdentifier': 'org.cinlan-harness.cua.' + root.name + '.' + name,
                     'CFBundleExecutable': 'fixture', 'CFBundleName': name, 'CFBundlePackageType': 'APPL',
                     'DSHFixtureStatePath': str(state_file), 'DSHStageParticipant': stage_participant,
                     'DSHReopenDelay': reopen_delay,

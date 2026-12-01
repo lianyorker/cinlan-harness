@@ -1,12 +1,12 @@
 /** Retained readers follow Session events independently of registry participation. */
-import { Context } from '@deepseek-ai/cordis'
-import SessionStore from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
+import { Context } from '@cinlan/cordis'
+import SessionStore from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import type { ProjectionDefinition } from '@cinlan/clh-session-projection'
 import { describe, expect, expectTypeOf, it, onTestFinished, vi } from 'vitest'
 import { z } from 'zod'
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@cinlan/clh-session-projection/types' {
   interface SessionProjectionMap {
     'test/reader': number
   }

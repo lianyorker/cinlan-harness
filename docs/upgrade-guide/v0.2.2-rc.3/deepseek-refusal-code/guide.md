@@ -1,15 +1,15 @@
 ---
 kind: upgrade-guide
-description: "The DeepSeek streamed content refusal code changes from MALFORMED_RESPONSE to CONTENT_REFUSED."
+description: "The Cinlan streamed content refusal code changes from MALFORMED_RESPONSE to CONTENT_REFUSED."
 ---
 
-# DeepSeek content refusal error code
+# Cinlan content refusal error code
 
 English | [中文](guide.zh.md)
 
 ## Change
 
-When DeepSeek ends a model stream with `stop_reason: "refusal"`, DSH reports `CONTENT_REFUSED` in the LLM error finish and in the failed turn's `turn/end` error. Previously, the adapter reported `MALFORMED_RESPONSE` for this stop reason.
+When Cinlan ends a model stream with `stop_reason: "refusal"`, CLH reports `CONTENT_REFUSED` in the LLM error finish and in the failed turn's `turn/end` error. Previously, the adapter reported `MALFORMED_RESPONSE` for this stop reason.
 
 ## Migration
 

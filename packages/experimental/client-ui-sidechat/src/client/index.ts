@@ -1,12 +1,12 @@
 /** Browser plugin: `/side` forks the conversation at its latest completed Turn into the right Sidebar. */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-api-session-controller/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-resources/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import { IconCompareSplitOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type {} from '@deepseek-ai/dsh-client-ui-commands/client'
+import type { Context } from '@cinlan/cordis'
+import type {} from '@cinlan/clh-api-session-controller/client'
+import type {} from '@cinlan/clh-client-locale/client'
+import type {} from '@cinlan/clh-client-resources/client'
+import type {} from '@cinlan/clh-client-ui-renderer/client'
+import type {} from '@cinlan/clh-client-ui-sidebar-right/client'
+import { IconCompareSplitOutlineRegular } from '@cinlan/clh-client-ui-primitives/client'
+import type {} from '@cinlan/clh-client-ui-commands/client'
 import { SidechatControl } from './control.ts'
 import { de, en, es, fr, ja, NS, pt, ru, zh } from './locales.ts'
 import { parseSidechatAddress, SIDECHAT_ADDRESS, sidechatResourceProvider } from './resource.ts'
@@ -25,7 +25,7 @@ export const inject = ['slots', 'locale', 'sessions', 'resources', 'sidebarRight
  * @param ctx - Client root with Session, resource and right-Sidebar services.
  */
 export function apply(ctx: Context): void {
-  const id = '@deepseek-ai/dsh-client-ui-sidechat'
+  const id = '@cinlan/clh-client-ui-sidechat'
   ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'sidechat: dictionaries')
   const control = new SidechatControl(ctx)
   ctx.effect(() => () => { control.dispose() }, 'sidechat: in-flight forks')

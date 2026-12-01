@@ -1,12 +1,12 @@
 /** The Connectors tab with its custom MCP servers section and add action, over the generated `connectors` Remote. */
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-plugin-manager/types'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import type {} from '@deepseek-ai/dsh-client-ui-connectors/remote'
-import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import type { Context as ClientContext } from '@cinlan/cordis'
+import type {} from '@cinlan/clh-client-locale/client'
+import type {} from '@cinlan/clh-client-ui-renderer/client'
+import type {} from '@cinlan/clh-api-remotes/client'
+import type {} from '@cinlan/clh-plugin-manager/types'
+import type {} from '@cinlan/clh-client-ui-plugin-manager/client'
+import type {} from '@cinlan/clh-client-ui-connectors/remote'
+import type { TypertRemoteContribution } from '@cinlan/clh-typert-protocol'
 import { AddServerAction } from './AddServerAction.tsx'
 import { ConnectorsController } from './connectors-store.ts'
 import { ConnectorsTab } from './ConnectorsTab.tsx'
@@ -42,7 +42,7 @@ export async function mountConnectors(ctx: ClientContext, contribution: TypertRe
     ]
     return () => { for (const dispose of disposers) dispose() }
   }, 'connectors: host invalidations')
-  const face = controller.face(process.env.DSH_CLIENT_VERSION)
+  const face = controller.face(process.env.CLH_CLIENT_VERSION)
   const t = ctx.locale.bind(NS)
   ctx.slots.inject('plugins.tab', () => ctx.slots.register({
     name: 'plugins.tab', id: TAB, label: () => t('title'), locale: NS, inject: () => face,

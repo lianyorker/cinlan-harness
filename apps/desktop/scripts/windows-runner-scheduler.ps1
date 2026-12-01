@@ -1,7 +1,7 @@
 # Build an unregistered runner task. Credentials are supplied only to the scheduler at installation.
 function New-WindowsRunnerTaskDefinition($Scheduler, [string]$Sid, [string]$RunnerRoot, [string]$PowerShell, [int]$RestartMinutes, [ValidateSet('Interactive','Boot')][string]$StartupMode = 'Interactive') {
     $definition = $Scheduler.NewTask(0)
-    $definition.RegistrationInfo.Description = "DSH packaging runner: $RunnerRoot; owner: $Sid"
+    $definition.RegistrationInfo.Description = "CLH packaging runner: $RunnerRoot; owner: $Sid"
     $definition.Principal.UserId = $Sid
     $definition.Principal.LogonType = if ($StartupMode -eq 'Boot') { 1 } else { 3 } # Password or InteractiveToken.
     $definition.Principal.RunLevel = 0 # TASK_RUNLEVEL_LUA: the job does not inherit installer elevation.

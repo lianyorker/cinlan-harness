@@ -4,9 +4,9 @@ import { useEffect, useState, type ReactNode } from 'react'
 import {
   Button, IconCloseOutlineRegular, IconQuestionOutlineRegular, Input, Modal,
   Tooltip, writeClipboard,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+} from '@cinlan/clh-client-ui-primitives/client'
+import type { PropsLocale } from '@cinlan/clh-client-ui-slots/client'
+import type { SessionId } from '@cinlan/clh-session/types'
 import type { CreatedShare } from '../share-api-types.ts'
 import type { NS } from './locales.ts'
 import type { OwnerShares } from './owner-shares.ts'

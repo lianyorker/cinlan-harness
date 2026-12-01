@@ -8,8 +8,8 @@
  * select one by name.
  *
  * This package owns the Service Definition role of the capability seam. Service Providers
- * (`@deepseek-ai/dsh-subagent-spawn-in-process`, `-fork`, `-acp`) and the model-facing
- * consumer (`@deepseek-ai/dsh-tool-subagent`) are separate packages.
+ * (`@cinlan/clh-subagent-spawn-in-process`, `-fork`, `-acp`) and the model-facing
+ * consumer (`@cinlan/clh-tool-subagent`) are separate packages.
  *
  * `startActivation` establishes every child under the activation manager, which
  * owns execution, result delivery, and resource release. Local providers seed
@@ -25,23 +25,23 @@
  * serialization and hostile-input validation belong at real process, worker,
  * persistence, and model boundaries.
  *
- * @module @deepseek-ai/dsh-subagent
+ * @module @cinlan/clh-subagent
  */
-import type { Volatile } from '@deepseek-ai/cordis'
+import type { Volatile } from '@cinlan/cordis'
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-attachment'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { scopeTarget } from '@deepseek-ai/dsh-scope'
-import type { Scoped } from '@deepseek-ai/dsh-scope'
-import { assertObjectJsonSchema } from '@deepseek-ai/dsh-tools'
-import type { ContentBlock, MessageId, ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type { Agent, ModelSelection } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { canonicalClientTimeZone } from '@deepseek-ai/dsh-util-time'
-import { Remote, RemoteError, TypertRemoteService, principalOf, type Principal } from '@deepseek-ai/dsh-typert-protocol'
+import { Context, Service } from '@cinlan/cordis'
+import z from '@cinlan/schemastery'
+import type {} from '@cinlan/clh-working-directory'
+import type {} from '@cinlan/clh-attachment'
+import { brandString } from '@cinlan/clh-brand'
+import { scopeTarget } from '@cinlan/clh-scope'
+import type { Scoped } from '@cinlan/clh-scope'
+import { assertObjectJsonSchema } from '@cinlan/clh-tools'
+import type { ContentBlock, MessageId, ReasoningEffortId } from '@cinlan/clh-llm'
+import type { Agent, ModelSelection } from '@cinlan/clh-agent'
+import type { SessionId } from '@cinlan/clh-session'
+import { canonicalClientTimeZone } from '@cinlan/clh-util-time'
+import { Remote, RemoteError, TypertRemoteService, principalOf, type Principal } from '@cinlan/clh-typert-protocol'
 import {
   rejectModelSelection, rejectPrompt, validateControlRequest,
 } from './control.ts'
@@ -132,7 +132,7 @@ export type { SubagentDescendantListEntry } from './list-children.ts'
 export type { SubagentRunEndInfo, SubagentRunInfo } from './types.ts'
 export type { SubagentCatalogEntry, SubagentIdentityProjection, SubagentTimingProjection } from './projection-types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@cinlan/cordis' {
   interface Context {
     subagents: SubagentRuntime
   }

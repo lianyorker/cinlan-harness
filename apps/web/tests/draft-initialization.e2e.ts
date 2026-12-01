@@ -4,9 +4,9 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Page } from 'playwright'
 import { expect, it, onTestFinished } from 'vitest'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { ClientModuleLoaderTarget } from '@deepseek-ai/dsh-client-modules/client'
-import { formatSessionReferenceMention } from '@deepseek-ai/dsh-session-reference'
+import type { SessionId } from '@cinlan/clh-session'
+import type { ClientModuleLoaderTarget } from '@cinlan/clh-client-modules/client'
+import { formatSessionReferenceMention } from '@cinlan/clh-session-reference'
 import { launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage, writeComposerDraft } from './support.ts'
 
@@ -55,14 +55,14 @@ async function observeDraftApi(page: Page): Promise<void> {
   // Observe one shipped module's apply, using the page-owned loader interception from default-product-isolation.e2e.ts.
   await page.addInitScript(() => {
     const observation: DraftApiObservation = {}
-    Reflect.set(globalThis, '__dshDraftApiObservation', observation)
+    Reflect.set(globalThis, '__clhDraftApiObservation', observation)
     Object.defineProperty(globalThis, '__ModuleLoader__', {
       configurable: true,
       set(target: ClientModuleLoaderTarget) {
         Object.defineProperty(globalThis, '__ModuleLoader__', { configurable: true, writable: true, value: target })
         let load = target.load.bind(target)
         const observeLoad: ClientModuleLoaderTarget['load'] = (registration) => {
-          if (registration.id !== '@deepseek-ai/dsh-client-ui-workspace' || registration.chunk !== undefined) {
+          if (registration.id !== '@cinlan/clh-client-ui-workspace' || registration.chunk !== undefined) {
             load(registration)
             return
           }
@@ -103,7 +103,7 @@ async function observeDraftApi(page: Page): Promise<void> {
 
 async function startSession(page: Page, workspaceId: string | undefined, options: DraftOptions): Promise<void> {
   await page.evaluate(({ workspaceId, options }) => {
-    const observation = Reflect.get(globalThis, '__dshDraftApiObservation') as DraftApiObservation | undefined
+    const observation = Reflect.get(globalThis, '__clhDraftApiObservation') as DraftApiObservation | undefined
     if (observation?.startSession === undefined) throw new Error('The shipped Workspace apply has not been observed')
     observation.startSession(workspaceId, options)
   }, { workspaceId, options })
@@ -235,7 +235,7 @@ async function launchDraftFixture(beforeBrowserOpen?: (page: Page, scaffold: Web
   await beforeBrowserOpen?.(page, scaffold)
   await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
   await expect.poll(() => page.evaluate(() => {
-    const observation = Reflect.get(globalThis, '__dshDraftApiObservation') as DraftApiObservation | undefined
+    const observation = Reflect.get(globalThis, '__clhDraftApiObservation') as DraftApiObservation | undefined
     return typeof observation?.startSession
   }), SETTLE).toBe('function')
   await composer(page).waitFor()

@@ -1,9 +1,9 @@
 /** Host bootstrap route availability while the Inspector Worker is still starting. */
 
-import { Context, FiberState } from '@deepseek-ai/cordis'
-import type { Message } from '@deepseek-ai/cordis'
-import type { IndexInjection, WebServer } from '@deepseek-ai/dsh-host-webserver'
-import { ConnectionAuthentication, HostConnectionService } from '@deepseek-ai/dsh-client-connection'
+import { Context, FiberState } from '@cinlan/cordis'
+import type { Message } from '@cinlan/cordis'
+import type { IndexInjection, WebServer } from '@cinlan/clh-host-webserver'
+import { ConnectionAuthentication, HostConnectionService } from '@cinlan/clh-client-connection'
 import { setFlagsFromString } from 'node:v8'
 import { runInNewContext } from 'node:vm'
 import open from 'open'
@@ -151,7 +151,7 @@ describe('experimental Inspector Host bootstrap route', () => {
     expect(registerUpgrade).not.toHaveBeenCalled()
     expect(injected()).toBeUndefined()
     expect(context!.get('inspector')).toBeUndefined()
-    expect(log).not.toHaveBeenCalledWith(expect.stringMatching(/^dsh inspector:/u))
+    expect(log).not.toHaveBeenCalledWith(expect.stringMatching(/^clh inspector:/u))
     expect(open).not.toHaveBeenCalled()
 
     await fiber.dispose()

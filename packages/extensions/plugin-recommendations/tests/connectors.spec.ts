@@ -1,18 +1,18 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { getDshRuntimeVersion } from '@deepseek-ai/dsh-app-boot'
-import type { ActionCardFields } from '@deepseek-ai/dsh-action-cards'
-import type { BundleInfo, ChangeResult, PluginInstallFailureKind } from '@deepseek-ai/dsh-plugin-manager/types'
-import { OFFICIAL_CONNECTOR_CATALOG } from '@deepseek-ai/dsh-official-bundles'
+import { getClhRuntimeVersion } from '@cinlan/clh-app-boot'
+import type { ActionCardFields } from '@cinlan/clh-action-cards'
+import type { BundleInfo, ChangeResult, PluginInstallFailureKind } from '@cinlan/clh-plugin-manager/types'
+import { OFFICIAL_CONNECTOR_CATALOG } from '@cinlan/clh-official-bundles'
 import { CONNECTORS_TAB_BUNDLE } from '../src/connectors.ts'
 import * as PluginRecommendations from '../src/index.ts'
 import { ACTION, bundle, cardId, fixture } from './fixture.ts'
 
-const FEISHU = '@deepseek-ai/dsh-feishu'
-const NOTION = '@deepseek-ai/dsh-notion'
-const LINEAR = '@deepseek-ai/dsh-linear'
+const FEISHU = '@cinlan/clh-feishu'
+const NOTION = '@cinlan/clh-notion'
+const LINEAR = '@cinlan/clh-linear'
 const BUILDS = ['@larksuite/cli@1.0.97']
-const version = getDshRuntimeVersion()
+const version = getClhRuntimeVersion()
 const install = { saveExact: true, expected: { name: FEISHU, version } }
 /** An installed connector as the plugin manager lists it: a profile dependency, neither official nor optional. */
 const feishu: BundleInfo = {
@@ -55,9 +55,9 @@ describe('official connector cards', () => {
     const packages: string[] = []
     for (const entry of await readdir(root, { withFileTypes: true })) {
       if (!entry.isDirectory()) continue
-      const manifest = JSON.parse(await readFile(new URL(`${entry.name}/package.json`, root), 'utf8')) as { name: string; dsh?: { bundle?: object } }
+      const manifest = JSON.parse(await readFile(new URL(`${entry.name}/package.json`, root), 'utf8')) as { name: string; clh?: { bundle?: object } }
       // The account and skill helpers beside the connectors declare no bundle.
-      if (manifest.dsh?.bundle !== undefined) packages.push(manifest.name)
+      if (manifest.clh?.bundle !== undefined) packages.push(manifest.name)
     }
     expect(OFFICIAL_CONNECTOR_CATALOG.map(entry => entry.packageName).toSorted()).toEqual(packages.toSorted())
   })
@@ -116,7 +116,7 @@ describe('official connector cards', () => {
     }
   })
 
-  it('installs a connector the profile does not hold at the DSH version and records it enabled', async () => {
+  it('installs a connector the profile does not hold at the CLH version and records it enabled', async () => {
     const f = await connectorCard()
     expect(await f.act('enable')).toEqual(decision('enabled'))
     expect(await f.act('enable')).toEqual(decision('enabled'))

@@ -16,7 +16,7 @@ const cli = fileURLToPath(new URL('publish-approval.mjs', import.meta.url))
 const READ_TOKEN = 'actions-app-test-token'
 const REVIEW_TOKEN = 'machine-user-test-token'
 const ACTIONS_BOT = { id: 41_898_282, login: 'github-actions[bot]' }
-const MACHINE = { id: 359_032_549, login: 'deepseek-ai-harness' }
+const MACHINE = { id: 359_032_549, login: 'cinlan-ai-harness' }
 const HUMAN = { id: 4, login: 'turtle1999' }
 const REPO = 'example/test'
 const SHA = '1'.repeat(40)
@@ -214,7 +214,7 @@ function runCli(stub, eventPath, overrides = {}) {
     GITHUB_EVENT_PATH: eventPath,
     GITHUB_TOKEN: READ_TOKEN,
     APPROVAL_TOKEN: REVIEW_TOKEN,
-    DSH_APPROVAL_REVIEW_SCOPE: '7',
+    CLH_APPROVAL_REVIEW_SCOPE: '7',
     ...overrides,
   }
   for (const [key, value] of Object.entries(env)) {
@@ -399,7 +399,7 @@ test('fails before a review write when the PAT identity is wrong', async t => {
     })
     const eventPath = join(directory, `dispatch-${identity?.id ?? 'null'}-${identity?.login ?? 'null'}.json`)
     await writeFile(eventPath, JSON.stringify(eventFor(stub, 'workflow_dispatch')))
-    await assert.rejects(runCli(stub, eventPath), /not the @deepseek-ai-harness machine user/u)
+    await assert.rejects(runCli(stub, eventPath), /not the @cinlan-ai-harness machine user/u)
     assert.deepEqual(stub.requestsFor('review').map(request => `${request.method} ${request.path}`), ['GET /user'])
     assert.ok(!stub.requests.some(request => request.method === 'POST' && request.path === '/pulls/7/reviews'))
     assert.ok(!stub.requests.some(request => request.method === 'DELETE' && request.path === '/issues/comments/90'))
@@ -488,8 +488,8 @@ test('the stub rejects each credential on the other credentials routes', async t
 test('rejects a review scope that is unset, another pull request, or malformed before any write', async t => {
   const directory = await eventDirectory(t)
   for (const [label, scope, message] of [
-    ['unset', undefined, /DSH_APPROVAL_REVIEW_SCOPE is not set/u],
-    ['empty', '', /DSH_APPROVAL_REVIEW_SCOPE is not set/u],
+    ['unset', undefined, /CLH_APPROVAL_REVIEW_SCOPE is not set/u],
+    ['empty', '', /CLH_APPROVAL_REVIEW_SCOPE is not set/u],
     ['another pull request', '8', /selects pull request #8, not #7/u],
     ['leading zero', '07', /must be 'all' or a canonical pull-request number/u],
     ['suffix', '7x', /must be 'all' or a canonical pull-request number/u],
@@ -500,7 +500,7 @@ test('rejects a review scope that is unset, another pull request, or malformed b
     const stub = await startStub(t)
     const eventPath = join(directory, `${label}.json`)
     await writeFile(eventPath, JSON.stringify(eventFor(stub, 'workflow_dispatch')))
-    await assert.rejects(runCli(stub, eventPath, { DSH_APPROVAL_REVIEW_SCOPE: scope }), message, label)
+    await assert.rejects(runCli(stub, eventPath, { CLH_APPROVAL_REVIEW_SCOPE: scope }), message, label)
     assert.equal(stub.state.comments.length, 0, label)
     assert.equal(stub.state.reviews.length, 0, label)
     assert.ok(stub.requests.every(request => request.method === 'GET'), label)
@@ -510,7 +510,7 @@ test('rejects a review scope that is unset, another pull request, or malformed b
     const stub = await startStub(t)
     const eventPath = join(directory, `scope-${scope}.json`)
     await writeFile(eventPath, JSON.stringify(eventFor(stub, 'workflow_dispatch')))
-    await runCli(stub, eventPath, { DSH_APPROVAL_REVIEW_SCOPE: scope })
+    await runCli(stub, eventPath, { CLH_APPROVAL_REVIEW_SCOPE: scope })
     assert.deepEqual(stub.state.comments.map(entry => entry.user.id), [ACTIONS_BOT.id], scope)
     assert.deepEqual(stub.requestsFor('review'), [], scope)
   }

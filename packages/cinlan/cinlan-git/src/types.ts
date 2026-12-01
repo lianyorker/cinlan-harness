@@ -1,4 +1,4 @@
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import type { Branded } from '@cinlan/clh-brand'
 
 /** Opaque identity for one canonical Git repository. */
 export type GitRepositoryId = Branded<'GitRepositoryId'>

@@ -10,7 +10,7 @@
     # (and `im-core`'s `satori:` fetch hook) to the IM rows so the rest of the
     # profile keeps its own `http` defaults.
     - id: im-http
-      name: '@deepseek-ai/cordis-plugin-http'
+      name: '@cinlan/cordis-plugin-http'
       isolate:
         http: im
       config:
@@ -18,7 +18,7 @@
 
     # The `satori` service: every adapter below registers its bot here.
     - id: im-core
-      name: '@deepseek-ai/cordis-plugin-im-core'
+      name: '@cinlan/cordis-plugin-im-core'
       isolate:
         http: im
 
@@ -27,7 +27,7 @@
     # elements and serializes them in its own dialect. Without this plugin an
     # answer reaches the chat as its literal markdown source.
     - id: im-markdown
-      name: '@deepseek-ai/cordis-plugin-im-markdown'
+      name: '@cinlan/cordis-plugin-im-markdown'
 
     # The Feishu / Lark long connection. There is no mode to configure: core
     # publishes each message in the mode that renders it with the fewest
@@ -40,14 +40,14 @@
     # `inject: [im]` holds the platform connection until durable intake has
     # opened its stores and registered `satori/receive`.
     - id: im-feishu
-      name: '@deepseek-ai/cordis-plugin-im-adapter-lark'
+      name: '@cinlan/cordis-plugin-im-adapter-lark'
       inject:
         - im
       isolate:
         http: im
       config:
-        appId: !!js process.env.DSH_FEISHU_APP_ID
-        appSecret: !!js process.env.DSH_FEISHU_APP_SECRET
+        appId: !!js process.env.CLH_FEISHU_APP_ID
+        appSecret: !!js process.env.CLH_FEISHU_APP_SECRET
         cardStreaming: true
         callbacks: true
 
@@ -55,15 +55,15 @@
     # application, a gateway intent grant and a `qq:` admission source; enable
     # this row together with such a source.
     - id: im-qq
-      name: '@deepseek-ai/cordis-plugin-im-adapter-qq'
+      name: '@cinlan/cordis-plugin-im-adapter-qq'
       disabled: true
       inject:
         - im
       isolate:
         http: im
       config:
-        appId: !!js process.env.DSH_QQ_APP_ID
-        secret: !!js process.env.DSH_QQ_APP_SECRET
+        appId: !!js process.env.CLH_QQ_APP_ID
+        secret: !!js process.env.CLH_QQ_APP_SECRET
 
     # Durable intake, the `im/message` waterfall, hosted sessions and outbound
     # publication; the IM tools (`im_read`, `im_send`, …) are mounted globally.
@@ -71,7 +71,7 @@
     # message that addresses the bot then reaches one session shared by every
     # chat.
     - id: im
-      name: '@deepseek-ai/dsh-im'
+      name: '@cinlan/clh-im'
       isolate:
         http: im
       config:
@@ -81,4 +81,4 @@
     # (`/compact`). First in the waterfall, so a command never reaches the
     # shared session as model input.
     - id: im-session-commands
-      name: '@deepseek-ai/dsh-im-session-commands'
+      name: '@cinlan/clh-im-session-commands'

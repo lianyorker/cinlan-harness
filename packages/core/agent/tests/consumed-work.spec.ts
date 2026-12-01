@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { Session, type SessionId } from '@deepseek-ai/dsh-session'
-import type { TurnEndReason } from '@deepseek-ai/dsh-session'
-import { foldConsumedWork, foldConsumedWorkForEvent } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { createUserMessage } from '@cinlan/clh-llm'
+import { Session, type SessionId } from '@cinlan/clh-session'
+import type { TurnEndReason } from '@cinlan/clh-session'
+import { foldConsumedWork, foldConsumedWorkForEvent } from '@cinlan/clh-agent'
+import { brandString } from '@cinlan/clh-brand'
 
 /** One pending message, as the inbox records it. */
 function message(text: string) {

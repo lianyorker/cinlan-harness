@@ -5,13 +5,13 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { expect, it } from 'vitest'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { initialShortcutConfig, parseShortcutDefinitions, parseShortcutEdit } from '@deepseek-ai/dsh-client-shortcuts/protocol'
-import type { DesktopShortcutInput, DesktopShortcutsApi, ShortcutCommandId, ShortcutRevision } from '@deepseek-ai/dsh-client-shortcuts/protocol'
+import type { SessionId } from '@cinlan/clh-session'
+import { initialShortcutConfig, parseShortcutDefinitions, parseShortcutEdit } from '@cinlan/clh-client-shortcuts/protocol'
+import type { DesktopShortcutInput, DesktopShortcutsApi, ShortcutCommandId, ShortcutRevision } from '@cinlan/clh-client-shortcuts/protocol'
 import { desktopKeybindings } from '../../desktop/src/keybindings.ts'
 import { acknowledgeReloadConnectionLoss, compareOrRefreshGolden, launchWebScaffold, seedSession, watchConsole, webSnapshotMode } from './scaffold.ts'
 import { writeComposerDraft } from './support.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 declare global {
   interface Window {
@@ -53,7 +53,7 @@ it.each([
           const fixture = { recording: false, closedWindows: 0,
             deliver(input: DesktopShortcutInput) { for (const listener of listeners) listener(input) },
           }
-          Object.assign(window, { shortcutFixture: fixture, dshDesktop: { protocolVersion: 1,
+          Object.assign(window, { shortcutFixture: fixture, clhDesktop: { protocolVersion: 1,
             shortcuts: {
               get: window.desktopShortcutsGet, edit: window.desktopShortcutsEdit,
               recording: async (active: boolean) => { fixture.recording = active }, subscribe: () => () => {},

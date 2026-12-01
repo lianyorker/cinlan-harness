@@ -2,9 +2,9 @@
 
 import {
   IconInspectOutlineRegular, IconStopFillRegular, IconTrashOutlineRegular,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ToolCallViewProps } from '@deepseek-ai/dsh-client-ui-tool/client'
+} from '@cinlan/clh-client-ui-primitives/client'
+import type { PropsLocale } from '@cinlan/clh-client-ui-slots/client'
+import type { ToolCallViewProps } from '@cinlan/clh-client-ui-tool/client'
 import { cordisActionCard } from './card-model.ts'
 import css from './CordisRunRow.module.css'
 import { CordisPreparingRow } from './CordisPreparingRow.tsx'

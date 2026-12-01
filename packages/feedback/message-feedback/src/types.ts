@@ -2,13 +2,13 @@
  * Public request, value, and failure vocabulary for per-message feedback.
  * This module contains types only so generated Remote clients can consume it
  * without importing Host runtime code.
- * @module @deepseek-ai/dsh-message-feedback/types
+ * @module @cinlan/clh-message-feedback/types
  */
 
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { MessageId } from '@deepseek-ai/dsh-llm/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { FeedbackCategory } from '@deepseek-ai/dsh-command-feedback/types'
+import type { Branded } from '@cinlan/clh-brand'
+import type { MessageId } from '@cinlan/clh-llm/types'
+import type { SessionId } from '@cinlan/clh-session/types'
+import type { FeedbackCategory } from '@cinlan/clh-command-feedback/types'
 
 /** Opaque compare-and-set token for one exact feedback item revision. */
 export type MessageFeedbackVersion = Branded<'MessageFeedbackVersion'>
@@ -50,7 +50,7 @@ export interface MessageFeedbackDelete {
   readonly messageId: MessageId
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@cinlan/clh-session/types' {
   interface SessionEventMap {
     /** Log-only human feedback; never enters model history. */
     'feedback/message-put': MessageFeedbackPut

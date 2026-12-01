@@ -9,10 +9,10 @@ import {
   Button, HoverCard, IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconFlatListOutlineRegular, IconFolderCloseRegular,
   IconLayersOutlineRegular, IconSearchOutlineRegular, IconSlidersTwoOutlineRegular, IconUserOutlineRegular, IconUsersOutlineRegular,
   Input, MarqueeText, Menu, Tooltip, useHoverMarquee, type MenuEntry,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
-import type { ChecksRollup, ForgeViewerFilter } from '@deepseek-ai/dsh-experimental-forge/types'
+} from '@cinlan/clh-client-ui-primitives/client'
+import type { PropsLocale } from '@cinlan/clh-client-ui-slots/client'
+import { TextSearchIndex } from '@cinlan/clh-util-text-search'
+import type { ChecksRollup, ForgeViewerFilter } from '@cinlan/clh-experimental-forge/types'
 import type { ForgeReviewFrame } from '../../types.ts'
 import { formatAgo, formatShortAgo } from '../format.ts'
 import { ChangeRequestGlyph } from '../glyphs.tsx'

@@ -1,10 +1,10 @@
 import { createServer, type IncomingMessage } from 'node:http'
 import { PassThrough } from 'node:stream'
 import type { AddressInfo } from 'node:net'
-import { Context } from '@deepseek-ai/cordis'
-import type { IndexInjection, WebServer, WebUpgradeRoute } from '@deepseek-ai/dsh-host-webserver'
-import { ConnectionAuthentication, HostConnectionService } from '@deepseek-ai/dsh-client-connection'
-import * as Connection from '@deepseek-ai/dsh-client-connection'
+import { Context } from '@cinlan/cordis'
+import type { IndexInjection, WebServer, WebUpgradeRoute } from '@cinlan/clh-host-webserver'
+import { ConnectionAuthentication, HostConnectionService } from '@cinlan/clh-client-connection'
+import * as Connection from '@cinlan/clh-client-connection'
 import open from 'open'
 import WebSocket, { type RawData } from 'ws'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -54,7 +54,7 @@ describe('experimental Inspector Host plugin', () => {
     context.emit('webserver/index-inject', rows, connection.browserPeer)
     const bootstrap = rows.find(row => row.kind === 'global' && row.name === '__DSH_INSPECTOR__')
     expect(bootstrap).toMatchObject({ kind: 'global', name: '__DSH_INSPECTOR__' })
-    expect(log).toHaveBeenCalledWith(expect.stringMatching(/^dsh inspector: devtools:\/\//u))
+    expect(log).toHaveBeenCalledWith(expect.stringMatching(/^clh inspector: devtools:\/\//u))
     expect(context.inspector).toBeDefined()
     expect(registerRoute).toHaveBeenCalledWith(expect.objectContaining({ kind: 'prefix', path: '/inspector/devtools' }))
     expect(registerUpgrade).toHaveBeenCalledWith(expect.objectContaining({ path: '/inspector/devtools/cdp' }))

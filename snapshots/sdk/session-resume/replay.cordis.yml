@@ -2,10 +2,10 @@
 - id: llm-replay
   config:
     providers:
-      - id: deepseek-official
-        name: DeepSeek
+      - id: cinlan-official
+        name: Cinlan
         models:
-          - id: deepseek-v4-flash
+          - id: cinlan-v4-flash
             contextWindow: 1000000
-          - id: deepseek-v4-pro
+          - id: cinlan-v4-pro
             contextWindow: 1000000

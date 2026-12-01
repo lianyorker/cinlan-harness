@@ -1,0 +1,6 @@
+- group "模型与推理等级":
+  - menu "模型":
+    - group "Cinlan API":
+      - text: Cinlan API
+      - menuitemradio "Messages Flash" [checked]
+      - menuitemradio "Cinlan-V4-Pro"

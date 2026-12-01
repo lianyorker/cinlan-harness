@@ -8,11 +8,11 @@
 import { appendFile, mkdir } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
 import { dirname, isAbsolute } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import type { EnvironmentChannel, EnvironmentConfirmation, EnvironmentOpenContext, EnvironmentTransport } from '@deepseek-ai/dsh-environment'
-import { dshPath, expandHomePath } from '@deepseek-ai/dsh-home-paths'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import schema from '@deepseek-ai/schemastery'
+import type { Context } from '@cinlan/cordis'
+import type { EnvironmentChannel, EnvironmentConfirmation, EnvironmentOpenContext, EnvironmentTransport } from '@cinlan/clh-environment'
+import { clhPath, expandHomePath } from '@cinlan/clh-home-paths'
+import { HarnessError } from '@cinlan/clh-llm'
+import schema from '@cinlan/schemastery'
 import { z } from 'zod'
 import {
   commandRunner, describeEnd, fetchHostKeys, isKnownHost, remoteCommand, resolveDestination, sshOptionQuote,
@@ -43,7 +43,7 @@ export interface Config {
   node: string
   /** `SHA256:` host-key fingerprints trusted without confirmation when the host is not yet in known_hosts. */
   hostKeys: string[]
-  /** Absolute known_hosts file where trusted keys are recorded; read before the user's own files. Omission uses the DSH state directory. */
+  /** Absolute known_hosts file where trusted keys are recorded; read before the user's own files. Omission uses the CLH state directory. */
   knownHostsFile?: string
   /** `ssh` argv prefix; it cannot contain options, so the transport's host-key options always apply. Use ssh_config for options. */
   ssh: string[]
@@ -102,7 +102,7 @@ export function apply(ctx: Context, config: Config): void {
   ]
   const info = { handle: ctx.environments.handle(parsed.handle ?? `ssh-${parsed.host}`), displayName: parsed.displayName ?? parsed.host }
   const resolved = { ...parsed, ssh }
-  const knownHostsFile = resolved.knownHostsFile ?? dshPath('state', 'environment-ssh', 'known_hosts')
+  const knownHostsFile = resolved.knownHostsFile ?? clhPath('state', 'environment-ssh', 'known_hosts')
   const cwd = dirname(knownHostsFile)
   const run = commandRunner(ctx.subprocess, cwd, resolved.killGraceMs, resolved.maxOutputBytes)
   const transport: EnvironmentTransport = {

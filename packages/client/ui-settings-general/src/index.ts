@@ -1,9 +1,9 @@
 /** Welcome acknowledgement stored in the plugin configuration. */
-import type {} from '@deepseek-ai/dsh-settings'
+import type {} from '@cinlan/clh-settings'
 
-import type { Volatile, Context } from '@deepseek-ai/cordis'
+import type { Volatile, Context } from '@cinlan/cordis'
 
-import z from '@deepseek-ai/schemastery'
+import z from '@cinlan/schemastery'
 
 /** Runtime preferences projected to the browser. */
 export interface Config {

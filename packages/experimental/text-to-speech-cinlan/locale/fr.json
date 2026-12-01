@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Synthèse cloud Cinlan",
+    "description": "Synthétise la voix avec le service cloud Cinlan via une connexion à un compte Cinlan ou une Cinlan API Key."
+  }
+}

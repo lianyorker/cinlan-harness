@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-cinlan-git-local",
+  "name": "@cinlan/clh-cinlan-git-local",
   "description": "Local Git provider for Cinlan Harness: read-only status, diff and log over the subprocess seam",
   "version": "0.2.3-alpha.2",
   "private": true,
@@ -19,16 +19,16 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:^"
+    "@cinlan/schemastery": "workspace:^"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:^",
-    "@deepseek-ai/dsh-cinlan-git": "workspace:^",
-    "@deepseek-ai/dsh-subprocess": "workspace:^"
+    "@cinlan/cordis": "workspace:^",
+    "@cinlan/clh-cinlan-git": "workspace:^",
+    "@cinlan/clh-subprocess": "workspace:^"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:^",
-    "@deepseek-ai/dsh-cinlan-git": "workspace:^",
-    "@deepseek-ai/dsh-subprocess": "workspace:^"
+    "@cinlan/cordis": "workspace:^",
+    "@cinlan/clh-cinlan-git": "workspace:^",
+    "@cinlan/clh-subprocess": "workspace:^"
   }
 }

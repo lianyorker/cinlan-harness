@@ -1,8 +1,8 @@
 /** The custom servers section's state: the server rows the `connectors` Remote streams, its changes' outcomes, and the probes. */
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { RemoteStream } from '@deepseek-ai/dsh-api-gateway/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type { Context as ClientContext } from '@cinlan/cordis'
+import type { RemoteStream } from '@cinlan/clh-api-gateway/client'
+import { createSnapshotStore, type SnapshotStore } from '@cinlan/clh-client-store'
+import type { RemoteResult } from '@cinlan/clh-typert-protocol'
 import type { CustomServersList, CustomServerView } from '../types.ts'
 import type { ServerDraft } from '../server-form.ts'
 

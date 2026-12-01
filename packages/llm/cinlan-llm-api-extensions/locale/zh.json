@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Cinlan API 扩展",
+    "description": "允许其他插件向 Cinlan 模型请求添加扩展字段。"
+  }
+}

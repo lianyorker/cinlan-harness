@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState, startTransition } from 'react'
 import clsx from 'clsx'
-import { Button, IconEllipsisOutlineRegular, Menu, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { SessionListState, SessionSummary } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { Button, IconEllipsisOutlineRegular, Menu, Tooltip } from '@cinlan/clh-client-ui-primitives/client'
+import type { SessionListState, SessionSummary } from '@cinlan/clh-api-session-controller/client'
+import type { SessionId } from '@cinlan/clh-session/types'
 import type {
   ConversationSessionHeaderSlotProps, ConversationSessionSlotProps, ConversationViewActionsOwnerProps,
 } from '../contract/slots.ts'

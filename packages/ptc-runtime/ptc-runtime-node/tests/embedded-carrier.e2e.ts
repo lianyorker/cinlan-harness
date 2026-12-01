@@ -1,11 +1,11 @@
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@cinlan/cordis'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { mountRuntime } from './setup.ts'
 
-const runtimePath = process.env.DSH_PACKAGED_RUNTIME ?? ''
+const runtimePath = process.env.CLH_PACKAGED_RUNTIME ?? ''
 
 describe.skipIf(runtimePath === '')('packaged embedded carrier', () => {
   it('retains state across evaluations through the packaged runtime', async () => {

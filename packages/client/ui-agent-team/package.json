@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-agent-team",
+  "name": "@cinlan/clh-client-ui-agent-team",
   "description": "Web shared task board for a subagent tree",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/client/ui-agent-team"
   },
   "type": "module",
@@ -26,16 +26,16 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "dsh": {
+  "clh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-session-controller",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-chat",
-        "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-primitives",
-        "@deepseek-ai/dsh-client-ui-session-panel"
+        "@cinlan/clh-api-session-controller",
+        "@cinlan/clh-client-locale",
+        "@cinlan/clh-client-ui-conversation",
+        "@cinlan/clh-client-ui-chat",
+        "@cinlan/clh-client-ui-layout",
+        "@cinlan/clh-client-ui-primitives",
+        "@cinlan/clh-client-ui-session-panel"
       ],
       "platform": "web"
     }
@@ -46,32 +46,32 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@cinlan/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-conversation": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-chat": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-agent-team": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/clh-api-session-controller": "workspace:*",
+    "@cinlan/clh-client-locale": "workspace:*",
+    "@cinlan/clh-client-store": "workspace:*",
+    "@cinlan/clh-client-test-runtime": "workspace:*",
+    "@cinlan/clh-commands": "workspace:*",
+    "@cinlan/clh-client-ui-conversation": "workspace:*",
+    "@cinlan/clh-client-ui-chat": "workspace:*",
+    "@cinlan/clh-util-values": "workspace:*",
+    "@cinlan/clh-client-ui-primitives": "workspace:*",
+    "@cinlan/clh-client-ui-renderer": "workspace:*",
+    "@cinlan/clh-client-ui-slots": "workspace:*",
+    "@cinlan/clh-agent-team": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
     "@testing-library/react": "^16.3.3",
-    "@deepseek-ai/cordis": "workspace:~",
+    "@cinlan/cordis": "workspace:~",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "@deepseek-ai/dsh-client-ui-model-selection": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-layout": "workspace:*",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session-panel": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*"
+    "@cinlan/clh-client-ui-model-selection": "workspace:*",
+    "@cinlan/clh-client-ui-layout": "workspace:*",
+    "@cinlan/clh-api-remotes": "workspace:*",
+    "@cinlan/clh-client-ui-session-panel": "workspace:*",
+    "@cinlan/clh-agent": "workspace:*"
   },
   "files": [
     "locale/*.json",

@@ -1,13 +1,13 @@
 /**
  * Shared filesystem path helpers for Cinlan Harness user data.
  *
- * Cinlan Harness (`clh`) is a distinct product from the official DeepSeek
- * Harness (`dsh`) and keeps its own root, environment variables and
- * identifiers. Nothing here reads or falls back to the official harness root.
- * The `dsh`-named exports remain as deprecated aliases so upstream-shaped call
- * sites keep compiling while every lookup lands on the Cinlan Harness home.
+ * Cinlan Harness (`clh`) keeps its own root, environment variables and
+ * identifiers, entirely disjoint from the upstream harness it was forked from.
+ * Every resolver here lands on `~/.clh` and reads `CLH_*` variables only; no
+ * legacy `DSH_*` name is consulted, because the two products would otherwise
+ * read and clean each other's sessions, credentials and caches.
  *
- * @module @deepseek-ai/dsh-home-paths
+ * @module @cinlan/clh-home-paths
  */
 
 import { opendir, realpath } from 'node:fs/promises'
@@ -17,32 +17,14 @@ import { basename, dirname, join, resolve } from 'node:path'
 /** Directory name for the default Cinlan Harness home under the OS home. */
 export const CLH_HOME_DIR_NAME = '.clh'
 
-/** @deprecated Cinlan Harness home uses `.clh`; kept for upstream-shaped call sites. */
-export const DSH_HOME_DIR_NAME = CLH_HOME_DIR_NAME
-
 /** Stable user-facing display form for the default Cinlan Harness home. */
 export const DEFAULT_CLH_HOME_DISPLAY = `~/${CLH_HOME_DIR_NAME}`
-
-/** @deprecated Use {@link DEFAULT_CLH_HOME_DISPLAY}. */
-export const DEFAULT_DSH_HOME_DISPLAY = DEFAULT_CLH_HOME_DISPLAY
 
 /** Primary environment variable that overrides the default Cinlan Harness home. */
 export const CLH_HOME_ENV = 'CLH_HOME'
 
 /** Secondary environment variable that overrides the default Cinlan Harness home. */
 export const CINLAN_HARNESS_HOME_ENV = 'CINLAN_HARNESS_HOME'
-
-/**
- * The official DeepSeek Harness home variable.
- *
- * Exported so consumers keep the official product's name clear of the managed
- * namespace; {@link resolveClhHome} never reads it. The same literal still
- * keys the harness home inside tool child-process environments — the `DSH_*`
- * managed-facts contract shared with upstream — so tools spawned by Cinlan
- * Harness see this product's resolved root there, and an official `dsh`
- * process launched under one stays consistent with its own contract.
- */
-export const DSH_HOME_ENV = 'DSH_HOME'
 
 /** Directory name for the default shared agent configuration root under the OS home. */
 export const AGENTS_HOME_DIR_NAME = '.agents'
@@ -51,7 +33,7 @@ export const AGENTS_HOME_DIR_NAME = '.agents'
 export const DEFAULT_AGENTS_HOME_DISPLAY = `~/${AGENTS_HOME_DIR_NAME}`
 
 /** Environment variable that overrides the default shared agent configuration root. */
-export const AGENTS_HOME_ENV = 'DSH_AGENTS_HOME'
+export const AGENTS_HOME_ENV = 'CLH_AGENTS_HOME'
 
 /**
  * Give a native filesystem watcher one canonical spelling of a path, even
@@ -97,9 +79,6 @@ export async function canonicalizeWatchPath(path: string): Promise<string> {
 export function defaultClhHome(): string {
   return join(homedir(), CLH_HOME_DIR_NAME)
 }
-
-/** @deprecated Use {@link defaultClhHome}. */
-export const defaultDshHome = defaultClhHome
 
 /**
  * Resolve the default shared agent configuration root using Node's platform path rules.
@@ -152,21 +131,21 @@ function rootDisplay(resolvedRoot: string, defaultRoot: string, defaultLabel: st
 }
 
 /**
- * The home override a test runner may borrow from the official variable.
+ * The home override a test runner may borrow from the ambient variable.
  *
- * The upstream suite isolates itself by pointing `DSH_HOME` at a scratch
- * directory (`vi.stubEnv('DSH_HOME', tmp)` in unit specs, a spawn env in the
+ * The inherited suite isolates itself by pointing `CLH_HOME` at a scratch
+ * directory (`vi.stubEnv('CLH_HOME', tmp)` in unit specs, a spawn env in the
  * built-artifact e2e suites). Production never reads that variable, so without
  * this seam every such test would write into the developer's real `~/.clh`.
  * Vitest exports `VITEST` to the worker and every process it spawns, and no
  * production launch sets it, so the seam cannot widen the real contract.
- * @param env - environment mapping used to read the legacy variable.
+ * @param env - environment mapping used to read the ambient variable.
  * @returns the test-scoped home override, or `undefined` outside a test runner.
  */
 function testRunnerHomeOverride(env: Record<string, string | undefined>): string | undefined {
   if (env.VITEST !== 'true' && env.VITEST_POOL_ID === undefined) return undefined
-  const legacy = env[DSH_HOME_ENV]?.trim()
-  return legacy !== undefined && legacy.length > 0 ? legacy : undefined
+  const ambient = env[CLH_HOME_ENV]?.trim()
+  return ambient !== undefined && ambient.length > 0 ? ambient : undefined
 }
 
 /**
@@ -177,13 +156,12 @@ function testRunnerHomeOverride(env: Record<string, string | undefined>): string
  * one root. Empty or whitespace-only variables are treated as unset, so a
  * blank override never resolves the home to the current working directory.
  *
- * `$DSH_HOME` is deliberately not consulted outside a test runner. A machine
- * that also runs the official DeepSeek Harness keeps `~/.dsh` and its own
- * `DSH_HOME`; sharing them would let either product read or clean the other's
- * sessions, credentials and caches, so Cinlan Harness never inherits that root.
- * The one exception is {@link testRunnerHomeOverride}: a Vitest process (and
- * the children it spawns) may use `$DSH_HOME` so the inherited upstream suite
- * keeps its scratch-home isolation instead of touching the real `~/.clh`.
+ * `$CLH_HOME` is deliberately not consulted outside a test runner: a machine
+ * that also runs the upstream harness keeps its own home, and sharing one would
+ * let either product read or clean the other's sessions, credentials and
+ * caches. The one exception is {@link testRunnerHomeOverride}: a Vitest process
+ * (and the children it spawns) may use `$CLH_HOME` so the inherited suite keeps
+ * its scratch-home isolation instead of touching the real `~/.clh`.
  * @param configured - explicit harness-home override, which has highest precedence.
  * @param env - environment mapping used to read the home variables.
  * @returns the normalized absolute harness home path.
@@ -196,19 +174,16 @@ export function resolveClhHome(configured?: string, env: Record<string, string |
   return resolve(expandHomePath(configured ?? override ?? defaultClhHome()))
 }
 
-/** @deprecated Use {@link resolveClhHome}. */
-export const resolveDshHome = resolveClhHome
-
 /**
  * Resolve the shared agent configuration root.
  *
- * Precedence, highest first: an explicit configured path, `$DSH_AGENTS_HOME`,
+ * Precedence, highest first: an explicit configured path, `$CLH_AGENTS_HOME`,
  * then `~/.agents`. The root holds configuration shared with other agent tools,
- * so it stays independent of the DeepSeek Harness home. An empty or
- * whitespace-only `$DSH_AGENTS_HOME` is treated as unset, so a blank override
+ * so it stays independent of the Cinlan Harness home. An empty or
+ * whitespace-only `$CLH_AGENTS_HOME` is treated as unset, so a blank override
  * never resolves the root to the current working directory.
  * @param configured - explicit shared-root override, which has highest precedence.
- * @param env - environment mapping used to read `DSH_AGENTS_HOME`.
+ * @param env - environment mapping used to read `CLH_AGENTS_HOME`.
  * @returns the normalized absolute shared agent configuration root.
  */
 export function resolveAgentsHome(configured?: string, env: Record<string, string | undefined> = process.env): string {
@@ -217,16 +192,13 @@ export function resolveAgentsHome(configured?: string, env: Record<string, strin
 
 /**
  * Join path segments onto the resolved Cinlan Harness home. It addresses the
- * existing top-level entries; a new path uses {@link dshPath} with its category.
+ * existing top-level entries; a new path uses {@link clhPath} with its category.
  * @param segments - path segments appended to the Harness home; an empty list returns the home itself.
  * @returns the normalized absolute joined path.
  */
 export function clhHomePath(...segments: string[]): string {
   return join(resolveClhHome(), ...segments)
 }
-
-/** @deprecated Use {@link clhHomePath}. */
-export const dshHomePath = clhHomePath
 
 /**
  * Join path segments onto the resolved Harness home's `cache` directory without creating it; no arguments returns the directory itself.
@@ -235,25 +207,16 @@ export const dshHomePath = clhHomePath
  * @returns the normalized absolute cache path.
  */
 export function clhCachePath(optionsOrSegment: { clhHome?: string } | string = {}, ...segments: string[]): string {
-  if (typeof optionsOrSegment === 'string') return dshPath('cache', optionsOrSegment, ...segments)
-  return dshPath({ category: 'cache', clhHome: optionsOrSegment.clhHome }, ...segments)
-}
-
-/**
- * @deprecated Use {@link clhCachePath}.
- * `dshHome` remains accepted so upstream-shaped call sites keep compiling.
- */
-export function dshCachePath(optionsOrSegment: { clhHome?: string; dshHome?: string } | string = {}, ...segments: string[]): string {
-  if (typeof optionsOrSegment === 'string') return dshPath('cache', optionsOrSegment, ...segments)
-  return dshPath({ category: 'cache', clhHome: optionsOrSegment.clhHome ?? optionsOrSegment.dshHome }, ...segments)
+  if (typeof optionsOrSegment === 'string') return clhPath('cache', optionsOrSegment, ...segments)
+  return clhPath({ category: 'cache', clhHome: optionsOrSegment.clhHome }, ...segments)
 }
 
 /**
  * Category directory under the Harness home, named after the XDG Base Directory
- * kinds. A new file kept under `$DSH_HOME` belongs to exactly one category, and
+ * kinds. A new file kept under `$CLH_HOME` belongs to exactly one category, and
  * the category directory name equals the category. Existing top-level entries,
  * such as `sessions/`, `profiles/`, and `.credentials.yaml`, keep their current
- * locations; the [home path categories proposal](../../../../.agents/notes/proposed/architecture/2026-11-04-dsh-home-path-categories.md)
+ * locations; the [home path categories proposal](../../../../.agents/notes/proposed/architecture/2026-11-04-clh-home-path-categories.md)
  * lists every path and its category:
  *
  * - `config`: files a person writes or edits to configure the harness.
@@ -265,29 +228,27 @@ export function dshCachePath(optionsOrSegment: { clhHome?: string; dshHome?: str
  * - `backup`: backup archives the harness writes; deleting them never affects
  *   a running harness or the records they copy.
  */
-export type DshHomeCategory = 'config' | 'data' | 'state' | 'cache' | 'backup'
+export type ClhHomeCategory = 'config' | 'data' | 'state' | 'cache' | 'backup'
 
 /** A category directory under an explicitly configured Harness home. */
-export interface DshPathLocation {
+export interface ClhPathLocation {
   /** Category directory to join under. */
-  category: DshHomeCategory
+  category: ClhHomeCategory
   /** Explicit harness-home override, resolved by {@link resolveClhHome}; omission uses `$CLH_HOME`, then `~/.clh`. */
   clhHome?: string | undefined
-  /** @deprecated Use {@link DshPathLocation.clhHome}; kept for upstream-shaped call sites. */
-  dshHome?: string | undefined
 }
 
 /**
  * Join path segments onto one category directory of the Harness home without
  * creating it. An owner passes its own directory name, normally its package
- * name without the `@deepseek-ai/dsh-` prefix, as the first segment.
+ * name without the `@cinlan/clh-` prefix, as the first segment.
  * @param location - category under the resolved home, or a category with an explicit home override.
  * @param segments - path segments appended to the category directory; an empty list returns the directory itself.
  * @returns the normalized absolute path.
  */
-export function dshPath(location: DshHomeCategory | DshPathLocation, ...segments: string[]): string {
-  const { category, clhHome, dshHome } = typeof location === 'string' ? { category: location, clhHome: undefined, dshHome: undefined } : location
-  return join(resolveClhHome(clhHome ?? dshHome), category, ...segments)
+export function clhPath(location: ClhHomeCategory | ClhPathLocation, ...segments: string[]): string {
+  const { category, clhHome } = typeof location === 'string' ? { category: location, clhHome: undefined } : location
+  return join(resolveClhHome(clhHome), category, ...segments)
 }
 
 /**
@@ -302,16 +263,13 @@ export function clhHomeDisplay(resolvedHome: string): string {
   return rootDisplay(resolvedHome, defaultClhHome(), DEFAULT_CLH_HOME_DISPLAY, CLH_HOME_ENV)
 }
 
-/** @deprecated Use {@link clhHomeDisplay}. */
-export const dshHomeDisplay = clhHomeDisplay
-
 /**
  * Describe a resolved shared agent configuration root symbolically for user-facing display.
  *
  * It never returns an absolute machine path: the default root is labelled
- * `~/.agents`, and any configured root is labelled `$DSH_AGENTS_HOME`.
+ * `~/.agents`, and any configured root is labelled `$CLH_AGENTS_HOME`.
  * @param resolvedHome - the absolute path returned by {@link resolveAgentsHome}.
- * @returns `~/.agents` for the default root, otherwise `$DSH_AGENTS_HOME`.
+ * @returns `~/.agents` for the default root, otherwise `$CLH_AGENTS_HOME`.
  */
 export function agentsHomeDisplay(resolvedHome: string): string {
   return rootDisplay(resolvedHome, defaultAgentsHome(), DEFAULT_AGENTS_HOME_DISPLAY, AGENTS_HOME_ENV)

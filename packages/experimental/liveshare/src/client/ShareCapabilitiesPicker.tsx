@@ -4,12 +4,12 @@
  * One global switch opens every installed plugin's offered methods, closes them all, or follows the
  * per-plugin list. Each plugin is then closed, open for every offered method, or a subset. A full
  * selection is stored as `all`; a subset stores its explicit endpoints.
- * @module @deepseek-ai/dsh-experimental-liveshare/src/client/ShareCapabilitiesPicker
+ * @module @cinlan/clh-experimental-liveshare/src/client/ShareCapabilitiesPicker
  */
 
 import type { ReactNode } from 'react'
-import { Checkbox, SegmentedControl, type SegmentedControlOption } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { Checkbox, SegmentedControl, type SegmentedControlOption } from '@cinlan/clh-client-ui-primitives/client'
+import type { PropsLocale } from '@cinlan/clh-client-ui-slots/client'
 import type { NS } from './locales.ts'
 import type { OfferedPlugin, ViewerPluginPolicy } from './share-types.ts'
 import css from './ShareDialog.module.css'
@@ -62,7 +62,7 @@ export function pluginDisplayName(group: OfferedPlugin, language: string): strin
   if (localized !== undefined && localized !== '') return localized
   const english = titles?.en
   const packageSegment = group.package?.split('/').pop()
-  const packageWords = packageSegment?.replace(/^(dsh|experimental)-/, '')
+  const packageWords = packageSegment?.replace(/^(clh|experimental)-/, '')
   if (english !== undefined && english !== '' && english !== packageSegment && english !== packageWords) {
     return english
   }

@@ -1,8 +1,8 @@
 /** Plan text and resource identities derived from logged native or PTC calls. */
-import type {} from '@deepseek-ai/dsh-tool-registry-ptc/client'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { SessionAddress } from '@deepseek-ai/dsh-api-session-controller/types'
+import type {} from '@cinlan/clh-tool-registry-ptc/client'
+import type { ToolCallId } from '@cinlan/clh-llm/types'
+import type { SessionId } from '@cinlan/clh-session/types'
+import type { SessionAddress } from '@cinlan/clh-api-session-controller/types'
 
 /** Complete Markdown and the heading displayed by a plan preview. */
 export interface PlanDocument {

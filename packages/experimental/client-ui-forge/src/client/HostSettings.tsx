@@ -2,11 +2,11 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import {
   Button, IconRefreshOutlineRegular, IconTrashOutlineRegular, SettingsForm, StateDot, Tooltip, type StateDotState,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@cinlan/clh-client-ui-primitives/client'
+import type { SnapshotStore } from '@cinlan/clh-client-store'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@cinlan/clh-client-ui-slots/client'
+import type {} from '@cinlan/clh-client-ui-plugin-manager/client'
+import { assertNever } from '@cinlan/clh-util-values'
 import type { ForgePanelKey, NS } from './locales.ts'
 import type { HostFormActions, HostFormState, HostProblem } from './host-settings-form.ts'
 import type { HostSignIn } from './host-sign-in.ts'

@@ -1,8 +1,8 @@
 /** Notification extension rendered in the sidebar row above the account menu. */
 import { useEffect, useRef, type CSSProperties } from 'react'
-import { Button, IconCloseOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-settings-account/client'
+import { Button, IconCloseOutlineRegular } from '@cinlan/clh-client-ui-primitives/client'
+import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@cinlan/clh-client-ui-slots/client'
+import type {} from '@cinlan/clh-client-ui-settings-account/client'
 import type { AccountNotice } from './notification-controller.ts'
 import type { NotificationKey } from './locales.ts'
 import css from './AccountNotifications.module.css'
@@ -30,7 +30,7 @@ export function AccountNotifications({ active, openAccount, useNotices, shown, c
     onOpenAccount={openAccount} onShown={shown} onCtaClicked={ctaClicked} onDismiss={dismiss} />
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@cinlan/clh-client-ui-slots/client' {
   interface LocaleNamespaceMap { 'account.notifications': NotificationKey }
 }
 

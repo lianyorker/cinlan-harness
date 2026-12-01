@@ -3,7 +3,7 @@ description: "Platform-neutral IM host for admitting chats, storing messages wit
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-im
+# @cinlan/clh-im
 
 English | [中文](README.zh.md)
 
@@ -25,20 +25,20 @@ Admit IM chats by rule, store every admitted message with a per-chat sequence nu
 <a id="use-this-package"></a>
 ## Use this package
 
-The [IM bundle](../im-bundle/README.md) adds `@deepseek-ai/dsh-im`, the Feishu/Lark adapter, and [`session-commands`](../im-session-commands/README.md) to an existing profile, whose base layer supplies persistence, agent presets, and compaction; the operator's patch configures `defaultDispatch`. In a custom composition, mount `@deepseek-ai/dsh-im` with explicit `sources` and either mount a plugin that listens on `im/message` or configure `defaultDispatch`; without one of those, admitted messages are stored and marked `ignored` without reaching any agent.
+The [IM bundle](../im-bundle/README.md) adds `@cinlan/clh-im`, the Feishu/Lark adapter, and [`session-commands`](../im-session-commands/README.md) to an existing profile, whose base layer supplies persistence, agent presets, and compaction; the operator's patch configures `defaultDispatch`. In a custom composition, mount `@cinlan/clh-im` with explicit `sources` and either mount a plugin that listens on `im/message` or configure `defaultDispatch`; without one of those, admitted messages are stored and marked `ignored` without reaching any agent.
 
 ### Responsibilities across packages
 
-`@deepseek-ai/dsh-im` manages message storage, session hosting, access control, and tool registration, while separate plugins can handle slash commands, custom message routing, and turn rendering.
+`@cinlan/clh-im` manages message storage, session hosting, access control, and tool registration, while separate plugins can handle slash commands, custom message routing, and turn rendering.
 
 | Responsibility | Owner |
 |---|---|
-| Message admission, `im_messages` store, `im/message` waterfall, default dispatcher | `@deepseek-ai/dsh-im` |
-| Hosted sessions (`im_sessions`), outbound publication (`im_receipts`), formatting, history | `@deepseek-ai/dsh-im` |
-| Turn activity tracking (`im/activity`) and output renderer registry (`ctx.im.outputs`) | `@deepseek-ai/dsh-im` |
-| `im_read`, `im_history`, `im_members`, `im_read_image`, `im_read_file`, `im_send`, `im_reply`, `im_send_file` | `@deepseek-ai/dsh-im` (when `tools` and `systemPrompt` are present) |
+| Message admission, `im_messages` store, `im/message` waterfall, default dispatcher | `@cinlan/clh-im` |
+| Hosted sessions (`im_sessions`), outbound publication (`im_receipts`), formatting, history | `@cinlan/clh-im` |
+| Turn activity tracking (`im/activity`) and output renderer registry (`ctx.im.outputs`) | `@cinlan/clh-im` |
+| `im_read`, `im_history`, `im_members`, `im_read_image`, `im_read_file`, `im_send`, `im_reply`, `im_send_file` | `@cinlan/clh-im` (when `tools` and `systemPrompt` are present) |
 | Chat slash commands (`/stop`, `/clear`, `/new`, `/status`, `/help`, passthrough) | [`session-commands`](../im-session-commands/README.md) |
-| Platform protocol, element normalization, mode selection, and transport adapters | `@deepseek-ai/cordis-plugin-im-core` and the Lark/QQ adapters |
+| Platform protocol, element normalization, mode selection, and transport adapters | `@cinlan/cordis-plugin-im-core` and the Lark/QQ adapters |
 
 ### Sources and admission
 
@@ -61,10 +61,10 @@ Each entry in `sources` is an ordered admission rule. A rule specifies a unique 
 | `media.download` / `media.maxBytes` / `media.maxItems` / `media.timeoutMs` | `true` / 10 MiB / 9 / 30 s | Whether to download inbound images and files into attachments, the per-item and per-message limits, and the deadline of one inbound fetch |
 | `media.source.file` / `media.source.internal` | `false` / `false` | Whether a received message may make this host fetch a `file:` source, and an `http(s)` source whose host is, or resolves to, a loopback, private, link-local or multicast address |
 | `send.maxMediaBytes` / `send.operationTimeoutMs` | 10 MiB / 30 s | Size limit of the bytes inlined for a file of another execution world, and the per-send timeout |
-| `tools.readOnly` / `tools.maxReadBytes` / `tools.maxHistoryItems` / `tools.maxMembers` / `tools.maxMemberPages` / `tools.fileDir` | `false` / 64 KiB / 50 / 200 / 10 / `.dsh/im` | Whether to register only read tools, maximum tool output bytes, maximum `im_history` page size, maximum members and platform pages one `im_members` call reads, and the session-relative directory `im_read_file` stages a downloaded file in |
+| `tools.readOnly` / `tools.maxReadBytes` / `tools.maxHistoryItems` / `tools.maxMembers` / `tools.maxMemberPages` / `tools.fileDir` | `false` / 64 KiB / 50 / 200 / 10 / `.clh/im` | Whether to register only read tools, maximum tool output bytes, maximum `im_history` page size, maximum members and platform pages one `im_members` call reads, and the session-relative directory `im_read_file` stages a downloaded file in |
 | `defaultDispatch` | absent | Optional [default dispatcher](#the-default-dispatcher): `agentPreset`, `provider`, `model`, and absolute `cwd` (required), plus `output` (`'none'`), `delivery` (`'steer'`), `restrict` (no tool restriction), and `prompt` (`im:dispatcher` at order 81) |
 
-Messages from chats that match no rule are neither stored nor emitted. See the generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-im) for the complete schema.
+Messages from chats that match no rule are neither stored nor emitted. See the generated [configuration catalog](../../../docs/config-catalog.md#cinlan-aidsh-im) for the complete schema.
 
 ### Durability and the message store
 
@@ -130,7 +130,7 @@ The `tool:im` system prompt section (order 80) lists the session's readable and 
 <a id="the-default-dispatcher"></a>
 ### The default dispatcher
 
-When `defaultDispatch` is configured on `@deepseek-ai/dsh-im`, any addressed message that no earlier `im/message` listener handled is delivered to a single shared session (`key: 'im:dispatcher'`, `owner: 'dispatcher'`). Own messages and unaddressed group messages are still ignored. As the dispatcher receives messages from different chats, it adds each chat to its session bindings (with `writable` matching the admitting source and the first chat marked `home`). Each delivered message is prefixed with `<im-chat key="…" source="…" type="…" />` so the model can identify the source chat and reply using `im_reply` or `im_send` with that `chat` key.
+When `defaultDispatch` is configured on `@cinlan/clh-im`, any addressed message that no earlier `im/message` listener handled is delivered to a single shared session (`key: 'im:dispatcher'`, `owner: 'dispatcher'`). Own messages and unaddressed group messages are still ignored. As the dispatcher receives messages from different chats, it adds each chat to its session bindings (with `writable` matching the admitting source and the first chat marked `home`). Each delivered message is prefixed with `<im-chat key="…" source="…" type="…" />` so the model can identify the source chat and reply using `im_reply` or `im_send` with that `chat` key.
 
 The dispatcher session also receives the `im:dispatcher` system prompt section (order 81 by default), which renders only for `im:dispatcher` and is empty for all other agents.
 
@@ -138,7 +138,7 @@ The dispatcher session also receives the `im:dispatcher` system prompt section (
 
 `im/message` is a Cordis waterfall. Plugins registered with `{ prepend: true }`—such as [`session-commands`](../im-session-commands/README.md)—run before other listeners so commands like `/stop` and `/clear` are handled immediately instead of becoming model input. A deployment's own routing plugins run in registration order and call `next()` when a message does not match their rules; if no listener claims the message, the waterfall falls back to the default dispatcher (if configured) or returns `{ kind: 'ignored' }`.
 
-Below `@deepseek-ai/dsh-im`, `@deepseek-ai/cordis-plugin-im-core` and `@deepseek-ai/satori-element` implement the element model, the `<fallback>` alternatives a renderer uses to adapt content, mode selection, degradation scoring, resource preparation, and stream scheduling, while the Lark and QQ adapters implement the platform modes.
+Below `@cinlan/clh-im`, `@cinlan/cordis-plugin-im-core` and `@cinlan/satori-element` implement the element model, the `<fallback>` alternatives a renderer uses to adapt content, mode selection, degradation scoring, resource preparation, and stream scheduling, while the Lark and QQ adapters implement the platform modes.
 
 -----
 
@@ -272,7 +272,7 @@ Append-only, like standard tool results.
 
 <a id="known-limitations-and-deferred-work"></a>
 
-The following constraints apply to `@deepseek-ai/dsh-im`:
+The following constraints apply to `@cinlan/clh-im`:
 
 - **Single process per storage directory** — `im_messages`, `im_sessions`, and `im_receipts` are owned by one process in memory and on disk; concurrent processes cannot share the same storage domains.
 - **No replies without a routing plugin or `defaultDispatch`** — if no `im/message` listener claims an admitted message and `defaultDispatch` is not configured, the message is stored and settled as `ignored`.
@@ -289,7 +289,7 @@ The following constraints apply to `@deepseek-ai/dsh-im`:
 - **Turn output streams are not resumed across restarts** — if the process restarts mid-turn, any in-progress streamed message remains in its last published state and is not resumed.
 - **Fixed message transcript formats** — `ctx.im.format` provides only the `xml` and `line` styles; plugins needing custom transcript layouts must format messages themselves.
 - **A staged file costs a second copy, and the remote backend bounds its size** — `im_read_file` writes the admitted bytes into `tools.fileDir` (one directory per chat key, so two chats never stage the same name) under the session's working directory through `ctx.fs.writeBytes` (passing the session's resolved `ctx.sandboxPolicy` when the mounted filesystem confines writes), so the delivered message keeps only a durable `file` block. An execution filesystem whose byte write is bounded by a transport frame (the SSH helper's 8 MiB) refuses a larger element; the attachment store still holds it.
-- **Reads are not confined, and IM adds no read policy of its own** — `im_send_file` publishes whatever file this process can open (`cwd` only anchors a relative path and `~` expands), and a hosted session's own tools reach the same files: DSH's filesystem sandbox fences the five mutations and permits every read in every mode, and the shell profiles bind the whole filesystem read-only. Anyone who can steer the model in an admitted chat can therefore have it read and publish anything this process can read. Narrowing the session's tools (`defaultDispatch.restrict`) does not narrow that range, because `im_send_file` and the publication fetch stay available unless they are withdrawn by name.
+- **Reads are not confined, and IM adds no read policy of its own** — `im_send_file` publishes whatever file this process can open (`cwd` only anchors a relative path and `~` expands), and a hosted session's own tools reach the same files: CLH's filesystem sandbox fences the five mutations and permits every read in every mode, and the shell profiles bind the whole filesystem read-only. Anyone who can steer the model in an admitted chat can therefore have it read and publish anything this process can read. Narrowing the session's tools (`defaultDispatch.restrict`) does not narrow that range, because `im_send_file` and the publication fetch stay available unless they are withdrawn by name.
 - **Published content may make this host fetch a resource** — a `file:` or `http(s)` source in published content is resolved by `ctx.http` during prepare, and that service has no scheme or address policy: it serves local files and reaches internal addresses. Received media follows the narrower rule above, so the two paths differ by who chooses the source: the session publishes what this deployment lets it reach, while a chat member's message reaches neither a path of this host nor an address its host lookup classifies as internal — the inbound fetch follows no redirect, though a name whose answer changes between that lookup and the fetch (DNS rebinding) is outside the rule. A chat member can still talk the model into naming one of those sources in `im_send`, which is why the publication path is a session decision, not a chat-member one.
 - **A publication's upload cache is keyed by source, and local files are not cached at all** — a source the model writes itself in `im_send` markdown is resolved against the process working directory, and `prepare` caches uploads per bot by `sha256(src)`, so the same relative spelling in two chats shares one cached upload. A `file:` source is exempt from that cache: its bytes can change while its URL does not, so publishing a path uploads it again.
 - **IM tools require a hosted session** — calling `im_*` tools from an agent not hosted by `ctx.im.sessions` fails with an `ownership` error; `im_read_file` and `im_send_file` register only when `fs` and `workingDirectory` are mounted (and `im_read_file` requires `ctx.sandboxPolicy` when `fs.sandboxMode` is defined).
@@ -300,6 +300,6 @@ The following constraints apply to `@deepseek-ai/dsh-im`:
 <details>
 <summary>Working context for maintainers — click to expand</summary>
 
-See the [IM architecture note](../../../.agents/notes/implemented/architecture/2026-10-25-im-architecture-v4.md) for the separation between `@deepseek-ai/dsh-im` and its plugins, the [shared-session note](../../../.agents/notes/implemented/simplification/2026-10-28-im-shared-session-minimal-plane.md) for why the profile mounts only the host and the commands plugin, and the [IM storage unit identity note](../../../.agents/notes/implemented/architecture/2026-10-25-im-storage-unit-identity.md) for the storage domain naming rules.
+See the [IM architecture note](../../../.agents/notes/implemented/architecture/2026-10-25-im-architecture-v4.md) for the separation between `@cinlan/clh-im` and its plugins, the [shared-session note](../../../.agents/notes/implemented/simplification/2026-10-28-im-shared-session-minimal-plane.md) for why the profile mounts only the host and the commands plugin, and the [IM storage unit identity note](../../../.agents/notes/implemented/architecture/2026-10-25-im-storage-unit-identity.md) for the storage domain naming rules.
 
 </details>

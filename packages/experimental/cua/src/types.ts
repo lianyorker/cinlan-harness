@@ -1,12 +1,12 @@
 /** Native application objects independent of evaluator ownership and persistence. */
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { ObjectJsonSchema } from '@deepseek-ai/dsh-tools'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { Branded } from '@cinlan/clh-brand'
+import type { ContextFormed } from '@cinlan/clh-llm'
+import type { ObjectJsonSchema } from '@cinlan/clh-tools'
+import type { JsonValue } from '@cinlan/clh-util-values'
 import type { z } from 'zod'
 import type { ActionResult, AppsResult, CapabilitiesResult, HoverResult, SystemInputRequest, ShowResult, WindowsResult } from './protocol.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@cinlan/clh-llm' {
   interface MessageSourceMap {
     'cua-held-inputs': { kind: 'cua-held-inputs' } & Extract<ContextFormed, { form: 'notice' }>
     'cua-inputs-released': { kind: 'cua-inputs-released' } & Extract<ContextFormed, { form: 'notice' }>

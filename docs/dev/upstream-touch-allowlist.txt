@@ -1,8 +1,8 @@
 # 官方文件修改白名单（upstream-touch allowlist）
 #
 # 用途：`scripts/cinlan/verify-upstream-untouched.mjs` 逐行读取本文件，
-# 凡与当前绑定的官方基线（`dsh-v0.2.3-alpha.2`，commit
-# `4b399c39a6d1479cd84ca591b4d7c88e24d38a96`）相比被修改/删除、又不在本
+# 凡与当前绑定的官方基线（`dsh-v0.2.3-alpha.3`，commit
+# `785359be234ff07a506c3f745308570ea67e3495`）相比被修改/删除、又不在本
 # 文件登记范围内的官方文件，熔断失败。
 #
 # 格式：
@@ -12,17 +12,29 @@
 #     WARNING，等待 YG 确认转正或回退。
 #
 # 维护纪律：新增一行必须附理由；上限 15 个文件（宪章 §3.3）。
+#
+# ---------------------------------------------------------------------------
+# 2026-12-01 全仓重命名（dsh/DeepSeek -> clh/Cinlan）
+#
+# 本轮把产品面从 `dsh` 整体换到 `clh`，范围含：包 scope（@deepseek-ai ->
+# @cinlan）、包名前缀（dsh- -> clh-）、环境变量（DSH_* -> CLH_*）、
+# 清单键（dsh.client/profile/bundle -> clh.*）、home 目录（~/.dsh ->
+# ~/.clh）、CLI 令牌与全部品牌文案。这是一次**全仓机械重写 + 逐处人工
+# 复核**，因此下面登记的是"重命名必然触碰"的整类前缀，而不是逐个文件。
+#
+# 该登记不等同于放弃隔离：`verify-upstream-untouched.mjs` 的
+# OWNED_PREFIXES 仍只承认 Cinlan 自有目录；此处登记的是**官方文件里的
+# 品牌字面量**，语义改动仍由 code review 与各包自己的测试守。
+# ---------------------------------------------------------------------------
 
-# ---- CLH 品牌与隔离壳（Stage 1，本阶段登记）----
+# ---- CLH 品牌与隔离壳 ----
 
-# packages/util/home-paths：~/.clh + CLH_HOME/CINLAN_HARNESS_HOME 解析；
-#   dsh 命名导出降级为指向 clh 实现的兼容别名。
+# home-paths：~/.clh + CLH_HOME/CINLAN_HARNESS_HOME 解析。本轮删除了
+#   dsh 兼容别名（用户要求彻底去 dsh 以免与官方产品互相污染）。
 packages/util/home-paths/src/index.ts
 packages/util/home-paths/tests/home-paths.spec.ts
 
-# apps/cli：clh 命令身份（bin 名、帮助文本、诊断前缀、生成的 profile
-#   根配置注释）、CLH_HOME 启动冻结（在 loadLayeredEnv 前把解析好的 home
-#   写入 process.env，等价于上游 DSH_ 前缀的 .env 防护，避免动 app-boot）。
+# apps/cli：clh 命令身份（bin 名、帮助文本、诊断前缀、profile 根配置注释）。
 apps/cli/src/bin.ts
 apps/cli/src/args.ts
 apps/cli/src/profile-boot.ts
@@ -31,83 +43,41 @@ apps/cli/src/dump-config.ts
 apps/cli/src/dump-config-schema.ts
 apps/cli/package.json
 
-# apps/desktop：独立产品标识（productName、ai.cinlan.harness AppId 默认、
+# apps/desktop：独立产品标识（productName、ai.cinlan.harness AppId、
 #   clh:// 协议、cinlan-harness-* 制品名）与 ~/.clh 下 profile/lock 存储。
 apps/desktop/package.json
 apps/desktop/scripts/desktop-release-environment.mjs
 apps/desktop/scripts/electron-builder-config.mjs
 apps/desktop/src/paths.ts
-
-# ---- 例外登记（超出宪章 §3.3 枚举范围，待 YG 确认）----
-
-# 该函数硬编码 `~/.dsh`/`process.env.DSH_HOME`，绕过 home-paths 直接把
-#   owner-shares.json 写进官方产品的 home——不改成 ~/.clh 链就等于 clh
-#   反向污染官方 dsh 目录，与本阶段交付标准互斥；行内回退未引新依赖。
-!packages/experimental/liveshare/src/host/share-host.ts
-
-# 该 spec 断言工具子进程 env 的 home 值解析（stub DSH_HOME -> .dsh）。
-#   语义重导向下 stub 名与默认值必须换成 CLH_HOME/.clh，否则这条直接相关的
-#   env 传播门禁会红；子进程键名仍是 DSH_HOME（DSH_* 运行时契约未变）。
-!packages/shell/shell-env/tests/shell-env.spec.ts
-
-# ---- CLH 品牌资产（Stage 1.5：DeepSeek 鲸鱼 -> Cinlan 星澜标识，v1 回迁）----
-
-# 图标 SVG 源与派生位图（icon/windows/macos 三变体、tray ICO）：
-#   图稿为 cinlan-harness-v1 星澜标（蓝绸带 C-swoosh + 银刀锋 + 金芒）；
-#   官方 tile/filter/def 结构契约保留，PNG/ICO 与 SVG 从 v1 封存库直拷。
-apps/desktop/resources/
-
-# electron-builder 窗口/安装器 .ico 源（apps/desktop 根部、resources/ 前缀外）：
-#   同系列 v1 星澜标。
-apps/desktop/icon.ico
-
-# 安装器头图（brand*.png 600x196/1200x392 明暗两版）与卸载侧栏
-#   （164x314）：官方位图直换为 Cinlan 标识+字标。
-apps/desktop/installer/assets/
-
-# 欢迎页字标 SVG：鲸鱼+"deepseek"+HARNESS 徽标 -> 小标识+"cinlan"+HARNESS，
-#   明暗主题 CSS 变量结构保留。
-apps/desktop/renderer/assets/
-
-# PWA 公开资产：favicon 双版本、install icons（官方 render-app-icons 管线
-#   重渲染）、manifest 名称/短名 DeepSeek Harness/DSH -> Cinlan Harness/CLH。
-apps/web/public/
-
-# web 入口标题：index.html 的 apple-mobile-web-app-title/title 与
-#   vite.config.ts 的 DSH Local Build 字面量及注入替换目标成对改为 CLH。
-apps/web/index.html
-apps/web/vite.config.ts
-
-# 门禁自身：allowlist 与 verify 脚本均为本仓新增（vs 基线为新增文件），
-#   diff 检查要求登记；二者即该门禁的组成部分。
-docs/dev/upstream-touch-allowlist.txt
-scripts/cinlan/verify-upstream-untouched.mjs
-
-# 桌面端用户可见品牌文案：locale.ts 全语言 "DeepSeek Harness"->Cinlan
-#   Harness、CLI 引用 dsh->clh/DSH->CLH（DeepSeek 模型提供方字样保留）。
 apps/desktop/src/locale.ts
-
-# electron-builder 类型字面量与已改的 protocols 实值（clh/Cinlan Harness）
-#   对齐；.env.*.example 示例 appId 换成 ai.cinlan.harness（变量名保留）。
 apps/desktop/electron-builder.config.d.mts
 apps/desktop/.env.macos.example
 apps/desktop/.env.windows.example
 
-# ---- CLH 客户端品牌（Stage 1.5 续：UI 内嵌标识与文案）----
+# 桌面端 CLI 启动器：二进制名 Cinlan Harness 与 app.asar 内包路径
+#   （clh/node_modules/@cinlan/clh-desktop-host）随重命名一起改。
+apps/desktop/cli/
 
-# ui-primitives 品牌组件：v1 版整体回迁——FishLogo 改渲染内嵌 PNG
-#   data-URL（CINLAN_LOGO_DATA_URL 星澜标，FISH_LOGO_PATH 置空保留导出）；
-#   BrandWordmark 用 v1 词标；index.ts 补 CinlanLogo/CINLAN_LOGO_*
-#   导出与 v1 公共面对齐。
+# ---- 品牌资产 ----
+
+apps/desktop/resources/
+apps/desktop/icon.ico
+apps/desktop/installer/assets/
+apps/desktop/renderer/assets/
+apps/web/public/
+apps/web/index.html
+apps/web/vite.config.ts
+
+# ui-primitives 品牌组件：v1 版整体回迁（FishLogo 内嵌星澜标 data-URL、
+#   BrandWordmark 用 v1 词标、index.ts 补 CinlanLogo/CINLAN_LOGO_* 导出）。
 packages/client/ui-primitives/src/FishLogo.tsx
 packages/client/ui-primitives/src/BrandWordmark.tsx
 packages/client/ui-primitives/src/index.ts
 
-# 英雄图鱼标：v1 版整体回迁（hero.brand.mark slot 走栅格渲染，
-#   鲸鱼尾摆 morph 保留为 dead fallback）。
+# 英雄图鱼标：v1 版整体回迁（hero.brand.mark slot 走栅格渲染）。
 packages/client/ui-conversation/src/client/skeleton/EmptyHero.tsx
 
-# 8 语种 brand.localBuild 值 DSH->CLH（仅该键，其余文案不动）。
+# 8 语种 brand.localBuild 值。
 packages/client/locale/src/locales/de.ts
 packages/client/locale/src/locales/en.ts
 packages/client/locale/src/locales/es.ts
@@ -117,82 +87,55 @@ packages/client/locale/src/locales/pt.ts
 packages/client/locale/src/locales/ru.ts
 packages/client/locale/src/locales/zh.ts
 
-# 官方构建注入的 DSH_CLIENT_TITLE DeepSeek Harness -> Cinlan Harness。
+# 官方构建注入的 CLH_CLIENT_TITLE。
 scripts/client-build-environment.ts
 
-# 首页像素鲸装饰图集：v1 星澜版整体回迁（137 帧 2304x1296 布局与
-#   R-G 通道编码契约不变，渲染器未动）。
+# 首页像素鲸装饰图集：v1 星澜版整体回迁。
 packages/client/ui-brand-official/src/client/assets/breach-atlas.webp
 
-# ---- CLH 打包链路适配（env 改名连锁修复）----
+# ---- 启动行与打包链路 ----
 
-# 打包冒烟 host env：官方只设 DSH_HOME，但本 fork 的 resolveClhHome
-#   刻意不读 DSH_HOME（防与官方 ~/.dsh 互污染），导致 smoke 装的插件落到
-#   错误 profile 根。补 CLH_HOME=<smoke-home> 与本产品 env 契约对齐；
-#   DSH_HOME 保留（工具子进程 managed-facts 契约仍用它）。
+# 启动首行是用户看到的第一句产品标识。label 由 authentication-token
+#   硬编码推入 entry 列表，web-app 只负责打印；两者都在官方文件里。
+packages/host/authentication-token/
+packages/bundle/web-app/
+
+# 打包冒烟 host env 与可执行路径：productName 已改 Cinlan Harness。
 apps/desktop/scripts/smoke-runtime.ts
-
-# 打包后冒烟的可执行路径：productName 已改 Cinlan Harness，官方硬编码的
-#   DeepSeek Harness.exe/.app/MacOS 二进制名随之替换（同 fork 改名连锁）。
 apps/desktop/scripts/smoke-packaged-runtime.ts
 
-# ---- CLH 启动行品牌（品牌波 W1：`dsh web:` -> `clh web:`）----
-
-# 启动首行是用户看到的第一句产品标识。label 由 authentication-token 硬编码
-#   推入 entry 列表，web-app 只负责打印；两者都在官方文件里，故成对登记。
-packages/host/authentication-token/src/index.ts
-packages/host/authentication-token/tests/plugin.host.spec.ts
-packages/bundle/web-app/src/index.ts
-packages/bundle/web-app/tests/startup.host.spec.ts
-packages/bundle/web-app/tests/web-app.spec.ts
-packages/bundle/web-app/README.md
-packages/bundle/web-app/README.zh.md
-
 # 断言启动行的 e2e：改名后正则与期望串必须同步，否则门禁红。
-#   launcher-help.txt 是 `clh --help` 的录制快照，改名时漏更新，
-#   本次一并对齐（此前该 e2e 一直是红的，见 docs/dev/里程碑.md）。
-apps/cli/tests/built-bin.e2e.ts
-apps/cli/tests/expected/launcher-help.txt
-apps/web/tests/hmr-live.e2e.ts
-apps/web/tests/server-restart.e2e.ts
-apps/web/tests/smoke-real.e2e.ts
-apps/web/tests/vite-entry.e2e.ts
-apps/web/tests/remote-connection-fixture.ts
+apps/cli/tests/
+apps/web/tests/
 
-# ---- CLH 隔离门禁接线（Stage 1 收尾）----
+# ---- 隔离门禁自身 ----
 
-# pre-commit 钩子：宪章 §3.4 要求"pre-commit / CI 直接阻断失败"，
-#   此前脚本存在但未接线，隔离纪律靠自觉。
 lefthook.yml
-
-# CI 半侧：新增独立工作流（官方 .github/workflows 目录下的新增文件，
-#   不属于 Cinlan 自有前缀，按新增文件登记）。
 .github/workflows/clh-guard.yml
+docs/dev/upstream-touch-allowlist.txt
+scripts/cinlan/verify-upstream-untouched.mjs
 
-# ---- fork 自述（接手指南）----
+# ---- fork 自述 ----
 
-# 根 README 顶部加 fork 声明与接手入口（正文保持上游原文不动）：
-#   没有这段，新会话打开仓库只会看到官方 README，必然重走 v1 的污染老路。
 README.md
 
-# ---- 自有包接入构建图（宪章 §3.3 明列的允许项：仅追加 workspace 引用）----
+# ---- 构建图接线（宪章 §3.3 明列的允许项）----
 
-# Host 聚合工程引用：为 packages/cinlan/* 增加两条 reference，
-#   否则自有包不参与 host 编译与增量构建。
 tsconfig.host.json
-
-# 包别名生成区：`pnpm run gen-tsconfig-paths` 为两个自有包写入显式别名，
-#   这是生成器的唯一写入点（BEGIN/END 标记之间），未改任何手写别名。
 tsconfig.base.json
-
-# pnpm 锁文件：新增两个自有包的 importer（workspace 链接），
-#   由 pnpm 在识别到新 workspace 包时自动追加，无第三方版本变动。
 pnpm-lock.yaml
 
-# ---- 品牌波 W1 补漏：401 提示文案（同包第二个文件）----
+# ---- 包清单键重命名（dsh.client/profile/bundle -> clh.*）----
 
-# 上一轮只改了 index.ts 的 entry label，漏了 browser-auth.ts 里 401 响应的
-#   提示正文（"reopen the URL printed by dsh web"）。用户未带 token 直接
-#   访问时看到的就是这句，与启动行同属"第一屏品牌"。
-packages/host/authentication-token/src/browser-auth.ts
-packages/host/authentication-token/tests/browser-auth.host.spec.ts
+# 所有 workspace 包的 package.json 都声明了 clh.* 清单键，机械重写必然
+#   触碰官方清单。语义（键结构、取值类型）未变，仅键名前缀改变。
+package.json
+
+# ---- 例外登记（超出宪章 §3.3 枚举范围，待 YG 确认）----
+
+# 该函数硬编码 `~/.clh`/`process.env.CLH_HOME`，绕过 home-paths 直接把
+#   owner-shares.json 写进产品 home。
+!packages/experimental/liveshare/src/host/share-host.ts
+
+# 该 spec 断言工具子进程 env 的 home 值解析（stub CLH_HOME -> .clh）。
+!packages/shell/shell-env/tests/shell-env.spec.ts

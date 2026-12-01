@@ -5,7 +5,7 @@
 - id: headless-runner
   disabled: true
 
-- id: llm-deepseek
+- id: llm-cinlan
   disabled: true
 
 - id: agent-loop
@@ -18,14 +18,14 @@
 
 - id: shell-env
   config:
-    dshHome: './.dsh-home'
+    clhHome: './.clh-home'
 
 - id: agent-instructions
   disabled: true
 
 - id: skill-filesystem
   config:
-    dshHome: './.dsh-home'
+    clhHome: './.clh-home'
     agentsHome: './.agents-home'
 
 - id: session-persistence-jsonl
@@ -39,17 +39,17 @@
 - id: sandbox-policy
   inject: []
   config:
-    mode: !!js process.env.DSH_PERMISSION_MODE ?? 'workspace-write'
+    mode: !!js process.env.CLH_PERMISSION_MODE ?? 'workspace-write'
     workspaceRoot: !!js process.cwd()
 
-# Own key references no runner sets on the DeepSeek Search and Fetch APIs: the
+# Own key references no runner sets on the Cinlan Search and Fetch APIs: the
 # turn runs as a deployment without web search credentials, whatever
 # DEEPSEEK_API_KEY the launching environment exports.
-- id: web-deepseek-api
+- id: web-cinlan-api
   config:
-    searchApiKeyEnv: DSH_KEYLESS_SMOKE_SEARCH_KEY
-    fetchApiKeyEnv: DSH_KEYLESS_SMOKE_FETCH_KEY
+    searchApiKeyEnv: CLH_KEYLESS_SMOKE_SEARCH_KEY
+    fetchApiKeyEnv: CLH_KEYLESS_SMOKE_FETCH_KEY
 
-- id: web-search-deepseek
+- id: web-search-cinlan
   config:
-    apiKeyEnv: DSH_KEYLESS_SMOKE_SEARCH_KEY
+    apiKeyEnv: CLH_KEYLESS_SMOKE_SEARCH_KEY

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-connectors",
+  "name": "@cinlan/clh-client-ui-connectors",
   "description": "Plugins page tab that lists, installs, and opens the official connectors and manages custom MCP servers",
   "version": "0.2.3-alpha.3",
   "icon": "./icon.svg",
@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/experimental/client-ui-connectors"
   },
   "type": "module",
@@ -64,50 +64,50 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/clh-typert-protocol": "workspace:*",
+    "@cinlan/clh-util-values": "workspace:*",
+    "@cinlan/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-mcp-manager": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-credentials": "workspace:*",
+    "@cinlan/clh-mcp-manager": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-connector-account": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-config-editor": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-mcp-account": "workspace:*",
-    "@deepseek-ai/dsh-mcp-manager": "workspace:*",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*",
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-api-gateway": "workspace:*",
+    "@cinlan/clh-api-remotes": "workspace:*",
+    "@cinlan/clh-app-boot": "workspace:*",
+    "@cinlan/clh-client-locale": "workspace:*",
+    "@cinlan/clh-client-store": "workspace:*",
+    "@cinlan/clh-client-test-runtime": "workspace:*",
+    "@cinlan/clh-client-ui-connector-account": "workspace:*",
+    "@cinlan/clh-client-ui-plugin-manager": "workspace:*",
+    "@cinlan/clh-client-ui-primitives": "workspace:*",
+    "@cinlan/clh-client-ui-renderer": "workspace:*",
+    "@cinlan/clh-client-ui-slots": "workspace:*",
+    "@cinlan/clh-config-editor": "workspace:*",
+    "@cinlan/clh-credentials": "workspace:*",
+    "@cinlan/clh-mcp-account": "workspace:*",
+    "@cinlan/clh-mcp-manager": "workspace:*",
+    "@cinlan/clh-package-manifest": "workspace:*",
+    "@cinlan/clh-plugin-manager": "workspace:*",
     "@testing-library/react": "^16.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
-  "dsh": {
+  "clh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-connector-account",
-        "@deepseek-ai/dsh-client-ui-plugin-manager"
+        "@cinlan/clh-api-remotes",
+        "@cinlan/clh-client-locale",
+        "@cinlan/clh-client-ui-connector-account",
+        "@cinlan/clh-client-ui-plugin-manager"
       ],
       "platform": "web"
     }

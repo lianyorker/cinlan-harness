@@ -7,11 +7,11 @@
   - paragraph: "Computer use requires the following system permissions to run:"
   - group "Accessibility":
     - strong: Accessibility
-    - paragraph: Allow DSH Computer Use.app to read interface content, click, and type.
+    - paragraph: Allow CLH Computer Use.app to read interface content, click, and type.
     - button "Request permission"
   - group "Screen Recording":
     - strong: Screen Recording
-    - paragraph: Allow DSH Computer Use.app to capture the selected application window.
+    - paragraph: Allow CLH Computer Use.app to capture the selected application window.
     - button "Request permission"
 - region "Manage applications computer use can access":
   - heading "Manage applications computer use can access" [level=3]

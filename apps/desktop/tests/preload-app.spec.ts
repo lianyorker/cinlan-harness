@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
-import type { DesktopFileDrag, FileDragHandle, FileDragRequestId } from '@deepseek-ai/dsh-util-file-drag'
+import type { DesktopFileDrag, FileDragHandle, FileDragRequestId } from '@cinlan/clh-util-file-drag'
 import { JSDOM } from 'jsdom'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installMandatoryUpdateOverlay } from '../src/preload-mandatory-overlay.ts'
 import { syncWindowsAppearance } from '../src/preload-windows.ts'
-import { DESKTOP_IPC, type DshDesktopProductApi } from '../src/ipc.ts'
+import { DESKTOP_IPC, type ClhDesktopProductApi } from '../src/ipc.ts'
 
 const electron = vi.hoisted(() => ({
   contextBridge: { exposeInMainWorld: vi.fn() },
@@ -28,7 +28,7 @@ it('reads only native login API-key presence through the onboarding bridge', asy
   vi.stubGlobal('location', new URL('dsh-app://app/'))
   electron.ipcRenderer.invoke.mockResolvedValueOnce(true)
   await import('../src/preload-app.ts')
-  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'dshOnboarding')?.[1] as { hasApiKey(): Promise<boolean> }
+  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'clhOnboarding')?.[1] as { hasApiKey(): Promise<boolean> }
   expect(await api.hasApiKey()).toBe(true)
   expect(electron.ipcRenderer.invoke).toHaveBeenCalledWith(DESKTOP_IPC.onboardingApiKey)
 })
@@ -36,7 +36,7 @@ it('reads only native login API-key presence through the onboarding bridge', asy
 it('exposes onboarding size activation to the application document', async () => {
   vi.stubGlobal('location', new URL('dsh-app://app/'))
   await import('../src/preload-app.ts')
-  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'dshOnboarding')?.[1] as { setActive(active: boolean): void }
+  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'clhOnboarding')?.[1] as { setActive(active: boolean): void }
   api.setActive(true)
   api.setActive(false)
   expect(electron.ipcRenderer.send.mock.calls).toEqual([[DESKTOP_IPC.onboardingActive, true], [DESKTOP_IPC.onboardingActive, false]])
@@ -45,7 +45,7 @@ it('exposes onboarding size activation to the application document', async () =>
 it('routes original-file requests through the trusted application bridge', async () => {
   vi.stubGlobal('location', new URL('dsh-app://app/'))
   await import('../src/preload-app.ts')
-  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'dshDesktop')?.[1] as DshDesktopProductApi
+  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'clhDesktop')?.[1] as ClhDesktopProductApi
   const request = { url: 'https://images.example/original.gif', name: 'image.gif', mode: 'download' as const }
   await api.fileActions.save(request)
   await api.fileActions.readClipboardImage('https://images.example/original.gif')
@@ -58,7 +58,7 @@ it('routes original-file requests through the trusted application bridge', async
 it('limits product documents to update status and a native confirmation action', async () => {
   vi.stubGlobal('location', new URL('dsh-app://app/index.html'))
   await import('../src/preload-app.ts')
-  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'dshDesktop')?.[1] as DshDesktopProductApi
+  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'clhDesktop')?.[1] as ClhDesktopProductApi
   await api.updates.status()
   await api.updates.open()
   expect(electron.ipcRenderer.invoke.mock.calls).toEqual([[DESKTOP_IPC.updatesStatus], [DESKTOP_IPC.updatesOpen]])
@@ -78,7 +78,7 @@ it('limits product documents to update status and a native confirmation action',
 it.each(['dsh-app://shell/plugin-manager.html', 'dsh-app://other/index.html', 'https://shell/startup.html', 'http://example.com/'])('exposes only the carrier marker to %s', async (url) => {
   vi.stubGlobal('location', new URL(url))
   await import('../src/preload-app.ts')
-  expect(electron.contextBridge.exposeInMainWorld).toHaveBeenCalledWith('dshDesktop', { protocolVersion: 1 })
+  expect(electron.contextBridge.exposeInMainWorld).toHaveBeenCalledWith('clhDesktop', { protocolVersion: 1 })
   expect(electron.ipcRenderer.on.mock.calls.some(([channel]) => channel === DESKTOP_IPC.browserOpenRequested)).toBe(false)
 })
 
@@ -87,20 +87,20 @@ it('reads the local machine description only from the application main frame', a
   vi.stubGlobal('location', new URL('dsh-app://app/index.html'))
   electron.ipcRenderer.invoke.mockResolvedValue(description)
   await import('../src/preload-app.ts')
-  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'dshDesktop')?.[1] as DshDesktopProductApi
+  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'clhDesktop')?.[1] as ClhDesktopProductApi
   await expect(api.deviceInfo()).resolves.toBe(description)
   expect(electron.ipcRenderer.invoke).toHaveBeenCalledExactlyOnceWith(DESKTOP_IPC.deviceInfo)
   vi.resetModules()
   electron.contextBridge.exposeInMainWorld.mockClear()
   vi.stubGlobal('process', { ...process, isMainFrame: false })
   await import('../src/preload-app.ts')
-  expect(electron.contextBridge.exposeInMainWorld).toHaveBeenCalledWith('dshDesktop', { protocolVersion: 1 })
+  expect(electron.contextBridge.exposeInMainWorld).toHaveBeenCalledWith('clhDesktop', { protocolVersion: 1 })
 })
 
 it('exposes asynchronous boot only to the local application document', async () => {
   vi.stubGlobal('location', new URL('dsh-app://app/'))
   await import('../src/preload-app.ts')
-  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'dshDesktopBoot')?.[1] as { ready(): Promise<unknown>; failed(message: string): Promise<void> }
+  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'clhDesktopBoot')?.[1] as { ready(): Promise<unknown>; failed(message: string): Promise<void> }
   await api.ready()
   await api.failed('client mount failed')
   expect(electron.ipcRenderer.invoke).toHaveBeenCalledWith(DESKTOP_IPC.bootFailed, 'client mount failed')
@@ -109,7 +109,7 @@ it('exposes asynchronous boot only to the local application document', async () 
   electron.contextBridge.exposeInMainWorld.mockClear()
   vi.stubGlobal('location', new URL('https://other.example/'))
   await import('../src/preload-app.ts')
-  expect(electron.contextBridge.exposeInMainWorld.mock.calls.some(([name]) => name === 'dshDesktopBoot')).toBe(false)
+  expect(electron.contextBridge.exposeInMainWorld.mock.calls.some(([name]) => name === 'clhDesktopBoot')).toBe(false)
 })
 
 it('exposes a directory picker only to the local application document', async () => {
@@ -187,7 +187,7 @@ it.each(['win32', 'darwin'] as const)('installs the embedded mandatory UI only i
 it('exposes constrained shortcut operations and releases configuration subscriptions', async () => {
   vi.stubGlobal('location', new URL('dsh-app://app/'))
   await import('../src/preload-app.ts')
-  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'dshDesktop')?.[1] as DshDesktopProductApi
+  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'clhDesktop')?.[1] as ClhDesktopProductApi
   await api.shortcuts.get([])
   expect(api.shortcuts).not.toHaveProperty('reload')
   await api.shortcuts.recording(true)
@@ -206,13 +206,13 @@ it('withholds the product API from same-origin child frames', async () => {
   vi.stubGlobal('location', new URL('dsh-app://app/'))
   vi.stubGlobal('process', { ...process, isMainFrame: false })
   await import('../src/preload-app.ts')
-  expect(electron.contextBridge.exposeInMainWorld).toHaveBeenCalledWith('dshDesktop', { protocolVersion: 1 })
+  expect(electron.contextBridge.exposeInMainWorld).toHaveBeenCalledWith('clhDesktop', { protocolVersion: 1 })
 })
 
 it('forwards only the focused product iframe and releases native input subscriptions', async () => {
   vi.stubGlobal('location', new URL('dsh-app://app/'))
   await import('../src/preload-app.ts')
-  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'dshDesktop')?.[1] as DshDesktopProductApi
+  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'clhDesktop')?.[1] as ClhDesktopProductApi
   const listener = vi.fn()
   const off = api.keyboard.subscribe(listener)
   const handler = electron.ipcRenderer.on.mock.calls.find(([name]) => name === DESKTOP_IPC.shortcutsInput)![1] as
@@ -244,7 +244,7 @@ it('forwards only the focused product iframe and releases native input subscript
 it('forwards browser guest input only for the focused live webview lease', async () => {
   vi.stubGlobal('location', new URL('dsh-app://app/'))
   await import('../src/preload-app.ts')
-  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'dshDesktop')?.[1] as DshDesktopProductApi
+  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'clhDesktop')?.[1] as ClhDesktopProductApi
   const listener = vi.fn()
   const off = api.keyboard.subscribe(listener)
   const handler = electron.ipcRenderer.on.mock.calls.find(([name]) => name === DESKTOP_IPC.shortcutsInput)![1] as
@@ -276,7 +276,7 @@ it('forwards browser guest input only for the focused live webview lease', async
 it('prepares original image bytes and starts native drags without renderer filesystem paths', async () => {
   vi.stubGlobal('location', new URL('dsh-app://app/'))
   await import('../src/preload-app.ts')
-  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'dshDesktop')?.[1] as DshDesktopProductApi
+  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'clhDesktop')?.[1] as ClhDesktopProductApi
   const bytes = new Uint8Array([137, 80, 78, 71])
   electron.ipcRenderer.invoke.mockResolvedValueOnce('image-handle').mockResolvedValueOnce(true).mockResolvedValueOnce(undefined)
   await expect(api.fileDrag.prepare({ kind: 'bytes', bytes, name: 'original.png', mediaType: 'image/png' }, 'request' as FileDragRequestId)).resolves.toBe('image-handle')
@@ -292,8 +292,8 @@ it('prepares original image bytes and starts native drags without renderer files
 })
 
 // The Host and Client compiler faces share no runtime entry; this assignment checks their image protocol.
-const imageProtocol = (value: import('../src/ipc.ts').DshDesktopProductApi['fileDrag']): DesktopFileDrag => value
-const imageProtocolBack = (value: DesktopFileDrag): import('../src/ipc.ts').DshDesktopProductApi['fileDrag'] => value
+const imageProtocol = (value: import('../src/ipc.ts').ClhDesktopProductApi['fileDrag']): DesktopFileDrag => value
+const imageProtocolBack = (value: DesktopFileDrag): import('../src/ipc.ts').ClhDesktopProductApi['fileDrag'] => value
 void imageProtocol
 void imageProtocolBack
 
@@ -317,7 +317,7 @@ it.each(['dsh-app://app/?next', 'dsh-app://app/#part', 'https://example.com/'])(
 it('exposes channel choices and scoped subscriptions without exposing updater objects', async () => {
   vi.stubGlobal('location', new URL('dsh-app://app/index.html'))
   await import('../src/preload-app.ts')
-  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'dshDesktop')?.[1] as DshDesktopProductApi
+  const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'clhDesktop')?.[1] as ClhDesktopProductApi
   await api.updates.channels.get()
   await api.updates.channels.set('stable')
   expect(electron.ipcRenderer.invoke.mock.calls).toEqual([[DESKTOP_IPC.updatesChannelGet], [DESKTOP_IPC.updatesChannelSet, 'stable']])

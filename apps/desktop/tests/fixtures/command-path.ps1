@@ -6,17 +6,17 @@ $identity = [Guid]::NewGuid().ToString('N')
 $keyRoot = 'Software\DeepSeekHarness\CommandTests\' + $identity
 $environmentKey = $keyRoot + '\Environment'
 $ownerKey = $keyRoot + '\Owner'
-$options = @{ EnvironmentKey=$environmentKey; OwnerKey=$ownerKey; MachinePath=''; MutexName=('Local\DshCommandTest-' + $identity) }
+$options = @{ EnvironmentKey=$environmentKey; OwnerKey=$ownerKey; MachinePath=''; MutexName=('Local\ClhCommandTest-' + $identity) }
 function Require([bool]$Condition, [string]$Message) { if (-not $Condition) { throw $Message } }
 function UserPath {
     $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($environmentKey)
     try { return $key.GetValue('Path', $null, [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames) }
     finally { $key.Dispose() }
 }
-function State([string]$Directory) { return Invoke-DshCommandPath @options -Request @{ operation='inspect'; directory=$Directory } }
+function State([string]$Directory) { return Invoke-ClhCommandPath @options -Request @{ operation='inspect'; directory=$Directory } }
 function Apply([string]$Operation, [string]$Directory) {
     $state = State $Directory
-    return Invoke-DshCommandPath @options -Request @{ operation=$Operation; directory=$Directory; expected=$state.fingerprint }
+    return Invoke-ClhCommandPath @options -Request @{ operation=$Operation; directory=$Directory; expected=$state.fingerprint }
 }
 try {
     $desktop = Join-Path $Root ('Desktop space ' + [char]0x4e2d + [char]0x6587)
@@ -47,7 +47,7 @@ try {
     try { $key.SetValue('Path', (UserPath) + ';newer-entry', [Microsoft.Win32.RegistryValueKind]::ExpandString) }
     finally { $key.Dispose() }
     $rejected = $false
-    try { [void](Invoke-DshCommandPath @options -Request @{ operation='install'; directory=$desktop; expected=$stale.fingerprint }) }
+    try { [void](Invoke-ClhCommandPath @options -Request @{ operation='install'; directory=$desktop; expected=$stale.fingerprint }) }
     catch { $rejected = $_.Exception.Data['code'] -eq 'ESTALE' }
     Require $rejected 'stale confirmation was accepted'
     [void](Apply 'install' $desktop)
@@ -88,7 +88,7 @@ try {
     Require ((State $desktop).activeCommand -eq (Join-Path $npm 'dsh.ps1')) 'invalid PATH entries prevented command discovery'
     [void](Apply 'install' $desktop)
     function Add-Type { throw 'Environment notification is unavailable' }
-    try { Send-DshCommandEnvironmentChange } finally { Remove-Item Function:\Add-Type }
+    try { Send-ClhCommandEnvironmentChange } finally { Remove-Item Function:\Add-Type }
     Require ((UserPath) -eq ($desktop + ';' + $invalidPath)) 'a notification failure changed the committed PATH'
     [void](Apply 'remove' $desktop)
     Require ((UserPath) -eq $invalidPath) 'removal changed invalid user PATH entries'
@@ -99,7 +99,7 @@ try {
     [IO.File]::WriteAllText((Join-Path $bin 'dsh.cmd'), 'fixture')
     [void](Apply 'install' $other)
     $protocolKey = $keyRoot + '\Protocol'
-    $foreignCommand = '"' + (Join-Path $other 'DeepSeek Harness.exe') + '" "%1"'
+    $foreignCommand = '"' + (Join-Path $other 'Cinlan Harness.exe') + '" "%1"'
     $key = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($protocolKey + '\shell\open\command')
     try { $key.SetValue('', $foreignCommand) } finally { $key.Dispose() }
     $helper = Join-Path (Split-Path $Worker) 'uninstall-registration.ps1'
@@ -112,7 +112,7 @@ try {
     $scheme = 'dsh-command-test-' + $identity
     $protocolKey = 'Software\Classes\' + $scheme
     $launcher = Join-Path $PSScriptRoot 'register-test-protocol.cjs'
-    $exe = Join-Path $app 'DeepSeek Harness.exe'
+    $exe = Join-Path $app 'Cinlan Harness.exe'
     $registration = Start-Process $Electron -ArgumentList @(('"' + $launcher + '"'), ('"--user-data-dir=' + $Root + '\profile"'), $scheme, ('"' + $exe + '"')) -PassThru -WindowStyle Hidden
     try {
         if (-not $registration.WaitForExit(20000)) { $registration.Kill(); $registration.WaitForExit(); throw 'Electron protocol registration timed out' }

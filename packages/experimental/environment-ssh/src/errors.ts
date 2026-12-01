@@ -1,6 +1,6 @@
 /** Structured failures owned by the SSH execution-environment provider. */
 
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+import { HarnessError } from '@cinlan/clh-llm'
 
 /** Stable failure categories for SSH prerequisites and daemon installation. */
 export type SshEnvironmentErrorCode =

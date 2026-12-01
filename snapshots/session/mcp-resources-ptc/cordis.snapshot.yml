@@ -1,15 +1,15 @@
-- id: llm-deepseek
+- id: llm-cinlan
   disabled: true
 
 - insert:
     - id: llm-replay
-      name: '@deepseek-ai/dsh-llm-replay'
+      name: '@cinlan/clh-llm-replay'
       config:
         providers:
-          - id: deepseek-official
-            name: DeepSeek
+          - id: cinlan-official
+            name: Cinlan
             models:
-              - id: deepseek-v4-flash
+              - id: cinlan-v4-flash
                 contextWindow: 1000000
                 defaultMaxTokens: 256000
                 reasoningEfforts: [off, low, high, max]
@@ -17,12 +17,12 @@
 
 - insert:
     - id: mcp-resource-catalog
-      name: '@deepseek-ai/dsh-mcp-client'
+      name: '@cinlan/clh-mcp-client'
       config:
         transport: stdio
         serverName: catalog
         command: !!js process.execPath
-        args: !!js '[process.env.DSH_MCP_RESOURCES_FIXTURE]'
+        args: !!js '[process.env.CLH_MCP_RESOURCES_FIXTURE]'
         failOnStartupError: true
         reconnect:
           enabled: false

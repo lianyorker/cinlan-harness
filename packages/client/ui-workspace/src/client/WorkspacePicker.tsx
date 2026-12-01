@@ -13,13 +13,13 @@ import type { ReactElement, ReactNode, RefObject } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Button, IconFolderCloseRegular, IconPlusOutlineRegular, Menu, Modal, type MenuEntry,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@cinlan/clh-client-ui-primitives/client'
 import type {
   WorkspaceId, WorkspaceSnapshot, WorkspaceView,
-} from '@deepseek-ai/dsh-api-workspace-controller/client'
-import { workspaceDisplayTitle } from '@deepseek-ai/dsh-api-workspace-controller/default-workspace'
-import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
+} from '@cinlan/clh-api-workspace-controller/client'
+import { workspaceDisplayTitle } from '@cinlan/clh-api-workspace-controller/default-workspace'
+import type { SnapshotSelectorHook } from '@cinlan/clh-client-ui-slots/client'
+import { TextSearchIndex } from '@cinlan/clh-util-text-search'
 import type { DirectoryFlowOwnerProps, WorkspacePickerFactoryProps, WorkspacePickerProps } from './contract/slots.ts'
 import { distinguishingPathSuffixes } from './path-suffix.ts'
 import css from './WorkspacePicker.module.css'

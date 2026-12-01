@@ -1,16 +1,16 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { AssistantStreamAccumulator, createAssistantMessage, createUserMessage, createSystemMessage, type ToolCallId, createMessage } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, Message, TokenUsage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import SessionStore, { Session, type SessionId, SessionSeq, canonicalHeader } from '@deepseek-ai/dsh-session'
-import type { EpochHeader, SessionEvent, SessionSeq as SessionSeqType } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import type { TokenMeasurement, TokenMeterConfig } from '@deepseek-ai/dsh-token-meter'
+import { Context } from '@cinlan/cordis'
+import { brandString } from '@cinlan/clh-brand'
+import { AssistantStreamAccumulator, createAssistantMessage, createUserMessage, createSystemMessage, type ToolCallId, createMessage } from '@cinlan/clh-llm'
+import type { ContentBlock, Message, TokenUsage } from '@cinlan/clh-llm'
+import type { ContextFormed } from '@cinlan/clh-llm'
+import SessionStore, { Session, type SessionId, SessionSeq, canonicalHeader } from '@cinlan/clh-session'
+import type { EpochHeader, SessionEvent, SessionSeq as SessionSeqType } from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import TokenMeter from '@cinlan/clh-token-meter'
+import type { TokenMeasurement, TokenMeterConfig } from '@cinlan/clh-token-meter'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@cinlan/clh-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }
@@ -231,7 +231,7 @@ describe('TokenMeter pricing', () => {
       content: [{ type: 'text', text: 'question' }],
       source: { kind: 'user' },
     }), { surfaceOp: 'append' })
-    appendHeader(session, header('deepseek-v4-flash', { tools: [READ_TOOL] }))
+    appendHeader(session, header('cinlan-v4-flash', { tools: [READ_TOOL] }))
     const result = service.measure(session)
     expect(result.baseline.kind).toBe('estimated')
     expect(result.totalTokens).toBeGreaterThan(result.surfaceTokens)
@@ -307,7 +307,7 @@ describe('replay anchors and surface folds', () => {
       content: [{ type: 'text', text: 'before' }],
       source: { kind: 'user' },
     }), { surfaceOp: 'append' })
-    appendSuccessfulCall(session, header('deepseek-v4-flash'), {
+    appendSuccessfulCall(session, header('cinlan-v4-flash'), {
       providerText: 'short',
       durableText: 'a much longer rewritten durable assistant answer',
       usage: USAGE,
@@ -325,7 +325,7 @@ describe('replay anchors and surface folds', () => {
     const service = meter()
     const session = Session.create(brandString<SessionId>('low-usage-anchor'))
     appendSystem(session, 'system context')
-    appendSuccessfulCall(session, header('deepseek-v4-flash'), {
+    appendSuccessfulCall(session, header('cinlan-v4-flash'), {
       providerText: 'abcd'.repeat(512),
       usage: { inputTokens: 20, outputTokens: 7 },
     })
@@ -353,7 +353,7 @@ describe('replay anchors and surface folds', () => {
   it('uses an estimated anchor when provider usage is absent', () => {
     const service = meter()
     const session = Session.create(brandString<SessionId>('missing-usage'))
-    appendSuccessfulCall(session, header('deepseek-v4-flash'), {
+    appendSuccessfulCall(session, header('cinlan-v4-flash'), {
       providerText: 'provider',
       durableText: 'rewritten',
     })
@@ -392,10 +392,10 @@ describe('replay anchors and surface folds', () => {
   it('invalidates usage for any canonical envelope change or explicit override', () => {
     const service = meter()
     const session = Session.create(brandString<SessionId>('envelope'))
-    const anchoredHeader = header('deepseek-v4-flash')
+    const anchoredHeader = header('cinlan-v4-flash')
     appendSuccessfulCall(session, anchoredHeader, { usage: USAGE })
     expect(service.measure(session, { ...anchoredHeader, tools: [] }).baseline.kind).toBe('usage')
-    expect(service.measure(session, header('deepseek-v4-pro')).baseline.kind)
+    expect(service.measure(session, header('cinlan-v4-pro')).baseline.kind)
       .toBe('estimated')
     expect(service.measure(session, {
       ...anchoredHeader,
@@ -407,9 +407,9 @@ describe('replay anchors and surface folds', () => {
 
   it('folds the latest full header snapshot into the effective envelope', () => {
     const session = Session.create(brandString<SessionId>('header-snapshot'))
-    appendHeader(session, header('deepseek-v4-flash'))
+    appendHeader(session, header('cinlan-v4-flash'))
     session.append('request/header', {
-      header: header('deepseek-v4-pro'),
+      header: header('cinlan-v4-pro'),
       reason: 'change',
     })
     const result = meter().measure(session)
@@ -420,7 +420,7 @@ describe('replay anchors and surface folds', () => {
   it('replays seeded append and replace operations with signed deltas', () => {
     const service = meter()
     const original = Session.create(brandString<SessionId>('surface-original'))
-    appendSuccessfulCall(original, header('deepseek-v4-flash'), {
+    appendSuccessfulCall(original, header('cinlan-v4-flash'), {
       usage: USAGE,
       providerText: 'long provider answer '.repeat(100),
     })
@@ -455,7 +455,7 @@ describe('replay anchors and surface folds', () => {
 
   it('prices an empty assistant surface anchor as zero', () => {
     const session = Session.create(brandString<SessionId>('empty-assistant'))
-    appendSuccessfulCall(session, header('deepseek-v4-flash'), {
+    appendSuccessfulCall(session, header('cinlan-v4-flash'), {
       providerText: '',
       durableText: '',
     })
@@ -475,7 +475,7 @@ describe('malformed replay and listener lifecycle', () => {
 
   it('rejects an assistant without its step boundary transactionally', () => {
     const session = Session.create(brandString<SessionId>('bad-step'))
-    appendHeader(session, header('deepseek-v4-flash'))
+    appendHeader(session, header('cinlan-v4-flash'))
     session.append('assistant/message', {
       stream: [],
       turn: 1,
@@ -485,7 +485,7 @@ describe('malformed replay and listener lifecycle', () => {
         content: [{ type: 'text', text: 'bad' }],
         source: {
           kind: 'model',
-          ...{ provider: 'mock', model: 'deepseek-v4-flash' },
+          ...{ provider: 'mock', model: 'cinlan-v4-flash' },
         },
       }),
     }, { surfaceOp: 'append' })
@@ -496,7 +496,7 @@ describe('malformed replay and listener lifecycle', () => {
     // A valid append plan whose anchor validation throws: only commit
     // ordering keeps the surface from double-counting across retries.
     const session = Session.create(brandString<SessionId>('bad-step-surface'))
-    appendHeader(session, header('deepseek-v4-flash'))
+    appendHeader(session, header('cinlan-v4-flash'))
     session.append('assistant/message', {
       stream: [],
       turn: 1,
@@ -506,7 +506,7 @@ describe('malformed replay and listener lifecycle', () => {
         content: [{ type: 'text', text: 'planned but never committed' }],
         source: {
           kind: 'model',
-          ...{ provider: 'mock', model: 'deepseek-v4-flash' },
+          ...{ provider: 'mock', model: 'cinlan-v4-flash' },
         },
       }),
     }, { surfaceOp: 'append' })
@@ -531,7 +531,7 @@ describe('malformed replay and listener lifecycle', () => {
 
     const late = Session.create(brandString<SessionId>('late-assistant'))
     late.append('step/start', { turn: 1, step: 1 })
-    appendHeader(late, header('deepseek-v4-flash'))
+    appendHeader(late, header('cinlan-v4-flash'))
     late.append('step/end', { turn: 1, step: 1 })
     late.append('assistant/message', {
       stream: [],
@@ -542,7 +542,7 @@ describe('malformed replay and listener lifecycle', () => {
         content: [],
         source: {
           kind: 'model',
-          ...{ provider: 'mock', model: 'deepseek-v4-flash' },
+          ...{ provider: 'mock', model: 'cinlan-v4-flash' },
         },
       }),
     }, { surfaceOp: 'append' })
@@ -568,7 +568,7 @@ describe('malformed replay and listener lifecycle', () => {
       content: [{ type: 'text', text: 'head' }],
       source: { kind: 'user' },
     }), { surfaceOp: 'append' }).seq
-    appendHeader(session, header('deepseek-v4-flash'))
+    appendHeader(session, header('cinlan-v4-flash'))
     appendUnchecked(session, {
       type: 'assistant/message',
       seq: SessionSeq(session.seq),
@@ -582,7 +582,7 @@ describe('malformed replay and listener lifecycle', () => {
           content: [{ type: 'text', text: 'replacement' }],
           source: {
             kind: 'model',
-            ...{ provider: 'mock', model: 'deepseek-v4-flash' },
+            ...{ provider: 'mock', model: 'cinlan-v4-flash' },
           },
         }),
       },

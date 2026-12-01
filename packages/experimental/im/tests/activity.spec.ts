@@ -1,9 +1,9 @@
 /** Agent activity model: a hosted session's turns, segments, statuses and `im/activity` emissions. */
 import { afterAll, afterEach, describe, expect, it } from 'vitest'
-import { AttachmentId } from '@deepseek-ai/dsh-attachment'
-import type { AssistantStreamFrame } from '@deepseek-ai/dsh-agent'
-import { createToolResultMessage, LlmAttemptId, ToolCallId, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import { SessionSeq } from '@deepseek-ai/dsh-session'
+import { AttachmentId } from '@cinlan/clh-attachment'
+import type { AssistantStreamFrame } from '@cinlan/clh-agent'
+import { createToolResultMessage, LlmAttemptId, ToolCallId, type StreamChunk } from '@cinlan/clh-llm'
+import { SessionSeq } from '@cinlan/clh-session'
 import { ACTIVITY_PREVIEW_CHARS } from '../src/activity.ts'
 import {
   BareActivity, blocked, bootActivity, call, failing, finish, hostedRecord, parts, script, text,

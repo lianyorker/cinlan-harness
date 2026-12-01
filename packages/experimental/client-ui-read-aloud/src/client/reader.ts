@@ -3,11 +3,11 @@
  * still unplayed, so stopping early leaves the later segments unsynthesized. The audition of a voice plays through the
  * same output and replaces a reading in progress, as a reading replaces it.
  */
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { AudioFrame, ReadingPlan, ReadingTarget, SampleRequest, SegmentRequest } from '@deepseek-ai/dsh-read-aloud/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { SynthesisFailureCode } from '@deepseek-ai/dsh-text-to-speech/types'
-import { remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
+import { createSnapshotStore, type SnapshotStore } from '@cinlan/clh-client-store'
+import type { AudioFrame, ReadingPlan, ReadingTarget, SampleRequest, SegmentRequest } from '@cinlan/clh-read-aloud/types'
+import type { SessionId } from '@cinlan/clh-session/types'
+import type { SynthesisFailureCode } from '@cinlan/clh-text-to-speech/types'
+import { remoteErrorOf } from '@cinlan/clh-typert-protocol'
 
 /** Why a reading ended without finishing: no readable text, a classified synthesis failure, or any other failure. */
 export type ReadingNotice = 'no-text' | 'failed' | SynthesisFailureCode

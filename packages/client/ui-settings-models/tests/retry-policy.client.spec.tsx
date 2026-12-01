@@ -2,9 +2,9 @@
 /** Provider retry-policy fields of the Models editor card. */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import Schema from '@deepseek-ai/schemastery'
-import type { SettingsNamespaceView } from '@deepseek-ai/dsh-api-remotes/client'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import Schema from '@cinlan/schemastery'
+import type { SettingsNamespaceView } from '@cinlan/clh-api-remotes/client'
+import type { JsonValue } from '@cinlan/clh-util-values'
 import { ProviderEditor } from '../src/client/ProviderEditor.tsx'
 import type { ModelsOperations } from '../src/client/operations.ts'
 import { en } from '../src/client/locales.ts'
@@ -36,13 +36,13 @@ const json = (schema: Schema): JsonValue => JSON.parse(JSON.stringify(schema.toJ
 
 function deepSeekNamespace(layers: { base?: JsonValue; user?: JsonValue } = {}): SettingsNamespaceView {
   return {
-    ns: 'llm-deepseek',
+    ns: 'llm-cinlan',
     schema: json(Schema.object({
       baseURL: Schema.string(),
       models: Schema.array(Schema.object({ id: Schema.string() })),
       retryPolicy: RetryPolicy,
     })),
-    value: { models: [{ id: 'deepseek-v4-flash' }] },
+    value: { models: [{ id: 'cinlan-v4-flash' }] },
     base: layers.base ?? {},
     user: layers.user ?? {},
     autoGenerate: true, applies: 'live', secrets: [], revision: 3,
@@ -128,7 +128,7 @@ describe('retry policy fields', () => {
     fireEvent.click(apply())
 
     await waitFor(() => { expect(onClose).toHaveBeenCalledWith(true) })
-    expect(writeSettings).toHaveBeenCalledWith('llm-deepseek', [
+    expect(writeSettings).toHaveBeenCalledWith('llm-cinlan', [
       { op: 'set', path: ['retryPolicy', 'mode'], value: 'normal' },
       { op: 'set', path: ['retryPolicy', 'maxRetries'], value: 3 },
       { op: 'set', path: ['retryPolicy', 'retryableCodes'], value: ['INVALID_TOOL_ARGUMENTS', 'RATE_LIMIT', 'SERVER'] },

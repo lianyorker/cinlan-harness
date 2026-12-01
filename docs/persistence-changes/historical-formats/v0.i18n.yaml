@@ -449,10 +449,10 @@
 /session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-schedule-change:
   en: 616eb4ccc6035bda
   zh: 9f8ac1aff9ecd528
-/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-session-log-deepseek-delivery-accepted:
+/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-session-log-cinlan-delivery-accepted:
   en: 11e3a3521c804795
   zh: 9e114a359b90c29d
-/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-session-log-deepseek-delivery-accepted-0-data:
+/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-session-log-cinlan-delivery-accepted-0-data:
   en: 75fb9f5bc9965202
   zh: d9ff2a02aee4c97c
 /session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-session-end-seed:
@@ -629,28 +629,28 @@
 /session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-user-message:
   en: 8b91a6459bc0e65c
   zh: 579ce461dadbfbe2
-/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-web-deepseek-search-llm-request:
+/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-web-cinlan-search-llm-request:
   en: f150a2327ae39e66
   zh: eae62fdd99a8b3b5
-/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-web-deepseek-search-llm-request-0-data-body:
+/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-web-cinlan-search-llm-request-0-data-body:
   en: d296bfa494aa39f4
   zh: f6755293353eec9e
-/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-web-deepseek-search-llm-request-0-data-body-messages:
+/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-web-cinlan-search-llm-request-0-data-body-messages:
   en: 7bc6ebf7746c32f6
   zh: ce03410c4a2af043
-/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-web-deepseek-search-llm-request-0-data-body-messages-0:
+/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-web-cinlan-search-llm-request-0-data-body-messages-0:
   en: b46fbb94b4140ac6
   zh: 7c5768ea21a44b5d
-/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-web-deepseek-search-llm-request-0-data-body-messages-0-content:
+/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-web-cinlan-search-llm-request-0-data-body-messages-0-content:
   en: 85e64f0ed8c70c63
   zh: fdbbaa6bf695750c
-/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-web-deepseek-search-llm-request-0-data-body-messages-0-content-0:
+/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-web-cinlan-search-llm-request-0-data-body-messages-0-content-0:
   en: 559bd65279d98e0d
   zh: 48cf8c0d1c68725e
-/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-web-deepseek-search-llm-request-0-data-body-tools:
+/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-web-cinlan-search-llm-request-0-data-body-tools:
   en: b93841ceb27c424a
   zh: 326d03c92626ebee
-/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-web-deepseek-search-llm-request-0-data-body-tools-0:
+/session-v0-persistence-format/complete-schemas/resolved-persistence-types/event-web-cinlan-search-llm-request-0-data-body-tools-0:
   en: c4dc73d6e1e1f735
   zh: a1fcd41a46736b2d
 /session-v0-persistence-format/complete-schemas/resolved-persistence-types/every:
@@ -1001,7 +1001,7 @@
 /session-v0-persistence-format/complete-schemas/resolved-persistence-types/packages-todo-tool-todo-src-types-ts-todoitem:
   en: 0e69a3e398b4614b
   zh: dda89947907528ac
-/session-v0-persistence-format/complete-schemas/resolved-persistence-types/packages-web-web-search-deepseek-src-provider-ts-deepseeksearchllmrequest:
+/session-v0-persistence-format/complete-schemas/resolved-persistence-types/packages-web-web-search-cinlan-src-provider-ts-deepseeksearchllmrequest:
   en: 46739f64ad77c2bd
   zh: 448b3d91be7b7381
 /session-v0-persistence-format/complete-schemas/resolved-persistence-types/packages-workflow-tool-workflow-src-types-ts-toolworkflowagentenddata:
@@ -1097,7 +1097,7 @@
 /session-v0-persistence-format/complete-schemas/resolved-persistence-types/session:
   en: 048cb1117c9013a5
   zh: 048cb1117c9013a5
-/session-v0-persistence-format/complete-schemas/resolved-persistence-types/session-log-deepseek-delivery-accepted:
+/session-v0-persistence-format/complete-schemas/resolved-persistence-types/session-log-cinlan-delivery-accepted:
   en: ffc8a093c3f86b77
   zh: ffc8a093c3f86b77
 /session-v0-persistence-format/complete-schemas/resolved-persistence-types/session-reference:
@@ -1268,7 +1268,7 @@
 /session-v0-persistence-format/complete-schemas/resolved-persistence-types/web-search-20250305:
   en: d7bdd7805e7f8acc
   zh: d7bdd7805e7f8acc
-/session-v0-persistence-format/complete-schemas/resolved-persistence-types/web-deepseek-search-llm-request:
+/session-v0-persistence-format/complete-schemas/resolved-persistence-types/web-cinlan-search-llm-request:
   en: c2ac7c44723d7c64
   zh: c2ac7c44723d7c64
 /session-v0-persistence-format/complete-schemas/resolved-persistence-types/webhook:

@@ -277,15 +277,15 @@ function remainingPoints(points, required) {
 // request the configured scope does not select even if that filter stops applying.
 function requireReviewScope(scope, pullNumber) {
   if (scope === undefined || scope === '') {
-    throw new Error('DSH_APPROVAL_REVIEW_SCOPE is not set; refusing to publish a machine review')
+    throw new Error('CLH_APPROVAL_REVIEW_SCOPE is not set; refusing to publish a machine review')
   }
   if (scope === 'all') return
   const number = Number(scope)
   if (!CANONICAL_PULL_NUMBER.test(scope) || !Number.isSafeInteger(number)) {
-    throw new Error(`DSH_APPROVAL_REVIEW_SCOPE must be 'all' or a canonical pull-request number, not ${JSON.stringify(scope)}`)
+    throw new Error(`CLH_APPROVAL_REVIEW_SCOPE must be 'all' or a canonical pull-request number, not ${JSON.stringify(scope)}`)
   }
   if (number !== pullNumber) {
-    throw new Error(`DSH_APPROVAL_REVIEW_SCOPE selects pull request #${number}, not #${pullNumber}`)
+    throw new Error(`CLH_APPROVAL_REVIEW_SCOPE selects pull request #${number}, not #${pullNumber}`)
   }
 }
 
@@ -317,7 +317,7 @@ async function main() {
     process.stdout.write('Skipped an issue, closed pull request, or superseded pull-request head.\n')
     return
   }
-  requireReviewScope(process.env.DSH_APPROVAL_REVIEW_SCOPE, pullRequestFromEvent(event).number)
+  requireReviewScope(process.env.CLH_APPROVAL_REVIEW_SCOPE, pullRequestFromEvent(event).number)
   await runApprovalCheck({
     event,
     policySource,

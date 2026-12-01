@@ -3,13 +3,13 @@
 - id: agent-instructions
   disabled: true
 
-- id: llm-deepseek
+- id: llm-cinlan
   config:
     models:
-      - id: deepseek-v4-flash
+      - id: cinlan-v4-flash
         contextWindow: 100000
         maxTokens: 1000
-      - id: deepseek-v4-pro
+      - id: cinlan-v4-pro
         contextWindow: 8792
         maxTokens: 1000
 

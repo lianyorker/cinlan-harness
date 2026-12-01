@@ -2,15 +2,15 @@
  * Viewer read channel: one request the Relay forwards unread and the owner's answer to it.
  *
  * The viewer page speaks this channel instead of the owner's HTTP API, so the Relay stays
- * ignorant of DSH endpoints and payloads. Both halves of the package import these types; the
+ * ignorant of CLH endpoints and payloads. Both halves of the package import these types; the
  * Relay only moves the encoded values.
  *
- * @module @deepseek-ai/dsh-experimental-liveshare/src/viewer-channel
+ * @module @cinlan/clh-experimental-liveshare/src/viewer-channel
  */
 
 /**
  * Page global the Relay's carrier installs on a viewer page. The carrier writes the same name in
- * `@deepseek-ai/dsh-experimental-liveshare-protocol`; it is restated here because a client bundle may
+ * `@cinlan/clh-experimental-liveshare-protocol`; it is restated here because a client bundle may
  * not import that package's values.
  */
 export const LIVESHARE_VIEWER_GLOBAL = '__DSH_LIVESHARE_VIEWER__'

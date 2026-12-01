@@ -3,14 +3,14 @@ import { mkdir, mkdtemp, readdir, realpath, rename, rm, stat, writeFile } from '
 import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import SessionStore, { type SessionId, type Session } from '@deepseek-ai/dsh-session'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
+import { Context } from '@cinlan/cordis'
+import type {} from '@cinlan/clh-agent'
+import SessionStore, { type SessionId, type Session } from '@cinlan/clh-session'
+import LocalSubprocessRuntime from '@cinlan/clh-subprocess-local'
+import LocalFileSystem from '@cinlan/clh-fs-local'
 import * as WorkspaceChanges from '../src/index.ts'
 import { changes, endTurn, git, mutate, scratchDir, settle, startTurn, toolCall } from './support.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 const cleanups: Array<() => Promise<unknown>> = []
 afterEach(async () => {
@@ -183,7 +183,7 @@ describe('workspace-changes in a repository', () => {
     const root = await repository()
     const cwd = join(root, 'pkg')
     await mkdir(cwd)
-    const outside = await mkdtemp(join(homedir(), '.dsh-workspace-changes-test-'))
+    const outside = await mkdtemp(join(homedir(), '.clh-workspace-changes-test-'))
     cleanups.push(() => rm(outside, { recursive: true, force: true }))
     const { ctx } = await boot()
     const session = ctx.sessions.create(brandString<SessionId>('nested'), { meta: { cwd } })
@@ -336,7 +336,7 @@ describe('workspace-changes without a repository', () => {
     const cwd = await scratchDir('dsh-workspace-changes-plain-', cleanups)
     await writeFile(join(cwd, 'existing.txt'), 'before\n')
     await writeFile(join(cwd, 'shell.txt'), 'shell\n')
-    const outside = await mkdtemp(join(homedir(), '.dsh-workspace-changes-plain-'))
+    const outside = await mkdtemp(join(homedir(), '.clh-workspace-changes-plain-'))
     cleanups.push(() => rm(outside, { recursive: true, force: true }))
     const { ctx } = await boot()
     const warn = vi.spyOn(ctx.logger, 'warn').mockImplementation(() => undefined)

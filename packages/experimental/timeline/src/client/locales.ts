@@ -1,6 +1,6 @@
-import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
+import type {} from '@cinlan/clh-client-ui-slots/client'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@cinlan/clh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     timeline: TimelineKey
   }

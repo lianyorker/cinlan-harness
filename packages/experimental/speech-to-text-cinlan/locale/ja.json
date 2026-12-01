@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Cinlan クラウド認識",
+    "description": "Cinlan アカウントへのログインまたは Cinlan API キーで、Cinlan のクラウドサービスを使って録音を文字起こしします。"
+  }
+}

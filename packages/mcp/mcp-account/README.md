@@ -3,7 +3,7 @@ description: "Show the OAuth server account of each MCP connector plugin on the 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-mcp-account
+# @cinlan/clh-mcp-account
 
 English | [中文](README.zh.md)
 
@@ -28,7 +28,7 @@ MCP connector plugins such as Linear and Notion register their OAuth server with
 A connector's Host row registers its server with the MCP manager and its account with this service, inside `ctx.inject`, so a composition without the service, such as a headless profile, loads the connector without the page:
 
 ```ts ignore-check
-import type {} from '@deepseek-ai/dsh-mcp-account'
+import type {} from '@cinlan/clh-mcp-account'
 
 export function apply(ctx: Context): void {
   ctx.inject(['mcpAccounts'], (scope) => {
@@ -57,7 +57,7 @@ The returned disposer withdraws the account from every page.
 | Closed | Unavailable | Retry, which restarts the server |
 | Waiting for credentials, disabled, or failed | Unavailable | Retry only when a restart recovers the failure |
 
-After a failed authorization, a disconnected or unavailable section also shows that authorization did not complete. The line under every section says that authorization completes in a browser on the computer running DSH. A connection and a sign-out report the connector's notice in the browser that started them.
+After a failed authorization, a disconnected or unavailable section also shows that authorization did not complete. The line under every section says that authorization completes in a browser on the computer running CLH. A connection and a sign-out report the connector's notice in the browser that started them.
 
 -----
 

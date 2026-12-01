@@ -73,7 +73,7 @@ describe('SSH daemon bootstrap', () => {
   it('resolves an omitted daemonPath from the remote home directory', async () => {
     await fs.appendFile(join(root, 'supported.cjs'), `require('node:os').homedir = () => ${JSON.stringify(root)};\n`)
     const destination = await bootstrapDaemon(run, { host: config.host, node: config.node }, bundle, active())
-    expect(destination).toBe(join(root, '.cache', 'dsh', 'environment', 'daemon.js'))
+    expect(destination).toBe(join(root, '.cache', 'clh', 'environment', 'daemon.js'))
     expect(await fs.readFile(destination, 'utf8')).toBe(source)
   })
 

@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-workflow-run",
-  "description": "Durable workflow-run Conversation Node and nested member disclosure for dsh web",
+  "name": "@cinlan/clh-client-ui-workflow-run",
+  "description": "Durable workflow-run Conversation Node and nested member disclosure for clh web",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/client/ui-workflow-run"
   },
   "type": "module",
@@ -26,17 +26,17 @@
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json"
   },
-  "dsh": {
+  "clh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-session-controller",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-chat",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-renderer",
-        "@deepseek-ai/dsh-client-ui-session",
-        "@deepseek-ai/dsh-client-ui-session-status",
-        "@deepseek-ai/dsh-client-ui-workspace"
+        "@cinlan/clh-api-session-controller",
+        "@cinlan/clh-client-locale",
+        "@cinlan/clh-client-ui-chat",
+        "@cinlan/clh-client-ui-conversation",
+        "@cinlan/clh-client-ui-renderer",
+        "@cinlan/clh-client-ui-session",
+        "@cinlan/clh-client-ui-session-status",
+        "@cinlan/clh-client-ui-workspace"
       ],
       "platform": "web"
     }
@@ -56,25 +56,25 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@cinlan/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-chat": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-conversation": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session-status": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-workspace": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-tool-workflow": "workspace:*",
-    "@deepseek-ai/dsh-workflow": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
+    "@cinlan/clh-api-session-controller": "workspace:*",
+    "@cinlan/clh-client-locale": "workspace:*",
+    "@cinlan/clh-client-store": "workspace:*",
+    "@cinlan/clh-client-test-runtime": "workspace:*",
+    "@cinlan/clh-client-ui-chat": "workspace:*",
+    "@cinlan/clh-client-ui-conversation": "workspace:*",
+    "@cinlan/clh-client-ui-primitives": "workspace:*",
+    "@cinlan/clh-client-ui-slots": "workspace:*",
+    "@cinlan/clh-client-ui-renderer": "workspace:*",
+    "@cinlan/clh-client-ui-session": "workspace:*",
+    "@cinlan/clh-client-ui-session-status": "workspace:*",
+    "@cinlan/clh-client-ui-workspace": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-tool-workflow": "workspace:*",
+    "@cinlan/clh-workflow": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
     "react": "^19.3.1"
   }
 }

@@ -72,7 +72,7 @@ function packFixture(options: {
     version: options.version,
     main: 'lib/index.js',
     ...options.dependencies === undefined ? {} : { dependencies: options.dependencies },
-    ...options.patch === undefined ? {} : { dsh: { bundle: { patch: options.patch } } },
+    ...options.patch === undefined ? {} : { clh: { bundle: { patch: options.patch } } },
   }
   mkdirSync(join(staging, 'package', 'lib'), { recursive: true })
   writeFileSync(join(staging, 'package', 'package.json'), JSON.stringify(manifest))
@@ -131,8 +131,8 @@ describe('catalog and local closure', () => {
     }
     expect(selection.workspaceNames).toEqual(expect.arrayContaining(selection.members.map(member => member.name)))
     // A vendor package keeps its own version line, so a run must not assume one shared version.
-    expect(packages.get('@deepseek-ai/cordis')?.manifest.version)
-      .not.toBe(packages.get('@deepseek-ai/dsh-brand')?.manifest.version)
+    expect(packages.get('@cinlan/cordis')?.manifest.version)
+      .not.toBe(packages.get('@cinlan/clh-brand')?.manifest.version)
     // Nothing in this closure is built for another platform, on any host.
     expect(selection.foreignTargets).toEqual([])
   })
@@ -227,7 +227,7 @@ describe('packed archives', () => {
     const staging = join(destination, 'staging')
     mkdirSync(join(staging, 'package'), { recursive: true })
     writeFileSync(join(staging, 'package', 'package.json'), JSON.stringify({
-      name: '@scope/pkg', version: '1.0.0', main: 'lib/index.js', dsh: { bundle: { patch: 'cordis.patch.yml' } },
+      name: '@scope/pkg', version: '1.0.0', main: 'lib/index.js', clh: { bundle: { patch: 'cordis.patch.yml' } },
     }))
     capture('tar', ['-czf', join(destination, 'scope-pkg-1.0.0.tgz'), '-C', staging, 'package'])
     const member = workspacePackage('@scope/pkg', { version: '1.0.0' })
@@ -247,7 +247,7 @@ describe('packed archives', () => {
     const stripped = join(destination, 'stripped')
     mkdirSync(join(stripped, 'package'), { recursive: true })
     writeFileSync(join(stripped, 'package', 'package.json'), JSON.stringify({
-      name: '@scope/bundle', version: '1.0.0', main: 'lib/index.js', dsh: { bundle: { patch: 'cordis.patch.yml' } },
+      name: '@scope/bundle', version: '1.0.0', main: 'lib/index.js', clh: { bundle: { patch: 'cordis.patch.yml' } },
     }))
     mkdirSync(join(stripped, 'package', 'lib'), { recursive: true })
     writeFileSync(join(stripped, 'package', 'lib', 'index.js'), 'export default 1\n')
@@ -354,14 +354,14 @@ describe('registry HTTP', () => {
     const destination = temporaryDirectory('dsh-local-registry-miss-')
     const { artifact } = fabricate({ destination, name: '@scope/local', version: '1.0.0', source: 'export default 1\n' })
     const url = await servingRun({
-      destination, artifacts: [artifact], workspaceNames: ['@scope/local', '@deepseek-ai/dsh-private-thing'],
+      destination, artifacts: [artifact], workspaceNames: ['@scope/local', '@cinlan/clh-private-thing'],
     })
-    const owned = await fetch(`${url}@deepseek-ai%2fdsh-private-thing`)
+    const owned = await fetch(`${url}@cinlan-ai%2fdsh-private-thing`)
     expect(owned.status).toBe(404)
     const refusal = await owned.json() as { reason?: string }
     expect(refusal.reason ?? '').toContain('repository-owned')
     // A repository-owned name that is not even in the closure must never reach npm.
-    expect((await fetch(`${url}@deepseek-ai%2fdsh-private-thing/1.0.0`)).status).toBe(404)
+    expect((await fetch(`${url}@cinlan-ai%2fdsh-private-thing/1.0.0`)).status).toBe(404)
 
     const external = await fetch(`${url}@anthropic-ai%2fclaude-agent-sdk`, { redirect: 'manual' })
     expect(external.status).toBe(302)
@@ -415,7 +415,7 @@ describe('run record', () => {
     const { artifact } = fabricate({ destination, name: '@scope/local', version: '1.0.0', source: 'export default 1\n' })
     const manifest = createRegistryManifest({
       buildId: 'run-1',
-      source: { commit: 'a'.repeat(40), dirty: true, dshVersion: '0.0.0-test' },
+      source: { commit: 'a'.repeat(40), dirty: true, clhVersion: '0.0.0-test' },
       entries: ['@scope/local'],
       workspaceNames: ['@scope/local', '@scope/absent'],
       artifacts: [artifact],
@@ -423,7 +423,7 @@ describe('run record', () => {
     expect(manifest).toEqual({
       schemaVersion: 1,
       buildId: 'run-1',
-      source: { commit: 'a'.repeat(40), dirty: true, dshVersion: '0.0.0-test' },
+      source: { commit: 'a'.repeat(40), dirty: true, clhVersion: '0.0.0-test' },
       entries: ['@scope/local'],
       workspaceNames: ['@scope/local', '@scope/absent'],
       packages: [{ name: '@scope/local', version: '1.0.0', file: artifact.file, bytes: artifact.bytes, integrity: artifact.integrity }],

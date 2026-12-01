@@ -2,14 +2,14 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readFile } from 'node:fs/promises'
 import { join, win32 } from 'node:path'
-import { isWsl, type HostEnvironmentFacts } from '@deepseek-ai/dsh-native-command'
-import { writeFileAtomic } from '@deepseek-ai/dsh-atomic-write'
-import { NativeError } from '@deepseek-ai/dsh-cua/native-client'
-import type { SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import { isWsl, type HostEnvironmentFacts } from '@cinlan/clh-native-command'
+import { writeFileAtomic } from '@cinlan/clh-atomic-write'
+import { NativeError } from '@cinlan/clh-cua/native-client'
+import type { SubprocessRuntime } from '@cinlan/clh-subprocess'
 import { z } from 'zod'
 import type { NativeArchitecture } from './native-build.ts'
 
-/** DSH execution environment, independently of the Windows desktop it controls. */
+/** CLH execution environment, independently of the Windows desktop it controls. */
 export type WindowsHost = 'windows' | 'wsl'
 
 /**

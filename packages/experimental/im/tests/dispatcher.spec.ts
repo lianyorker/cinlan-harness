@@ -3,10 +3,10 @@
  * otherwise unhandled message to one shared hosted session, with a chat header and per-chat bindings.
  */
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
-import { Satori, h } from '@deepseek-ai/cordis-plugin-im-core'
-import type { InboundMessage } from '@deepseek-ai/cordis-plugin-im-core'
-import { createTextMode, FakeAdapter } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
-import { renderPrompt } from '@deepseek-ai/dsh-system-prompt'
+import { Satori, h } from '@cinlan/cordis-plugin-im-core'
+import type { InboundMessage } from '@cinlan/cordis-plugin-im-core'
+import { createTextMode, FakeAdapter } from '@cinlan/cordis-plugin-im-core/src/testing.ts'
+import { renderPrompt } from '@cinlan/clh-system-prompt'
 import { ImChatKey, ImMessageKey, ImSourceId, type ImConfig, type ImMessageEvent, type ImOutcome } from '../src/api.ts'
 import { Config, DEFAULT_DISPATCHER_PROMPT } from '../src/config.ts'
 import { chatHeader, DISPATCHER_KEY, DISPATCHER_OWNER, ImDispatcher } from '../src/dispatcher.ts'

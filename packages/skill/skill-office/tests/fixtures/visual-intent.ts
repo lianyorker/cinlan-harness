@@ -5,13 +5,13 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execa } from 'execa'
 import { expect, it } from 'vitest'
-import { runLoaderSmoke } from '@deepseek-ai/dsh-loader-smoke'
-import { parseSessionLog } from '@deepseek-ai/dsh-llm-replay'
+import { runLoaderSmoke } from '@cinlan/clh-loader-smoke'
+import { parseSessionLog } from '@cinlan/clh-llm-replay'
 import { officeCalls, officeModelPatches, officeToolPatches } from './real-office.ts'
 
 const repo = fileURLToPath(new URL('../../../../../', import.meta.url))
 const assetRoot = fileURLToPath(new URL('../../assets/', import.meta.url))
-const runtime = process.env.DSH_PRIMARY_RUNTIME
+const runtime = process.env.CLH_PRIMARY_RUNTIME
 const python = runtime && join(runtime, 'dependencies/python', process.platform === 'win32' ? 'python.exe' : 'bin/python3')
 
 type DocumentFormat = 'docx' | 'pptx' | 'xlsx'
@@ -77,18 +77,18 @@ export function registerVisualIntentCases(selected: readonly DocumentFormat[]): 
         configPath, processTimeoutMs: 110_000,
         binArgs: ['--profile', 'headless', '--patch', configPath,
           `In input.${format}, ${task}; save result.${format}. ${suffix} Respond briefly in English.`],
-        env: { DSH_PRIMARY_RUNTIME: runtime, DSH_PERMISSION_MODE: 'danger-full-access',
-          DSH_HOME: join(controlRoot, 'home'), DSH_AGENTS_HOME: join(controlRoot, 'agents'),
-          DSH_TELEMETRY_DISABLED: '1',
+        env: { CLH_PRIMARY_RUNTIME: runtime, CLH_PERMISSION_MODE: 'danger-full-access',
+          CLH_HOME: join(controlRoot, 'home'), CLH_AGENTS_HOME: join(controlRoot, 'agents'),
+          CLH_TELEMETRY_DISABLED: '1',
           TMPDIR: previewRoot, TMP: previewRoot, TEMP: previewRoot,
-          HTTP_PROXY: process.env.DSH_OFFICE_TEST_PROXY, HTTPS_PROXY: process.env.DSH_OFFICE_TEST_PROXY },
+          HTTP_PROXY: process.env.CLH_OFFICE_TEST_PROXY, HTTPS_PROXY: process.env.CLH_OFFICE_TEST_PROXY },
         async prepare(cwd) {
           await execa(python!, ['-c', seed], { cwd })
-          const testAssetRoot = process.env.DSH_OFFICE_TEST_ASSET_ROOT ?? assetRoot
+          const testAssetRoot = process.env.CLH_OFFICE_TEST_ASSET_ROOT ?? assetRoot
           await writeFile(configPath, JSON.stringify([
-            { insert: [{ id: 'skill-office', name: '@deepseek-ai/dsh-skill-office', config: { assetRoot: testAssetRoot } }] },
+            { insert: [{ id: 'skill-office', name: '@cinlan/clh-skill-office', config: { assetRoot: testAssetRoot } }] },
             ...officeToolPatches(),
-            { insert: [{ id: 'workspace-dependencies', name: '@deepseek-ai/dsh-tool-workspace-dependencies', config: { source: runtime! } }] },
+            { insert: [{ id: 'workspace-dependencies', name: '@cinlan/clh-tool-workspace-dependencies', config: { source: runtime! } }] },
             ...officeModelPatches(),
             { id: 'session-persistence-jsonl', config: { root: sessionRoot, compression: 'none' } },
           ]))
@@ -98,7 +98,7 @@ export function registerVisualIntentCases(selected: readonly DocumentFormat[]): 
           const log = logs.find(path => path.endsWith('session.v4.jsonl'))
           expect(log, `No recorded session for ${format} ${intent} in ${sessionRoot}`).toBeDefined()
           const bytes = await readFile(join(sessionRoot, log!))
-          const traceDir = process.env.DSH_OFFICE_TRACE_DIR
+          const traceDir = process.env.CLH_OFFICE_TRACE_DIR
           if (traceDir !== undefined) {
             await mkdir(traceDir, { recursive: true })
             await writeFile(join(traceDir, `${format}-${kind}-${intent}.jsonl`), bytes)

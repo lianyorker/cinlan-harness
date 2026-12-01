@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { resolveNpmPackageLock, type NpmPackageLock, type RegistryIndex } from './benchmark-npm-resolution.ts'
 import {
-  assertDualDshInstallLayout,
+  assertDualClhInstallLayout,
   assertRequiredPeerDeclared,
   assertResolutionWorkBudget,
   assertSingleExternalInstallation,
-  buildDualDshRegistry,
+  buildDualClhRegistry,
   MAX_RESOLUTION_WORK_UNITS,
   withNewerExternalRelease,
 } from './verify-npm-install-layout.ts'
@@ -14,71 +14,71 @@ function validLayout(): NpmPackageLock {
   return {
     lockfileVersion: 3,
     packages: {
-      '': { dependencies: { '@deepseek-ai/dsh': '0.2.0', 'dsh-previous': 'npm:@deepseek-ai/dsh@0.1.0' } },
-      'node_modules/@deepseek-ai/cordis': { version: '4.0.1' },
-      'node_modules/@deepseek-ai/dsh': {
+      '': { dependencies: { '@cinlan/clh': '0.2.0', 'dsh-previous': 'npm:@cinlan/clh@0.1.0' } },
+      'node_modules/@cinlan/cordis': { version: '4.0.1' },
+      'node_modules/@cinlan/clh': {
         version: '0.2.0',
-        dependencies: { '@deepseek-ai/dsh-child': '^0.2.0' },
-        peerDependencies: { '@deepseek-ai/cordis': '^4.0.1' },
+        dependencies: { '@cinlan/clh-child': '^0.2.0' },
+        peerDependencies: { '@cinlan/cordis': '^4.0.1' },
       },
-      'node_modules/@deepseek-ai/dsh-child': {
+      'node_modules/@cinlan/clh-child': {
         version: '0.2.0',
-        dependencies: { '@deepseek-ai/dsh-leaf': '^0.2.0' },
+        dependencies: { '@cinlan/clh-leaf': '^0.2.0' },
       },
-      'node_modules/@deepseek-ai/dsh-leaf': { version: '0.2.0' },
+      'node_modules/@cinlan/clh-leaf': { version: '0.2.0' },
       'node_modules/dsh-previous': {
-        name: '@deepseek-ai/dsh',
+        name: '@cinlan/clh',
         version: '0.1.0',
-        dependencies: { '@deepseek-ai/dsh-child': '^0.1.0' },
-        peerDependencies: { '@deepseek-ai/cordis': '^4.0.1' },
+        dependencies: { '@cinlan/clh-child': '^0.1.0' },
+        peerDependencies: { '@cinlan/cordis': '^4.0.1' },
       },
-      'node_modules/dsh-previous/node_modules/@deepseek-ai/dsh-child': {
+      'node_modules/dsh-previous/node_modules/@cinlan/clh-child': {
         version: '0.1.0',
-        dependencies: { '@deepseek-ai/dsh-leaf': '^0.1.0' },
+        dependencies: { '@cinlan/clh-leaf': '^0.1.0' },
       },
-      'node_modules/dsh-previous/node_modules/@deepseek-ai/dsh-leaf': { version: '0.1.0' },
+      'node_modules/dsh-previous/node_modules/@cinlan/clh-leaf': { version: '0.1.0' },
     },
   }
 }
 
 describe('npm install layout verifier', () => {
-  it('creates two incompatible versions of every DSH package', () => {
+  it('creates two incompatible versions of every CLH package', () => {
     const index: RegistryIndex = new Map([
-      ['@deepseek-ai/dsh', new Map([['0.1.1-rc.2', {
-        name: '@deepseek-ai/dsh',
+      ['@cinlan/clh', new Map([['0.1.1-rc.2', {
+        name: '@cinlan/clh',
         version: '0.1.1-rc.2',
-        dependencies: { '@deepseek-ai/dsh-child': '^0.1.1-rc.2' },
-        peerDependencies: { '@deepseek-ai/cordis': '^4.0.1' },
+        dependencies: { '@cinlan/clh-child': '^0.1.1-rc.2' },
+        peerDependencies: { '@cinlan/cordis': '^4.0.1' },
       }]])],
-      ['@deepseek-ai/dsh-child', new Map([['0.1.1-rc.2', {
-        name: '@deepseek-ai/dsh-child',
+      ['@cinlan/clh-child', new Map([['0.1.1-rc.2', {
+        name: '@cinlan/clh-child',
         version: '0.1.1-rc.2',
       }]])],
-      ['@deepseek-ai/cordis', new Map([['4.0.1', {
-        name: '@deepseek-ai/cordis',
+      ['@cinlan/cordis', new Map([['4.0.1', {
+        name: '@cinlan/cordis',
         version: '4.0.1',
       }]])],
     ])
 
-    const dual = buildDualDshRegistry(index, '0.1.1-rc.2')
+    const dual = buildDualClhRegistry(index, '0.1.1-rc.2')
 
-    expect([...dual.get('@deepseek-ai/dsh')?.keys() ?? []]).toEqual(['0.1.0', '0.2.0'])
-    expect(dual.get('@deepseek-ai/dsh')?.get('0.1.0')).toMatchObject({
+    expect([...dual.get('@cinlan/clh')?.keys() ?? []]).toEqual(['0.1.0', '0.2.0'])
+    expect(dual.get('@cinlan/clh')?.get('0.1.0')).toMatchObject({
       version: '0.1.0',
-      dependencies: { '@deepseek-ai/dsh-child': '^0.1.0' },
-      peerDependencies: { '@deepseek-ai/cordis': '^4.0.1' },
+      dependencies: { '@cinlan/clh-child': '^0.1.0' },
+      peerDependencies: { '@cinlan/cordis': '^4.0.1' },
     })
-    expect(dual.get('@deepseek-ai/dsh')?.get('0.2.0')).toMatchObject({
+    expect(dual.get('@cinlan/clh')?.get('0.2.0')).toMatchObject({
       version: '0.2.0',
-      dependencies: { '@deepseek-ai/dsh-child': '^0.2.0' },
+      dependencies: { '@cinlan/clh-child': '^0.2.0' },
     })
-    expect(dual.get('@deepseek-ai/cordis')).toBe(index.get('@deepseek-ai/cordis'))
+    expect(dual.get('@cinlan/cordis')).toBe(index.get('@cinlan/cordis'))
   })
 
-  it('accepts isolated DSH releases with one shared Cordis installation', () => {
-    expect(assertDualDshInstallLayout(validLayout())).toEqual({
-      dshPackagesPerVersion: 3,
-      checkedDshEdges: 4,
+  it('accepts isolated CLH releases with one shared Cordis installation', () => {
+    expect(assertDualClhInstallLayout(validLayout())).toEqual({
+      clhPackagesPerVersion: 3,
+      checkedClhEdges: 4,
     })
   })
 
@@ -87,10 +87,10 @@ describe('npm install layout verifier', () => {
     ['react-dom', 'node_modules/react-dom'],
     ['react', 'node_modules/dsh-previous/node_modules/react'],
     ['react-dom', 'node_modules/dsh-previous/node_modules/react-dom'],
-  ])('rejects browser runtime %s installed at %s in the DSH-only consumer', (name, path) => {
+  ])('rejects browser runtime %s installed at %s in the CLH-only consumer', (name, path) => {
     const layout = validLayout()
     const packages = { ...layout.packages, [path]: { version: '18.3.1' } }
-    expect(() => assertDualDshInstallLayout({ ...layout, packages })).toThrow(
+    expect(() => assertDualClhInstallLayout({ ...layout, packages })).toThrow(
       `${path}: ${name} is a browser build input`,
     )
   })
@@ -98,11 +98,11 @@ describe('npm install layout verifier', () => {
   it('rejects an internal edge that crosses release versions', () => {
     const layout = validLayout()
     const packages = { ...layout.packages }
-    Reflect.deleteProperty(packages, 'node_modules/dsh-previous/node_modules/@deepseek-ai/dsh-leaf')
+    Reflect.deleteProperty(packages, 'node_modules/dsh-previous/node_modules/@cinlan/clh-leaf')
 
-    expect(() => assertDualDshInstallLayout({ ...layout, packages })).toThrow(
-      'node_modules/dsh-previous/node_modules/@deepseek-ai/dsh-child: dependencies '
-      + '@deepseek-ai/dsh-leaf resolves to node_modules/@deepseek-ai/dsh-leaf@0.2.0, expected 0.1.0',
+    expect(() => assertDualClhInstallLayout({ ...layout, packages })).toThrow(
+      'node_modules/dsh-previous/node_modules/@cinlan/clh-child: dependencies '
+      + '@cinlan/clh-leaf resolves to node_modules/@cinlan/clh-leaf@0.2.0, expected 0.1.0',
     )
   })
 
@@ -110,30 +110,30 @@ describe('npm install layout verifier', () => {
     const layout = validLayout()
     const packages = {
       ...layout.packages,
-      'node_modules/dsh-previous/node_modules/@deepseek-ai/cordis': { version: '4.0.1' },
+      'node_modules/dsh-previous/node_modules/@cinlan/cordis': { version: '4.0.1' },
     }
 
-    expect(() => assertDualDshInstallLayout({ ...layout, packages })).toThrow(
-      'expected one shared @deepseek-ai/cordis',
+    expect(() => assertDualClhInstallLayout({ ...layout, packages })).toThrow(
+      'expected one shared @cinlan/cordis',
     )
   })
 })
 
 /**
- * One DSH release in which `dsh-first` depends on a package that requires zod as a peer and `dsh-second`
+ * One CLH release in which `dsh-first` depends on a package that requires zod as a peer and `dsh-second`
  * pins zod. npm processes `dsh-first` before `dsh-second`.
  */
 function sharedZodRegistry(firstDeclaresZod: boolean): RegistryIndex {
   const manifest = (name: string, fields: object = {}) =>
     [name, new Map([['1.0.0', { name, version: '1.0.0', ...fields }]])] as const
   return new Map([
-    manifest('@deepseek-ai/dsh', {
-      dependencies: { '@deepseek-ai/dsh-first': '1.0.0', '@deepseek-ai/dsh-second': '1.0.0' },
+    manifest('@cinlan/clh', {
+      dependencies: { '@cinlan/clh-first': '1.0.0', '@cinlan/clh-second': '1.0.0' },
     }),
-    manifest('@deepseek-ai/dsh-first', {
+    manifest('@cinlan/clh-first', {
       dependencies: { 'zod-peer-host': '1.0.0', ...(firstDeclaresZod ? { zod: '4.6.6' } : {}) },
     }),
-    manifest('@deepseek-ai/dsh-second', { dependencies: { zod: '4.6.6' } }),
+    manifest('@cinlan/clh-second', { dependencies: { zod: '4.6.6' } }),
     manifest('zod-peer-host', { peerDependencies: { zod: '^4.0.0' } }),
     ['zod', new Map([['4.6.6', { name: 'zod', version: '4.6.6' }]])],
   ])
@@ -161,10 +161,10 @@ describe('shared external package installation', () => {
     expect(() => withNewerExternalRelease(new Map(), 'zod')).toThrow('registry contains no release of zod')
   })
 
-  it('rejects a DSH package that leaves a required peer of its dependency undeclared', () => {
+  it('rejects a CLH package that leaves a required peer of its dependency undeclared', () => {
     expect(() => { assertRequiredPeerDeclared(sharedZodRegistry(false), 'zod') }).toThrow(
-      'DSH package(s) depend on a package that requires zod as a peer without declaring zod:\n'
-      + '  - @deepseek-ai/dsh-first: zod-peer-host@1.0.0 requires zod@^4.0.0\n',
+      'CLH package(s) depend on a package that requires zod as a peer without declaring zod:\n'
+      + '  - @cinlan/clh-first: zod-peer-host@1.0.0 requires zod@^4.0.0\n',
     )
   })
 
@@ -193,8 +193,8 @@ describe('shared external package installation', () => {
       assertSingleExternalInstallation({
         lockfileVersion: 3,
         packages: {
-          '': { dependencies: { '@deepseek-ai/dsh': '1.0.0' } },
-          'node_modules/@deepseek-ai/dsh': { version: '1.0.0', dependencies: { zod: '4.6.6' } },
+          '': { dependencies: { '@cinlan/clh': '1.0.0' } },
+          'node_modules/@cinlan/clh': { version: '1.0.0', dependencies: { zod: '4.6.6' } },
           'node_modules/zod': { version: '4.6.6' },
         },
       }, 'zod')
@@ -206,15 +206,15 @@ describe('shared external package installation', () => {
       assertSingleExternalInstallation({
         lockfileVersion: 3,
         packages: {
-          'node_modules/@deepseek-ai/dsh-a': { version: '1.0.0' },
-          'node_modules/@deepseek-ai/dsh-a/node_modules/zod': { version: '4.6.6' },
-          'node_modules/@deepseek-ai/dsh-b/node_modules/zod': { version: '4.6.6' },
+          'node_modules/@cinlan/clh-a': { version: '1.0.0' },
+          'node_modules/@cinlan/clh-a/node_modules/zod': { version: '4.6.6' },
+          'node_modules/@cinlan/clh-b/node_modules/zod': { version: '4.6.6' },
           'node_modules/zod': { version: '4.7.0' },
         },
       }, 'zod')
     }).toThrow(
       'expected one zod installation at node_modules/zod, got 3: node_modules/zod@4.7.0 and 2 other(s) such as '
-      + 'node_modules/@deepseek-ai/dsh-a/node_modules/zod, node_modules/@deepseek-ai/dsh-b/node_modules/zod',
+      + 'node_modules/@cinlan/clh-a/node_modules/zod, node_modules/@cinlan/clh-b/node_modules/zod',
     )
   })
 
@@ -222,7 +222,7 @@ describe('shared external package installation', () => {
     expect(() => {
       assertSingleExternalInstallation({
         lockfileVersion: 3,
-        packages: { 'node_modules/@deepseek-ai/dsh-a/node_modules/zod': { version: '4.6.6' } },
+        packages: { 'node_modules/@cinlan/clh-a/node_modules/zod': { version: '4.6.6' } },
       }, 'zod')
     }).toThrow('got 1: no node_modules/zod and 1 other(s)')
   })
@@ -230,20 +230,20 @@ describe('shared external package installation', () => {
   it('rejects the layout npm computes when a peer places the newer release first', async () => {
     const result = await resolveNpmPackageLock(
       withNewerExternalRelease(sharedZodRegistry(false), 'zod'),
-      { '@deepseek-ai/dsh': '1.0.0' },
+      { '@cinlan/clh': '1.0.0' },
       10_000,
     )
 
     expect(result.packageLock.packages['node_modules/zod']?.version).toBe('4.7.0')
     expect(() => { assertSingleExternalInstallation(result.packageLock, 'zod') }).toThrow(
-      'node_modules/zod@4.7.0 and 1 other(s) such as node_modules/@deepseek-ai/dsh-second/node_modules/zod',
+      'node_modules/zod@4.7.0 and 1 other(s) such as node_modules/@cinlan/clh-second/node_modules/zod',
     )
   })
 
   it('accepts the layout npm computes once the package with the peer pins the same version', async () => {
     const result = await resolveNpmPackageLock(
       withNewerExternalRelease(sharedZodRegistry(true), 'zod'),
-      { '@deepseek-ai/dsh': '1.0.0' },
+      { '@cinlan/clh': '1.0.0' },
       10_000,
     )
 
@@ -262,12 +262,12 @@ describe('resolution work budget', () => {
     [340, 3320, 1_128_800],
     [341, 3332, 1_136_212],
   ])('accepts the measured dual-release graph with %i packages and %i edges', (packages, edges, units) => {
-    expect(assertResolutionWorkBudget({ dshPackagesPerVersion: packages, checkedDshEdges: edges }))
+    expect(assertResolutionWorkBudget({ clhPackagesPerVersion: packages, checkedClhEdges: edges }))
       .toBe(units)
   })
 
   it('accepts the measured Office install graph', () => {
-    expect(assertResolutionWorkBudget({ dshPackagesPerVersion: 317, checkedDshEdges: 2800 }))
+    expect(assertResolutionWorkBudget({ clhPackagesPerVersion: 317, checkedClhEdges: 2800 }))
       .toBe(887_600)
   })
 
@@ -276,18 +276,18 @@ describe('resolution work budget', () => {
     const edgesAtBudget = Math.floor(MAX_RESOLUTION_WORK_UNITS / packages)
 
     expect(packages * edgesAtBudget).toBe(MAX_RESOLUTION_WORK_UNITS)
-    expect(assertResolutionWorkBudget({ dshPackagesPerVersion: packages, checkedDshEdges: edgesAtBudget }))
+    expect(assertResolutionWorkBudget({ clhPackagesPerVersion: packages, checkedClhEdges: edgesAtBudget }))
       .toBe(MAX_RESOLUTION_WORK_UNITS)
     expect(() => assertResolutionWorkBudget({
-      dshPackagesPerVersion: packages,
-      checkedDshEdges: edgesAtBudget + 1,
+      clhPackagesPerVersion: packages,
+      checkedClhEdges: edgesAtBudget + 1,
     })).toThrow(`= ${String(MAX_RESOLUTION_WORK_UNITS + packages)} unit(s), budget ${String(MAX_RESOLUTION_WORK_UNITS)} unit(s)`)
   })
 
   it('accepts the headroom and rejects a runaway graph with its own measured counts', () => {
-    expect(assertResolutionWorkBudget({ dshPackagesPerVersion: 380, checkedDshEdges: 3700 }))
+    expect(assertResolutionWorkBudget({ clhPackagesPerVersion: 380, checkedClhEdges: 3700 }))
       .toBe(1_406_000)
-    expect(() => assertResolutionWorkBudget({ dshPackagesPerVersion: 420, checkedDshEdges: 3500 }))
+    expect(() => assertResolutionWorkBudget({ clhPackagesPerVersion: 420, checkedClhEdges: 3500 }))
       .toThrow(`420 package(s) per release x 3500 internal edge(s) = 1470000 unit(s), budget ${String(MAX_RESOLUTION_WORK_UNITS)} unit(s)`)
   })
 })

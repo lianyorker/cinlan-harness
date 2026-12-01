@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from deepseek_harness import DeepSeekHarness
+from cinlan_harness import DeepSeekHarness
 
 ROOT = Path(__file__).resolve().parents[3]
 CLI = ROOT / 'apps' / 'cli' / 'lib' / 'bin.js'
@@ -20,8 +20,8 @@ def test_account_provider_signout_snapshot(tmp_path: Path) -> None:
         cwd=str(tmp_path),
         profile='sdk',
         patches=(str(ROOT / 'snapshots' / 'sdk' / 'account-provider-signout' / 'cordis.yml'),),
-        provider='deepseek-account',
-        model='deepseek-v4-flash',
+        provider='cinlan-account',
+        model='cinlan-v4-flash',
         env={'DSH_TELEMETRY_DISABLED': '1', 'DSH_SNAPSHOT': 'replay'},
     ) as harness:
         result = harness.run('Reply with exactly: SDK snapshot', time_zone='UTC')

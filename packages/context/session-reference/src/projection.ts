@@ -1,13 +1,13 @@
 /** Current-surface projection and byte-bounded rendering. */
 
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
+import { extractTextContent } from '@cinlan/clh-llm/message'
 
-import { isCompactCheckpointSource } from '@deepseek-ai/dsh-compaction'
-import type { SessionSurfaceSnapshot } from '@deepseek-ai/dsh-session-query'
-import { TextRetainer } from '@deepseek-ai/dsh-output-retention'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import { SessionSeq } from '@deepseek-ai/dsh-session'
-import type { OptionalSessionSeq, SessionId } from '@deepseek-ai/dsh-session'
+import { isCompactCheckpointSource } from '@cinlan/clh-compaction'
+import type { SessionSurfaceSnapshot } from '@cinlan/clh-session-query'
+import { TextRetainer } from '@cinlan/clh-output-retention'
+import { assertNever } from '@cinlan/clh-util-values'
+import { SessionSeq } from '@cinlan/clh-session'
+import type { OptionalSessionSeq, SessionId } from '@cinlan/clh-session'
 import { stringifyTagSafeJson } from './serialization.ts'
 import type { ReferencedConversationItem } from './types.ts'
 

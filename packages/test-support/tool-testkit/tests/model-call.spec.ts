@@ -1,11 +1,11 @@
 /** Model-call fixtures preserve raw JSON input and reject incomplete execution. */
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import Tools, { defineTool } from '@deepseek-ai/dsh-tools'
-import { NativeToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import { Context } from '@cinlan/cordis'
+import { brandString } from '@cinlan/clh-brand'
+import type { ToolCallId } from '@cinlan/clh-llm/types'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import Tools, { defineTool } from '@cinlan/clh-tools'
+import { NativeToolRegistry } from '@cinlan/clh-tools/pipeline'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { executeDefinitionFixture, executeModelToolFixture, stepToolNames } from '../src/index.ts'
 

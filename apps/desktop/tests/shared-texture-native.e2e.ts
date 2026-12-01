@@ -154,7 +154,7 @@ describe.skipIf(!supported || !existsSync(ingressAddon) || !existsSync(hopAddon)
     probe = join(scratch, 'texture-probe.node')
     const source = fileURLToPath(new URL('./fixtures/shared-texture/texture-probe.cc', import.meta.url))
     const environment = nativeBuildEnvironment(process.arch)
-    const headers = environment.DSH_NODE_API_HEADERS ?? ''
+    const headers = environment.CLH_NODE_API_HEADERS ?? ''
     const run = (command: string, args: string[]) => {
       const result = spawnSync(command, args, { cwd: scratch, env: environment, encoding: 'utf8', timeout: 120_000 })
       expect(result.error).toBeUndefined()
@@ -570,7 +570,7 @@ describe.skipIf(!supported || !existsSync(ingressAddon) || !existsSync(hopAddon)
 
   it('refuses an unknown endpoint', () => {
     const hop = createRequire(import.meta.url)(hopAddon) as HopAddon
-    const missing = process.platform === 'win32' ? `\\\\.\\pipe\\dsh-shared-texture-${'0'.repeat(64)}` : 'ai.deepseek.shared-texture.missing'
+    const missing = process.platform === 'win32' ? `\\\\.\\pipe\\dsh-shared-texture-${'0'.repeat(64)}` : 'ai.cinlan.shared-texture.missing'
     expect(() => hop.connect(missing, () => {})).toThrow('Desktop shared-texture ingress endpoint is unavailable')
     expect(() => hop.connect('C:\\Windows\\win.ini', () => {})).toThrow('Desktop shared-texture ingress endpoint is unavailable')
   })

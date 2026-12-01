@@ -1,35 +1,35 @@
-import type { ScopeKey } from '@deepseek-ai/dsh-scope'
-import type { ToolExecutionInput } from '@deepseek-ai/dsh-tools'
-import * as PtcRegistryPlugin from '@deepseek-ai/dsh-tool-registry-ptc'
+import type { ScopeKey } from '@cinlan/clh-scope'
+import type { ToolExecutionInput } from '@cinlan/clh-tools'
+import * as PtcRegistryPlugin from '@cinlan/clh-tool-registry-ptc'
 import { PtcToolRegistry, CodeRunFailedError, CodeResetFailedError } from '../src/index.ts'
-import { NativeToolRegistry } from '@deepseek-ai/dsh-tool-registry-native'
-import { setSandboxMode } from '@deepseek-ai/dsh-sandbox-policy'
+import { NativeToolRegistry } from '@cinlan/clh-tool-registry-native'
+import { setSandboxMode } from '@cinlan/clh-sandbox-policy'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage, type ToolCallId  } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment'
-import type { ToolSchema } from '@deepseek-ai/dsh-llm'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import type { Scope } from '@deepseek-ai/dsh-scope'
-import SystemPrompt, { renderPrompt, type PromptAssembly } from '@deepseek-ai/dsh-system-prompt'
-import { PtcImage, PtcRuntime, PtcRuntimeError, PtcInspectableValue } from '@deepseek-ai/dsh-ptc-runtime'
-import type { PtcRunFailure, PtcRunRequest, PtcRunResult } from '@deepseek-ai/dsh-ptc-runtime'
-import ToolRuntime, { RUN_CODE_NAME, TOOL_ABORTED, TOOL_ABORTED_BEFORE_DISPATCH, defineTool, projectToolSchema } from '@deepseek-ai/dsh-tools'
-import { AgentToolRegistry, ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import type { JsonSchemaNode, PostToolDecision, ToolExecutionResult } from '@deepseek-ai/dsh-tools'
-import type { Agent, AgentCancelCause } from '@deepseek-ai/dsh-agent'
-import SessionStore, { Session, type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import ApprovalService, { type ApprovalOutcome, type ApprovalRequest } from '@deepseek-ai/dsh-user-approval'
-import type { SessionEventMap } from '@deepseek-ai/dsh-session'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import SessionProjections from '@deepseek-ai/dsh-session-projection'
+import { provideWorkingDirectoryFixture } from '@cinlan/clh-agent-loop-testkit'
+import { Context } from '@cinlan/cordis'
+import { brandString } from '@cinlan/clh-brand'
+import { createUserMessage, type ToolCallId  } from '@cinlan/clh-llm'
+import type { ContextFormed } from '@cinlan/clh-llm'
+import type { AttachmentId } from '@cinlan/clh-attachment'
+import type { ToolSchema } from '@cinlan/clh-llm'
+import { createScope } from '@cinlan/clh-scope'
+import type { Scope } from '@cinlan/clh-scope'
+import SystemPrompt, { renderPrompt, type PromptAssembly } from '@cinlan/clh-system-prompt'
+import { PtcImage, PtcRuntime, PtcRuntimeError, PtcInspectableValue } from '@cinlan/clh-ptc-runtime'
+import type { PtcRunFailure, PtcRunRequest, PtcRunResult } from '@cinlan/clh-ptc-runtime'
+import ToolRuntime, { RUN_CODE_NAME, TOOL_ABORTED, TOOL_ABORTED_BEFORE_DISPATCH, defineTool, projectToolSchema } from '@cinlan/clh-tools'
+import { AgentToolRegistry, ToolStep } from '@cinlan/clh-tools/pipeline'
+import { defineContentToolFixture } from '@cinlan/clh-tool-testkit'
+import type { JsonSchemaNode, PostToolDecision, ToolExecutionResult } from '@cinlan/clh-tools'
+import type { Agent, AgentCancelCause } from '@cinlan/clh-agent'
+import SessionStore, { Session, type SessionId, SessionSeq } from '@cinlan/clh-session'
+import ApprovalService, { type ApprovalOutcome, type ApprovalRequest } from '@cinlan/clh-user-approval'
+import type { SessionEventMap } from '@cinlan/clh-session'
+import type { JsonValue } from '@cinlan/clh-util-values'
+import SandboxPolicy from '@cinlan/clh-sandbox-policy'
+import SessionProjections from '@cinlan/clh-session-projection'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@cinlan/clh-llm' {
   interface MessageSourceMap {
     'order-probe': { kind: 'order-probe' } & ContextFormed
     'test': { kind: 'test' } & ContextFormed
@@ -48,7 +48,7 @@ const testToolSignal = new AbortController().signal
 
 /** A scriptable in-repo PtcRuntime: each test sets `behavior` to drive the bindings however it needs. */
 class FakeRuntime extends PtcRuntime {
-  resolve(request: import('@deepseek-ai/dsh-ptc-runtime').PtcRunRequest): import('@deepseek-ai/dsh-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
+  resolve(request: import('@cinlan/clh-ptc-runtime').PtcRunRequest): import('@cinlan/clh-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
 
   readonly language: string
   readonly isolation = 'fake'
@@ -2879,7 +2879,7 @@ describe('per-agent presentation', () => {
   })
 
   it('inherits a STANDING preset scope\'s mode down the chain, agents beside it unaffected', async () => {
-    const { bindScopeParent } = await import('@deepseek-ai/dsh-scope')
+    const { bindScopeParent } = await import('@cinlan/clh-scope')
     const { ctx, systemPrompt } = await setup({ mode: 'native' })
     const calls = registerEcho(ctx)
     // The preset's standing scope declares once; the agent only PARENTS to it
@@ -3502,6 +3502,6 @@ it.each([
   }
 })
 
-function admittedMessages(assembly: import('@deepseek-ai/dsh-system-prompt').PromptAssembly) {
+function admittedMessages(assembly: import('@cinlan/clh-system-prompt').PromptAssembly) {
   return assembly.systemUpdates(false).map(update => update.message)
 }

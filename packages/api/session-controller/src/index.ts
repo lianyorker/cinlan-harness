@@ -2,21 +2,21 @@
 
 import { hostname } from 'node:os'
 import { resolve } from 'node:path'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-fs'
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { errorChain, type ReasoningEffortId, type MessageSource } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-client-file-upload'
-import { canOpenNativePath, nativeFileManager, nativeFileApplications, openNativeFileApplication, openNativeAssociatedPath, revealNativePath } from '@deepseek-ai/dsh-native-command'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-session-projection-cache'
-import type { SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { Remote, RemoteError, TypertRemoteService, principalOf } from '@deepseek-ai/dsh-typert-protocol'
-import { canonicalClientTimeZone } from '@deepseek-ai/dsh-util-time'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import type {} from '@deepseek-ai/dsh-api-remote-access'
+import type { Agent } from '@cinlan/clh-agent'
+import type {} from '@cinlan/clh-fs'
+import { Context, Service } from '@cinlan/cordis'
+import z from '@cinlan/schemastery'
+import { brandString } from '@cinlan/clh-brand'
+import { errorChain, type ReasoningEffortId, type MessageSource } from '@cinlan/clh-llm'
+import type {} from '@cinlan/clh-client-file-upload'
+import { canOpenNativePath, nativeFileManager, nativeFileApplications, openNativeFileApplication, openNativeAssociatedPath, revealNativePath } from '@cinlan/clh-native-command'
+import type { SessionId } from '@cinlan/clh-session'
+import type {} from '@cinlan/clh-session-projection-cache'
+import type { SessionObservation } from '@cinlan/clh-session-query'
+import { Remote, RemoteError, TypertRemoteService, principalOf } from '@cinlan/clh-typert-protocol'
+import { canonicalClientTimeZone } from '@cinlan/clh-util-time'
+import { assertNever } from '@cinlan/clh-util-values'
+import type {} from '@cinlan/clh-api-remote-access'
 import {
   ApiSessionAgentController,
   type ApiSessionAgentResult,
@@ -72,7 +72,7 @@ export { ApiSessionNotFound } from './agent.ts'
 export { SessionFileReferences } from './file-references.ts'
 export { SessionSkillCatalog } from './skill-catalog.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@cinlan/cordis' {
   interface Context {
     /** Host Session business API and Remote namespace owner. */
     sessionController: SessionController
@@ -298,7 +298,7 @@ export class SessionController extends TypertRemoteService {
    */
   @Remote
   async initializeDefaultModel(): Promise<void> {
-    const provider = 'deepseek-account'
+    const provider = 'cinlan-account'
     if (await hasProviderApiKey(this.ctx)) return
     const catalog = await buildModelCatalog(this.ctx)
     const models = catalog.groups.find(group => group.id === provider)?.models ?? []

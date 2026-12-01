@@ -14,7 +14,7 @@ import {
   type ClientBundleRegistration, type ClientModuleLoader, type ClientModuleLoaderTarget,
 } from '../packages/client/modules/src/client/index.ts'
 
-const PACKAGE = '@deepseek-ai/dsh-client-chunk-fixture'
+const PACKAGE = '@cinlan/clh-client-chunk-fixture'
 const BATCH_URL = `plugins/??${PACKAGE}/client.js&rev=app`
 const entryUrl = (rev = '0'): string => `plugins/??${PACKAGE}/client.js&rev=${rev}`
 const chunkUrl = (fileName: string, rev = '0'): string => `plugins/${PACKAGE}/${fileName}?rev=${rev}`
@@ -76,7 +76,7 @@ beforeAll(async () => {
     writeFileSync(join(directory, 'package.json'), JSON.stringify({ name, main: 'index.js' }))
     writeFileSync(join(directory, 'index.js'), `exports.marker = ${JSON.stringify(name)}\n`)
   }
-  const config = clientBundle(root, ['lib/types/index.js'])({ env: { DSH_BUILD_FACE: 'client' } })
+  const config = clientBundle(root, ['lib/types/index.js'])({ env: { CLH_BUILD_FACE: 'client' } })
     .find(candidate => candidate.platform === 'browser')
   if (config === undefined) throw new Error('client config missing')
   const builds = await build({ ...config, cwd: root, config: false, tsconfig: false, clean: false, exports: false, report: false, logLevel: 'silent' })
@@ -141,7 +141,7 @@ function boot(options: {
   }
   const run = (code: string): void => { runInNewContext(code, { window: { __ModuleLoader__: target } }) }
   for (const code of options.pending ?? []) run(code)
-  const system = createClientModuleSystem(target, { id: '@deepseek-ai/dsh-client-modules', exports: {} }, {
+  const system = createClientModuleSystem(target, { id: '@cinlan/clh-client-modules', exports: {} }, {
     boot: {
       rev: 'graph',
       entries: [{ id: PACKAGE, url: entryUrl(), rev: '0' }],
@@ -215,7 +215,7 @@ describe('package entry requests', () => {
       writeFileSync(join(entryRoot, 'package.json'), JSON.stringify({ name: PACKAGE, type: 'module' }))
       writeFileSync(join(sourceDir, 'index.js'), 'export const value = "entry"\nexport const load = () => import("./late.js")\n')
       writeFileSync(join(sourceDir, 'late.js'), late)
-      const config = clientBundle(entryRoot, ['lib/types/index.js'])({ env: { DSH_BUILD_FACE: 'client' } })
+      const config = clientBundle(entryRoot, ['lib/types/index.js'])({ env: { CLH_BUILD_FACE: 'client' } })
         .find(candidate => candidate.platform === 'browser')
       if (config === undefined) throw new Error('client config missing')
       await expect(build({

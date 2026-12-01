@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { type LlmAttemptId, createAssistantMessage } from '@deepseek-ai/dsh-llm'
-import { SessionSeq, type SessionEvent } from '@deepseek-ai/dsh-session'
+import { brandString } from '@cinlan/clh-brand'
+import { type LlmAttemptId, createAssistantMessage } from '@cinlan/clh-llm'
+import { SessionSeq, type SessionEvent } from '@cinlan/clh-session'
 import type {
   SessionAssistantStreamBaseline,
   SessionAssistantStreamFrame,

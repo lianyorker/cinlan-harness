@@ -1,18 +1,18 @@
 /** On-demand catalog of the shipped optional plugins and the official connectors, for explicit product-use needs. */
 import { readFile } from 'node:fs/promises'
-import { bundleCatalogEntry } from '@deepseek-ai/dsh-plugin-manager/catalog'
-import type { Context } from '@deepseek-ai/cordis'
-import { BUNDLED_SKILL_RANK, type SkillCandidate } from '@deepseek-ai/dsh-skill'
-import type { BundleInfo } from '@deepseek-ai/dsh-plugin-manager/types'
-import { OFFICIAL_CONNECTOR_CATALOG, type OfficialBundleCatalogEntry } from '@deepseek-ai/dsh-official-bundles'
+import { bundleCatalogEntry } from '@cinlan/clh-plugin-manager/catalog'
+import type { Context } from '@cinlan/cordis'
+import { BUNDLED_SKILL_RANK, type SkillCandidate } from '@cinlan/clh-skill'
+import type { BundleInfo } from '@cinlan/clh-plugin-manager/types'
+import { OFFICIAL_CONNECTOR_CATALOG, type OfficialBundleCatalogEntry } from '@cinlan/clh-official-bundles'
 
 /** Fixed opening of the skill's catalog entry: the product questions the shipped optional plugins answer. */
-const DESCRIPTION_OPENING = 'Check DSH’s plugins when the user asks how to do something in this app, whether it can, or says a capability is missing or should change: input, thinking or title display, session search, terminals, worktrees, desktop control, automation, access, approvals, badges or signatures, plugin sources'
+const DESCRIPTION_OPENING = 'Check CLH’s plugins when the user asks how to do something in this app, whether it can, or says a capability is missing or should change: input, thinking or title display, session search, terminals, worktrees, desktop control, automation, access, approvals, badges or signatures, plugin sources'
 /**
  * Fixed closing of the skill's catalog entry. Naming all seven apps makes the entry 498 characters, within tool-skill's
  * default `catalogDescriptionMaxLength` of 500, beyond which the catalog would cut these exclusions.
  */
-const DESCRIPTION_CLOSING = '. Not a request to develop DSH, even in its repo: load before reading files. Not for other tasks or quoted wishes.'
+const DESCRIPTION_CLOSING = '. Not a request to develop CLH, even in its repo: load before reading files. Not for other tasks or quoted wishes.'
 
 /** Whether a card may change a listed bundle: its files are readable, its selection is writable, and it reports no error. */
 function usable(bundle: BundleInfo): boolean {

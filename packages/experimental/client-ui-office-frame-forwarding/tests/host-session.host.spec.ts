@@ -1,11 +1,11 @@
 /** The Office Remote service opens Session files read-only and drives native documents through frame-forwarding channels. */
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { remoteMethods } from '@deepseek-ai/dsh-typert-protocol'
-import type { FrameChannel, FrameForwardingService, FrameTx } from '@deepseek-ai/dsh-frame-forwarding'
-import type { FrameRxId } from '@deepseek-ai/dsh-frame-forwarding/types'
-import type { EditorDocument, EditorEvent, EditorInfo, OfficeEditorRequest, OfficeKit, RuntimeInfo } from '@deepseek-ai/dsh-office-kit'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { Context } from '@cinlan/cordis'
+import { brandString } from '@cinlan/clh-brand'
+import { remoteMethods } from '@cinlan/clh-typert-protocol'
+import type { FrameChannel, FrameForwardingService, FrameTx } from '@cinlan/clh-frame-forwarding'
+import type { FrameRxId } from '@cinlan/clh-frame-forwarding/types'
+import type { EditorDocument, EditorEvent, EditorInfo, OfficeEditorRequest, OfficeKit, RuntimeInfo } from '@cinlan/clh-office-kit'
+import type { SessionId } from '@cinlan/clh-session/types'
 import { afterEach, expect, test, vi } from 'vitest'
 import OfficePreview, { type Config, type OfficeClientId, type OfficeDocumentEvent, type OfficeDocumentId, type OfficeOpenRequest,
   type OfficeOpenedDocument } from '../src/index.ts'

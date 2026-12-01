@@ -367,8 +367,8 @@ test('does not record dismissed=true when the dismissal fails', async t => {
 test('does not dismiss a machine-authored delegation command or review', async t => {
   const output = await outputFile(t)
   const { api, calls } = approvalApi({
-    comments: [comment('deepseek-ai-harness', '/delegate @writer')],
-    reviews: [review('deepseek-ai-harness', 'APPROVED')],
+    comments: [comment('cinlan-ai-harness', '/delegate @writer')],
+    reviews: [review('cinlan-ai-harness', 'APPROVED')],
   })
   await runApprovalCheck({
     event: delegationEvent(),
@@ -386,7 +386,7 @@ test('does not dismiss a machine-authored delegation command or review', async t
 test('rejects the legacy publisher run as a review-event handoff', async () => {
   await assert.rejects(approvalEventFromWorkflowRun({
     event: {
-      repository: { full_name: 'deepseek-harness/deepseek-harness' },
+      repository: { full_name: 'cinlan-harness/cinlan-harness' },
       workflow_run: {
         path: '.github/workflows/weighted-approval.yml',
         event: 'issue_comment',

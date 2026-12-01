@@ -30,7 +30,7 @@ async function checkPty() {
     /^(?:path|systemroot|windir|comspec|ELECTRON_RUN_AS_NODE)$/iu.test(name)
   )))
   Object.assign(env, { HOME: scratch, USERPROFILE: scratch, TMP: scratch, TEMP: scratch, TMPDIR: scratch })
-  env.DSH_DESKTOP_NODE_EXECUTABLE = process.execPath
+  env.CLH_DESKTOP_NODE_EXECUTABLE = process.execPath
   env.PATH = `${join(resourcesRuntime, 'bin')}${delimiter}${env.PATH ?? env.Path ?? ''}`
   // A Windows GUI executable needs a console-owning shell when launched inside ConPTY.
   const executable = process.platform === 'win32' ? process.env.ComSpec : process.execPath
@@ -79,7 +79,7 @@ async function checkPty() {
 
 /** Exercise grep and glob operations with the search tool's resolved native executable. */
 async function checkSearch() {
-  const { resolveRgPath } = await import(pathToFileURL(requireRuntime.resolve('@deepseek-ai/dsh-tool-fs-search')).href)
+  const { resolveRgPath } = await import(pathToFileURL(requireRuntime.resolve('@cinlan/clh-tool-fs-search')).href)
   const executable = await resolveRgPath()
   const name = 'ripgrep-smoke.txt'
   const marker = 'desktop-ripgrep-smoke'

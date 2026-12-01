@@ -1,4 +1,4 @@
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@cinlan/cordis'
 import type {
   AgentContext,
   ISessions,
@@ -7,12 +7,12 @@ import type {
   SessionReference,
   SessionRetainInfo,
   SessionSnapshot,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import { MutableSessionEventSource } from '@deepseek-ai/dsh-api-session-controller/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { StaticRemoteAccess } from '@deepseek-ai/dsh-client-test-runtime'
-import type { HostObservable, RootStandardSourceContribution } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+} from '@cinlan/clh-api-session-controller/client'
+import { MutableSessionEventSource } from '@cinlan/clh-api-session-controller/client'
+import { createSnapshotStore } from '@cinlan/clh-client-store'
+import { StaticRemoteAccess } from '@cinlan/clh-client-test-runtime'
+import type { HostObservable, RootStandardSourceContribution } from '@cinlan/clh-client-ui-slots/client'
+import type { SessionId } from '@cinlan/clh-session/types'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   apply,

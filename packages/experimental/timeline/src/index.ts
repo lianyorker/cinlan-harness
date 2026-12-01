@@ -1,5 +1,5 @@
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-settings'
+import type { Context } from '@cinlan/cordis'
+import type {} from '@cinlan/clh-settings'
 import { TimelineError } from './error.ts'
 import { Config, liveConfig } from './config.ts'
 import type { PluginConfig } from './config.ts'

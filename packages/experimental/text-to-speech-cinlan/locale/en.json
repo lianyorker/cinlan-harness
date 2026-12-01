@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Cinlan cloud synthesis",
+    "description": "Synthesize speech with the Cinlan cloud service through a Cinlan account sign-in or a Cinlan API key."
+  }
+}

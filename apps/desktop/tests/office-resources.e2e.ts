@@ -18,7 +18,7 @@ function installSkillProbe(profile: string): void {
   const plugin = join(profile, 'node_modules', SKILL_PROBE)
   mkdirSync(plugin, { recursive: true })
   writeFileSync(join(plugin, 'package.json'), JSON.stringify({
-    name: SKILL_PROBE, version: '1.0.0', type: 'module', exports: './index.js', dsh: { bundle: { patch: './bundle.yml' } },
+    name: SKILL_PROBE, version: '1.0.0', type: 'module', exports: './index.js', clh: { bundle: { patch: './bundle.yml' } },
   }))
   writeFileSync(join(plugin, 'index.js'), `
 import { readdir } from 'node:fs/promises'
@@ -46,10 +46,10 @@ export function apply(ctx) {
   writeFileSync(join(plugin, 'bundle.yml'), `- insert:\n    - id: ${SKILL_PROBE}\n      name: ${SKILL_PROBE}\n      inject: [webServer, skills, tools]\n`)
   const manifest = JSON.parse(readFileSync(join(profile, 'package.json'), 'utf8')) as {
     dependencies?: Record<string, string>
-    dsh: { profile: { bundles: string[] } }
+    clh: { profile: { bundles: string[] } }
   }
   manifest.dependencies = { ...manifest.dependencies, [SKILL_PROBE]: `file:${plugin}` }
-  manifest.dsh.profile.bundles.push(SKILL_PROBE)
+  manifest.clh.profile.bundles.push(SKILL_PROBE)
   writeFileSync(join(profile, 'package.json'), JSON.stringify(manifest))
 }
 

@@ -5,16 +5,16 @@
  */
 import {
   type SessionListState, type SessionSearchResultItem, type SessionSummary,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import { selectSessionDirectory } from '@deepseek-ai/dsh-api-session-controller/client/directories'
-import type { WorkspaceId, WorkspaceView } from '@deepseek-ai/dsh-api-workspace-controller/client'
+} from '@cinlan/clh-api-session-controller/client'
+import { selectSessionDirectory } from '@cinlan/clh-api-session-controller/client/directories'
+import type { WorkspaceId, WorkspaceView } from '@cinlan/clh-api-workspace-controller/client'
 import type {
   SessionStatusSnapshot,
-} from '@deepseek-ai/dsh-client-ui-session-status/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { TextSearchIndex, type SearchKeys } from '@deepseek-ai/dsh-util-text-search'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import { workspaceTitleOf } from '@deepseek-ai/dsh-util-workspace-path'
+} from '@cinlan/clh-client-ui-session-status/client'
+import type { SessionId } from '@cinlan/clh-session/types'
+import { TextSearchIndex, type SearchKeys } from '@cinlan/clh-util-text-search'
+import { assertNever } from '@cinlan/clh-util-values'
+import { workspaceTitleOf } from '@cinlan/clh-util-workspace-path'
 
 /** Group key for Sessions outside every Workspace. */
 export const UNGROUPED_KEY = ''

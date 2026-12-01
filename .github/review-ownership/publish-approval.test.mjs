@@ -199,7 +199,7 @@ test('submits the approving review and removes a stale status comment', async ()
   assert.match(submitted.body.body, /- @turtle2099: 2 points/u)
   assert.deepEqual(reviewCalls.map(call => `${call.method} ${call.path}`), [
     'GET /user',
-    'POST /repos/deepseek-harness/deepseek-harness/pulls/42/reviews',
+    'POST /repos/cinlan-harness/cinlan-harness/pulls/42/reviews',
   ])
   assert.ok(!readCalls.some(call => call.path.endsWith('/issues/42/comments') && call.method === 'POST'))
 })
@@ -234,8 +234,8 @@ test('fails without publishing when evaluation fails', async () => {
     },
   }), /reviews unavailable; retracting the previous weighted approval also failed: reviews unavailable/u)
   assert.deepEqual(calls.map(call => call.path), [
-    '/repos/deepseek-harness/deepseek-harness/pulls/42/reviews?per_page=100&page=1',
-    '/repos/deepseek-harness/deepseek-harness/pulls/42/reviews?per_page=100&page=1',
+    '/repos/cinlan-harness/cinlan-harness/pulls/42/reviews?per_page=100&page=1',
+    '/repos/cinlan-harness/cinlan-harness/pulls/42/reviews?per_page=100&page=1',
   ])
 })
 
@@ -328,7 +328,7 @@ test('does not retract when the publisher identity is unverified', async () => {
     readApi,
     reviewApi,
     write: () => {},
-  }), /not the @deepseek-ai-harness machine user/u)
+  }), /not the @cinlan-ai-harness machine user/u)
   assert.deepEqual(reviewCalls.map(call => call.path), ['/user'])
 })
 
@@ -479,7 +479,7 @@ test('verifies the pinned machine user before any review write', async () => {
       readApi,
       reviewApi,
       write: () => {},
-    }), /not the @deepseek-ai-harness machine user/u)
+    }), /not the @cinlan-ai-harness machine user/u)
     assert.deepEqual(reviewCalls.map(call => call.path), ['/user'])
     assert.ok(!readCalls.some(call => call.method !== 'GET'))
     assert.ok(!readCalls.some(call => call.path.endsWith('/issues/comments/90')))
@@ -792,7 +792,7 @@ test('uses the workflow token for reads and the machine PAT only for review writ
   assert.ok(!reviewCalls.some(call => call.path.endsWith('/pulls/42')))
   assert.deepEqual(reviewCalls.map(call => `${call.method} ${call.path}`), [
     'GET /user',
-    'POST /repos/deepseek-harness/deepseek-harness/pulls/42/reviews',
+    'POST /repos/cinlan-harness/cinlan-harness/pulls/42/reviews',
   ])
 })
 
@@ -840,7 +840,7 @@ test('publishes without dismissing delegated human reviews or requesting reviewe
   assert.deepEqual(result.delegations[0].reviewIds, [10])
   assert.deepEqual(reviewCalls.map(call => `${call.method} ${call.path}`), [
     'GET /user',
-    'POST /repos/deepseek-harness/deepseek-harness/pulls/42/reviews',
+    'POST /repos/cinlan-harness/cinlan-harness/pulls/42/reviews',
   ])
   assert.ok(!readCalls.some(call => call.path.endsWith('/dismissals')))
   assert.ok(!readCalls.some(call => call.path.endsWith('/requested_reviewers')))
@@ -857,7 +857,7 @@ test('manual dispatch resolves only a canonical number to the live PR', async ()
   let calls = 0
   const resolved = await approvalEventFromWorkflowDispatch({ event, readApi: async path => {
     calls++
-    assert.equal(path, '/repos/deepseek-harness/deepseek-harness/pulls/42')
+    assert.equal(path, '/repos/cinlan-harness/cinlan-harness/pulls/42')
     return pullRequestEvent().pull_request
   } })
   assert.equal(resolved.pull_request.number, 42)

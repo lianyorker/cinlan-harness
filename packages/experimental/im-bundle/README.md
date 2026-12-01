@@ -3,13 +3,13 @@ description: "Connect Feishu/Lark chats to one persistent agent session shared b
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-im-bundle
+# @cinlan/clh-im-bundle
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-Add experimental IM automation to an existing profile such as `web`. This bundle inserts Host rows for the Satori IM core, the Feishu/Lark and QQ adapters, the IM host (`@deepseek-ai/dsh-im`), and slash commands. Operators configure admitted chats, sender allowlists, write permissions, and the model route of the shared session through a profile patch. A Feishu application and durable local storage are required; the QQ adapter is included but disabled by default. The installation does not ship this bundle; install it explicitly.
+Add experimental IM automation to an existing profile such as `web`. This bundle inserts Host rows for the Satori IM core, the Feishu/Lark and QQ adapters, the IM host (`@cinlan/clh-im`), and slash commands. Operators configure admitted chats, sender allowlists, write permissions, and the model route of the shared session through a profile patch. A Feishu application and durable local storage are required; the QQ adapter is included but disabled by default. The installation does not ship this bundle; install it explicitly.
 
 ## Table of Contents
 
@@ -25,7 +25,7 @@ Add experimental IM automation to an existing profile such as `web`. This bundle
 <a id="use-this-package"></a>
 ## Use this package
 
-Install the bundle into a long-running profile with `dsh plugin --profile web add @deepseek-ai/dsh-im-bundle`. The IM rows run while that profile's process runs and stop with it.
+Install the bundle into a long-running profile with `clh plugin --profile web add @cinlan/clh-im-bundle`. The IM rows run while that profile's process runs and stop with it.
 
 ### Configure a deployment
 
@@ -33,7 +33,7 @@ Create a Feishu application with bot capability, enable WebSocket long-connectio
 
 Use a dedicated Feishu application with a single active consumer process. Feishu [delivers each event to one connected client](https://open.feishu.cn/document/server-docs/event-subscription-guide/event-subscription-configure-/request-url-configuration-case.md), so running multiple consumers with the same credentials splits events across processes.
 
-Set `DSH_FEISHU_APP_ID` and `DSH_FEISHU_APP_SECRET` in the environment, and create a profile patch with your deployment's bot id, chat ids, sender allowlists, model route, and absolute working directory. The `im` row defines the admission rules (`sources`) and the shared session (`defaultDispatch`): every admitted message that addresses the bot reaches one session that serves every admitted chat. Omitting `chats` admits every chat that reaches the bot; when doing so, restrict `users`. Setting `writable: false` makes the admitted chats read-only. By default `sources` is empty and `defaultDispatch` is unset, so no message reaches an agent.
+Set `CLH_FEISHU_APP_ID` and `CLH_FEISHU_APP_SECRET` in the environment, and create a profile patch with your deployment's bot id, chat ids, sender allowlists, model route, and absolute working directory. The `im` row defines the admission rules (`sources`) and the shared session (`defaultDispatch`): every admitted message that addresses the bot reaches one session that serves every admitted chat. Omitting `chats` admits every chat that reaches the bot; when doing so, restrict `users`. Setting `writable: false` makes the admitted chats read-only. By default `sources` is empty and `defaultDispatch` is unset, so no message reaches an agent.
 
 ```yaml
 - id: im
@@ -46,8 +46,8 @@ Set `DSH_FEISHU_APP_ID` and `DSH_FEISHU_APP_SECRET` in the environment, and crea
         writable: true
     defaultDispatch:
       agentPreset: standard
-      provider: deepseek-official
-      model: deepseek-flash
+      provider: cinlan-official
+      model: cinlan-flash
       cwd: /absolute/workspace
 ```
 
@@ -57,15 +57,15 @@ The Feishu adapter row (`im-feishu`) configures connection settings and tenant c
 - id: im-feishu
   config:
     platform: feishu
-    appId: !!js process.env.DSH_FEISHU_APP_ID
-    appSecret: !!js process.env.DSH_FEISHU_APP_SECRET
+    appId: !!js process.env.CLH_FEISHU_APP_ID
+    appSecret: !!js process.env.CLH_FEISHU_APP_SECRET
     cardStreaming: true
     callbacks: true
 ```
 
-The QQ adapter row (`im-qq`) is disabled by default. To use QQ, set `DSH_QQ_APP_ID` and `DSH_QQ_APP_SECRET`, enable the `im-qq` row (`disabled: false`), and add a matching `qq:<appId>` source in `im`.
+The QQ adapter row (`im-qq`) is disabled by default. To use QQ, set `CLH_QQ_APP_ID` and `CLH_QQ_APP_SECRET`, enable the `im-qq` row (`disabled: false`), and add a matching `qq:<appId>` source in `im`.
 
-Put these rows in the profile's own `cordis.patch.yml`, or pass the file with `--patch`. Keep `$DSH_HOME` on persistent storage across restarts so Session logs and the `im_*` storage domains recover together. The profile's sandbox and approval policies apply to the shared session; an approval request waits for the profile's own approval surface.
+Put these rows in the profile's own `cordis.patch.yml`, or pass the file with `--patch`. Keep `$CLH_HOME` on persistent storage across restarts so Session logs and the `im_*` storage domains recover together. The profile's sandbox and approval policies apply to the shared session; an approval request waits for the profile's own approval surface.
 
 Each message delivered to the shared session carries an `<im-chat key="…" />` header naming its chat, and the session answers in that chat with `im_reply` or `im_send`. The session publishes nothing else: no turn renderer is mounted, so a user sees an answer only when the agent calls `im_send`, `im_reply`, or `im_send_file`. `delivery: steer` (the default) delivers messages that arrive during a running turn into that turn's next step, `followup` queues a new turn, and `inject` adds context without waking an idle session. Users in the chat can send `/stop` to cancel the running turn, `/clear` or `/new` to reset the shared session from its home chat, `/status` to inspect session state, `/help` to list commands, and `/compact` to compact the session history (all handled by [`session-commands`](../im-session-commands/README.md)).
 
@@ -113,7 +113,7 @@ The following constraints apply to this bundle:
 - **Manual setup** — the bundle has no Plugins page entry or configuration form: credentials come from environment variables and sources from a profile patch.
 - **WebSocket long connections only** — the bundle does not include an incoming webhook server or automatic history backfill.
 - **QQ adapter ships disabled** — enabling `im-qq` requires QQ bot credentials, gateway intent permissions, and a single active gateway session per QQ application.
-- **Single-process ownership** — each `$DSH_HOME` and its IM storage domains must be used by one process at a time.
+- **Single-process ownership** — each `$CLH_HOME` and its IM storage domains must be used by one process at a time.
 
 <a id="dev-note"></a>
 ### Dev Note

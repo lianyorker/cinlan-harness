@@ -11,7 +11,7 @@ import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchCons
 import { newEnglishPage } from './support.ts'
 
 /** Model download only: the shipped cloud recognizer would change automatic selection and its setup guidance. */
-const LOCAL_ONLY = '- id: speech-to-text-deepseek\n  disabled: true\n'
+const LOCAL_ONLY = '- id: speech-to-text-cinlan\n  disabled: true\n'
 
 const bundle = fileURLToPath(new URL('../../../packages/experimental/voice-input-bundle', import.meta.url))
 const expected = fileURLToPath(new URL('./expected/voice-download.expected.md', import.meta.url))
@@ -48,7 +48,7 @@ it('shows the failed asset, actual download source and recovery advice, then ret
   const page = await newEnglishPage(browser), tripwire = watchConsole(page)
   await page.goto(scaffold.authenticatedUrl)
   await page.getByRole('button', { name: 'Plugins', exact: true }).click()
-  await page.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-voice-input-bundle"]').getByRole('button').click()
+  await page.locator('[data-plugin-package="@cinlan/clh-experimental-voice-input-bundle"]').getByRole('button').click()
   await page.getByRole('button', { name: 'Download and prepare', exact: true }).click()
   const alert = page.getByRole('alert').filter({ hasText: 'Download source' })
   await alert.waitFor()
@@ -108,7 +108,7 @@ it.each([{ winner: 0, manual: false }, { winner: 1, manual: false }, { winner: 0
     const page = await newEnglishPage(browser), tripwire = watchConsole(page)
     await page.goto(scaffold.authenticatedUrl)
     await page.getByRole('button', { name: 'Plugins', exact: true }).click()
-    await page.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-voice-input-bundle"]').getByRole('button').click()
+    await page.locator('[data-plugin-package="@cinlan/clh-experimental-voice-input-bundle"]').getByRole('button').click()
     const picker = page.getByLabel('Model download source', { exact: true })
     await picker.waitFor()
     if (manual) await picker.selectOption(origins[winner]!)

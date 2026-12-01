@@ -1,0 +1,93 @@
+{
+  "name": "@cinlan/clh-llm-cinlan",
+  "description": "Cinlan Messages adapter",
+  "version": "0.2.3-alpha.3",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
+    "directory": "packages\\llm\\llm-cinlan"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-anonymous-user-id": "workspace:*",
+    "@cinlan/clh-atomic-write": "workspace:*",
+    "@cinlan/clh-attachment": "workspace:*",
+    "@cinlan/clh-cinlan-llm-api-extensions": "workspace:*",
+    "@cinlan/clh-fs": "workspace:*",
+    "@cinlan/clh-home-paths": "workspace:*",
+    "@cinlan/clh-launch-environment": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-timeout": "workspace:*",
+    "@cinlan/cordis-plugin-loader": "workspace:~"
+  },
+  "dependencies": {
+    "@cinlan/cosmokit": "workspace:~",
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/clh-util-values": "workspace:*",
+    "@cinlan/schemastery": "workspace:~",
+    "eventsource-parser": "^3.1.0",
+    "semver": "^7.8.5"
+  },
+  "devDependencies": {
+    "@cinlan/clh-llm-cinlan-api-key": "workspace:*",
+    "@cinlan/clh-llm-cinlan-account": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-anonymous-user-id": "workspace:*",
+    "@cinlan/clh-atomic-write": "workspace:*",
+    "@cinlan/clh-attachment": "workspace:*",
+    "@cinlan/clh-attachment-local": "workspace:*",
+    "@cinlan/clh-authorization": "workspace:*",
+    "@cinlan/clh-credentials": "workspace:*",
+    "@cinlan/clh-cinlan-llm-api-extensions": "workspace:*",
+    "@cinlan/clh-fs": "workspace:*",
+    "@cinlan/clh-home-paths": "workspace:*",
+    "@cinlan/clh-launch-environment": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-plugin-package-inventory-cinlan": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-session-log-cinlan": "workspace:*",
+    "@cinlan/clh-timeout": "workspace:*",
+    "@cinlan/clh-http-proxy": "workspace:*",
+    "@cinlan/cordis-plugin-loader": "workspace:~",
+    "@cinlan/cordis-plugin-include": "workspace:~",
+    "@cinlan/clh-agent-loop": "workspace:*",
+    "@cinlan/clh-session-projection": "workspace:*",
+    "@cinlan/clh-system-prompt": "workspace:*",
+    "@cinlan/clh-tool-registry-native": "workspace:*",
+    "@cinlan/clh-tool-testkit": "workspace:*",
+    "@cinlan/clh-tools": "workspace:*",
+    "@cinlan/clh-credentials-local": "workspace:*",
+    "@cinlan/clh-settings": "workspace:*",
+    "@cinlan/clh-cinlan-account": "workspace:*",
+    "@types/semver": "^7.8.0",
+    "@cinlan/clh-cinlan-auth": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@cinlan/cordis-plugin-loader": {
+      "optional": true
+    }
+  }
+}

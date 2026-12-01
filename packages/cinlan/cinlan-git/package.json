@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-cinlan-git",
+  "name": "@cinlan/clh-cinlan-git",
   "description": "Read-only Git capability seam for Cinlan Harness (service definition only)",
   "version": "0.2.3-alpha.2",
   "private": true,
@@ -19,11 +19,11 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:^",
-    "@deepseek-ai/dsh-brand": "workspace:^"
+    "@cinlan/cordis": "workspace:^",
+    "@cinlan/clh-brand": "workspace:^"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:^",
-    "@deepseek-ai/dsh-brand": "workspace:^"
+    "@cinlan/cordis": "workspace:^",
+    "@cinlan/clh-brand": "workspace:^"
   }
 }

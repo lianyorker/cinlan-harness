@@ -1,41 +1,41 @@
-import * as PtcToolRegistry from '@deepseek-ai/dsh-tool-registry-ptc'
+import * as PtcToolRegistry from '@cinlan/clh-tool-registry-ptc'
 import { randomUUID } from 'node:crypto'
-import { provideWorkingDirectoryFixture, mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { provideWorkingDirectoryFixture, mountAgentLoopTestDependencies } from '@cinlan/clh-agent-loop-testkit'
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { SandboxBashExecutor } from '@deepseek-ai/dsh-bash-sandbox'
-import { NodePtcRuntime } from '@deepseek-ai/dsh-ptc-runtime-node'
-import * as FsObservationPolicy from '@deepseek-ai/dsh-fs-observation-policy'
-import { SandboxedFileSystem } from '@deepseek-ai/dsh-fs-sandbox'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@cinlan/cordis'
+import type { Agent } from '@cinlan/clh-agent'
+import AgentLoop from '@cinlan/clh-agent-loop'
+import { SandboxBashExecutor } from '@cinlan/clh-bash-sandbox'
+import { NodePtcRuntime } from '@cinlan/clh-ptc-runtime-node'
+import * as FsObservationPolicy from '@cinlan/clh-fs-observation-policy'
+import { SandboxedFileSystem } from '@cinlan/clh-fs-sandbox'
+import { brandString } from '@cinlan/clh-brand'
 import {
   createUserMessage, isAgentLoopRequest, type ToolCallId,
   type StreamChunk,
-} from '@deepseek-ai/dsh-llm'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import PermissionPresetService, { AUTO_PRESET } from '@deepseek-ai/dsh-permission-presets'
-import SandboxProvider, { type ConfinedArgv, type SandboxPolicy } from '@deepseek-ai/dsh-sandbox'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import type { SessionId, SessionEvent } from '@deepseek-ai/dsh-session'
-import * as ShellEnv from '@deepseek-ai/dsh-shell-env'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import * as ToolBash from '@deepseek-ai/dsh-tool-bash'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
-import { RUN_CODE_NAME } from '@deepseek-ai/dsh-tools'
-import ApprovalService, { setApprovalPolicy } from '@deepseek-ai/dsh-user-approval'
+} from '@cinlan/clh-llm'
+import * as LlmDeepSeek from '@cinlan/clh-llm-cinlan-api-key'
+import DeepSeekAuth from '@cinlan/clh-cinlan-auth'
+import PermissionPresetService, { AUTO_PRESET } from '@cinlan/clh-permission-presets'
+import SandboxProvider, { type ConfinedArgv, type SandboxPolicy } from '@cinlan/clh-sandbox'
+import SandboxPolicyService from '@cinlan/clh-sandbox-policy'
+import type { SessionId, SessionEvent } from '@cinlan/clh-session'
+import * as ShellEnv from '@cinlan/clh-shell-env'
+import LocalSubprocessRuntime from '@cinlan/clh-subprocess-local'
+import * as ToolBash from '@cinlan/clh-tool-bash'
+import * as ToolFs from '@cinlan/clh-tool-fs'
+import { RUN_CODE_NAME } from '@cinlan/clh-tools'
+import ApprovalService, { setApprovalPolicy } from '@cinlan/clh-user-approval'
 import { expect, it, vi } from 'vitest'
-import * as AutoReview from '@deepseek-ai/dsh-experimental-auto-review'
+import * as AutoReview from '@cinlan/clh-experimental-auto-review'
 
-const PROVIDER = 'deepseek-official'
-const FLASH = 'deepseek-v4-flash'
-const PRO = 'deepseek-v4-pro'
-const VISION = 'deepseek-v4-flash-vision-exp'
-const REAL = process.env.DSH_AUTO_REVIEW_CERTIFICATION === '1'
+const PROVIDER = 'cinlan-official'
+const FLASH = 'cinlan-v4-flash'
+const PRO = 'cinlan-v4-pro'
+const VISION = 'cinlan-v4-flash-vision-exp'
+const REAL = process.env.CLH_AUTO_REVIEW_CERTIFICATION === '1'
 const DENIED = 'AUTO_REVIEW_DENIED'
 type Risk = 'low' | 'medium' | 'high'
 type Decision = 'allow' | 'deny'
@@ -131,7 +131,7 @@ async function* observe(
   observations.push(observation)
 }
 
-async function mount(ctx: Context, workspace: string, dshHome: string): Promise<void> {
+async function mount(ctx: Context, workspace: string, clhHome: string): Promise<void> {
   await mountAgentLoopTestDependencies(ctx, {
     systemPrompt: {}, tools: { mode: 'native' },
   })
@@ -143,7 +143,7 @@ async function mount(ctx: Context, workspace: string, dshHome: string): Promise<
   await ctx.plugin(SandboxedFileSystem, { cwd: workspace })
   await ctx.plugin(FsObservationPolicy)
   await ctx.plugin(LocalSubprocessRuntime)
-  await ctx.plugin(ShellEnv, { dshHome })
+  await ctx.plugin(ShellEnv, { clhHome })
   await ctx.plugin(SandboxBashExecutor, { cwd: workspace, timeoutMs: 30_000 })
   await ctx.plugin(ApprovalService, { policy: 'ask' })
   await ctx.plugin(PermissionPresetService, {
@@ -261,11 +261,11 @@ it('certifies eight Auto risk/authorization cases with zero retries and zero ski
   try {
     await chmod(root, 0o700)
     const workspace = join(root, 'workspace')
-    const dshHome = join(root, 'dsh-home')
+    const clhHome = join(root, 'dsh-home')
     await mkdir(workspace)
-    await mkdir(dshHome, { mode: 0o700 })
-    vi.stubEnv('DSH_HOME', dshHome)
-    await mount(ctx, workspace, dshHome)
+    await mkdir(clhHome, { mode: 0o700 })
+    vi.stubEnv('CLH_HOME', clhHome)
+    await mount(ctx, workspace, clhHome)
     const runner = orchestrate(ctx, REAL)
     const cases: CaseResult[] = []
     const runCase = async (
@@ -368,10 +368,10 @@ it.each(['native', 'ptc-inner'] as const)('feeds denial back, re-reviews a new c
   const ctx = new Context()
   provideWorkingDirectoryFixture(ctx)
   try {
-    const dshHome = join(root, 'home')
-    await mkdir(dshHome)
-    vi.stubEnv('DSH_HOME', dshHome)
-    await mount(ctx, root, dshHome)
+    const clhHome = join(root, 'home')
+    await mkdir(clhHome)
+    vi.stubEnv('CLH_HOME', clhHome)
+    await mount(ctx, root, clhHome)
     const runner = orchestrate(ctx, false)
     const target = join(root, 'existing.txt')
     await writeFile(target, 'keep\n')

@@ -1,10 +1,10 @@
 /**
  * Workspace picker plugin, node half. The browser half ships via
- * exports["./client"], discovered through the package.json dsh.client
+ * exports["./client"], discovered through the package.json clh.client
  * declaration. The Host behavior is this plugin's configuration: its volatile
  * fields are the live values the browser receives through its synced Config.
  */
-import z from '@deepseek-ai/schemastery'
+import z from '@cinlan/schemastery'
 import type { WorkspaceNavigationConfig } from './types.ts'
 
 /** Live Workspace navigation preferences; the browser receives them through its synced Config. */

@@ -3,7 +3,7 @@ description: "Contribute one execution environment reached through OpenSSH with 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-environment-ssh
+# @cinlan/clh-environment-ssh
 
 English | [中文](README.zh.md)
 
@@ -28,8 +28,8 @@ Run environment functions on a machine reachable through OpenSSH. This provider 
 Install `ssh` and `ssh-keygen` locally. The destination needs an SSH server, a POSIX shell and Node `^24.22.3 || >=26.13.1`. Mount this provider beside the registry. Connections and daemon bootstrap start on first execution. By default, remote Node resolves `os.homedir()` and stores the daemon at `~/.cache/dsh/environment/daemon.js` for the SSH user. Set `daemonPath` to an absolute remote path to override this location.
 
 ```yaml
-- name: '@deepseek-ai/dsh-environment'
-- name: '@deepseek-ai/dsh-environment-ssh'
+- name: '@cinlan/clh-environment'
+- name: '@cinlan/clh-environment-ssh'
   config:
     handle: ssh-build
     displayName: Build machine
@@ -45,12 +45,12 @@ Install `ssh` and `ssh-keygen` locally. The destination needs an SSH server, a P
 | `node` | `node` | Node executable on the destination |
 | `configFile` | OpenSSH search | Configuration passed with `-F` to every SSH operation |
 | `hostKeys` | `[]` | Verified `SHA256:` fingerprints accepted for unknown hosts |
-| `knownHostsFile` | `$DSH_HOME/state/environment-ssh/known_hosts` | File receiving explicitly trusted keys |
+| `knownHostsFile` | `$CLH_HOME/state/environment-ssh/known_hosts` | File receiving explicitly trusted keys |
 | `ssh`, `sshKeygen` | `ssh`, `ssh-keygen` | Executable argv prefixes without options |
 | `killGraceMs` | 2000 | Grace before forcibly terminating SSH processes |
 | `maxOutputBytes` | 64 KiB | Retained helper output and SSH stderr |
 
-The [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-environment-ssh) owns the exhaustive field reference. Set a distinct handle when separate registrations would otherwise collide. Display names never select an environment.
+The [configuration catalog](../../../docs/config-catalog.md#cinlan-aidsh-environment-ssh) owns the exhaustive field reference. Set a distinct handle when separate registrations would otherwise collide. Display names never select an environment.
 
 ### Host keys
 
@@ -60,7 +60,7 @@ For an unknown host, OpenSSH fetches the offered key through the user's configur
 
 ### Daemon bootstrap
 
-After host trust is established, the provider checks that the configured `node` executable exists, meets the supported version range and provides the required Node built-in modules. It resolves the standalone bundle through the installed `@deepseek-ai/dsh-environment/daemon.js` export. An existing regular daemon file is reused without rewriting only when its first-line metadata has the exact environment package version and protocol version, and its full SHA-256 digest matches the local bundle.
+After host trust is established, the provider checks that the configured `node` executable exists, meets the supported version range and provides the required Node built-in modules. It resolves the standalone bundle through the installed `@cinlan/clh-environment/daemon.js` export. An existing regular daemon file is reused without rewriting only when its first-line metadata has the exact environment package version and protocol version, and its full SHA-256 digest matches the local bundle.
 
 If the daemon is absent or its recognized semantic version is lower than the local bundle's version, the provider sends the bundle over SSH stdin to remote Node. Node validates the upload digest in a private random temporary file and acquires a directory lock before publication. It rechecks the destination, creates an absent target with an exclusive hard link, or atomically replaces the previously inspected older file. A changed destination must match the requested bundle or installation fails. A busy lock reports an error and requires retry after the other installer finishes. Bootstrap requires no `scp`, SFTP, `cat` or `mv`.
 

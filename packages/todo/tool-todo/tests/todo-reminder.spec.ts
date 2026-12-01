@@ -1,23 +1,23 @@
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { agentEvents } from '@deepseek-ai/dsh-agent'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
+import { Context } from '@cinlan/cordis'
+import AgentRegistry, { agentEvents } from '@cinlan/clh-agent'
+import type { Agent, PreStepDecision } from '@cinlan/clh-agent'
+import AgentLoop from '@cinlan/clh-agent-loop'
 import {
   mountAgentLoopTestDependencies,
   unsupportedInbox,
   unsupportedModel,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions } from '@deepseek-ai/dsh-llm'
-import { Session, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as ToolTodo from '@deepseek-ai/dsh-tool-todo'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+} from '@cinlan/clh-agent-loop-testkit'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import { createAssistantMessage, createUserMessage } from '@cinlan/clh-llm'
+import type { GenerateOptions } from '@cinlan/clh-llm'
+import { Session, SessionId } from '@cinlan/clh-session'
+import type { SessionEvent } from '@cinlan/clh-session'
+import SystemPrompt from '@cinlan/clh-system-prompt'
+import * as NativeToolRegistry from '@cinlan/clh-tool-registry-native'
+import * as ToolTodo from '@cinlan/clh-tool-todo'
+import ToolRuntime from '@cinlan/clh-tools'
+import { defineContentToolFixture } from '@cinlan/clh-tool-testkit'
 import {
   MockAdapter,
   textResponse,

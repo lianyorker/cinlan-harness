@@ -13,7 +13,7 @@ const root = process.cwd()
  * One adapter package specifier. Assembled from parts rather than written out, because the sibling guard in
  * `types.spec.ts` rejects that package-name pattern anywhere in this package, this guard included.
  */
-const ADAPTER_SPECIFIER = new RegExp(`${['@deepseek-ai', 'cordis-plugin-im-adapter'].join('/')}-[a-z0-9-]+`)
+const ADAPTER_SPECIFIER = new RegExp(`${['@cinlan-ai', 'cordis-plugin-im-adapter'].join('/')}-[a-z0-9-]+`)
 
 /** The only package directory allowed to name an adapter: the shipped composition bundle. */
 const ALLOWED_PREFIXES = ['packages/experimental/im-bundle/']

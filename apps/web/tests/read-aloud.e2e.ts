@@ -1,6 +1,6 @@
 // Real-composition acceptance for paced read-aloud. The scaffold boots the shipped Web Loader tree with the read-aloud
 // bundle and a cold-seeded reply of four sentences; one loopback double plays the API-key deployment's `/v1/tools/tts`.
-// The real DeepSeek authentication, synthesis registry, cloud synthesizer, Remote, pacing loop and Web Audio output run
+// The real Cinlan authentication, synthesis registry, cloud synthesizer, Remote, pacing loop and Web Audio output run
 // end to end, so the requests the double receives are what a listener would be billed for. The voice preference is
 // saved through the real Settings service into the scaffold profile.
 import { createServer, type Server } from 'node:http'
@@ -23,7 +23,7 @@ const SEED = fileURLToPath(new URL('../../../snapshots/web/seeded-history/sessio
 const READING_EXPECTED = fileURLToPath(new URL('./expected/read-aloud/reading.expected.md', import.meta.url))
 const MODE = webSnapshotMode()
 const KEY = 'sk-read-aloud-e2e'
-const KEY_REFERENCE = 'DSH_READ_ALOUD_E2E_KEY'
+const KEY_REFERENCE = 'CLH_READ_ALOUD_E2E_KEY'
 
 /** Four sentences of about six seconds each: with a five-second target every sentence is one segment. */
 const SENTENCES = [
@@ -201,16 +201,16 @@ describe.skipIf(MODE === 'record')('web e2e: paced read-aloud of a settled reply
   it('states how reading is billed and links the speech synthesis guide in the bundle details', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-read-aloud-details'))
     await page.getByRole('button', { name: 'Plugins', exact: true }).click()
-    const card = page.locator('[data-plugin-package="@deepseek-ai/dsh-read-aloud-bundle"]')
+    const card = page.locator('[data-plugin-package="@cinlan/clh-read-aloud-bundle"]')
     await card.getByRole('button').first().click()
     const guide = page.getByRole('link', { name: 'Speech synthesis guide', exact: true })
     await guide.waitFor({ timeout: 15_000 })
-    expect(await guide.getAttribute('href')).toBe('https://api-docs.deepseek.com/guides/tts')
-    const billing = 'Reading aloud uses DeepSeek cloud speech synthesis, billed per submitted character to your DeepSeek account or API '
+    expect(await guide.getAttribute('href')).toBe('https://api-docs.cinlan.com/guides/tts')
+    const billing = 'Reading aloud uses Cinlan cloud speech synthesis, billed per submitted character to your Cinlan account or API '
       + 'key. A reply is submitted one segment at a time, and stopping a reading submits no further segments.'
     expect(await page.getByText(billing, { exact: true }).count()).toBe(1)
     // A credential is configured, so the details carry no sign-in prompt.
-    expect(await page.getByRole('button', { name: 'Sign in to DeepSeek', exact: true }).count()).toBe(0)
+    expect(await page.getByRole('button', { name: 'Sign in to Cinlan', exact: true }).count()).toBe(0)
     expect(tripwire.pageErrors).toEqual([])
   }, 60_000)
 

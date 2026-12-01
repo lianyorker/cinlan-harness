@@ -1,8 +1,8 @@
 version: 1
-scenario: deepseek-chat-import
+scenario: cinlan-chat-import
 profile: web
-composition: web-deepseek-chat-import
+composition: web-cinlan-chat-import
 recording: live
 header:
-  class: web-deepseek-chat-import
+  class: web-cinlan-chat-import
   pin: true

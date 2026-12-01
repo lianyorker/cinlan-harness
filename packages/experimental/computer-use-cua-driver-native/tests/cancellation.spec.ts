@@ -1,19 +1,19 @@
 /** Provider unload owns screenshot admission as well as the native call. */
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { executeToolFixture } from '@cinlan/clh-tool-testkit'
 
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import LocalAttachmentStore from '@deepseek-ai/dsh-attachment-local'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { LlmAdapter, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
+import { Context } from '@cinlan/cordis'
+import LocalAttachmentStore from '@cinlan/clh-attachment-local'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@cinlan/clh-agent-loop-testkit'
+import ComputerUseRegistry from '@cinlan/clh-computer-use'
+import { brandString } from '@cinlan/clh-brand'
+import { LlmAdapter, type ToolCallId } from '@cinlan/clh-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@cinlan/clh-llm'
+import type { SessionId } from '@cinlan/clh-session'
+import type { ToolExecution } from '@cinlan/clh-tools'
 import * as NativeProvider from '../src/index.ts'
 import { fixture, resetFixture } from './fixtures/cua-driver.ts'
 
@@ -28,7 +28,7 @@ beforeEach(async () => {
   await mountAgentLoopTestDependencies(ctx)
   await ctx.plugin(ComputerUseRegistry)
   root = await mkdtemp(join(tmpdir(), 'dsh-native-cancellation-'))
-  await ctx.plugin(LocalAttachmentStore, { dshHome: root })
+  await ctx.plugin(LocalAttachmentStore, { clhHome: root })
 })
 
 afterEach(async () => {

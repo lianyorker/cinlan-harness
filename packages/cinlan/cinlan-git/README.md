@@ -7,7 +7,7 @@
 
 v2 底座**完全没有本地 Git 能力**（全仓无 `dsh-git`，`tool-catalog` 里只有 4 处顺带提及）。
 而 coding 入口的第一块拼图就是 Git 侧栏与 AI Commit。这个包只有 130 行、零实现、
-只依赖 `@deepseek-ai/dsh-brand` 的品牌类型，是"回迁流水线"最合适的第一个样本。
+只依赖 `@cinlan/clh-brand` 的品牌类型，是"回迁流水线"最合适的第一个样本。
 
 ## 契约
 
@@ -29,13 +29,13 @@ abstract class GitRuntime extends Service {
 
 ## 挂载
 
-本包只定义服务，单独挂载没有意义，需配 `@deepseek-ai/dsh-cinlan-git-local`：
+本包只定义服务，单独挂载没有意义，需配 `@cinlan/clh-cinlan-git-local`：
 
 ```yaml
 - id: git
-  name: '@deepseek-ai/dsh-cinlan-git'
+  name: '@cinlan/clh-cinlan-git'
 - id: git-local
-  name: '@deepseek-ai/dsh-cinlan-git-local'
+  name: '@cinlan/clh-cinlan-git-local'
   config:
     executable: git
     maxOutputBytes: 1048576

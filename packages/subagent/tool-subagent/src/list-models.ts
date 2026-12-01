@@ -1,11 +1,11 @@
 /** Model-facing discovery of LLM routes available to child Agents. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type LlmRuntime from '@deepseek-ai/dsh-llm'
-import type { LlmProviderInfo } from '@deepseek-ai/dsh-llm'
-import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import { parentAgentOptionsForDelegation, SubagentError } from '@deepseek-ai/dsh-subagent'
-import type { ToolRunContext } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@cinlan/cordis'
+import type LlmRuntime from '@cinlan/clh-llm'
+import type { LlmProviderInfo } from '@cinlan/clh-llm'
+import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@cinlan/clh-tools'
+import { parentAgentOptionsForDelegation, SubagentError } from '@cinlan/clh-subagent'
+import type { ToolRunContext } from '@cinlan/clh-tools'
 import type { ModelSelectionPolicy } from './model-selection.ts'
 import type {} from './model-selection-settings.ts'
 import { hasText } from './model-selection.ts'

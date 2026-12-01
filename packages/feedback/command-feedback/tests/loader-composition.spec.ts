@@ -3,18 +3,18 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentStatus } from '@deepseek-ai/dsh-agent'
-import CommandRuntime from '@deepseek-ai/dsh-commands'
-import SessionStore, { type SessionId } from '@deepseek-ai/dsh-session'
-import * as CommandFeedback from '@deepseek-ai/dsh-command-feedback'
-import { getOrCreateAnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
-import { unsupportedModel, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@cinlan/cordis'
+import Loader from '@cinlan/cordis-plugin-loader'
+import Include from '@cinlan/cordis-plugin-include'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import AgentRegistry from '@cinlan/clh-agent'
+import type { Agent, AgentStatus } from '@cinlan/clh-agent'
+import CommandRuntime from '@cinlan/clh-commands'
+import SessionStore, { type SessionId } from '@cinlan/clh-session'
+import * as CommandFeedback from '@cinlan/clh-command-feedback'
+import { getOrCreateAnonymousUserId } from '@cinlan/clh-anonymous-user-id'
+import { unsupportedModel, unsupportedInbox } from '@cinlan/clh-agent-loop-testkit'
+import { brandString } from '@cinlan/clh-brand'
 
 let root: string | undefined
 let context: Context | undefined
@@ -56,15 +56,15 @@ async function agent(ctx: Context): Promise<Agent> {
 describe('/feedback real Loader composition through cordis.yml', () => {
   it('boots cordis.yml and records feedback without model-visible output', async () => {
     root = await mkdtemp(join(tmpdir(), 'dsh-command-feedback-loader-'))
-    vi.stubEnv('DSH_HOME', root)
+    vi.stubEnv('CLH_HOME', root)
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
-      "- name: '@deepseek-ai/dsh-session-projection'",
-      "- name: '@deepseek-ai/dsh-agent'",
-      "- name: '@deepseek-ai/dsh-session-projection'",
-      "- name: '@deepseek-ai/dsh-session'",
-      "- name: '@deepseek-ai/dsh-commands'",
-      "- name: '@deepseek-ai/dsh-command-feedback'",
+      "- name: '@cinlan/clh-session-projection'",
+      "- name: '@cinlan/clh-agent'",
+      "- name: '@cinlan/clh-session-projection'",
+      "- name: '@cinlan/clh-session'",
+      "- name: '@cinlan/clh-commands'",
+      "- name: '@cinlan/clh-command-feedback'",
       '',
     ].join('\n'))
 
@@ -73,12 +73,12 @@ describe('/feedback real Loader composition through cordis.yml', () => {
     await context.plugin(Loader)
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-      ['@deepseek-ai/dsh-agent', AgentRegistry],
-      ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-      ['@deepseek-ai/dsh-session', SessionStore],
-      ['@deepseek-ai/dsh-commands', CommandRuntime],
-      ['@deepseek-ai/dsh-command-feedback', CommandFeedback],
+      ['@cinlan/clh-session-projection', SessionProjectionRegistry],
+      ['@cinlan/clh-agent', AgentRegistry],
+      ['@cinlan/clh-session-projection', SessionProjectionRegistry],
+      ['@cinlan/clh-session', SessionStore],
+      ['@cinlan/clh-commands', CommandRuntime],
+      ['@cinlan/clh-command-feedback', CommandFeedback],
     ])
     context.loader.internal = {
       version: 'v2',
@@ -97,7 +97,7 @@ describe('/feedback real Loader composition through cordis.yml', () => {
     expect(context.commands.list(owner).map(command => command.name)).toContain('feedback')
 
     const accepted = await context.commands.execute(owner, '/feedback the diff view is unreadable', [], signal)
-    const userId = getOrCreateAnonymousUserId({ env: { DSH_HOME: root } })
+    const userId = getOrCreateAnonymousUserId({ env: { CLH_HOME: root } })
     expect(accepted?.result).toEqual({
       kind: 'success',
       text: `Feedback recorded for session feedback-loader-agent\nAnonymous user: ${userId}.`,

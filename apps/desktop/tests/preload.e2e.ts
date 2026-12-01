@@ -72,13 +72,13 @@ describe.skipIf(!existsSync(preload('preload-app')))('built sandboxed Desktop pr
       URL,
       exports: {},
     })
-    // Only the product document receives the shared textures behind dshDesktop.textures.
+    // Only the product document receives the shared textures behind clhDesktop.textures.
     expect(on.mock.calls.filter(([channel]) => channel === 'dsh-desktop:shared-texture')).toHaveLength(name === 'preload-app' ? 1 : 0)
     if (name === 'preload-app') {
-      expect(Object.keys((exposed.get('dshDesktop') as { textures: object }).textures)).toEqual(['onFrame'])
+      expect(Object.keys((exposed.get('clhDesktop') as { textures: object }).textures)).toEqual(['onFrame'])
       // Frame forwarding offers fullscreen to plugins through the document's Fullscreen API; Desktop exposes no window control.
-      expect(exposed.get('dshDesktop')).not.toHaveProperty('window')
-      const product = exposed.get('dshDesktop') as { deviceInfo(): Promise<string> }
+      expect(exposed.get('clhDesktop')).not.toHaveProperty('window')
+      const product = exposed.get('clhDesktop') as { deviceInfo(): Promise<string> }
       invoke.mockResolvedValueOnce('platform=darwin; memory_gib=32.0')
       await expect(product.deviceInfo()).resolves.toBe('platform=darwin; memory_gib=32.0')
       expect(invoke).toHaveBeenCalledWith('dsh-desktop:device-info')
@@ -92,8 +92,8 @@ describe.skipIf(!existsSync(preload('preload-app')))('built sandboxed Desktop pr
       bridge.onChange('zh')
       expect(send).toHaveBeenCalledWith('dsh-desktop:locale-changed', 'zh')
     } else {
-      expect(exposed.has('dshWelcome')).toBe(true)
-      const bridge = exposed.get('dshWelcome') as { takeNotice(): Promise<unknown> }
+      expect(exposed.has('clhWelcome')).toBe(true)
+      const bridge = exposed.get('clhWelcome') as { takeNotice(): Promise<unknown> }
       void bridge.takeNotice()
       expect(invoke).toHaveBeenCalledWith('dsh-welcome:take-notice')
     }

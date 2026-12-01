@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-forge-gitlab",
+  "name": "@cinlan/clh-forge-gitlab",
   "description": "GitLab provider for the experimental forge registry, read and written through the GitLab CLI on the host",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
@@ -28,43 +28,43 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
     "directory": "packages/experimental/forge-gitlab"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@cinlan/clh-timeout": "workspace:*",
+    "@cinlan/clh-util-values": "workspace:*",
+    "@cinlan/schemastery": "workspace:~",
     "diff": "^9.0.0",
     "execa": "^10.0.1",
     "p-limit": "7.3.3",
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-experimental-forge": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge-session": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-settings": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-experimental-forge": "workspace:*",
+    "@cinlan/clh-experimental-forge-session": "workspace:*",
+    "@cinlan/clh-subprocess": "workspace:*",
+    "@cinlan/cordis-plugin-loader": "workspace:~",
+    "@cinlan/clh-settings": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge-session": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-settings": "workspace:*"
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/clh-experimental-forge": "workspace:*",
+    "@cinlan/clh-experimental-forge-session": "workspace:*",
+    "@cinlan/clh-subprocess": "workspace:*",
+    "@cinlan/cordis-plugin-loader": "workspace:~",
+    "@cinlan/clh-settings": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-experimental-forge-session": {
+    "@cinlan/clh-experimental-forge-session": {
       "optional": true
     },
-    "@deepseek-ai/cordis-plugin-loader": {
+    "@cinlan/cordis-plugin-loader": {
       "optional": true
     },
-    "@deepseek-ai/dsh-settings": {
+    "@cinlan/clh-settings": {
       "optional": true
     }
   }

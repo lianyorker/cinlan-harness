@@ -380,7 +380,7 @@ Serves the owner-only export upload route and the limits the browser checks firs
 @Remote limits(signal: AbortSignal): DeepseekChatImportLimits
 ```
 
-Source: [`packages/experimental/deepseek-chat-import/src/index.ts`](../../packages/experimental/deepseek-chat-import/src/index.ts)
+Source: [`packages/experimental/cinlan-chat-import/src/index.ts`](../../packages/experimental/cinlan-chat-import/src/index.ts)
 
 <a id="ctxsessionpersistence--sessionpersistence-abstract-seam"></a>
 

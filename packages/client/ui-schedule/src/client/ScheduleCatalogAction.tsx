@@ -6,10 +6,10 @@ import {
   IconClockOutlineRegular,
   IconTrashOutlineRegular,
   useDismissOnOutsidePointer,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { ScheduleId, ScheduleCatalogEntry } from '@deepseek-ai/dsh-schedule/client'
+} from '@cinlan/clh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@cinlan/clh-client-ui-slots/client'
+import type {} from '@cinlan/clh-client-ui-conversation/client'
+import type { ScheduleId, ScheduleCatalogEntry } from '@cinlan/clh-schedule/client'
 import type { CatalogInjected } from './catalog-source.ts'
 import { NS } from './locales.ts'
 import { taskNextRunAt } from './task-record.ts'

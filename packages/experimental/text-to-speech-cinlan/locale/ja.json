@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Cinlan クラウド合成",
+    "description": "Cinlan アカウントへのサインインまたは Cinlan API Key で、Cinlan クラウドサービスにより音声を合成します。"
+  }
+}

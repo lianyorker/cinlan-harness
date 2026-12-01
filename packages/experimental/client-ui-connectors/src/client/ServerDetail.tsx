@@ -3,9 +3,9 @@
  * confirmation of a local command the save starts.
  */
 import { useState, type ReactNode } from 'react'
-import { Button, Checkbox, IconPlusOutlineRegular, Input, Modal, RiskConfirmation, SegmentedControl } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { Translate } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import { Button, Checkbox, IconPlusOutlineRegular, Input, Modal, RiskConfirmation, SegmentedControl } from '@cinlan/clh-client-ui-primitives/client'
+import type { Translate } from '@cinlan/clh-client-ui-slots/client'
+import type { JsonValue } from '@cinlan/clh-util-values'
 import type { ProbeState } from './custom-servers-store.ts'
 import type { ConnectorsLocaleKey } from './locales.ts'
 import { validateDraft, type AuthKind, type DraftRow, type ServerDraft, type Transport } from '../server-form.ts'

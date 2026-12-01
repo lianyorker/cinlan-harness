@@ -1,23 +1,23 @@
 import { describe, expect, expectTypeOf, it, onTestFinished, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
-import BasicCompactionEngine from '@deepseek-ai/dsh-compaction-basic'
-import type { BasicCompactionConfig } from '@deepseek-ai/dsh-compaction-basic'
-import { selectCompactableRange } from '@deepseek-ai/dsh-compaction-basic/src/region.ts'
-import { answeredRouteProjectionDefinition } from '@deepseek-ai/dsh-compaction-basic/src/answered-route.ts'
-import { frameSummary } from '@deepseek-ai/dsh-compaction-basic/src/summarizer.ts'
-import type { SummarizationInput, SummaryResult } from '@deepseek-ai/dsh-compaction-basic/src/summarizer.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
-import { toolPairingBalancedAfter, toolPairingBalancedBefore } from '@deepseek-ai/dsh-compaction'
+import { Context } from '@cinlan/cordis'
+import type { AttachmentId } from '@cinlan/clh-attachment/types'
+import BasicCompactionEngine from '@cinlan/clh-compaction-basic'
+import type { BasicCompactionConfig } from '@cinlan/clh-compaction-basic'
+import { selectCompactableRange } from '@cinlan/clh-compaction-basic/src/region.ts'
+import { answeredRouteProjectionDefinition } from '@cinlan/clh-compaction-basic/src/answered-route.ts'
+import { frameSummary } from '@cinlan/clh-compaction-basic/src/summarizer.ts'
+import type { SummarizationInput, SummaryResult } from '@cinlan/clh-compaction-basic/src/summarizer.ts'
+import { brandString } from '@cinlan/clh-brand'
+import type { CompactionId } from '@cinlan/clh-compaction/types'
+import { toolPairingBalancedAfter, toolPairingBalancedBefore } from '@cinlan/clh-compaction'
 import {
   resolveCompactSpec,
   resolveConfig,
   resolveTargetPolicy,
-} from '@deepseek-ai/dsh-compaction-basic/src/config.ts'
-import type { CompactionResult } from '@deepseek-ai/dsh-compaction'
-import LlmRuntime, { createUserMessage, type ToolCallId, CONTEXT_WINDOW_EXCEEDED_CODE, createSystemMessage, createToolResultMessage, LlmAdapter , createMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed, ReasoningEffortId } from '@deepseek-ai/dsh-llm'
+} from '@cinlan/clh-compaction-basic/src/config.ts'
+import type { CompactionResult } from '@cinlan/clh-compaction'
+import LlmRuntime, { createUserMessage, type ToolCallId, CONTEXT_WINDOW_EXCEEDED_CODE, createSystemMessage, createToolResultMessage, LlmAdapter , createMessage } from '@cinlan/clh-llm'
+import type { ContextFormed, ReasoningEffortId } from '@cinlan/clh-llm'
 import type {
   ContentBlock,
   GenerateOptions,
@@ -27,15 +27,15 @@ import type {
   Message,
   StreamChunk,
   TokenUsage,
-} from '@deepseek-ai/dsh-llm'
-import SessionStore, { Session, type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionCheckpoint } from '@deepseek-ai/dsh-session-projection'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import { agentEvents, type Agent, type RequestErrorAction } from '@deepseek-ai/dsh-agent'
-import ToolResultPruner from '@deepseek-ai/dsh-compaction-tool-result-pruner'
+} from '@cinlan/clh-llm'
+import SessionStore, { Session, type SessionId, SessionLogOffset, SessionSeq } from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import type { ProjectionCheckpoint } from '@cinlan/clh-session-projection'
+import TokenMeter from '@cinlan/clh-token-meter'
+import { agentEvents, type Agent, type RequestErrorAction } from '@cinlan/clh-agent'
+import ToolResultPruner from '@cinlan/clh-compaction-tool-result-pruner'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@cinlan/clh-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

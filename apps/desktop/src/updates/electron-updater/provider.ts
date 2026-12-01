@@ -22,7 +22,7 @@ export interface DesktopFeedMetadata {
   readonly channel: DesktopUpdateChannel
   readonly channelSource: DesktopChannelSource
   readonly clientVersion: string
-  readonly bundledDshVersion: string
+  readonly bundledClhVersion: string
   readonly platform?: NodeJS.Platform
   readonly arch?: string
 }
@@ -74,7 +74,7 @@ export function buildDesktopFeedHeaders(
     'x-client-update-channel': metadata.channel,
     'x-client-channel-source': metadata.channelSource,
     'x-client-version': metadata.clientVersion,
-    'x-client-bundled-dsh-version': metadata.bundledDshVersion,
+    'x-client-bundled-dsh-version': metadata.bundledClhVersion,
     'x-client-platform': resolveDesktopFeedPlatform(metadata.platform),
     'x-client-arch': resolveDesktopFeedArch(metadata.arch),
     'x-client-device-id': deviceId,

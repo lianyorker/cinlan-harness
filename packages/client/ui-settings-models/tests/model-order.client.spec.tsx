@@ -11,7 +11,7 @@ import { en } from '../src/client/locales.ts'
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 
 function Editor(props: {
-  family: 'deepseek' | 'pi-ai'
+  family: 'cinlan' | 'pi-ai'
   initial: DeepSeekModelDraft[]
   changed: (models: DeepSeekModelDraft[]) => void
   disabled?: boolean
@@ -23,7 +23,7 @@ function Editor(props: {
     onChange: (next: DeepSeekModelDraft[]): void => { props.changed(next); setModels(next) },
     onReset: (): void => { setModels(props.initial) },
   }
-  return props.family === 'deepseek'
+  return props.family === 'cinlan'
     ? <DeepSeekModelsEditor {...shared} defaultContextWindow={undefined} defaultMaxTokens={undefined} />
     : <ModelListEditor
       {...shared} probe={{ settingsNs: 'llm-pi-ai' }} onBusyChange={() => {}}
@@ -72,7 +72,7 @@ function leave(target: HTMLElement, relatedTarget: Node | null = null) {
   fireEvent(target, event)
 }
 
-describe.each(['deepseek', 'pi-ai'] as const)('%s model ordering', (family) => {
+describe.each(['cinlan', 'pi-ai'] as const)('%s model ordering', (family) => {
   it('shows a folded row as its model ID and display name without fields', () => {
     render(<Editor family={family} initial={[{ id: 'first', name: 'First' }, {}]} changed={vi.fn()} />)
     expect(toggle(1).getAttribute('aria-expanded')).toBe('false')
@@ -149,8 +149,8 @@ describe.each(['deepseek', 'pi-ai'] as const)('%s model ordering', (family) => {
     expect(toggle(3).getAttribute('aria-expanded')).toBe('false')
     fireEvent.click(toggle(3))
     expect(screen.getByLabelText<HTMLInputElement>(`${en.contextWindow} 3`).value).toBe('unfinished')
-    // Leaving a field respells a readable count in the DeepSeek catalog only; unreadable text stays in both.
-    expect(screen.getByLabelText<HTMLInputElement>(`${en.maxTokens} 3`).value).toBe(family === 'deepseek' ? '2K' : '2000')
+    // Leaving a field respells a readable count in the Cinlan catalog only; unreadable text stays in both.
+    expect(screen.getByLabelText<HTMLInputElement>(`${en.maxTokens} 3`).value).toBe(family === 'cinlan' ? '2K' : '2000')
     expect(screen.queryByLabelText(`${en.contextWindow} 1`)).toBeNull()
     expect(first.contextWindow).toBe(4096)
   })
@@ -327,8 +327,8 @@ describe.each(['deepseek', 'pi-ai'] as const)('%s model ordering', (family) => {
     fireEvent.click(screen.getByRole('button', { name: `${en.removeModel} 1` }))
     expect(list.isConnected).toBe(true)
     expect(list.querySelector('[data-row-key]')).toBeNull()
-    // Only the DeepSeek catalog explains an empty list; a hand-declared pi-ai route has nothing to inherit.
-    expect(screen.queryByText(en.modelsEmpty) !== null).toBe(family === 'deepseek')
+    // Only the Cinlan catalog explains an empty list; a hand-declared pi-ai route has nothing to inherit.
+    expect(screen.queryByText(en.modelsEmpty) !== null).toBe(family === 'cinlan')
     expect(screen.queryByText(en.modelsInherited)).toBeNull()
   })
 
@@ -377,7 +377,7 @@ it('does not accept another provider editor\'s dragged model', () => {
   const firstChanged = vi.fn()
   const secondChanged = vi.fn()
   const first = render(<Editor family="pi-ai" initial={[{ id: 'a' }, { id: 'b' }]} changed={firstChanged} />)
-  const second = render(<Editor family="deepseek" initial={[{ id: 'c' }, { id: 'd' }]} changed={secondChanged} />)
+  const second = render(<Editor family="cinlan" initial={[{ id: 'c' }, { id: 'd' }]} changed={secondChanged} />)
   const source = entry(1, first.container)
   const destination = entry(2, second.container)
   const dataTransfer = transfer()

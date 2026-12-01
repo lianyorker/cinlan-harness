@@ -3,7 +3,7 @@ description: "无需密钥的模拟模型路由，用于在没有提供方密钥
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-llm-mock
+# @cinlan/clh-llm-mock
 
 [English](README.md) | 中文
 
@@ -29,17 +29,17 @@ kind: "package-reference"
 
 ```yaml
 - id: llm-mock
-  name: '@deepseek-ai/dsh-llm-mock'
+  name: '@cinlan/clh-llm-mock'
   config:
     reply: This is a mock model reply.
 - id: agent-default-model
-  name: '@deepseek-ai/dsh-agent-default-model'
+  name: '@cinlan/clh-agent-default-model'
   config:
     provider: mock
     model: mock
 ```
 
-`reply` 是唯一的设置项；默认值为 `This is a mock model reply.`，且不得为空。模型选择器把该路由列为 **Mock**，模型为 **Mock model**，接受文本输入。[配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-llm-mock)列出了可接受的字段。
+`reply` 是唯一的设置项；默认值为 `This is a mock model reply.`，且不得为空。模型选择器把该路由列为 **Mock**，模型为 **Mock model**，接受文本输入。[配置目录](../../../docs/config-catalog.zh.md#cinlan-aidsh-llm-mock)列出了可接受的字段。
 
 -----
 

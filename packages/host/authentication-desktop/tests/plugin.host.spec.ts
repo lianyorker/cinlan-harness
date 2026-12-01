@@ -1,6 +1,6 @@
 /** Desktop authentication is owned by its mounted plugin fiber. */
-import { Context } from '@deepseek-ai/cordis'
-import * as Connection from '@deepseek-ai/dsh-client-connection'
+import { Context } from '@cinlan/cordis'
+import * as Connection from '@cinlan/clh-client-connection'
 import { expect, it, onTestFinished } from 'vitest'
 import * as DesktopAuthentication from '../src/index.ts'
 

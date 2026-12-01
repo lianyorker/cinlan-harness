@@ -1,11 +1,11 @@
 /** File references contributed to the shared file menu. */
-import type { Context } from '@deepseek-ai/cordis'
-import { sessionDirectory } from '@deepseek-ai/dsh-api-session-controller/client/directories'
-import type { ContextMenuTargetMap } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { IconPlusOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { formatFileMention } from '@deepseek-ai/dsh-file-reference/grammar'
-import { resolveWorkspacePath, workspaceTitleOf } from '@deepseek-ai/dsh-util-workspace-path'
+import type { Context } from '@cinlan/cordis'
+import { sessionDirectory } from '@cinlan/clh-api-session-controller/client/directories'
+import type { ContextMenuTargetMap } from '@cinlan/clh-client-ui-context-menu/client'
+import type {} from '@cinlan/clh-client-ui-conversation/client'
+import { IconPlusOutlineRegular } from '@cinlan/clh-client-ui-primitives/client'
+import { formatFileMention } from '@cinlan/clh-file-reference/grammar'
+import { resolveWorkspacePath, workspaceTitleOf } from '@cinlan/clh-util-workspace-path'
 import type { ReferenceKey } from './locales.ts'
 
 /**

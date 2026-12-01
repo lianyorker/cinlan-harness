@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { useCallback, useState, type ComponentProps } from 'react'
-import type { SessionSnapshot } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import type { SessionSnapshot } from '@cinlan/clh-api-session-controller/client'
+import type { SessionId } from '@cinlan/clh-session'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render } from '@testing-library/react'
 import { QuoteSelectionAction } from '../src/client/QuoteSelection.tsx'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@cinlan/clh-brand'
 
 afterEach(cleanup)
 

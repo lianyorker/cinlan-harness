@@ -1,6 +1,6 @@
-import { deepEqualJson } from '@deepseek-ai/dsh-util-values'
-import { SessionFormatError } from '@deepseek-ai/dsh-session-format'
-import type { SessionFormatArtifact, SessionFormatEvent, SessionFormatJsonValue } from '@deepseek-ai/dsh-session-format'
+import { deepEqualJson } from '@cinlan/clh-util-values'
+import { SessionFormatError } from '@cinlan/clh-session-format'
+import type { SessionFormatArtifact, SessionFormatEvent, SessionFormatJsonValue } from '@cinlan/clh-session-format'
 import { releasedV0Record } from './validation-helpers.ts'
 import { RELEASED_V0_EVENT_DISPOSITIONS } from './dispositions.ts'
 
@@ -271,7 +271,7 @@ export function assertReleasedArtifactRelationships(
         }
         break
       }
-      case 'session-log-deepseek/delivery-accepted': {
+      case 'session-log-cinlan/delivery-accepted': {
         const acceptedVersion = data['sessionFormatVersion'] ?? 0
         if (acceptedVersion === artifact.header.version) {
           const inherited = artifact.header.parentSession !== undefined && event.seq < artifact.inheritedEventCount

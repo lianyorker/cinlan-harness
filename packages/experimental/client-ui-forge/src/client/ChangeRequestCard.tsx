@@ -16,12 +16,12 @@ import {
   IconCopyOutlineRegular, IconEllipsisOutlineRegular, IconFilesDiffOutlineRegular, IconTriangleRightFillRegular, Menu,
   MenuItemButton, StateDot, Tooltip,
   type MenuEntry, type MenuItem, type StateDotState,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PanelDetailsProps } from '@deepseek-ai/dsh-client-ui-session-panel/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@cinlan/clh-client-ui-primitives/client'
+import type { PanelDetailsProps } from '@cinlan/clh-client-ui-session-panel/client'
+import type { PropsLocale } from '@cinlan/clh-client-ui-slots/client'
 import type {
   AutoMergeRequest, ChangeRequestAutoMerge, ChangeRequestSnapshot, CheckState, ChecksRollup, ForgeFailure, MergeMethod, MergeRequest,
-} from '@deepseek-ai/dsh-experimental-forge/types'
+} from '@cinlan/clh-experimental-forge/types'
 import type { ForgePanelChangeRequest } from '../types.ts'
 import { ChecksRow, IssuesRow, MergeRow, ReviewRow, RowParts, ThreadGlyph, type OverviewActions } from './ChangeRequestOverview.tsx'
 import { openOnLabel } from './forge-copy.ts'

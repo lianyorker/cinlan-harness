@@ -4,8 +4,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { Include } from '@deepseek-ai/cordis-plugin-include'
+import { Context } from '@cinlan/cordis'
+import type { Include } from '@cinlan/cordis-plugin-include'
 import { boot } from '../src/index.ts'
 
 const NAME = 'dsh-test-bin'
@@ -148,7 +148,7 @@ describe('include refresh with overlay patches', () => {
 
 describe('include patches layered over one base', () => {
   it('lets a later patch configure or disable a row an earlier patch inserted', async () => {
-    // The bundle/user-layer/`--patch` composition: `dsh` includes one root
+    // The bundle/user-layer/`--patch` composition: `clh` includes one root
     // and applies each source as its own patch list at the SAME include
     // level, because patches never cross an include boundary. A later layer
     // must therefore be able to reach a row an earlier layer inserted, or
@@ -264,7 +264,7 @@ describe('shipped builtins', () => {
   it('lets a booted composition share one isolate realm across a group of rows', async () => {
     // The reason `boot()` registers `cordis:group`: a composition — notably an
     // agent preset living outside this workspace, which cannot resolve
-    // `@deepseek-ai/cordis-plugin-group` by name — gives a provider and its consumer one
+    // `@cinlan/cordis-plugin-group` by name — gives a provider and its consumer one
     // named realm so the service stays out of the root realm while remaining
     // visible to the rows that need it.
     const { ctx } = await bootTree([

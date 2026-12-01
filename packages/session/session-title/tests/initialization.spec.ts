@@ -1,13 +1,13 @@
 /** Live title input remains owned while projection registration is pending. */
-import { Context, FiberState } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import LlmRuntime, { createUserMessage, markAgentLoopRequest } from '@deepseek-ai/dsh-llm'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionTitleProviderId } from '@deepseek-ai/dsh-session-title/types'
-import SessionTitleService, { type SessionTitleProviderRequest } from '@deepseek-ai/dsh-session-title'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
+import { Context, FiberState } from '@cinlan/cordis'
+import AgentRegistry from '@cinlan/clh-agent'
+import LlmRuntime, { createUserMessage, markAgentLoopRequest } from '@cinlan/clh-llm'
+import SessionStore, { type Session } from '@cinlan/clh-session'
+import SessionProjectionRegistry from '@cinlan/clh-session-projection'
+import { brandString } from '@cinlan/clh-brand'
+import type { SessionTitleProviderId } from '@cinlan/clh-session-title/types'
+import SessionTitleService, { type SessionTitleProviderRequest } from '@cinlan/clh-session-title'
+import { deepFreeze } from '@cinlan/clh-util-values'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 
 const CONFIG = { fallbackMaxWords: 8, fallbackMaxBytes: 64, maxTitleBytes: 256 }

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Облачный синтез Cinlan",
+    "description": "Синтезирует речь облачным сервисом Cinlan после входа в аккаунт Cinlan или с Cinlan API Key."
+  }
+}

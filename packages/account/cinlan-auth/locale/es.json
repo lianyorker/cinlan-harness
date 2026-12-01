@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Autenticación de solicitudes de Cinlan",
+    "description": "Elige la clave de API o el inicio de sesión de la cuenta para cada solicitud a Cinlan y proporciona los encabezados de la solicitud."
+  }
+}

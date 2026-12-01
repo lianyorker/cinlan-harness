@@ -3,12 +3,12 @@
  * framework-free boot page; plugin composition and the renderer handoff are
  * `bootClient` and `mountClient`. The dynamic UI renderer receives the mount
  * point after the activation audit accepts the client tree.
- * @module @deepseek-ai/dsh-client-web/src/boot
+ * @module @cinlan/clh-client-web/src/boot
  */
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@cinlan/cordis'
 import type {
-  BootManifest, ClientModuleCreateOptions, ClientModuleSystem, DshWindow,
-} from '@deepseek-ai/dsh-client-modules/client'
+  BootManifest, ClientModuleCreateOptions, ClientModuleSystem, ClhWindow,
+} from '@cinlan/clh-client-modules/client'
 import { bootClient } from './boot-client.ts'
 import { BootPage } from './boot-page.ts'
 import { mountClient } from './mount.ts'
@@ -57,14 +57,14 @@ export class AppWebEntry {
       // row, or rejects it into the failure rendering below. An absent global
       // means no bootstrap owns the document and there is nothing to wait for.
       await (globalThis as { __DSH_BOOT_READY__?: { promise: Promise<void> } }).__DSH_BOOT_READY__?.promise
-      const win = globalThis as DshWindow
+      const win = globalThis as ClhWindow
       const moduleLoader = win.__ModuleLoader__
       if (moduleLoader === undefined) {
         throw new Error('web boot: window.__ModuleLoader__ bootstrap facade is missing')
       }
       // A pre-injected transport (the worker preview page) owns bundle and asset
       // bytes; its loadBundle and resolveAsset are the defaults and explicit seams still win. The global
-      // is `ClientTransportHooks`, owned by @deepseek-ai/dsh-client-connection;
+      // is `ClientTransportHooks`, owned by @cinlan/clh-client-connection;
       // this structural slice reads two optional members without adding a
       // package edge.
       const transport = (globalThis as {

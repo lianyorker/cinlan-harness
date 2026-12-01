@@ -1,25 +1,25 @@
 // @vitest-environment jsdom
 /** Generated Remote methods and settings registrations leave with the plugin fiber. */
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@cinlan/cordis'
 import { createElement, Fragment, useState } from 'react'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { createSlotRenderer, StaticRemoteAccess } from '@deepseek-ai/dsh-client-test-runtime'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import { resolveSlotLabel, type PropsRenderSlots, type StandardSourceBinding } from '@deepseek-ai/dsh-client-ui-slots/client'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
-import { apply as gatewayApply, inject as gatewayInject } from '@deepseek-ai/dsh-api-gateway/client'
-import { apply as resourcesApply, inject as resourcesInject } from '@deepseek-ai/dsh-client-resources/client'
+import { LocaleRuntime } from '@cinlan/clh-client-locale/client'
+import { createSlotRenderer, StaticRemoteAccess } from '@cinlan/clh-client-test-runtime'
+import { createSnapshotStore } from '@cinlan/clh-client-store'
+import { SlotRegistry } from '@cinlan/clh-client-ui-renderer/client'
+import { resolveSlotLabel, type PropsRenderSlots, type StandardSourceBinding } from '@cinlan/clh-client-ui-slots/client'
+import TypertRegistry from '@cinlan/clh-typert-registry'
+import { apply as gatewayApply, inject as gatewayInject } from '@cinlan/clh-api-gateway/client'
+import { apply as resourcesApply, inject as resourcesInject } from '@cinlan/clh-client-resources/client'
 import type { PairingRequestId } from '../src/types.ts'
 import type { PairingInjected } from '../src/client/PairingRequests.tsx'
-import type { ConnectionHandle } from '@deepseek-ai/dsh-client-connection/client'
-import type { RemoteConnectionContentProps, RemoteConnectionExtensionProps } from '@deepseek-ai/dsh-client-remote-connection/client'
+import type { ConnectionHandle } from '@cinlan/clh-client-connection/client'
+import type { RemoteConnectionContentProps, RemoteConnectionExtensionProps } from '@cinlan/clh-client-remote-connection/client'
 import { en, zh } from '../src/client/locales.ts'
 import { apply, inject } from '../src/client/index.ts'
 
-vi.mock('@deepseek-ai/dsh-client-remote-connection/remote', async () => import('./remote-fixture.ts'))
+vi.mock('@cinlan/clh-client-remote-connection/remote', async () => import('./remote-fixture.ts'))
 
 afterEach(cleanup)
 
@@ -133,7 +133,7 @@ async function bench(call: ConnectionHandle['rpc']['call'], beforeMount?: (ctx: 
 
 describe('remote connection settings registration', () => {
   it('keeps the Remote mounted without registering settings or polling in Desktop', async () => {
-    vi.stubGlobal('dshDesktop', { protocolVersion: 1 })
+    vi.stubGlobal('clhDesktop', { protocolVersion: 1 })
     onTestFinished(() => { vi.unstubAllGlobals() })
     const call = vi.fn<ConnectionHandle['rpc']['call']>()
     const { ctx, slots } = await bench(call)

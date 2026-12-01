@@ -1,6 +1,6 @@
 /**
  * Public package manifest and plugin display types, with no runtime exports.
- * @module @deepseek-ai/dsh-package-manifest
+ * @module @cinlan/clh-package-manifest
  */
 
 export type {
@@ -11,16 +11,16 @@ export type {
   ClientAsyncRequireOptions,
   ClientBundleRequire,
   ClientModuleFactory,
-  DshClientModuleManifest,
+  ClhClientModuleManifest,
 } from './client-module.ts'
 
 export type {
-  DshBundleManifest,
-  DshClientManifest,
-  DshEnginesManifest,
-  DshManifest,
-  DshPackageManifest,
-  DshProfileManifest,
+  ClhBundleManifest,
+  ClhClientManifest,
+  ClhEnginesManifest,
+  ClhManifest,
+  ClhPackageManifest,
+  ClhProfileManifest,
   LocalizedText,
   PluginLocalizedMeta,
 } from './types.ts'

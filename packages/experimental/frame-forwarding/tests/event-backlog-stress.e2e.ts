@@ -14,16 +14,16 @@
  * - `rejected` events number at least one and at most the refusals made;
  * - the shared byte budget returns in full, so a fresh receiver on it still presents a frame.
  *
- * The suite is skipped unless `DSH_FRAME_FORWARDING_STRESS=1`. Further variables:
- * - `DSH_FRAME_FORWARDING_STRESS_CASES`: number of cases, default 40;
- * - `DSH_FRAME_FORWARDING_STRESS_SEED`: base seed, default random; case i uses `(seed + i * 7919) >>> 0`;
- * - `DSH_FRAME_FORWARDING_STRESS_SEEDS`: comma-separated case seeds to replay instead;
- * - `DSH_FRAME_FORWARDING_STRESS_MINUTES`: start no case after this many minutes, default 15.
+ * The suite is skipped unless `CLH_FRAME_FORWARDING_STRESS=1`. Further variables:
+ * - `CLH_FRAME_FORWARDING_STRESS_CASES`: number of cases, default 40;
+ * - `CLH_FRAME_FORWARDING_STRESS_SEED`: base seed, default random; case i uses `(seed + i * 7919) >>> 0`;
+ * - `CLH_FRAME_FORWARDING_STRESS_SEEDS`: comma-separated case seeds to replay instead;
+ * - `CLH_FRAME_FORWARDING_STRESS_MINUTES`: start no case after this many minutes, default 15.
  * Each case logs its seed and parameters when it starts and is named after its seed; replay a failure with
- * `DSH_FRAME_FORWARDING_STRESS_SEEDS=<seed>`.
+ * `CLH_FRAME_FORWARDING_STRESS_SEEDS=<seed>`.
  *
  * Prerequisites match `event-backlog-native.e2e.ts`: build the addon with
- * `pnpm --filter @deepseek-ai/dsh-desktop run build:native`, on Windows from a Visual Studio x64 developer
+ * `pnpm --filter @cinlan/clh-desktop run build:native`, on Windows from a Visual Studio x64 developer
  * environment (vcvarsall); on macOS the Xcode command line tools provide clang++.
  */
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
@@ -41,18 +41,18 @@ function integer(name: string, fallback: number): number {
   return value
 }
 
-const enabled = process.env.DSH_FRAME_FORWARDING_STRESS === '1'
-const baseSeed = enabled ? integer('DSH_FRAME_FORWARDING_STRESS_SEED', Math.floor(Math.random() * 2 ** 31)) : 0
-const replay = process.env.DSH_FRAME_FORWARDING_STRESS_SEEDS?.split(',').map(seed => seed.trim()).filter(Boolean).map((seed) => {
+const enabled = process.env.CLH_FRAME_FORWARDING_STRESS === '1'
+const baseSeed = enabled ? integer('CLH_FRAME_FORWARDING_STRESS_SEED', Math.floor(Math.random() * 2 ** 31)) : 0
+const replay = process.env.CLH_FRAME_FORWARDING_STRESS_SEEDS?.split(',').map(seed => seed.trim()).filter(Boolean).map((seed) => {
   const value = Number(seed)
-  if (!Number.isSafeInteger(value) || value < 0) throw new Error(`DSH_FRAME_FORWARDING_STRESS_SEEDS has an invalid seed ${JSON.stringify(seed)}`)
+  if (!Number.isSafeInteger(value) || value < 0) throw new Error(`CLH_FRAME_FORWARDING_STRESS_SEEDS has an invalid seed ${JSON.stringify(seed)}`)
   return value >>> 0
 })
 // A disabled run keeps one skipped case, since a file without tests fails the run.
 const seeds = enabled
-  ? replay ?? Array.from({ length: integer('DSH_FRAME_FORWARDING_STRESS_CASES', 40) }, (_, index) => (baseSeed + index * 7919) >>> 0)
+  ? replay ?? Array.from({ length: integer('CLH_FRAME_FORWARDING_STRESS_CASES', 40) }, (_, index) => (baseSeed + index * 7919) >>> 0)
   : [0]
-const budgetMs = (enabled ? integer('DSH_FRAME_FORWARDING_STRESS_MINUTES', 15) : 0) * 60_000
+const budgetMs = (enabled ? integer('CLH_FRAME_FORWARDING_STRESS_MINUTES', 15) : 0) * 60_000
 
 function mulberry32(seed: number): () => number {
   let state = seed >>> 0
@@ -304,9 +304,9 @@ describe.skipIf(!enabled || !nativeSupported)('seeded stress of the receiver pen
     const outcome = await within(runCase(p), 120_000)
     if (outcome === 'timeout') {
       hung = seed
-      expect.fail(`seed ${String(seed)} did not finish within 120 s; replay with DSH_FRAME_FORWARDING_STRESS_SEEDS=${String(seed)}`)
+      expect.fail(`seed ${String(seed)} did not finish within 120 s; replay with CLH_FRAME_FORWARDING_STRESS_SEEDS=${String(seed)}`)
     }
     expect(outcome.violations, `seed ${String(seed)} ${JSON.stringify(p)}; events: ${summarize(outcome.events)}; `
-      + `replay with DSH_FRAME_FORWARDING_STRESS=1 DSH_FRAME_FORWARDING_STRESS_SEEDS=${String(seed)}`).toEqual([])
+      + `replay with CLH_FRAME_FORWARDING_STRESS=1 CLH_FRAME_FORWARDING_STRESS_SEEDS=${String(seed)}`).toEqual([])
   })
 })

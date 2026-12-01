@@ -11,10 +11,10 @@
  */
 
 import { afterEach, describe, expect, it } from 'vitest'
-import * as Markdown from '@deepseek-ai/cordis-plugin-im-markdown'
-import { h, type Fragment } from '@deepseek-ai/satori-element'
-import type { Prepared, SerializeContext } from '@deepseek-ai/cordis-plugin-im-core'
-import { expectGolden, mountFakeAdapter, renderCorpus, runConformance } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
+import * as Markdown from '@cinlan/cordis-plugin-im-markdown'
+import { h, type Fragment } from '@cinlan/satori-element'
+import type { Prepared, SerializeContext } from '@cinlan/cordis-plugin-im-core'
+import { expectGolden, mountFakeAdapter, renderCorpus, runConformance } from '@cinlan/cordis-plugin-im-core/src/testing.ts'
 import {
   createPostMode, POST_PAYLOAD_BYTES, POST_UPDATE_LIMIT, postRequestBody, type PostDraft, type PostPayload,
   type PostTextDraft,

@@ -3,7 +3,7 @@ description: "Web boot kernel for the web GUI: two-stage boot of the client plug
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-client-web
+# @cinlan/clh-client-web
 
 English | [中文](README.zh.md)
 
@@ -44,11 +44,11 @@ The boot page uses plain DOM and local CSS, so bundle and plugin-activation fail
 <a id="the-shared-module-table"></a>
 ### The shared module table
 
-`PLATFORM_MODULES` (in `src/platform.ts`) lists the specifiers every dynamic bundle leaves to the module table by default — the shell-seeded React, Cordis, Zod (`zod`), TanStack Virtual (`@tanstack/react-virtual`), and the static Client library `client/store`, and `ui-slots`, `ui-primitives`, and `ui-dockkit`, whose `immediately` rows answer their names — and together with `PRELOADED_CLIENT_EXTERNALS` (the parser-preloaded runtime row) defines the implicit external baseline every dynamic bundle resolves against. `dsh.client.external` adds only exact non-baseline requests; see [shared modules and the module graph](../AGENTS.md#shared-modules-and-the-module-graph).
+`PLATFORM_MODULES` (in `src/platform.ts`) lists the specifiers every dynamic bundle leaves to the module table by default — the shell-seeded React, Cordis, Zod (`zod`), TanStack Virtual (`@tanstack/react-virtual`), and the static Client library `client/store`, and `ui-slots`, `ui-primitives`, and `ui-dockkit`, whose `immediately` rows answer their names — and together with `PRELOADED_CLIENT_EXTERNALS` (the parser-preloaded runtime row) defines the implicit external baseline every dynamic bundle resolves against. `clh.client.external` adds only exact non-baseline requests; see [shared modules and the module graph](../AGENTS.md#shared-modules-and-the-module-graph).
 
 Built-in and installed browser plugins in the same page receive the same module instances. The shell supplies the dependency versions declared in this package's `package.json`; the module table does not negotiate versions per plugin. External plugins that use these modules must target a host that provides the required specifiers and APIs, and keep those imports external when building their client bundle. Inlined dependencies remain private to their bundle; Host code and Workers resolve their dependencies separately.
 
-The workspace static library `client-store` delivers `lib/index.js` as ordinary ESM with one more export, `__$dsh_client_module_manifest`. The shell registers that manifest; its factory returns the library's own exports without the manifest, so business imports through the module loader and native imports see the same values. `ui-slots`, `ui-primitives`, and `ui-dockkit` are `immediately` rows of the Web composition whose `lib/client.js` registers the module under its package name, so a bundle that requires the name receives that row's exports; `seed.ts` registers only the shell-seeded modules. `clientShell()` builds this boot package as ordinary ESM so its startup code and loading-page CSS do not depend on the module renderer.
+The workspace static library `client-store` delivers `lib/index.js` as ordinary ESM with one more export, `__$clh_client_module_manifest`. The shell registers that manifest; its factory returns the library's own exports without the manifest, so business imports through the module loader and native imports see the same values. `ui-slots`, `ui-primitives`, and `ui-dockkit` are `immediately` rows of the Web composition whose `lib/client.js` registers the module under its package name, so a bundle that requires the name receives that row's exports; `seed.ts` registers only the shell-seeded modules. `clientShell()` builds this boot package as ordinary ESM so its startup code and loading-page CSS do not depend on the module renderer.
 
 ### Configuration
 
@@ -109,7 +109,7 @@ Read these when the boot contract is not enough: the module system it boots, the
 - [Client module system](../modules/README.md) — the lazy module table and boot graph this kernel consumes.
 - [UI renderer](../ui-renderer/README.md) — receives the mount point and binds slot data to React.
 - [Client modules subsystem](../../../docs/subsystems/client-modules.md) — the web plugin table, boot graph wire, and bundle route.
-- [Client authoring rules](../AGENTS.md#shared-modules-and-the-module-graph) — the shared-module baseline and `dsh.client.external` semantics.
+- [Client authoring rules](../AGENTS.md#shared-modules-and-the-module-graph) — the shared-module baseline and `clh.client.external` semantics.
 - [Client group map](../README.md) — the browser half this package belongs to.
 
 -----

@@ -1,8 +1,8 @@
 /** Synthetic current-generation history whose rows wrap, for measuring transcript restyles during a resize. */
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createAssistantMessage, createSystemMessage, createToolResultMessage, createUserMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import { Session, type SessionId, SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-session-title'
+import { brandString } from '@cinlan/clh-brand'
+import { createAssistantMessage, createSystemMessage, createToolResultMessage, createUserMessage, type ToolCallId } from '@cinlan/clh-llm'
+import { Session, type SessionId, SESSION_FORMAT_VERSION } from '@cinlan/clh-session'
+import type {} from '@cinlan/clh-session-title'
 
 /** Closed turns in the workload; every one is loaded before the drag. */
 export const HISTORY_TURNS = 120
@@ -44,7 +44,7 @@ export function syntheticHistory(): string {
     session.append('assistant/message', {
       turn, step: 1, stream: [],
       message: createAssistantMessage({
-        source: { provider: 'deepseek-official', model: 'deepseek-v4-flash' },
+        source: { provider: 'cinlan-official', model: 'cinlan-v4-flash' },
         content: [
           { type: 'reasoning', text: 'Compare the synthetic module and test. '.repeat(20) },
           { type: 'text', text: prose(turn) },

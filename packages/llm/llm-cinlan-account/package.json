@@ -1,0 +1,72 @@
+{
+  "name": "@cinlan/clh-llm-cinlan-account",
+  "description": "Cinlan account provider authentication and discovery",
+  "version": "0.2.3-alpha.3",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cinlan-ai/cinlan-harness.git",
+    "directory": "packages\\llm\\llm-cinlan-account"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@cinlan/cosmokit": "workspace:~",
+    "@cinlan/schemastery": "workspace:~"
+  },
+  "peerDependencies": {
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-llm-cinlan": "workspace:*",
+    "@cinlan/clh-launch-environment": "workspace:*",
+    "@cinlan/clh-cinlan-account": "workspace:*",
+    "@cinlan/cordis-plugin-loader": "workspace:~",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-cinlan-auth": "workspace:*"
+  },
+  "devDependencies": {
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-llm-cinlan": "workspace:*",
+    "@cinlan/clh-launch-environment": "workspace:*",
+    "@cinlan/clh-cinlan-account": "workspace:*",
+    "@cinlan/cordis-plugin-loader": "workspace:~",
+    "@cinlan/clh-llm-cinlan-api-key": "workspace:*",
+    "@cinlan/clh-timeout": "workspace:*",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-cinlan-auth": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@cinlan/clh-cinlan-account": {
+      "optional": true
+    },
+    "@cinlan/cordis-plugin-loader": {
+      "optional": true
+    },
+    "@cinlan/clh-agent": {
+      "optional": true
+    }
+  }
+}

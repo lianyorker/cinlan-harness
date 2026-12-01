@@ -1,13 +1,13 @@
 /** Session-log validation, header construction, and inherited-marker rules shared with Session construction. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import { brandString } from '@cinlan/clh-brand'
+import { createUserMessage } from '@cinlan/clh-llm'
 import {
   buildSessionHeader, needsInheritedSeedMarker, Session, SESSION_FORMAT_VERSION, SessionLogOffset, SessionSeq, validateSessionLog,
-} from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader, SessionId, SessionMessageProjection } from '@deepseek-ai/dsh-session'
+} from '@cinlan/clh-session'
+import type { SessionEvent, SessionHeader, SessionId, SessionMessageProjection } from '@cinlan/clh-session'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@cinlan/clh-session/types' {
   interface SessionEventMap {
     'test/session-log-project': { seq: SessionSeq }
   }

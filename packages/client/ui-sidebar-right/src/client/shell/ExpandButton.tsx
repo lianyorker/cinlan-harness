@@ -14,15 +14,15 @@
  * The glyph is the left sidebar's collapse icon mirrored: the same affordance,
  * on the other edge.
  */
-import type { ShortcutCatalogEntry } from '@deepseek-ai/dsh-client-shortcuts/client'
-import type { InjectFace, HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { ShortcutCatalogEntry } from '@cinlan/clh-client-shortcuts/client'
+import type { InjectFace, HostObservable } from '@cinlan/clh-client-ui-slots/client'
 import type { ReactNode } from 'react'
 import clsx from 'clsx'
-import { Button, IconPanelLeftOutlineRegular, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale, PropsRuntime, PropsStore } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
+import { Button, IconPanelLeftOutlineRegular, Tooltip } from '@cinlan/clh-client-ui-primitives/client'
+import type { PropsLocale, PropsRuntime, PropsStore } from '@cinlan/clh-client-ui-slots/client'
+import type {} from '@cinlan/clh-client-ui-conversation/client'
 // Type-only: the `useMobile` standard prop merge.
-import type {} from '@deepseek-ai/dsh-client-ui-responsive/client'
+import type {} from '@cinlan/clh-client-ui-responsive/client'
 import type { createSidebarRightStore } from '../stores.ts'
 import css from './ExpandButton.module.css'
 

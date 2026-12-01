@@ -1,9 +1,9 @@
 ---
-description: "Slot registry pure core for the dsh web client: ordinary extension slots, reusable Component Factories, derived props types, store seats, and the renderer install contract."
+description: "Slot registry pure core for the clh web client: ordinary extension slots, reusable Component Factories, derived props types, store seats, and the renderer install contract."
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-slots
+# @cinlan/clh-client-ui-slots
 
 English | [中文](README.zh.md)
 

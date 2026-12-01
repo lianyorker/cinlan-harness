@@ -1,14 +1,14 @@
 /** Task-board tools and guidance added for Agents whose subagent tree runs in Team mode. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { SubagentError } from '@deepseek-ai/dsh-subagent'
-import type { TeamTaskId, TeamTaskView } from '@deepseek-ai/dsh-agent-team'
-import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
-import type { InferValue, ValueSchemaSpec } from '@deepseek-ai/dsh-tools'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { Context } from '@cinlan/cordis'
+import z from '@cinlan/schemastery'
+import type { Agent } from '@cinlan/clh-agent'
+import { SubagentError } from '@cinlan/clh-subagent'
+import type { TeamTaskId, TeamTaskView } from '@cinlan/clh-agent-team'
+import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@cinlan/clh-tools'
+import { AgentToolRegistry } from '@cinlan/clh-tools/pipeline'
+import type { InferValue, ValueSchemaSpec } from '@cinlan/clh-tools'
+import { brandString } from '@cinlan/clh-brand'
 
 /** Cordis plugin name. */
 export const name = 'tool-agent-team'

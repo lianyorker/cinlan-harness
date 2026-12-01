@@ -3,9 +3,9 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { startMockLlmServer } from '@deepseek-ai/dsh-llm-mock-server'
-import { DeepSeekHarness } from '@deepseek-ai/dsh-sdk-client'
-import type {} from '@deepseek-ai/dsh-tool-skill'
+import { startMockLlmServer } from '@cinlan/clh-llm-mock-server'
+import { DeepSeekHarness } from '@cinlan/clh-sdk-client'
+import type {} from '@cinlan/clh-tool-skill'
 import { expect, it, onTestFinished } from 'vitest'
 import { profileEnvironment } from './fixtures/profile-environment.ts'
 
@@ -26,8 +26,8 @@ it.each([true, false])('returns card text with recommendation skills enabled=%s'
     patches.push(patch)
   }
   await using harness = new DeepSeekHarness({
-    dshBin: fileURLToPath(new URL('../../../lib/bin.js', import.meta.url)),
-    cwd: root, processCwd: root, dshHome: join(root, 'home'), patches,
+    clhBin: fileURLToPath(new URL('../../../lib/bin.js', import.meta.url)),
+    cwd: root, processCwd: root, clhHome: join(root, 'home'), patches,
     env: profileEnvironment(root, server.baseURL), initializeTimeoutMs: 30_000,
   })
   const run = await harness.run('I would like a notes page in this app.')

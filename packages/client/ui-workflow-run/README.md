@@ -1,9 +1,9 @@
 ---
-description: "Durable workflow-run Conversation Node for the dsh web client: reconstructs top-level workflow runs as independent chat nodes with nested member disclosure."
+description: "Durable workflow-run Conversation Node for the clh web client: reconstructs top-level workflow runs as independent chat nodes with nested member disclosure."
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-workflow-run
+# @cinlan/clh-client-ui-workflow-run
 
 English | [中文](README.zh.md)
 
