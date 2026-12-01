@@ -1,3 +1,18 @@
+# Cinlan Harness (`clh`)
+
+> **This is a fork.** Cinlan Harness is built on the upstream DeepSeek Harness
+> source tree (`dsh-v0.2.3-alpha.2`) and ships under its own command (`clh`),
+> home (`~/.clh`) and desktop identity. Read
+> [`docs/dev/项目定调.md`](docs/dev/项目定调.md) before changing anything: it owns
+> the product direction, the official-vs-fork split, and the three mount
+> channels. The binding discipline is the workspace charter
+> `.devin/rules/Cinlan Harness 二开宪章.md`. Every edit to an upstream file must
+> be registered in [`docs/dev/upstream-touch-allowlist.txt`](docs/dev/upstream-touch-allowlist.txt)
+> and is enforced by `node scripts/cinlan/verify-upstream-untouched.mjs`.
+>
+> The text below is the upstream README, kept verbatim so upstream merges stay
+> readable.
+
 # DeepSeek Harness
 
 English | [中文](README.zh.md)

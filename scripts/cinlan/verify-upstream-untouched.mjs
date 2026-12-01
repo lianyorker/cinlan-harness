@@ -78,6 +78,16 @@ for (const line of changed) {
     violations.push(`deleted upstream file: ${path}`)
     continue
   }
+  // An addition is not an upstream edit. It only has to respect the owned
+  // prefixes — and it must be judged the same way whether it is still
+  // untracked or already staged, or every new Cinlan document would pass
+  // `git status` and then fail the pre-commit run that stages it.
+  if (status.startsWith('A')) {
+    if (OWNED_PREFIXES.some(prefix => path.startsWith(prefix))) continue
+    if (match(entries, path) !== undefined) continue
+    violations.push(`new file outside Cinlan-owned paths: ${path}`)
+    continue
+  }
   const entry = match(entries, path)
   if (entry === undefined) violations.push(`modified upstream file not in allowlist: ${path}`)
   else if (entry.flagged) flagged.push(path)

@@ -1,0 +1,3 @@
+src/renderer/src/components/file-actions/quick-open/QuickOpen.tsx
+src/renderer/src/components/settings/cli/install/CliSection.tsx
+src/cli/discovery/command-spec.ts
