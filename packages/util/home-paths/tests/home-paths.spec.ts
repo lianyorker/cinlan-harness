@@ -53,6 +53,22 @@ describe('clh path helpers', () => {
     expect(resolveClhHome(undefined, { DSH_HOME: '~/official-dsh' })).toBe(defaultClhHome())
   })
 
+  it('borrows DSH_HOME as the home only under a test runner', () => {
+    const scratch = join(homedir(), 'scratch-dsh')
+    // Production never sees the test-runner marker, so the official variable
+    // cannot relocate the real home.
+    expect(resolveClhHome(undefined, { DSH_HOME: '~/scratch-dsh' })).toBe(defaultClhHome())
+    // Vitest exports VITEST to the worker and every child it spawns, so the
+    // inherited suite keeps its scratch-home isolation.
+    expect(resolveClhHome(undefined, { DSH_HOME: '~/scratch-dsh', VITEST: 'true' })).toBe(scratch)
+    expect(resolveClhHome(undefined, { DSH_HOME: '~/scratch-dsh', VITEST_POOL_ID: '1' })).toBe(scratch)
+    // CLH_HOME still outranks the test-scoped fallback.
+    expect(resolveClhHome(undefined, { DSH_HOME: '~/scratch-dsh', CLH_HOME: '~/env-clh', VITEST: 'true' }))
+      .toBe(join(homedir(), 'env-clh'))
+    // A blank legacy value stays unset even under a test runner.
+    expect(resolveClhHome(undefined, { DSH_HOME: '   ', VITEST: 'true' })).toBe(defaultClhHome())
+  })
+
   it('expands tilde paths without changing non-tilde paths', () => {
     expect(expandHomePath('~')).toBe(homedir())
     expect(expandHomePath('~/.clh')).toBe(join(homedir(), '.clh'))

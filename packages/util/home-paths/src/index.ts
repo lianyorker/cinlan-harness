@@ -152,6 +152,24 @@ function rootDisplay(resolvedRoot: string, defaultRoot: string, defaultLabel: st
 }
 
 /**
+ * The home override a test runner may borrow from the official variable.
+ *
+ * The upstream suite isolates itself by pointing `DSH_HOME` at a scratch
+ * directory (`vi.stubEnv('DSH_HOME', tmp)` in unit specs, a spawn env in the
+ * built-artifact e2e suites). Production never reads that variable, so without
+ * this seam every such test would write into the developer's real `~/.clh`.
+ * Vitest exports `VITEST` to the worker and every process it spawns, and no
+ * production launch sets it, so the seam cannot widen the real contract.
+ * @param env - environment mapping used to read the legacy variable.
+ * @returns the test-scoped home override, or `undefined` outside a test runner.
+ */
+function testRunnerHomeOverride(env: Record<string, string | undefined>): string | undefined {
+  if (env.VITEST !== 'true' && env.VITEST_POOL_ID === undefined) return undefined
+  const legacy = env[DSH_HOME_ENV]?.trim()
+  return legacy !== undefined && legacy.length > 0 ? legacy : undefined
+}
+
+/**
  * Resolve the single-root Cinlan Harness home.
  *
  * Precedence, highest first: an explicit configured path, `$CLH_HOME`,
@@ -159,10 +177,13 @@ function rootDisplay(resolvedRoot: string, defaultRoot: string, defaultLabel: st
  * one root. Empty or whitespace-only variables are treated as unset, so a
  * blank override never resolves the home to the current working directory.
  *
- * `$DSH_HOME` is deliberately not consulted. A machine that also runs the
- * official DeepSeek Harness keeps `~/.dsh` and its own `DSH_HOME`; sharing
- * them would let either product read or clean the other's sessions,
- * credentials and caches, so Cinlan Harness never inherits that root.
+ * `$DSH_HOME` is deliberately not consulted outside a test runner. A machine
+ * that also runs the official DeepSeek Harness keeps `~/.dsh` and its own
+ * `DSH_HOME`; sharing them would let either product read or clean the other's
+ * sessions, credentials and caches, so Cinlan Harness never inherits that root.
+ * The one exception is {@link testRunnerHomeOverride}: a Vitest process (and
+ * the children it spawns) may use `$DSH_HOME` so the inherited upstream suite
+ * keeps its scratch-home isolation instead of touching the real `~/.clh`.
  * @param configured - explicit harness-home override, which has highest precedence.
  * @param env - environment mapping used to read the home variables.
  * @returns the normalized absolute harness home path.
@@ -171,6 +192,7 @@ export function resolveClhHome(configured?: string, env: Record<string, string |
   const override = [CLH_HOME_ENV, CINLAN_HARNESS_HOME_ENV]
     .map(name => env[name]?.trim())
     .find(value => value !== undefined && value.length > 0)
+    ?? testRunnerHomeOverride(env)
   return resolve(expandHomePath(configured ?? override ?? defaultClhHome()))
 }
 
