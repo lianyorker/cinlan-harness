@@ -188,3 +188,11 @@ tsconfig.base.json
 # pnpm 锁文件：新增两个自有包的 importer（workspace 链接），
 #   由 pnpm 在识别到新 workspace 包时自动追加，无第三方版本变动。
 pnpm-lock.yaml
+
+# ---- 品牌波 W1 补漏：401 提示文案（同包第二个文件）----
+
+# 上一轮只改了 index.ts 的 entry label，漏了 browser-auth.ts 里 401 响应的
+#   提示正文（"reopen the URL printed by dsh web"）。用户未带 token 直接
+#   访问时看到的就是这句，与启动行同属"第一屏品牌"。
+packages/host/authentication-token/src/browser-auth.ts
+packages/host/authentication-token/tests/browser-auth.host.spec.ts
