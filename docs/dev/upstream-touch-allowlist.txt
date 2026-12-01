@@ -174,3 +174,17 @@ lefthook.yml
 # 根 README 顶部加 fork 声明与接手入口（正文保持上游原文不动）：
 #   没有这段，新会话打开仓库只会看到官方 README，必然重走 v1 的污染老路。
 README.md
+
+# ---- 自有包接入构建图（宪章 §3.3 明列的允许项：仅追加 workspace 引用）----
+
+# Host 聚合工程引用：为 packages/cinlan/* 增加两条 reference，
+#   否则自有包不参与 host 编译与增量构建。
+tsconfig.host.json
+
+# 包别名生成区：`pnpm run gen-tsconfig-paths` 为两个自有包写入显式别名，
+#   这是生成器的唯一写入点（BEGIN/END 标记之间），未改任何手写别名。
+tsconfig.base.json
+
+# pnpm 锁文件：新增两个自有包的 importer（workspace 链接），
+#   由 pnpm 在识别到新 workspace 包时自动追加，无第三方版本变动。
+pnpm-lock.yaml

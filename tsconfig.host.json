@@ -317,6 +317,8 @@
     "scripts/client-bundle-purity.spec.ts"
   ],
   "references": [
+    { "path": "./packages/cinlan/cinlan-git" },
+    { "path": "./packages/cinlan/cinlan-git-local" },
     { "path": "./packages/interaction/action-cards" },
     { "path": "./packages/extensions/creation-recommendations" },
     { "path": "./packages/extensions/plugin-recommendations" },

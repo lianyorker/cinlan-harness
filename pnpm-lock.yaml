@@ -3685,6 +3685,31 @@ importers:
         specifier: 0.2.3
         version: 0.2.3
 
+  packages/cinlan/cinlan-git:
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:^
+        version: link:../../../vendor/cordis
+      '@deepseek-ai/dsh-brand':
+        specifier: workspace:^
+        version: link:../../util/brand
+
+  packages/cinlan/cinlan-git-local:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:^
+        version: link:../../../vendor/cordis
+      '@deepseek-ai/dsh-cinlan-git':
+        specifier: workspace:^
+        version: link:../cinlan-git
+      '@deepseek-ai/dsh-subprocess':
+        specifier: workspace:^
+        version: link:../../subprocess/subprocess
+
   packages/client/config:
     devDependencies:
       '@deepseek-ai/cordis':
