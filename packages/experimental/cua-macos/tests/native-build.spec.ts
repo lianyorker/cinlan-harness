@@ -9,7 +9,7 @@ import { buildNativeExecutable, isSourcePackage, nativeExecutablePath, nativeHos
 
 async function publish(directory: string, bytes: Buffer, variant: 'release' | 'dev'): Promise<string> {
   const bundle = createHash('sha256').update(bytes).digest('hex')
-  const executable = join(directory, bundle, variant === 'dev' ? 'CLH Computer Use Dev.app' : 'CLH Computer Use.app', 'Contents/MacOS/dsh-cua-native')
+  const executable = join(directory, bundle, variant === 'dev' ? 'CLH Computer Use Dev.app' : 'CLH Computer Use.app', 'Contents/MacOS/clh-cua-native')
   await mkdir(dirname(executable), { recursive: true })
   await writeFile(executable, bytes, { mode: 0o755 })
   await writeFile(join(directory, 'current.json'), JSON.stringify({ bundle }))
@@ -100,7 +100,7 @@ it('uses a configured certificate in the specified keychain', async () => {
   expect(argv.slice(argv.indexOf('--identity'))).toEqual([
     '--identity', 'Apple Development: Example', '--keychain', keychain,
   ])
-  expect(argv).not.toContain('--dsh-home')
+  expect(argv).not.toContain('--clh-home')
   expect(argv).not.toContain('--signing')
 })
 
@@ -115,8 +115,8 @@ it.each(['ad-hoc', { identity: 'Apple Development: Example', keychain: '/keychai
 
 it('reads an application that an Electron archive installation keeps beside app.asar', async () => {
   const f = await fixture()
-  const archived = join(f.root, 'Resources/app.asar/dsh/node_modules/@cinlan/clh-cua-macos')
-  const path = await publish(join(f.root, 'Resources/app.asar.unpacked/dsh/node_modules/@cinlan/clh-cua-macos/native/bin/darwin-arm64'), f.output, 'release')
+  const archived = join(f.root, 'Resources/app.asar/clh/node_modules/@cinlan/clh-cua-macos')
+  const path = await publish(join(f.root, 'Resources/app.asar.unpacked/clh/node_modules/@cinlan/clh-cua-macos/native/bin/darwin-arm64'), f.output, 'release')
   expect(await prepareNativeExecutable({ ...f.spec, packageRoot: archived })).toBe(path)
   expect(f.spawn).not.toHaveBeenCalled()
 })

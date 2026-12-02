@@ -5,5 +5,5 @@
       name: '../src/index.ts'
       config:
         agentPreset: false
-        # CLH_CUA_HELPER must name CLH Computer Use.app/Contents/MacOS/dsh-cua-native.
+        # CLH_CUA_HELPER must name CLH Computer Use.app/Contents/MacOS/clh-cua-native.
         helperPath: !!js process.env.CLH_CUA_HELPER

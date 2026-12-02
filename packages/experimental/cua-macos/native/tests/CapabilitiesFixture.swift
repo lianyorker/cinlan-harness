@@ -34,7 +34,7 @@ final class CapabilityPad: NSView {
 final class CapabilityTextView: NSTextView {
     var attemptedPaste: ((Bool) -> Void)?
     override func paste(_ sender: Any?) {
-        let owned = NSPasteboard.general.data(forType: NSPasteboard.PasteboardType("org.deepseek-harness.cua.clipboard-owner")) != nil
+        let owned = NSPasteboard.general.data(forType: NSPasteboard.PasteboardType("org.cinlan-harness.cua.clipboard-owner")) != nil
         attemptedPaste?(owned)
         if owned { super.paste(sender) }
     }
@@ -116,8 +116,8 @@ final class CapabilitiesFixture: NSObject, NSApplicationDelegate, NSWindowDelega
             self.persist()
         }
         window.contentView!.addSubview(pad)
-        if Bundle.main.object(forInfoDictionaryKey: "DSHFixtureBackground") as? Bool == true || CommandLine.arguments.contains("--background") {
-            if Bundle.main.object(forInfoDictionaryKey: "DSHFixtureKeyboard") as? Bool == true {
+        if Bundle.main.object(forInfoDictionaryKey: "CLHFixtureBackground") as? Bool == true || CommandLine.arguments.contains("--background") {
+            if Bundle.main.object(forInfoDictionaryKey: "CLHFixtureKeyboard") as? Bool == true {
                 window.makeFirstResponder(pad)
                 window.orderBack(nil)
             } else { window.orderFront(nil) }
@@ -177,7 +177,7 @@ if CommandLine.arguments.dropFirst().first == "--buttons" {
     print(String(data: try! JSONSerialization.data(withJSONObject: values), encoding: .utf8)!)
     exit(0)
 }
-let statePath = CommandLine.arguments.dropFirst().first ?? Bundle.main.object(forInfoDictionaryKey: "DSHFixtureStatePath") as? String
+let statePath = CommandLine.arguments.dropFirst().first ?? Bundle.main.object(forInfoDictionaryKey: "CLHFixtureStatePath") as? String
 if let statePath {
     let application = NSApplication.shared
     application.setActivationPolicy(.regular)

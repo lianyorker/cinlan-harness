@@ -144,7 +144,7 @@ it.skipIf(process.platform === 'win32')('shares one application between retained
   })
   expect(direct.isError).toBe(false)
   expect(direct.value).toMatchObject({ mimeType: 'image/png', data: png })
-  expect(context.computerUse.providerName).toBe('dsh-cua')
+  expect(context.computerUse.providerName).toBe('clh-cua')
   for (const [callId, activationRequested, beforePid, beforeWindowId] of [
     ['activate-first', true, 42, '99'], ['activate-repeat', false, 9, '7'],
   ] as const) {

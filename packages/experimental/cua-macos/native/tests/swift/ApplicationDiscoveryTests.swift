@@ -203,7 +203,7 @@ func launchRejectsInstallationsWhoseBundleMetadataChanged(change: String) throws
 @Test @MainActor func findsStoppedApplicationsAndIdentifiesRunningMatchesWithoutLaunching() throws {
     let root = FileManager.default.temporaryDirectory.appendingPathComponent("dsh-cua-apps-" + UUID().uuidString)
     defer { try? FileManager.default.removeItem(at: root) }
-    let app = try fixtureApplication(root, name: "Fixture Editor", identifier: "test.dsh.cua." + UUID().uuidString)
+    let app = try fixtureApplication(root, name: "Fixture Editor", identifier: "test.clh.cua." + UUID().uuidString)
     let matches = try ApplicationDiscovery.applications(matching: "fixture editor", exact: true, limit: 2,
                                                        cancellation: CancellationLatch(), roots: [root])
     #expect(matches == [app])
@@ -219,7 +219,7 @@ func launchRejectsInstallationsWhoseBundleMetadataChanged(change: String) throws
 @Test func distinctInstallationsOfOneBundleKeepDistinctIdentities() throws {
     let root = FileManager.default.temporaryDirectory.appendingPathComponent("dsh-cua-apps-" + UUID().uuidString)
     defer { try? FileManager.default.removeItem(at: root) }
-    let identifier = "test.dsh.cua.installations." + UUID().uuidString
+    let identifier = "test.clh.cua.installations." + UUID().uuidString
     let first = try fixtureApplication(root.appendingPathComponent("One"), name: "Editor", identifier: identifier)
     let second = try fixtureApplication(root.appendingPathComponent("Two"), name: "Editor", identifier: identifier)
     let catalog = ApplicationCatalogSnapshot(applications: [], frontPID: nil)

@@ -28,7 +28,7 @@ final class AxlessFixture: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.title = "DSH AXless window fixture"
         window.isReleasedWhenClosed = false
         window.animationBehavior = .none
-        let participate = Bundle.main.object(forInfoDictionaryKey: "DSHStageParticipant") as? Bool == true
+        let participate = Bundle.main.object(forInfoDictionaryKey: "CLHStageParticipant") as? Bool == true
         window.collectionBehavior = participate ? [] : [.canJoinAllApplications, .stationary]
         button = NSButton(title: "Increment AXless fixture", target: self, action: #selector(increment))
         button.frame = NSRect(x: 40, y: 65, width: 280, height: 40)
@@ -38,7 +38,7 @@ final class AxlessFixture: NSObject, NSApplicationDelegate, NSWindowDelegate {
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
         reopened += 1
         if closed {
-            let delay = Bundle.main.object(forInfoDictionaryKey: "DSHReopenDelay") as? Double ?? 0
+            let delay = Bundle.main.object(forInfoDictionaryKey: "CLHReopenDelay") as? Double ?? 0
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
                 guard self.closed else { return }
                 self.closed = false
@@ -132,7 +132,7 @@ final class AxlessFixture: NSObject, NSApplicationDelegate, NSWindowDelegate {
 }
 let app = NSApplication.shared
 app.setActivationPolicy(.regular)
-let statePath = CommandLine.arguments.dropFirst().first ?? Bundle.main.object(forInfoDictionaryKey: "DSHFixtureStatePath") as? String
+let statePath = CommandLine.arguments.dropFirst().first ?? Bundle.main.object(forInfoDictionaryKey: "CLHFixtureStatePath") as? String
 guard let statePath else { fatalError("Fixture requires a state path") }
 let fixture = AxlessFixture(statePath: statePath)
 app.delegate = fixture

@@ -50,8 +50,8 @@ it.skipIf(process.platform !== 'darwin' || helperPath === undefined).each(['comp
 <key>CFBundleName</key><string>Input Receiver</string>
 <key>CFBundleExecutable</key><string>InputReceiver</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>DSHFixtureBackground</key><true/>
-<key>DSHFixtureKeyboard</key><true/>
+<key>CLHFixtureBackground</key><true/>
+<key>CLHFixtureKeyboard</key><true/>
 </dict></plist>`)
       await run('swiftc', [fileURLToPath(new URL('../native/tests/CapabilitiesFixture.swift', import.meta.url)), '-o', executable])
       cursor = z.array(z.number()).parse(JSON.parse((await run(executable, ['--cursor'])).stdout))

@@ -104,8 +104,8 @@ def main():
                 (contents / 'Info.plist').write_bytes(plistlib.dumps({
                     'CFBundleIdentifier': 'org.cinlan-harness.cua.' + root.name + '.' + name,
                     'CFBundleExecutable': 'fixture', 'CFBundleName': name, 'CFBundlePackageType': 'APPL',
-                    'DSHFixtureStatePath': str(state_file), 'DSHStageParticipant': stage_participant,
-                    'DSHReopenDelay': reopen_delay,
+                    'CLHFixtureStatePath': str(state_file), 'CLHStageParticipant': stage_participant,
+                    'CLHReopenDelay': reopen_delay,
                 }))
                 return contents / 'MacOS/fixture'
 

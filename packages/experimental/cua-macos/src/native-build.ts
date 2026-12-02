@@ -53,7 +53,7 @@ export interface NativeBuildSpec {
 export async function nativeExecutablePath(directory: string, variant: 'release' | 'dev'): Promise<string> {
   const receipt = NativeApplication.parse(JSON.parse(await readFile(join(directory, 'current.json'), 'utf8')))
   const application = variant === 'dev' ? 'CLH Computer Use Dev.app' : 'CLH Computer Use.app'
-  const executable = join(directory, receipt.bundle, application, 'Contents', 'MacOS', 'dsh-cua-native')
+  const executable = join(directory, receipt.bundle, application, 'Contents', 'MacOS', 'clh-cua-native')
   await access(executable, constants.X_OK)
   return executable
 }
