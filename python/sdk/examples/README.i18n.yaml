@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write python/sdk/examples/README.md
 /python-sdk-example:
-  en: c97ffc5ce0f7db05
-  zh: bdd91202075498a3
+  en: 95c18f436cf1b4b9
+  zh: 3c01dc7c9630230e
 /python-sdk-example/run-the-minimal-agent:
-  en: 9807fc909be30878
-  zh: 9cef470f85212250
+  en: c337fa1cd94dbcdb
+  zh: 71edb6493b5cbab4
 /python-sdk-example/compact-a-full-sdk-session:
-  en: 6325ac9aaf9b9b67
-  zh: 004a0ba5c2ff341b
+  en: 7888ca87f107dcab
+  zh: 4708e34e868c2444
 /python-sdk-example/change-session-permissions:
   en: 1fe5e06c6842a53b
   zh: ff0836d8cffaeef7
@@ -21,8 +21,8 @@
   en: 59f62e70dc508bd6
   zh: bb10e2db241a2e92
 /python-sdk-example/manage-full-profile-plugins-with-approvals:
-  en: 654011a3ca04a691
-  zh: c33714237e9d5c64
+  en: 108fc6d948624a1b
+  zh: 9ab9a84d04a0dc7f
 /python-sdk-example/add-plugins:
-  en: 5e1e30dac13f6c9e
-  zh: 0af98ebb75c88f43
+  en: a6c8bc19b648f3f5
+  zh: ae07e24b1aba0b3d

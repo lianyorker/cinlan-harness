@@ -11,7 +11,7 @@
 ```sh
 export DEEPSEEK_API_KEY=sk-your-key-here
 python python/sdk/examples/minimal.py \
-  --dsh-home /absolute/path/to/example-dsh-home \
+  --clh-home /absolute/path/to/example-clh-home \
   --workspace /absolute/path/to/disposable-workspace \
   --session-id example-001 \
   "Inspect the repository and fix the failing tests."
@@ -24,7 +24,7 @@ python python/sdk/examples/minimal.py \
 - Linux／macOS 上所有者作用域内的持久 `bash`，或 Windows 上的 `pwsh`
 - 配合支持图片输入的模型读取 PNG/JPEG/WebP/GIF 文件的 `read_image`
 
-该组合包不包含 `dsh-base`，因此每一个新增配置项都是显式 profile 变更。运行时上下文、文本文件工具、本地指令发现、设置、托管凭据、遥测、Web 工具、subagent 与完整默认工具清单均不存在。配置树保留 SDK 启动与 JSON-RPC 服务、一个由环境配置的 Cinlan 适配器、本地执行和 JSONL 持久化。[自动上下文压缩](../../../packages/bundle/sdk-minimal/README.zh.md#model-experience)通过额外模型请求生成较早历史的摘要，同时保留完整日志。这个最小组合将不支持的斜杠输入保留在普通提示词路径上。
+该组合包不包含 `clh-base`，因此每一个新增配置项都是显式 profile 变更。运行时上下文、文本文件工具、本地指令发现、设置、托管凭据、遥测、Web 工具、subagent 与完整默认工具清单均不存在。配置树保留 SDK 启动与 JSON-RPC 服务、一个由环境配置的 Cinlan 适配器、本地执行和 JSONL 持久化。[自动上下文压缩](../../../packages/bundle/sdk-minimal/README.zh.md#model-experience)通过额外模型请求生成较早历史的摘要，同时保留完整日志。这个最小组合将不支持的斜杠输入保留在普通提示词路径上。
 
 持久 PTY 可以修改运行时进程可访问的任何路径，因此只应在一次性 checkout 或容器中使用。
 
@@ -35,7 +35,7 @@ python python/sdk/examples/minimal.py \
 
 ```sh
 python python/sdk/examples/compact.py \
-  --dsh-home /absolute/path/to/compact-dsh-home \
+  --clh-home /absolute/path/to/compact-clh-home \
   --workspace /absolute/path/to/disposable-workspace
 ```
 
@@ -48,7 +48,7 @@ python python/sdk/examples/compact.py \
 
 ```sh
 python python/sdk/examples/permission.py \
-  --dsh-home /absolute/path/to/permission-dsh-home \
+  --clh-home /absolute/path/to/permission-clh-home \
   --workspace /absolute/path/to/disposable-workspace \
   --preset read-only
 ```
@@ -62,7 +62,7 @@ python python/sdk/examples/permission.py \
 
 ```sh
 python python/sdk/examples/plan.py \
-  --dsh-home /absolute/path/to/plan-dsh-home \
+  --clh-home /absolute/path/to/plan-clh-home \
   --workspace /absolute/path/to/disposable-workspace \
   "Plan the requested change and present it for review."
 ```
@@ -78,7 +78,7 @@ python python/sdk/examples/plan.py \
 
 ```sh
 python python/sdk/examples/goal.py \
-  --dsh-home /absolute/path/to/goal-dsh-home \
+  --clh-home /absolute/path/to/goal-clh-home \
   --workspace /absolute/path/to/disposable-workspace \
   "Calculate 17 * 19, verify the result, and complete the goal without changing files."
 ```
@@ -91,7 +91,7 @@ python python/sdk/examples/goal.py \
 
 ```sh
 python python/sdk/examples/manage_plugins.py \
-  --dsh-home /absolute/path/to/example-dsh-home \
+  --clh-home /absolute/path/to/example-clh-home \
   --workspace /absolute/path/to/disposable-workspace \
   "Install and enable the bundle at /absolute/path/to/my-plugin-bundle."
 ```
@@ -103,7 +103,7 @@ python python/sdk/examples/manage_plugins.py \
 对同一个显式 home 使用运行时 wheel 包提供的 `clh` 命令，以进行持久 profile 变更：
 
 ```sh
-export CLH_HOME=/absolute/path/to/example-dsh-home
+export CLH_HOME=/absolute/path/to/example-clh-home
 clh plugin --profile sdk-minimal add file:/absolute/path/to/my-plugin-bundle
 ```
 

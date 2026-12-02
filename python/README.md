@@ -8,8 +8,8 @@ Python packages for driving Cinlan Harness as a subprocess. The client SDK commu
 
 | Directory | Dist / module | Role |
 |---|---|---|
-| [sdk](sdk/README.md) | `cinlan-harness-sdk` / `deepseek_harness` | High-level turns API and lower-level JSON-RPC client |
-| [sdk-runtime](sdk-runtime/README.md) | `cinlan-harness-runtime-bin` / `deepseek_harness_runtime` | Bundled `clh` CLI executable and native sidecars |
+| [sdk](sdk/README.md) | `cinlan-harness-sdk` / `cinlan_harness` | High-level turns API and lower-level JSON-RPC client |
+| [sdk-runtime](sdk-runtime/README.md) | `cinlan-harness-runtime-bin` / `cinlan_harness_runtime` | Bundled `clh` CLI executable and native sidecars |
 
 ## Behavior
 

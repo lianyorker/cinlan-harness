@@ -6,7 +6,7 @@ Cinlan Harness Python SDK 的平台运行时 wheel 包。它把普通 `clh` CLI�
 
 ## 安装命令与产物
 
-wheel 包会安装 `clh` 控制台命令和 `deepseek_harness_runtime` Python 模块。`clh` 将参数转发给内置可执行程序，并要求非空 `CLH_HOME`；它不会回退到 `~/.clh`。
+wheel 包会安装 `clh` 控制台命令和 `cinlan_harness_runtime` Python 模块。`clh` 将参数转发给内置可执行程序，并要求非空 `CLH_HOME`；它不会回退到 `~/.clh`。
 
 生产可执行程序位于模块的 `runtime/` 目录，命名为 `cinlan-harness-sdk-runtime-<platform>-<arch>`；Windows 使用 `.exe` 后缀。Linux 与 macOS wheel 包含目标平台原生的 `-rg` 伴随程序，Windows 包含 `-rg.exe`，macOS 还包含 `node-pty` 使用的 `-spawn-helper`。已发布目标是 Linux x64、Linux arm64、macOS arm64、macOS x64 与 Windows x64。wheel 包标签必须与载荷严格匹配；不发布 Windows arm64 wheel 包。
 
@@ -15,13 +15,13 @@ wheel 仅携带可执行程序、原生执行辅助程序，以及包含 `downlo
 使用前显式下载所需的任一种资源：
 
 ```py
-from deepseek_harness_runtime import download_office, download_primary_runtime
+from cinlan_harness_runtime import download_office, download_primary_runtime
 
 office = download_office()
 primary_runtime = download_primary_runtime()
 ```
 
-`download_office()` 下载锁定版本的 npm Kit、目标引擎及完整依赖树，并准备供 Python `deepseek_harness.office` 模块使用的独立 Node。`download_primary_runtime()` 独立下载 CPython、锁定的 Python 库、Node 和 pnpm。两者返回绝对资源目录，并复用完整缓存。创作下载会在返回前校验目标平台、解释器与库目录。现有本地 `installPrimaryRuntime()` 操作仍只复制已有载荷，不执行下载。 共享构建器采用 [NumPy/pandas 测试文件裁剪规则](../../apps/desktop/README.zh.md#bundled-workspace-dependencies)。
+`download_office()` 下载锁定版本的 npm Kit、目标引擎及完整依赖树，并准备供 Python `cinlan_harness.office` 模块使用的独立 Node。`download_primary_runtime()` 独立下载 CPython、锁定的 Python 库、Node 和 pnpm。两者返回绝对资源目录，并复用完整缓存。创作下载会在返回前校验目标平台、解释器与库目录。现有本地 `installPrimaryRuntime()` 操作仍只复制已有载荷，不执行下载。 共享构建器采用 [NumPy/pandas 测试文件裁剪规则](../../apps/desktop/README.zh.md#bundled-workspace-dependencies)。
 
 `CLH_RESOURCE_CACHE` 指定绝对缓存根目录，默认为 `~/.cache/cinlan-harness/resources`。资源身份包含发布版本锁定的输入。下载会校验归档哈希和包身份、保留执行权限，并原子发布完整目录。下载失败后可重试。`CLH_RESOURCE_DOWNLOAD_TIMEOUT_MS` 限制每个归档的下载耗时，包含响应内容；默认值为 `300000`，接受 `1` 到 `2147483647` 的整数。下载遵循 Harness 代理环境策略。已安装的 wheel 文件不会被修改。不同发布版本使用独立缓存目录；不再使用的版本需手动删除。下载使用锁定的上游 URL，不提供 registry 或镜像覆盖。
 
@@ -38,7 +38,7 @@ Office 技能把渲染、转换和重算交给 [Office 工具](../../packages/do
 
 仓库构建还会物化仅限开发的 `runtime/node/` 载体。它在系统 Node 24.22.3 或更高的 24.x 版本，或 Node 26.13.1 或更高版本上运行 `node runtime/node/runtime-bootstrap.mjs`。系统不会自动选择它，而且 wheel 包与 sdist 均不包含它。
 
-两种载体执行相同的 `clh` 语法与随附 profile，包括独立的 `sdk-minimal` 配置树，以及包含前端产物的完整 `web` profile。私有 `dsh-python-runtime-closure` manifest（元数据清单）定义打包依赖闭包；不存在 Python 专用 Node 应用或检入的默认 `cordis.yml`。
+两种载体执行相同的 `clh` 语法与随附 profile，包括独立的 `sdk-minimal` 配置树，以及包含前端产物的完整 `web` profile。私有 `clh-python-runtime-closure` manifest（元数据清单）定义打包依赖闭包；不存在 Python 专用 Node 应用或检入的默认 `cordis.yml`。
 
 ## Python 模块 API
 

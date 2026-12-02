@@ -6,23 +6,23 @@ from pathlib import Path
 
 import pytest
 
-from cinlan_harness import DeepSeekHarness
+from cinlan_harness import CinlanHarness
 
 ROOT = Path(__file__).resolve().parents[3]
 CLI = ROOT / 'apps' / 'cli' / 'lib' / 'bin.js'
 
 
-@pytest.mark.skipif(not CLI.exists(), reason='requires the built dsh profile runtime')
+@pytest.mark.skipif(not CLI.exists(), reason='requires the built clh profile runtime')
 def test_account_provider_signout_snapshot(tmp_path: Path) -> None:
-    with DeepSeekHarness(
-        dsh_bin=str(CLI),
-        dsh_home=str(tmp_path / 'home'),
+    with CinlanHarness(
+        clh_bin=str(CLI),
+        clh_home=str(tmp_path / 'home'),
         cwd=str(tmp_path),
         profile='sdk',
         patches=(str(ROOT / 'snapshots' / 'sdk' / 'account-provider-signout' / 'cordis.yml'),),
         provider='cinlan-account',
         model='cinlan-v4-flash',
-        env={'DSH_TELEMETRY_DISABLED': '1', 'DSH_SNAPSHOT': 'replay'},
+        env={'CLH_TELEMETRY_DISABLED': '1', 'CLH_SNAPSHOT': 'replay'},
     ) as harness:
         result = harness.run('Reply with exactly: SDK snapshot', time_zone='UTC')
     ending = next(event for event in reversed(result.events) if event['type'] == 'turn/end')

@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write python/sdk-runtime/README.md
 /cinlan-harness-runtime-bin:
-  en: 1ea1d8e6d2c14b02
-  zh: 8e0b9903158667a1
+  en: 426781b5244199f4
+  zh: f6fd1877e554a715
 /cinlan-harness-runtime-bin/installed-commands-and-artifacts:
-  en: 563f5f522d3b6240
-  zh: fbaf5fab6dfb68ac
+  en: ab28794ec886e016
+  zh: 0dd15b5570b6cebf
 /cinlan-harness-runtime-bin/python-module-api:
-  en: 78a200e328d96637
-  zh: f3b7a0b69b7a39e0
+  en: 54e36ce79a66e7a0
+  zh: d8fba2a5ce6410ad
 /cinlan-harness-runtime-bin/packaged-profile-resolution:
-  en: d7acc2c43da2cff4
-  zh: 38bdc89484c2b41c
+  en: a96cdbfd51a9631c
+  zh: 10c81ad4b15dde4c
 /cinlan-harness-runtime-bin/build-and-distribution:
-  en: 2512cd7c3624ef6e
-  zh: 455f6a528e5f9d61
+  en: d2bee48779ead68b
+  zh: f3dc9316af260858

@@ -6,7 +6,7 @@ Platform runtime wheel for the Cinlan Harness Python SDK. It packages the normal
 
 ## Installed commands and artifacts
 
-The wheel installs a `clh` console command and the `deepseek_harness_runtime` Python module. `clh` forwards its arguments to the bundled executable and requires a non-empty `CLH_HOME`; it never falls back to `~/.clh`.
+The wheel installs a `clh` console command and the `cinlan_harness_runtime` Python module. `clh` forwards its arguments to the bundled executable and requires a non-empty `CLH_HOME`; it never falls back to `~/.clh`.
 
 Production executables are named `cinlan-harness-sdk-runtime-<platform>-<arch>` under the module's `runtime/` directory; Windows uses the `.exe` suffix. Linux and macOS wheels include a target-native `-rg` sidecar, Windows includes `-rg.exe`, and macOS also includes `-spawn-helper` for `node-pty`. Published targets are Linux x64, Linux arm64, macOS arm64, macOS x64, and Windows x64. The wheel tag and payload must match exactly; no Windows arm64 wheel is published.
 
@@ -15,13 +15,13 @@ The wheel carries only the executable, native execution helpers, and `<platform>
 Download either resource explicitly before using it:
 
 ```py
-from deepseek_harness_runtime import download_office, download_primary_runtime
+from cinlan_harness_runtime import download_office, download_primary_runtime
 
 office = download_office()
 primary_runtime = download_primary_runtime()
 ```
 
-`download_office()` downloads the locked npm Kit, target engine, and complete dependency tree, plus standalone Node for the Python `deepseek_harness.office` module. `download_primary_runtime()` independently downloads CPython, locked Python libraries, Node, and pnpm. Both return absolute resource directories and reuse completed caches. The authoring download validates its target, interpreters, and library directory before returning. The existing local `installPrimaryRuntime()` operation still copies an already available payload; it does not download. The shared builder applies the [NumPy/pandas test-file exclusions](../../apps/desktop/README.md#bundled-workspace-dependencies).
+`download_office()` downloads the locked npm Kit, target engine, and complete dependency tree, plus standalone Node for the Python `cinlan_harness.office` module. `download_primary_runtime()` independently downloads CPython, locked Python libraries, Node, and pnpm. Both return absolute resource directories and reuse completed caches. The authoring download validates its target, interpreters, and library directory before returning. The existing local `installPrimaryRuntime()` operation still copies an already available payload; it does not download. The shared builder applies the [NumPy/pandas test-file exclusions](../../apps/desktop/README.md#bundled-workspace-dependencies).
 
 `CLH_RESOURCE_CACHE` selects an absolute cache root, defaulting to `~/.cache/cinlan-harness/resources`. Resource identities include the release's locked inputs. Downloads verify archive hashes and package identities, preserve executable permissions, and publish completed directories atomically. Failed downloads can be retried. `CLH_RESOURCE_DOWNLOAD_TIMEOUT_MS` bounds each archive download, including its body; the default is `300000`, and accepted values are integers from `1` to `2147483647`. Downloads follow the Harness proxy environment policy. Installed wheel files are never modified. Release versions have separate cache directories; unused versions require manual removal. Downloads use the locked upstream URLs without a registry or mirror override.
 
@@ -38,7 +38,7 @@ Office skills direct rendering, conversion, and recalculation to the [Office too
 
 Repository builds also materialize a dev-only `runtime/node/` carrier. It runs `node runtime/node/runtime-bootstrap.mjs` on system Node 24.22.3 or a newer 24.x release, or Node 26.13.1 or newer. It is never selected automatically and is excluded from wheels and sdists.
 
-Both carriers execute the same `clh` grammar and shipped profiles, including the standalone `sdk-minimal` tree and the full `web` profile with its frontend assets. The private `dsh-python-runtime-closure` manifest defines the packaged dependency closure; there is no Python-specific Node application or checked-in default `cordis.yml`.
+Both carriers execute the same `clh` grammar and shipped profiles, including the standalone `sdk-minimal` tree and the full `web` profile with its frontend assets. The private `clh-python-runtime-closure` manifest defines the packaged dependency closure; there is no Python-specific Node application or checked-in default `cordis.yml`.
 
 ## Python module API
 

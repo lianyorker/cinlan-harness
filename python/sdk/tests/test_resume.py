@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import pytest
 
-from cinlan_harness import DeepSeekHarness, HarnessClient, ResumeSessionOptions
+from cinlan_harness import CinlanHarness, HarnessClient, ResumeSessionOptions
 from cinlan_harness.errors import JsonRpcError
 
 
@@ -50,7 +50,7 @@ for line in sys.stdin:
 """,
         encoding="utf-8",
     )
-    with DeepSeekHarness(
+    with CinlanHarness(
         _launch_args=(sys.executable, str(script)),
         env={"OUTCOME": outcome, "REQUESTS": str(requests)},
     ) as harness:

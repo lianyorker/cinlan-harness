@@ -61,13 +61,13 @@ def validate_downloads(root: Path | zipfile.Path, target: str) -> dict:
 def office_launch_args(root: Path, target: str) -> tuple[str, str]:
     """Require an explicitly installed sidecar, including its independent Node interpreter."""
     metadata = validate_downloads(root, target)
-    cache = Path(os.environ.get("DSH_RESOURCE_CACHE", str(Path.home() / ".cache/cinlan-harness/resources")))
+    cache = Path(os.environ.get("CLH_RESOURCE_CACHE", str(Path.home() / ".cache/cinlan-harness/resources")))
     if not cache.is_absolute():
-        raise ValueError("DSH_RESOURCE_CACHE must be an absolute directory")
-    office = Path(os.environ.get("DSH_OFFICE_SIDECAR", str(cache / metadata["identity"] / "office")))
+        raise ValueError("CLH_RESOURCE_CACHE must be an absolute directory")
+    office = Path(os.environ.get("CLH_OFFICE_SIDECAR", str(cache / metadata["identity"] / "office")))
     if not office.is_absolute():
-        raise ValueError("DSH_OFFICE_SIDECAR must be an absolute directory")
-    if "DSH_OFFICE_SIDECAR" not in os.environ:
+        raise ValueError("CLH_OFFICE_SIDECAR must be an absolute directory")
+    if "CLH_OFFICE_SIDECAR" not in os.environ:
         complete = office / "complete"
         if not complete.is_file():
             raise FileNotFoundError(f"Office download is incomplete: {office}. Call cinlan_harness_runtime.download_office() first.")
