@@ -226,7 +226,7 @@ test('slideshow shutdown rejection is logged and does not block the next mount',
   expect(f.waiting).toHaveBeenCalledWith(true)
   f.props.playing = false; f.rerender(); await f.flush()
   expect(warn).toHaveBeenCalledWith('Office display cleanup failed.', failure)
-  expect(f.view.container.querySelector('[data-dsh-frame-mount="video"]')).not.toBeNull()
+  expect(f.view.container.querySelector('[data-clh-frame-mount="video"]')).not.toBeNull()
 })
 
 test('late viewport rejection after stopping does not report a rendering failure', async () => {

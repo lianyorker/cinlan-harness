@@ -58,7 +58,7 @@ describe('desktop bundle imports', () => {
 })
 
 describe('packaged imports plugin', () => {
-  const root = mkdtempSync(join(tmpdir(), 'dsh-desktop-bundle-imports-'))
+  const root = mkdtempSync(join(tmpdir(), 'clh-desktop-bundle-imports-'))
   const entries = {
     static: ['import { app } from "electron";', 'import { resolveClhHome } from "@cinlan/clh-home-paths";', 'export const home = resolveClhHome(app);'],
     dynamic: ['import { app } from "electron";', 'export const home = () => import("@cinlan/clh-home-paths").then(m => m.resolveClhHome(app));'],
@@ -86,7 +86,7 @@ describe('packaged imports plugin', () => {
     }
   }
 
-  const unshipped = /imports @cinlan-ai\/clh-home-paths, which the packaged application does not ship/u
+  const unshipped = /imports @cinlan\/clh-home-paths, which the packaged application does not ship/u
 
   it('fails the bundle whose static import the packaged application does not ship', async () => {
     await expect(generate('static', { ...MAIN, packages: new Set(['electron']) })).rejects.toThrow(unshipped)

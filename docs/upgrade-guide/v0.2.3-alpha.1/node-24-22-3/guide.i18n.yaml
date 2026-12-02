@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.3-alpha.1/node-24-22-3/guide.md
 /:
-  en: c37a122c447816e4
-  zh: fa4966282d31d51e
+  en: e07379f44c2f3725
+  zh: 12b5438872b5f774
 /node-js-24-22-3-or-26-13-1-is-required:
   en: 426912ecafca795e
   zh: a3f067a13ebf102c
 /node-js-24-22-3-or-26-13-1-is-required/change:
-  en: 492fa2b6b900b514
-  zh: 2e14f29d7e1a684e
+  en: f5422e12151e905e
+  zh: ac7ed099dbea8127
 /node-js-24-22-3-or-26-13-1-is-required/migration:
-  en: caa478a02e246170
-  zh: 753e9ea6a2e42599
+  en: 88ce117ff6053852
+  zh: f3eefb8ab93d3f45

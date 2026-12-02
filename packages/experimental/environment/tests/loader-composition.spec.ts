@@ -502,7 +502,7 @@ describe('execution environment through real Loader composition', () => {
   })
 
   it('fails unresolvable launch commands and retries them on the next run', async () => {
-    const ctx = await boot(['/nonexistent/dsh-remote-daemon'])
+    const ctx = await boot(['/nonexistent/clh-remote-daemon'])
     const run = () => runOnce(ctx.environments, target(ctx), () => null, null, { signal: new AbortController().signal, result: z.null() })
     await expect(run()).rejects.toThrow('is not an executable file')
     await expect(run()).rejects.toThrow('is not an executable file')

@@ -70,7 +70,7 @@ pnpm 会拦截 `@larksuite/cli` 的安装脚本，该脚本负责下载并校验
 
 账号检查和退出登录使用 [`cli-account` 行](../cli-account/README.zh.md#use-this-package)的 `commandTimeoutMs`，默认 30 秒。应用配置和登录最多等待用户在浏览器中操作 10 分钟，每条命令最多保留 1 MiB 的 stdout；这两个上限由 CLI 账号 Service 固定。
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#cinlan-aidsh-feishu)是受支持字段的完整来源。
+生成的[配置目录](../../../docs/config-catalog.zh.md#cinlanclh-feishu)是受支持字段的完整来源。
 
 -----
 

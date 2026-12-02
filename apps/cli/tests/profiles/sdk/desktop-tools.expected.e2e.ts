@@ -13,7 +13,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execa } from 'execa'
 import { z } from 'zod'
-import { DeepSeekHarness } from '@cinlan/clh-sdk-client'
+import { CinlanHarness } from '@cinlan/clh-sdk-client'
 import { expect, it, type TestContext } from 'vitest'
 import { profileEnvironment } from './fixtures/profile-environment.ts'
 import { messagesResponse } from './fixtures/messages-response.ts'
@@ -143,7 +143,7 @@ async function fixture(test: TestContext) {
     const before = requests.length
     let inventory: Observation
     if (side === 'sdk') {
-      const harness = new DeepSeekHarness({
+      const harness = new CinlanHarness({
         cwd, processCwd: cwd, clhHome: join(cwd, 'home'), env, model: 'cinlan-v4-pro',
         patches: [patch],
       })

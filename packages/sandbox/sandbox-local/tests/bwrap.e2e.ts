@@ -13,7 +13,7 @@ import { checkExtraWrites, checkRedirectedRoot } from './extra-roots.ts'
 /**
  * Keyless backend integration through `confine()` and a real bwrap process. With no rung forced,
  * a passing probe must select the first rung. Tests assert world effects, wrap shape, and that the
- * kernel denial matches the advertised dialect; consumer coverage lives in dsh-bash-sandbox.
+ * kernel denial matches the advertised dialect; consumer coverage lives in clh-bash-sandbox.
  * Skips when bwrap or user namespaces are unavailable. HOME-based workspaces avoid bwrap's
  * ephemeral `/tmp`, so workspace-write actually proves the workspace-root rebind.
  */

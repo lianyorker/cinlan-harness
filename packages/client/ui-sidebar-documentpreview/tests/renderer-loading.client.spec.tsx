@@ -125,7 +125,7 @@ function setup(fileName?: string, native?: (owner: NativeOwner) => ReactNode) {
     request = owner.content
     // The component fixture supplies the standard seats used by Office; the real slot binding is exercised by the browser scenario.
     const props = { ...h.props(), ...owner,
-      resourceAddress: fileName === undefined ? owner.resourceAddress : `dsh-resource://file/session/s1/${fileName}`,
+      resourceAddress: fileName === undefined ? owner.resourceAddress : `clh-resource://file/session/s1/${fileName}`,
       useTabInfo: () => {
         const info = (options?.hookContext as OfficeBodyProps['useTabInfo'])()
         return { ...info, tab: { ...info.tab, visible: tab.visible } }
@@ -360,7 +360,7 @@ it.each(['docx', 'xlsx', 'pptx'])('renders the native %s preview without startin
   render(<h.View />)
   expect(screen.getByText('Native 1')).toBeTruthy()
   expect(h.read).not.toHaveBeenCalled()
-  expect(h.owners.at(-1)!.resourceAddress).toBe(`dsh-resource://file/session/s1/book.${extension}`)
+  expect(h.owners.at(-1)!.resourceAddress).toBe(`clh-resource://file/session/s1/book.${extension}`)
 })
 
 it.each([
@@ -480,7 +480,7 @@ it('offers native rendering for ordinary shared content without recording unavai
   const h = setup()
   const owners: NativeOwner[] = []
   const props = { ...h.h.props(), content: { kind: 'bytes', data: new Uint8Array() },
-    resourceAddress: 'dsh-resource://file/session/s1/book.docx', wrap: false, scrollportRef: vi.fn(),
+    resourceAddress: 'clh-resource://file/session/s1/book.docx', wrap: false, scrollportRef: vi.fn(),
     addResource: vi.fn(), setResources: vi.fn(),
     renderSlot: (_name: string, owner: NativeOwner) => { owners.push(owner); return <p>Native bytes</p> },
     useStore: (selector: (state: OfficeState) => unknown) => selector(h.office.getSnapshot()),

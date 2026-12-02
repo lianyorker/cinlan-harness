@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-使用 `dsh-web` 搜索 web 或抓取 URL，而无需让调用方依赖特定厂商。它为每项操作选择可用后端，并为调用方提供一致的取消、错误和结果上限。在调用 `ctx.web.search()` 或 `ctx.web.fetch()` 的插件或工具中选择它；已交付的 `dsh-tool-web` 工具会为你加载它。搜索或抓取需要已配置且可用的提供方，因为本包自身不发起网络请求。
+使用 `clh-web` 搜索 web 或抓取 URL，而无需让调用方依赖特定厂商。它为每项操作选择可用后端，并为调用方提供一致的取消、错误和结果上限。在调用 `ctx.web.search()` 或 `ctx.web.fetch()` 的插件或工具中选择它；已交付的 `clh-tool-web` 工具会为你加载它。搜索或抓取需要已配置且可用的提供方，因为本包自身不发起网络请求。
 
 ## 目录
 
@@ -25,15 +25,15 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
-需要 web 访问的组合会加载 `dsh-web` 服务并挂载至少一个后端——搜索提供方和／或抓取提供方——插件或工具作者随后直接调用 `ctx.web.search()` 与 `ctx.web.fetch()`。服务会为每次调用解析后端，因此除非调用方配置了提供方 id，否则它们看不到提供方 id。
+需要 web 访问的组合会加载 `clh-web` 服务并挂载至少一个后端——搜索提供方和／或抓取提供方——插件或工具作者随后直接调用 `ctx.web.search()` 与 `ctx.web.fetch()`。服务会为每次调用解析后端，因此除非调用方配置了提供方 id，否则它们看不到提供方 id。
 
 ### 何时选择
 
-当插件或工具必须搜索或抓取、又不希望硬编码厂商时选择本服务；只使用已交付的 `web_search`／`web_fetch` 工具的组合会通过 `dsh-tool-web` 自动加载本服务。当组合从不访问 web 时，你不需要它。服务本身不增加任何网络访问能力：没有至少一个可用提供方时，每次调用都会以结构化 `WebError` 失败。
+当插件或工具必须搜索或抓取、又不希望硬编码厂商时选择本服务；只使用已交付的 `web_search`／`web_fetch` 工具的组合会通过 `clh-tool-web` 自动加载本服务。当组合从不访问 web 时，你不需要它。服务本身不增加任何网络访问能力：没有至少一个可用提供方时，每次调用都会以结构化 `WebError` 失败。
 
 ### 最小配置
 
-加载服务并让唯一挂载的后端自动选择，或用 `searchProvider`／`fetchProvider` 固定提供方 id。环境变量 `$CLH_WEB_SEARCH_PROVIDER` 与 `$CLH_WEB_FETCH_PROVIDER` 提供相同字段，不是另一条优先级链。下面两个后端都注册了抓取提供方，因此示例固定 `fetchProvider: http`。其中的 Cinlan 后端要求挂载 [`dsh-cinlan-auth`](../../account/cinlan-auth/README.zh.md) 以取得凭据。
+加载服务并让唯一挂载的后端自动选择，或用 `searchProvider`／`fetchProvider` 固定提供方 id。环境变量 `$CLH_WEB_SEARCH_PROVIDER` 与 `$CLH_WEB_FETCH_PROVIDER` 提供相同字段，不是另一条优先级链。下面两个后端都注册了抓取提供方，因此示例固定 `fetchProvider: http`。其中的 Cinlan 后端要求挂载 [`clh-cinlan-auth`](../../account/cinlan-auth/README.zh.md) 以取得凭据。
 
 ```yaml
 - name: '@cinlan/clh-web'
@@ -49,7 +49,7 @@ kind: "package-reference"
 | `searchProvider` | （未设置） | 固定的搜索提供方 id；未设置时优先使用[请求的模型路由](#provider-selection)对应的可用 Cinlan 提供方，否则仅在恰好一个可用时自动选择 |
 | `fetchProvider` | （未设置） | 固定的抓取提供方 id；未设置时仅在恰好一个可用时自动选择 |
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#cinlan-aidsh-web)是每个受支持字段及其 JSDoc 的穷尽式真源。
+生成的[配置目录](../../../docs/config-catalog.zh.md#cinlanclh-web)是每个受支持字段及其 JSDoc 的穷尽式真源。
 
 ### 搜索与抓取
 
@@ -87,7 +87,7 @@ const page = await ctx.web.fetch({ url: 'https://example.com' })
 <a id="listing-providers"></a>
 ### 列出提供方
 
-`listProviders()` 以 `{ id, title?, description? }` 条目返回所有已注册的搜索与抓取提供方，每个列表按注册顺序排列；不可用的提供方同样列出，因为选择器展示的是可以固定的提供方。`title` 是提供方可选的显示名，缺省时选择器显示 `id`。`description` 是可选的 `LocalizedText`（来自 `dsh-package-manifest`），可以是纯字符串，也可以是以小写语言 id 为键、必须含 `en` 的翻译表，说明该提供方适合什么、有什么代价或做不到什么；选择器在选中该提供方时把它显示在下方，缺省时不显示。每次注册与每次注销都会在注册表变更后发出无载荷的 `web/providers-changed` 事件，观察者失败不能否决该变更。客户端通过 `web` Remote 命名空间调用同一方法，即 `ctx.remote.web.listProviders()`；它返回 Remote 结果，只有 `ok` 为 true 时 `value` 才带有列表。客户端在转发的 `web/providers-changed` 事件上刷新；[网页搜索与获取设置页](../../client/ui-settings-web-search/README.zh.md)以此填充搜索与获取下拉框。插件（包括在创造模式中编写的插件）注册带 `title` 的提供方后，即以该名称出现在对应下拉框中，选中时显示其 `description`，选中它会把 `searchProvider` 或 `fetchProvider` 固定为它的 `id`。
+`listProviders()` 以 `{ id, title?, description? }` 条目返回所有已注册的搜索与抓取提供方，每个列表按注册顺序排列；不可用的提供方同样列出，因为选择器展示的是可以固定的提供方。`title` 是提供方可选的显示名，缺省时选择器显示 `id`。`description` 是可选的 `LocalizedText`（来自 `clh-package-manifest`），可以是纯字符串，也可以是以小写语言 id 为键、必须含 `en` 的翻译表，说明该提供方适合什么、有什么代价或做不到什么；选择器在选中该提供方时把它显示在下方，缺省时不显示。每次注册与每次注销都会在注册表变更后发出无载荷的 `web/providers-changed` 事件，观察者失败不能否决该变更。客户端通过 `web` Remote 命名空间调用同一方法，即 `ctx.remote.web.listProviders()`；它返回 Remote 结果，只有 `ok` 为 true 时 `value` 才带有列表。客户端在转发的 `web/providers-changed` 事件上刷新；[网页搜索与获取设置页](../../client/ui-settings-web-search/README.zh.md)以此填充搜索与获取下拉框。插件（包括在创造模式中编写的插件）注册带 `title` 的提供方后，即以该名称出现在对应下拉框中，选中时显示其 `description`，选中它会把 `searchProvider` 或 `fetchProvider` 固定为它的 `id`。
 
 ```text
 // Remote: web/listProviders; Host event: web/providers-changed
@@ -114,7 +114,7 @@ ctx.remote.$on('web/providers-changed', () => { /* re-read the lists */ })
 <a id="search-readiness"></a>
 ### 搜索与抓取就绪
 
-`searchReady(llmProvider?)` 与 `fetchReady(llmProvider?)` 询问 `search()` 或 `fetch()` 会选中的提供方（搜索为携带该 `llmProvider` 的请求所选中的提供方）：为该对话路由上的模型请求发起的操作是否有可发送的凭据；[`dsh-tool-web`](../tool-web/README.zh.md#search-readiness) 据此决定是否针对每个 Agent 的当前路由向其提供 `web_search` 与 `web_fetch`。提供方通过可选的 `ready(llmProvider)` 回答，它是只检查配置的判断，禁止发起网络调用；未实现它的提供方视为就绪。选择失败时就绪方法回答 true，因为对应操作会把该失败报告为结构化 `WebError`。就绪判断从不改变选中哪个提供方。
+`searchReady(llmProvider?)` 与 `fetchReady(llmProvider?)` 询问 `search()` 或 `fetch()` 会选中的提供方（搜索为携带该 `llmProvider` 的请求所选中的提供方）：为该对话路由上的模型请求发起的操作是否有可发送的凭据；[`clh-tool-web`](../tool-web/README.zh.md#search-readiness) 据此决定是否针对每个 Agent 的当前路由向其提供 `web_search` 与 `web_fetch`。提供方通过可选的 `ready(llmProvider)` 回答，它是只检查配置的判断，禁止发起网络调用；未实现它的提供方视为就绪。选择失败时就绪方法回答 true，因为对应操作会把该失败报告为结构化 `WebError`。就绪判断从不改变选中哪个提供方。
 
 ```text
 // false only when the selected provider cannot authenticate this route's operations:
@@ -170,18 +170,18 @@ const fetchOffered = await ctx.web.fetchReady('cinlan-official')
 
 - [web 子系统](../../../docs/subsystems/web.zh.md)——穷尽式的搜索／抓取请求与结果、提供方可用性与错误码。
 - [web 包映射](../README.zh.md)——五包家族与各角色。
-- [dsh-tool-web](../tool-web/README.zh.md)——构建于本服务之上的面向模型 `web_search` 与 `web_fetch` 工具。
-- [dsh-web-fetch-http](../web-fetch-http/README.zh.md)——已交付的匿名 HTTP(S) 抓取后端。
-- [生成配置目录](../../../docs/config-catalog.zh.md#cinlan-aidsh-web)——每个受支持配置字段及其源声明。
+- [clh-tool-web](../tool-web/README.zh.md)——构建于本服务之上的面向模型 `web_search` 与 `web_fetch` 工具。
+- [clh-web-fetch-http](../web-fetch-http/README.zh.md)——已交付的匿名 HTTP(S) 抓取后端。
+- [生成配置目录](../../../docs/config-catalog.zh.md#cinlanclh-web)——每个受支持配置字段及其源声明。
 - [web 能力 seam 决策](../../../.agents/notes/implemented/architecture/2026-06-24-web-capability-seam.zh.md)——搜索与抓取为何共用一项提供方选择服务。
-- [搜索就绪决策](../../../.agents/notes/implemented/architecture/2026-09-27-web-search-offered-by-provider-readiness.zh.md)——seam 为何为 `dsh-tool-web` 按路由回答搜索与抓取就绪。
+- [搜索就绪决策](../../../.agents/notes/implemented/architecture/2026-09-27-web-search-offered-by-provider-readiness.zh.md)——seam 为何为 `clh-tool-web` 按路由回答搜索与抓取就绪。
 
 -----
 
 <a id="model-experience"></a>
 ## 模型体验
 
-间接地，通过 `dsh-tool-web`：该工具把 seam 规范化的搜索结果与抓取正文渲染给模型，并且不让 `searchReady()` 或 `fetchReady()` 回答 false 的模型步骤准入 `web_search` 或 `web_fetch`，而本服务不贡献任何提示词或 schema。
+间接地，通过 `clh-tool-web`：该工具把 seam 规范化的搜索结果与抓取正文渲染给模型，并且不让 `searchReady()` 或 `fetchReady()` 回答 false 的模型步骤准入 `web_search` 或 `web_fetch`，而本服务不贡献任何提示词或 schema。
 
 #### KV Cache 影响
 

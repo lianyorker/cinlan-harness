@@ -24,7 +24,7 @@ export const CHANGES_DIFF_ROUTE = CHANGES_DIFF_PATH.slice(1)
 export const CHANGES_OPEN_ROUTE = CHANGES_OPEN_PATH.slice(1)
 
 /** Resource-address prefix of a turn's review tab in the right Sidebar. */
-export const CHANGES_REVIEW_ADDRESS = 'dsh-resource://changes-review/session/'
+export const CHANGES_REVIEW_ADDRESS = 'clh-resource://changes-review/session/'
 
 /**
  * The summary fields the route serves; the Host keeps the snapshot ids to itself. `cwd` is the directory the
@@ -141,7 +141,7 @@ export function changedFileUrl(sessionId: SessionId, seq: number, index: number)
  * The right-Sidebar address of one turn's review. The Session and the event
  * sequence identify the content; the turn rides along for the tab title.
  * @param coordinates - viewed Session, announcing event, and turn.
- * @returns a `dsh-resource://changes-review/session/…` address.
+ * @returns a `clh-resource://changes-review/session/…` address.
  */
 export function changesReviewAddress(coordinates: ChangesReviewCoordinates): string {
   const { sessionId, seq, turn } = coordinates

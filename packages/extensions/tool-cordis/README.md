@@ -54,7 +54,7 @@ The preset row registers the tool through a Cordis effect and queries the shared
 
 #### What the model sees
 
-The [tool catalog](../../../docs/tool-catalog.md#cinlan-aidsh-tool-cordis) describes one read-only inspection tool whose description explains directory discovery and queries without adding a system prompt section. In the `standard` and `cordis` presets, the first-turn skill catalog carries the description of the shipped `dsh-doc` skill, which covers questions about CLH and requests to build or change CLH plugins, MCP connections, and agent presets; its references cover Plugin Manager, MCP setup, Client packaging, and slot registration. Query results contain the requested API declarations, live tool schemas, the live entry directory with Config status, one entry's projected Config JSON Schema, or the running CLH version.
+The [tool catalog](../../../docs/tool-catalog.md#cinlanclh-tool-cordis) describes one read-only inspection tool whose description explains directory discovery and queries without adding a system prompt section. In the `standard` and `cordis` presets, the first-turn skill catalog carries the description of the shipped `clh-doc` skill, which covers questions about CLH and requests to build or change CLH plugins, MCP connections, and agent presets; its references cover Plugin Manager, MCP setup, Client packaging, and slot registration. Query results contain the requested API declarations, live tool schemas, the live entry directory with Config status, one entry's projected Config JSON Schema, or the running CLH version.
 
 #### Token effect
 

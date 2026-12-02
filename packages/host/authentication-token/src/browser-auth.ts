@@ -16,9 +16,15 @@ const AUTH_RECORD_KEY = credentialKey('client-connection', 'browser-session')
 const DAY_MILLISECONDS = 24 * 60 * 60 * 1000
 const SECRET_BYTES = 32
 const TOKEN_QUERY = 'token'
-const COOKIE_PREFIX = 'dsh-auth-'
-/** Exactly the names `cookieName` generates: the prefix and an unpadded base64url SHA-256 digest. */
-const GENERATED_COOKIE_NAME = new RegExp(`^${COOKIE_PREFIX}[A-Za-z0-9_-]{43}$`, 'u')
+const COOKIE_PREFIX = 'clh-auth-'
+/** Cookies written by releases before the brand rename; removed rather than read. */
+const LEGACY_COOKIE_PREFIX = 'dsh-auth-'
+/**
+ * Exactly the names `cookieName` generates: the prefix and an unpadded base64url SHA-256 digest.
+ * The legacy prefix stays in the pattern so a cookie an earlier release wrote is still recognized
+ * and pruned instead of accumulating in the browser's per-host cookie budget.
+ */
+const GENERATED_COOKIE_NAME = new RegExp(`^(?:${COOKIE_PREFIX}|${LEGACY_COOKIE_PREFIX})[A-Za-z0-9_-]{43}$`, 'u')
 /**
  * Other authorities' cookies a browser sign-in leaves in place. Browsers send one hostname's
  * cookies to every port, so each signed-in port adds a 226-character pair to every request, and

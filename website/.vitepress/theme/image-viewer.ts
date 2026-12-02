@@ -98,7 +98,7 @@ export class ImageViewer {
       const container = image.parentElement
       if (!container) continue
       const button = viewerButton(this.doc, label, 'open')
-      button.className = 'dsh-image-open'
+      button.className = 'clh-image-open'
       button.setAttribute('aria-haspopup', 'dialog')
       const events = new AbortController()
       const open = (): void => {

@@ -99,7 +99,7 @@ describe('ChangesTabTitle', () => {
   })
 
   it('keeps the captured title of an address it did not mint', () => {
-    expect(title('dsh-resource://forge-changes/s1/remote').container.textContent).toBe('Captured')
+    expect(title('clh-resource://forge-changes/s1/remote').container.textContent).toBe('Captured')
   })
 })
 

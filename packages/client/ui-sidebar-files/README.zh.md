@@ -61,7 +61,7 @@ kind: "package-reference"
 | 条目类型 | 行 |
 |---|---|
 | `directory` | 切换展开与折叠；再次打开时重新列举，并恢复仍存在的已展开后代。折叠期间保留已显示条目的缓存。 |
-| `file` | 按[导航栏](#the-navigator)所述打开 `dsh-resource://file/session/<sessionId>/<encoded absolute path>`，地址由 `@cinlan/clh-util-workspace-path` 的 `fileAddressFor` 从条目的绝对路径生成。没有已注册的 tab 类型能打开该地址时（例如未启用 `ui-sidebar-documentpreview`），该行灰显、不可点击并说明原因；一旦有能打开它的类型注册，就变为可点击。 |
+| `file` | 按[导航栏](#the-navigator)所述打开 `clh-resource://file/session/<sessionId>/<encoded absolute path>`，地址由 `@cinlan/clh-util-workspace-path` 的 `fileAddressFor` 从条目的绝对路径生成。没有已注册的 tab 类型能打开该地址时（例如未启用 `ui-sidebar-documentpreview`），该行灰显、不可点击并说明原因；一旦有能打开它的类型注册，就变为可点击。 |
 | `other` | 灰显且不可点击，从而完整呈现目录内容。 |
 
 被端点条目上限截断的层以一条标记收尾；空层如实说明，所有条目都是隐藏条目的层说明隐藏项未显示；列举或监听失败的层按错误码各显示一行（`workspace-file/not-found`、`outside-workspace`、`not-directory`），其他情况显示传输层自己的消息。重新读取就地刷新根与展开中的层，读取期间保留显示条目，不重置整棵树；折叠的层在下次打开时重新拉取。没有工作目录的会话只显示一行说明，而不是树。
@@ -83,7 +83,7 @@ kind: "package-reference"
 
 设置面板浮在导航栏中搜索栏的下方，列出排除的文件和目录，最新的在最前：每条规则有开关它的复选框、路径和删除按钮。不含 `/` 的规则指任意深度上所有同名的文件或目录，含 `/` 的规则指一个相对于工作区的路径；排除一个目录时其内容也一并排除。添加规则的输入框固定在列表上方，只有列表本身滚动；Enter 把输入的名称或路径添加到最上方，或在输入框下方说明拒绝的原因。默认列表先是版本控制、包管理器和构建输出目录（`.git`、`.hg`、`.next`、`.pnpm-store`、`.svn`、`.turbo`、`.yarn`、`build`、`coverage`、`dist`、`node_modules`），然后是 macOS 和 Windows 写入的元数据（`.DS_Store`、`.Spotlight-V100`、`.Trashes`、`.fseventsd`、`Thumbs.db`、`desktop.ini`、`$RECYCLE.BIN`、`System Volume Information`）。标题行末端是还原按钮和关闭按钮；列表与默认列表有任何不同（包括顺序不同）时显示还原按钮，点击后把列表重置为默认列表。列表上方的「尊重忽略文件（.gitignore 等）」（Respect ignore files (.gitignore, etc.)）复选框默认勾选，此时略过 ripgrep 忽略规则忽略的条目：git 仓库内的 `.gitignore`（包括工作区根以上的）、`.ignore` 文件和全局 Git excludes；不在 git 仓库内时 `.gitignore` 不生效；它和眼睛一样，一改变就保存。规则的编辑留在面板内，直到面板通过放大镜、关闭按钮、Escape 或键盘焦点离开它（在面板外按下也是如此）而关闭；关闭即保存。排除规则只缩小搜索范围，从不影响目录树。
 
-规则、眼睛与 `.gitignore` 选择按工作区根保存，即去掉尾随分隔符的工作区根（文件系统根需要的那一个除外），因此根在同一目录的每个 Session 与分栏共享它们，其他根互不影响。它们保存在浏览器存储的 `dsh.sidebar-files.workspace-search.v1` 下，读者改过的每个根各占一项，只保存与默认值不同的字段，因此读者没改过规则的根能用上后续版本的默认列表；改回默认值的根删除其条目，缺失或格式不对的字段按默认值读取。分栏的搜索文字非空时发生的变化会立即重新搜索；Session 在搜索文字非空时进入另一个检出目录，会用该检出目录自己的偏好在那里重新搜索。
+规则、眼睛与 `.gitignore` 选择按工作区根保存，即去掉尾随分隔符的工作区根（文件系统根需要的那一个除外），因此根在同一目录的每个 Session 与分栏共享它们，其他根互不影响。它们保存在浏览器存储的 `clh.sidebar-files.workspace-search.v1` 下，读者改过的每个根各占一项，只保存与默认值不同的字段，因此读者没改过规则的根能用上后续版本的默认列表；改回默认值的根删除其条目，缺失或格式不对的字段按默认值读取。分栏的搜索文字非空时发生的变化会立即重新搜索；Session 在搜索文字非空时进入另一个检出目录，会用该检出目录自己的偏好在那里重新搜索。
 
 在搜索框中按 ↓ 把键盘焦点移到第一行，↑ 与 ↓ 在目录树或搜索结果的行之间移动，搜索栏显示时在第一行按 ↑ 回到搜索框；在行上按 Enter 与单击效果相同。Escape 先关闭设置面板，再清空搜索文字（搜索栏收起时也一样），之后才交给覆盖式导航栏的关闭行为；清空隐藏的查询时，焦点留在目录树内。在已有停靠文件页或停靠预览旁，`workspace.files` 显示搜索框并把键盘焦点移给它；其他位置遵循[命令的文件页打开行为](#what-it-registers)。
 

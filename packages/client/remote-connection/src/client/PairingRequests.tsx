@@ -31,7 +31,7 @@ type Face = InjectFace<PairingInjected> & PropsLocale<'remoteConnection'>
 export function PairingRequests({ useResource, useApproval, decide, t }: Pick<RemoteConnectionContentProps, 'useResource'> & Face) {
   const title = useId()
   const [retry, setRetry] = useState(0)
-  const requests = useResource<'device-pairing'>(`dsh-resource://device-pairing/requests?retry=${String(retry)}`)
+  const requests = useResource<'device-pairing'>(`clh-resource://device-pairing/requests?retry=${String(retry)}`)
   const busy = useApproval(value => value.busy)
   const pendingRequests = requests.status === 'live' ? requests.value?.requests : undefined
   const hasRequests = pendingRequests !== undefined && pendingRequests.length > 0

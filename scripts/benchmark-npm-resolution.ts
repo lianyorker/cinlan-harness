@@ -380,7 +380,7 @@ async function runNpm(
 ): Promise<{ durationMs: number; output: string; timedOut: boolean }> {
   const npmrc = join(cwd, '.npmrc')
   const globalNpmrc = join(cwd, '.npmrc-global')
-  writeFileSync(npmrc, `registry=${registry}\n@cinlan-ai:registry=${registry}\n`)
+  writeFileSync(npmrc, `registry=${registry}\n@cinlan:registry=${registry}\n`)
   writeFileSync(globalNpmrc, '')
   const inheritedEnvironment = Object.fromEntries(Object.entries(process.env)
     .filter(([name]) => !name.toLowerCase().startsWith('npm_config_')))
@@ -468,7 +468,7 @@ export async function resolveNpmPackageLock(
   const consumer = mkdtempSync(join(tmpdir(), 'dsh-npm-resolution-'))
   try {
     writeFileSync(join(consumer, 'package.json'), `${JSON.stringify({
-      name: 'dsh-npm-resolution-benchmark',
+      name: 'clh-npm-resolution-benchmark',
       version: '0.0.0',
       private: true,
       dependencies,

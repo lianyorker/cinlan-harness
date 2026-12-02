@@ -3,7 +3,7 @@ description: "面向为内存列表添加搜索框或过滤器的维护者，说
 kind: "package-library"
 ---
 
-# dsh-util-text-search
+# clh-util-text-search
 
 [English](README.md) | 中文
 

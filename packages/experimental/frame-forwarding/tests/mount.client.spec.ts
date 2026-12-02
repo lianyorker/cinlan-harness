@@ -124,13 +124,13 @@ test('a terminal event stream failure fails every channel and every later connec
   document.body.append(element)
   const mountFailure = vi.fn()
   channel.mount(element, mountFailure)
-  expect(element.getAttribute('data-dsh-frame-mount')).toBe('video')
+  expect(element.getAttribute('data-clh-frame-mount')).toBe('video')
   broken.resolve(undefined)
   const message = 'Frame-forwarding channel events failed: stream broke'
   expect(await channel.closed).toBe('failed')
   expect(f.warn).toHaveBeenCalledWith(expect.objectContaining({ message: 'stream broke' }))
   expect(events.at(-1)).toEqual({ kind: 'failure', error: message })
-  expect(element.hasAttribute('data-dsh-frame-mount')).toBe(false)
+  expect(element.hasAttribute('data-clh-frame-mount')).toBe(false)
   expect(mountFailure).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ message }))
   const lease = { frame: {} as VideoFrame, metadata: { rx, connectionId: 1, requestId: 'tile', frameId: 1, generation: 0, revision: 0, width: 4, height: 2 }, release: vi.fn() }
   f.deliver(lease)

@@ -88,14 +88,14 @@ class FilterableTable {
 
   positionHeader(offset: number): void {
     // Horizontal overflow makes the table the sticky scroll container; translate its own head to retain column alignment.
-    this.head.style.setProperty('--dsh-table-header-offset', `${offset}px`)
+    this.head.style.setProperty('--clh-table-header-offset', `${offset}px`)
   }
 
   dispose(): void {
     this.#events.abort()
     this.#controls.remove()
     this.table.classList.remove('dsh-filterable-table')
-    this.head.style.removeProperty('--dsh-table-header-offset')
+    this.head.style.removeProperty('--clh-table-header-offset')
     for (const row of this.#rows) row.element.hidden = row.hidden
   }
 }

@@ -78,7 +78,7 @@ export function installDesktopShortcuts(
       || previousClose !== menuAccelerator(closeBinding)
       || previousSettings !== menuAccelerator(settingsBinding)) updateMenu()
     const window = getWindow()
-    if (window !== undefined && !window.isDestroyed() && window.webContents.mainFrame.url.startsWith('dsh-app://app/')) {
+    if (window !== undefined && !window.isDestroyed() && window.webContents.mainFrame.url.startsWith('clh-app://app/')) {
       window.webContents.send(DESKTOP_IPC.shortcutsChanged, snapshot)
     }
   }
@@ -263,7 +263,7 @@ export function installDesktopShortcuts(
     fileMenu: (labels) => {
       const accelerator = menuAccelerator(closeBinding)
       return { label: labels.fileMenu, submenu: [{
-        id: 'dsh-page-close', label: labels.closePage, enabled: revision !== undefined,
+        id: 'clh-page-close', label: labels.closePage, enabled: revision !== undefined,
         ...accelerator === undefined ? {} : { accelerator },
         click: sendMenuClose,
       }] }
@@ -271,7 +271,7 @@ export function installDesktopShortcuts(
     settingsMenuItem(label, available = true, focusWindow) {
       const accelerator = menuAccelerator(settingsBinding)
       return {
-        id: 'dsh-settings-open',
+        id: 'clh-settings-open',
         label,
         enabled: available && settingsEnabled,
         ...accelerator === undefined ? {} : { accelerator },

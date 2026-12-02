@@ -1,6 +1,6 @@
 {
   "name": "@cinlan/clh-llm-pi-ai",
-  "description": "pi-ai-backed Cinlan adapter for the Cinlan Harness LLM seam (design-verification twin of dsh-llm-cinlan)",
+  "description": "pi-ai-backed Cinlan adapter for the Cinlan Harness LLM seam (design-verification twin of clh-llm-cinlan)",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"

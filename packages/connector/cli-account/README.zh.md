@@ -44,7 +44,7 @@ CLI 应用插件的 Host 行注入 `cliAccounts` 并调用一次 `register`；�
 |---|---|---|
 | `commandTimeoutMs` | `30000` | 不等待用户的命令的截止时间（毫秒），包括查找可执行文件；对每个已注册的 CLI 生效 |
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#cinlan-aidsh-cli-account)是每个可接受字段的完整来源。小于 1 或大于 2147483647 的值在加载时失败。
+生成的[配置目录](../../../docs/config-catalog.zh.md#cinlanclh-cli-account)是每个可接受字段的完整来源。小于 1 或大于 2147483647 的值在加载时失败。
 
 ### 注册 CLI 及其账号
 

@@ -51,7 +51,7 @@ async function main(): Promise<void> {
   if (receiverPath !== undefined && !isAbsolute(receiverPath)) throw new Error('--frame-receiver-path must be absolute')
   // Set before the launch-environment snapshot and profile evaluation; empty means the payload sits beside the runtime directory.
   process.env.CLH_PRIMARY_RUNTIME = process.argv[4] || join(runtimeDir, '..', 'runtime', 'primary-runtime')
-  const installAnchor = join(runtimeDir, 'node_modules', '@cinlan-ai', 'clh', 'package.json')
+  const installAnchor = join(runtimeDir, 'node_modules', '@cinlan', 'clh', 'package.json')
   const profile = loadProfileDirectory('clh', projectDir, installAnchor)
   reportSkippedBundles('clh', profile)
   const application = runProfile({
@@ -170,7 +170,7 @@ async function main(): Promise<void> {
   await ctx.plugin(DesktopAuthentication, { readSecret: () => secret }).await()
   if (!canPublish()) return
   const admission = ctx.connection.authentication.authenticate({
-    headers: { cookie: `dsh-desktop-session=${secret}` },
+    headers: { cookie: `clh-desktop-session=${secret}` },
   })
   if ('rejection' in admission) throw new Error('Desktop authentication provider did not accept its startup credential')
   const url = `${ctx.webServer.protocol}//127.0.0.1:${String(ctx.webServer.port)}/`

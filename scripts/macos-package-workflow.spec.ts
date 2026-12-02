@@ -72,7 +72,7 @@ describe.each(['arm64', 'x64'])('macOS %s packaging', (arch) => {
     expect(JSON.stringify(env)).not.toContain('runner.')
     const steps = workflow.jobs.package!.steps
     const cache = steps.find(step => step.name === 'Configure persistent package caches')!
-    expect(cache.env?.CLH_DESKTOP_PACKAGE_CACHE_DIR).toBe('${{ runner.tool_cache }}/dsh-desktop-package-cache')
+    expect(cache.env?.CLH_DESKTOP_PACKAGE_CACHE_DIR).toBe('${{ runner.tool_cache }}/clh-desktop-package-cache')
     expect(cache.run).toContain('PNPM_CONFIG_STORE_DIR=$CLH_DESKTOP_PACKAGE_CACHE_DIR/workspace-pnpm-store')
     expect(cache.run).toContain('CLH_DESKTOP_PACKAGE_CACHE_DIR=$CLH_DESKTOP_PACKAGE_CACHE_DIR')
     expect(steps.indexOf(cache)).toBeLessThan(steps.findIndex(step => step.name === 'Install locked dependencies'))

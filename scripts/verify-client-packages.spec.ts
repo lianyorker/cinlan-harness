@@ -708,7 +708,7 @@ describe('client-typed package root spelling', () => {
       + ' the package root resolves to the Host entry under src/, which carries neither the /client exports nor their'
       + ' declarations.',
     )
-    expect(found[1]).toMatch(/: module reference "@cinlan-ai\/dsh-client-ui-slots" names the package root;/u)
+    expect(found[1]).toMatch(/: module reference "@cinlan\/clh-client-ui-slots" names the package root;/u)
     // Negative control: the same references pass when the package root carries its own declarations.
     expect(collectClientPackageViolations(facts([], {
       ...roots, clientTypedRoots: new Set(), clientTypedRootReferences: references,

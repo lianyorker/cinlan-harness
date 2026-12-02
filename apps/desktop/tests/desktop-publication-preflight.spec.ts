@@ -32,7 +32,7 @@ it.each(['mac-arm64', 'win-x64'] as const)('preflights a complete retained %s bu
     if (target !== 'win-x64') await writeFile(join(artifacts, `${base}.dmg`), 'fixture DMG')
     await writeFile(join(artifacts, `${target}-release.json`), JSON.stringify({
       schemaVersion: 1, target, environment: 'test', version: '1.0.0', commit, dirty: false,
-      publicUrl: `https://example.com/dsh-desk/${releaseId}/feeds/${target}/`,
+      publicUrl: `https://example.com/clh-desk/${releaseId}/feeds/${target}/`,
     }))
     await writeFile(join(artifacts, target === 'win-x64' ? 'nightly.yml' : 'nightly-mac.yml'), JSON.stringify({
       version: '1.0.0', files: [{ url: `${base}.${extension}`, size: Buffer.byteLength(bytes),
@@ -114,7 +114,7 @@ it('verifies signatures once when publishing a stable-marked build to both chann
     await writeFile(join(artifacts, `${base}.dmg`), 'fixture DMG')
     await writeFile(join(artifacts, 'mac-arm64-release.json'), JSON.stringify({
       schemaVersion: 1, channel: 'stable', target: 'mac-arm64', environment: 'production', version: '1.0.0', commit, dirty: false,
-      publicUrl: 'https://download.cinlan.com/dsh-desk/feeds/mac-arm64/',
+      publicUrl: 'https://download.cinlan.com/clh-desk/feeds/mac-arm64/',
     }))
     await writeFile(join(artifacts, 'stable-mac.yml'), JSON.stringify({
       version: '1.0.0', files: [{ url: `${base}.zip`, size: Buffer.byteLength(bytes),
@@ -158,7 +158,7 @@ it('verifies signatures once when publishing a stable-marked build to both chann
 
     // Dual-channel publish creates desktop-v<version> as soon as stable finishes even if nightly is superseded.
     const objects = new Map<string, { contents: string; size: number; sha512: string }>([
-      ['dsh-desk/feeds/mac-arm64/nightly-mac.yml', {
+      ['clh-desk/feeds/mac-arm64/nightly-mac.yml', {
         contents: 'version: 2.0.0\n',
         size: Buffer.byteLength('version: 2.0.0\n'),
         sha512: createHash('sha512').update('version: 2.0.0\n').digest('base64'),
@@ -188,6 +188,6 @@ it('verifies signatures once when publishing a stable-marked build to both chann
     expect(outputDuringUpload).toContain('record=')
     expect((await readFile(publishOutput, 'utf8')).match(/^record=/gmu)).toHaveLength(2)
     expect(tagCalls).toEqual([`owner/repo@1.0.0#${commit}:fixture-app-token`])
-    expect(objects.get('dsh-desk/feeds/mac-arm64/stable-mac.yml')?.contents).toContain('version: 1.0.0')
+    expect(objects.get('clh-desk/feeds/mac-arm64/stable-mac.yml')?.contents).toContain('version: 1.0.0')
   } finally { await rm(root, { recursive: true, force: true }) }
 })

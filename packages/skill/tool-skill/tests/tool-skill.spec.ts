@@ -24,7 +24,7 @@ import * as toolSkill from '@cinlan/clh-tool-skill'
 
 declare module '@cinlan/clh-llm' {
   interface MessageSourceMap {
-    'dsh-tool-skill': { kind: 'dsh-tool-skill' } & ContextFormed
+    'clh-tool-skill': { kind: 'clh-tool-skill' } & ContextFormed
     'later-contribution': { kind: 'later-contribution' } & ContextFormed
   }
 }
@@ -195,7 +195,7 @@ async function mintAgentScope(ctx: Context, subject: string | Agent): Promise<{ 
   return { agent, scope }
 }
 
-describe('dsh-tool-skill', () => {
+describe('clh-tool-skill', () => {
   it('registers the skill tool schema and removes it on dispose', async () => {
     const ctx = new Context()
     provideWorkingDirectoryFixture(ctx)
@@ -609,7 +609,7 @@ describe('dsh-tool-skill', () => {
     }), { surfaceOp: 'append' })
     session.append('user/message', createUserMessage({
       content: catalogContent(['- `resumed-skill`: Resumed skill']),
-      source: { kind: 'dsh-tool-skill' },
+      source: { kind: 'clh-tool-skill' },
     }), { surfaceOp: 'append' })
 
     await fireStep(ctx, agent, 1, 1)

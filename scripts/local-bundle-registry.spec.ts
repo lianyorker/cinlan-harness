@@ -356,12 +356,12 @@ describe('registry HTTP', () => {
     const url = await servingRun({
       destination, artifacts: [artifact], workspaceNames: ['@scope/local', '@cinlan/clh-private-thing'],
     })
-    const owned = await fetch(`${url}@cinlan-ai%2fdsh-private-thing`)
+    const owned = await fetch(`${url}@cinlan%2fclh-private-thing`)
     expect(owned.status).toBe(404)
     const refusal = await owned.json() as { reason?: string }
     expect(refusal.reason ?? '').toContain('repository-owned')
     // A repository-owned name that is not even in the closure must never reach npm.
-    expect((await fetch(`${url}@cinlan-ai%2fdsh-private-thing/1.0.0`)).status).toBe(404)
+    expect((await fetch(`${url}@cinlan%2fclh-private-thing/1.0.0`)).status).toBe(404)
 
     const external = await fetch(`${url}@anthropic-ai%2fclaude-agent-sdk`, { redirect: 'manual' })
     expect(external.status).toBe(302)
@@ -492,15 +492,15 @@ describe('package cache freshness', () => {
     const install = async (run: string, source: string): Promise<{ payload: string; settings: string }> => {
       const destination = join(temporary, run, 'artifacts')
       mkdirSync(destination, { recursive: true })
-      const { artifact } = fabricate({ destination, name: '@dsh-local/fixture', version: '1.0.0', source })
+      const { artifact } = fabricate({ destination, name: '@clh-local/fixture', version: '1.0.0', source })
       const registry = await startBundleRegistry({
-        directory: destination, artifacts: [artifact], workspaceNames: ['@dsh-local/fixture'],
+        directory: destination, artifacts: [artifact], workspaceNames: ['@clh-local/fixture'],
       })
       onTestFinished(() => registry.close())
       const consumer = consumerDirectory(temporary, `consumer-${run}`)
       const result = await pnpmIn({
         consumer, environment, store, cache,
-        args: ['add', '@dsh-local/fixture@1.0.0', `--registry=${registry.url}`],
+        args: ['add', '@clh-local/fixture@1.0.0', `--registry=${registry.url}`],
       })
       expect(result.timedOut, `${result.stdout}\n${result.stderr}`).toBe(false)
       expect(result.exitCode, `${result.stdout}\n${result.stderr}`).toBe(0)
@@ -513,7 +513,7 @@ describe('package cache freshness', () => {
     // pnpm 11's default minimumReleaseAge is 24 hours, and its non-strict mode records the exemption it granted
     // instead of faking an older publication time for a locally packed artifact.
     expect(first.settings).toContain('minimumReleaseAgeExclude')
-    expect(first.settings).toContain('@dsh-local/fixture@1.0.0')
+    expect(first.settings).toContain('@clh-local/fixture@1.0.0')
 
     const second = await install('second', 'export default "second build"\n')
     expect(second.payload).toContain('second build')
@@ -531,10 +531,10 @@ describe('same-version iteration', () => {
     const serve = async (tag: string, payload: string) => {
       const destination = join(temporary, tag)
       mkdirSync(destination, { recursive: true })
-      const { artifact } = fabricate({ destination, name: '@dsh-local/fixture', version: '1.0.0', source: `export default ${payload}\n` })
-      return startBundleRegistry({ directory: destination, artifacts: [artifact], workspaceNames: ['@dsh-local/fixture'] })
+      const { artifact } = fabricate({ destination, name: '@clh-local/fixture', version: '1.0.0', source: `export default ${payload}\n` })
+      return startBundleRegistry({ directory: destination, artifacts: [artifact], workspaceNames: ['@clh-local/fixture'] })
     }
-    const add = (url: string) => pnpmIn({ consumer, environment, store, args: ['add', '@dsh-local/fixture@1.0.0', `--registry=${url}`] })
+    const add = (url: string) => pnpmIn({ consumer, environment, store, args: ['add', '@clh-local/fixture@1.0.0', `--registry=${url}`] })
 
     const first = await serve('run-a', '"A"')
     expect((await add(first.url)).exitCode).toBe(0)

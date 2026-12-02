@@ -5,78 +5,78 @@
 /:
   en: 07748986630e8da3
   zh: 4ff004a12b883fdf
-/cinlan-ai-dsh-spill-policy:
-  en: e3d75c128bb2f4b9
-  zh: 15daa9f8f3efaabd
-/cinlan-ai-dsh-spill-policy/summary:
+/cinlan-clh-spill-policy:
+  en: e6e683a7c571b19f
+  zh: d6efa2fe1c6ffae1
+/cinlan-clh-spill-policy/summary:
   en: 225c013f0f230c37
   zh: 30634801496c205f
-/cinlan-ai-dsh-spill-policy/table-of-contents:
+/cinlan-clh-spill-policy/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-spill-policy/use-this-package:
+/cinlan-clh-spill-policy/use-this-package:
   en: 52e3b36ee5b98e7f
   zh: 98380821aa7cde9d
-/cinlan-ai-dsh-spill-policy/use-this-package/minimal-configuration:
-  en: a5d85ae7f7962b9e
-  zh: 73c44a9413c3c8cf
-/cinlan-ai-dsh-spill-policy/use-this-package/what-the-model-sees:
+/cinlan-clh-spill-policy/use-this-package/minimal-configuration:
+  en: c1cb2d29a8ab6437
+  zh: 6a1373c66f72484a
+/cinlan-clh-spill-policy/use-this-package/what-the-model-sees:
   en: 7cb5bba705975712
   zh: 26adbdee1252d2bb
-/cinlan-ai-dsh-spill-policy/use-this-package/which-results-are-affected:
+/cinlan-clh-spill-policy/use-this-package/which-results-are-affected:
   en: c419117e6b5f84f8
   zh: 1a43afb623346603
-/cinlan-ai-dsh-spill-policy/use-this-package/best-effort-failure-behavior:
+/cinlan-clh-spill-policy/use-this-package/best-effort-failure-behavior:
   en: b4d94d99a8a9e52f
   zh: d5cec6295cbf5ef6
-/cinlan-ai-dsh-spill-policy/use-this-package/the-durable-log-copy:
+/cinlan-clh-spill-policy/use-this-package/the-durable-log-copy:
   en: b72e6e88ada5a957
   zh: 5c6167651618738a
-/cinlan-ai-dsh-spill-policy/understand-the-implementation:
+/cinlan-clh-spill-policy/understand-the-implementation:
   en: bb7cedc768113c0e
   zh: ca05828dfe63b233
-/cinlan-ai-dsh-spill-policy/understand-the-implementation/design-philosophy:
-  en: a8e0d6d0651401c0
-  zh: 0e159fc19caf9300
-/cinlan-ai-dsh-spill-policy/understand-the-implementation/the-two-arms:
+/cinlan-clh-spill-policy/understand-the-implementation/design-philosophy:
+  en: 2e1d52e118961fb0
+  zh: f673459842b4a77e
+/cinlan-clh-spill-policy/understand-the-implementation/the-two-arms:
   en: a9233181feb1afb4
   zh: e54f1498a0dea843
-/cinlan-ai-dsh-spill-policy/understand-the-implementation/shared-notice-ownership:
+/cinlan-clh-spill-policy/understand-the-implementation/shared-notice-ownership:
   en: 916aa902ea376c42
   zh: 51fbf25c1f1560d7
-/cinlan-ai-dsh-spill-policy/understand-the-implementation/source-map:
+/cinlan-clh-spill-policy/understand-the-implementation/source-map:
   en: 355ca3b01de5233e
   zh: 19a7c28a57171573
-/cinlan-ai-dsh-spill-policy/understand-the-implementation/failure-modes:
+/cinlan-clh-spill-policy/understand-the-implementation/failure-modes:
   en: 5640d59fdf0e064f
   zh: 7f92c52a1bdf5bff
-/cinlan-ai-dsh-spill-policy/further-exploration:
+/cinlan-clh-spill-policy/further-exploration:
   en: 2b5860d2cc9a6523
   zh: 006157ad7bc92891
-/cinlan-ai-dsh-spill-policy/model-experience:
+/cinlan-clh-spill-policy/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-spill-policy/model-experience/oversized-text-and-image-results:
+/cinlan-clh-spill-policy/model-experience/oversized-text-and-image-results:
   en: 99c96010474af9cf
   zh: 9a25fa709f21a494
-/cinlan-ai-dsh-spill-policy/model-experience/oversized-text-and-image-results/what-the-model-sees:
+/cinlan-clh-spill-policy/model-experience/oversized-text-and-image-results/what-the-model-sees:
   en: a701c098db84aff5
   zh: 2b04abc792def1a2
-/cinlan-ai-dsh-spill-policy/model-experience/oversized-text-and-image-results/token-effect:
+/cinlan-clh-spill-policy/model-experience/oversized-text-and-image-results/token-effect:
   en: 02ec4218006ecb65
   zh: 62f1d481ebf0c665
-/cinlan-ai-dsh-spill-policy/model-experience/oversized-text-and-image-results/kv-cache-effect:
+/cinlan-clh-spill-policy/model-experience/oversized-text-and-image-results/kv-cache-effect:
   en: f5d5f97a153f7c70
   zh: bee82b41983a66a0
-/cinlan-ai-dsh-spill-policy/known-limitations-and-deferred-work:
+/cinlan-clh-spill-policy/known-limitations-and-deferred-work:
   en: bd38d2abae4cb4e6
   zh: 29acb530988ee2bd
-/cinlan-ai-dsh-spill-policy/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-spill-policy/known-limitations-and-deferred-work/dev-note:
   en: a63e51f03bdb279f
   zh: 191a48d3bfc4a792
-/cinlan-ai-dsh-spill-policy/known-limitations-and-deferred-work/dev-note/future-per-tool-configuration:
+/cinlan-clh-spill-policy/known-limitations-and-deferred-work/dev-note/future-per-tool-configuration:
   en: 7e6c4300e87f3f07
   zh: 7b97be5218905ecc
-/cinlan-ai-dsh-spill-policy/known-limitations-and-deferred-work/dev-note/future-earlier-spill:
+/cinlan-clh-spill-policy/known-limitations-and-deferred-work/dev-note/future-earlier-spill:
   en: dbb9f9fe93996893
   zh: d9d3c1a46ea67595

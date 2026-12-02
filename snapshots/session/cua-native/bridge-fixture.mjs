@@ -13,7 +13,7 @@ export async function installCuaBridge(ctx) {
   const installedBridge = JSON.stringify(new URL('../../../packages/experimental/cua/lib/bridge.js', import.meta.url).href)
   ctx.on('system-prompt/assemble', async (assembly, _context, next) => {
     for (const section of assembly.sections) {
-      if (section.name === 'computer-use:dsh-cua') {
+      if (section.name === 'computer-use:clh-cua') {
         section.text = section.text.replace(installedBridge, JSON.stringify(pathToFileURL(bridge).href))
       }
     }

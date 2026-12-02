@@ -10,7 +10,7 @@
 
 ## Profile 启动
 
-`clh <name>` 是 `clh --profile <name>` 的简写，启动位于 `$CLH_HOME/profiles/<name>` 的 profile。简写中的名称必须紧跟 `clh`；`plugin` 仍为插件管理命令，因此启动同名 profile 时须使用 `clh --profile plugin`。生效配置树以空根节点为起点，依次叠加 profile manifest（元数据清单）的 `clh.profile.bundles` 列表中指定的各组合包 patch、profile 自身的 `cordis.patch.yml`、home 级的 `$CLH_HOME/cordis.patch.yml`（这是各 profile 共享的机器本地偏好，因此优先于逐 profile 配置层），以及按 argv 顺序指定的各个 `--patch <path>` 覆盖层。对同一配置行，后应用的层优先。patch 会替换目标行的整个 `config` 值，而不是深度合并其中的键；patch 也可以插入新行。最终 YAML 组合决定是否由 `dsh-hmr` 监视配置；未启用 HMR 时，更改需要重启。配置解析、schema 校验、模块解析或插件启动失败时，系统会报告错误并以非零状态退出。收到 SIGINT 或 SIGTERM 时，挂载的根节点会先 dispose（资源释放）再退出。
+`clh <name>` 是 `clh --profile <name>` 的简写，启动位于 `$CLH_HOME/profiles/<name>` 的 profile。简写中的名称必须紧跟 `clh`；`plugin` 仍为插件管理命令，因此启动同名 profile 时须使用 `clh --profile plugin`。生效配置树以空根节点为起点，依次叠加 profile manifest（元数据清单）的 `clh.profile.bundles` 列表中指定的各组合包 patch、profile 自身的 `cordis.patch.yml`、home 级的 `$CLH_HOME/cordis.patch.yml`（这是各 profile 共享的机器本地偏好，因此优先于逐 profile 配置层），以及按 argv 顺序指定的各个 `--patch <path>` 覆盖层。对同一配置行，后应用的层优先。patch 会替换目标行的整个 `config` 值，而不是深度合并其中的键；patch 也可以插入新行。最终 YAML 组合决定是否由 `clh-hmr` 监视配置；未启用 HMR 时，更改需要重启。配置解析、schema 校验、模块解析或插件启动失败时，系统会报告错误并以非零状态退出。收到 SIGINT 或 SIGTERM 时，挂载的根节点会先 dispose（资源释放）再退出。
 
 组合包名称先从 clh 安装目录解析，再从 profile 目录解析。因此，内置组合包（`@cinlan/clh-base`、`@cinlan/clh-web-app`、`@cinlan/clh-headless`、`@cinlan/clh-sdk-app`、`@cinlan/clh-sdk-minimal`、`@cinlan/clh-acp-app`）始终来自当前运行的 `clh` 所属的安装；树外组合包来自 profile 中由 pnpm 管理的 `node_modules`。挂载配置行前，launcher 会按此顺序遍历安装与所选 bundle，并将生成的不可变 runtime resolution 安装到 Node 的解析器中。启动不会创建共享或 profile 自有的 fallback 链接。profile 已安装包保留原生优先级；profile 初始化和包管理器写入与运行时解析相互独立。
 
@@ -27,7 +27,7 @@ clh rescue
 
 ### 应用参数
 
-启动器自身的 flag 必须写在最前面，并在遇到第一个无法识别的 token 时结束；从该 token 开始的所有内容都会通过 `ctx.cmdlineArgs` 原样交给已启动的 profile，注入该 profile 的任意应用插件都可以解析这些内容（[`dsh-cmdline`](../../../packages/boot/cmdline/README.zh.md)）。因此，`clh rescue --from-default-profile web --no-open` 会先重置 rescue，再把 `--no-open` 交给 Web；`clh --profile web --port 8080` 会将 `--port` 交给 web 应用；`clh --profile web --help` 只打印该应用的帮助信息，不启动应用；`clh --help` 没有可供交付参数的 profile，因此会打印启动器自身的帮助信息。`-V`/`--version` 位于应用参数边界之前时，会打印启动器的版本。
+启动器自身的 flag 必须写在最前面，并在遇到第一个无法识别的 token 时结束；从该 token 开始的所有内容都会通过 `ctx.cmdlineArgs` 原样交给已启动的 profile，注入该 profile 的任意应用插件都可以解析这些内容（[`clh-cmdline`](../../../packages/boot/cmdline/README.zh.md)）。因此，`clh rescue --from-default-profile web --no-open` 会先重置 rescue，再把 `--no-open` 交给 Web；`clh --profile web --port 8080` 会将 `--port` 交给 web 应用；`clh --profile web --help` 只打印该应用的帮助信息，不启动应用；`clh --help` 没有可供交付参数的 profile，因此会打印启动器自身的帮助信息。`-V`/`--version` 位于应用参数边界之前时，会打印启动器的版本。
 
 每套组合只会挂载一次。普通插件注入 `cmdlineArgs`，解析所属应用的参数，并将解析结果作为服务提供。每个从 flag 取值的配置行都会注入该服务；Loader 会等到服务激活后，再对该行的配置求值（`port: !!js ctx.webStartup.port ?? 3080`），因此 flag 的优先级高于配置行中写明的值。要维持这一优先级，配置行必须保留该表达式；如果用户 patch 用字面量替换整个 `config`，也会随之移除运行时读取。帮助参数和被拒绝的参数都会请求退出：参数被拒绝时以非零状态退出，显示帮助时以 0 退出；依赖该提供方服务的配置行不会激活。启用 HMR 时，编辑 patch 文件会根据仍在运行的服务重新计算表达式，因此不会重置当前正在使用的端口。
 

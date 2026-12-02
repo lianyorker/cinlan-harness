@@ -13,7 +13,7 @@ Client bundle 注册可在 `id`、`factory` 和可选 `chunk` 之外携带 `meta
 
 静态 Client 库的 index 产物保留原有具名导出，并增加一个携带相同 manifest 的导出 `__$clh_client_module_manifest`；其 factory 返回不含 manifest 的库导出。ESM import 和动态 import 仍留给最终 Web 构建。
 
-`staticLinked` 库（包括 `dsh-client-ui-primitives` 和 `dsh-client-ui-dockkit`）的样式不再进入 Web 外壳的 CSS 文件，改由 renderer 在应用挂载时安装。它们的 CSS Modules 类名从 `_<local>_<hash>` 变为 `<hash>_<local>`。生成的 style 元素仍以 `data-plugin` 携带所属包名，新增以 `data-path` 携带的包内样式路径，不再带 `data-plugin-css`。
+`staticLinked` 库（包括 `clh-client-ui-primitives` 和 `clh-client-ui-dockkit`）的样式不再进入 Web 外壳的 CSS 文件，改由 renderer 在应用挂载时安装。它们的 CSS Modules 类名从 `_<local>_<hash>` 变为 `<hash>_<local>`。生成的 style 元素仍以 `data-plugin` 携带所属包名，新增以 `data-path` 携带的包内样式路径，不再带 `data-plugin-css`。
 
 用本预设构建的 bundle 可以在较早的 CLH 版本上加载，但没有样式，因为较早版本会忽略 `meta`。用较早预设构建的 bundle 仍自行插入 `<style data-plugin>` 元素，Modules 不再删除它们：禁用或实时替换这类插件后，其样式保留到页面刷新；替换版本同样由较早预设构建时，页面保留旧样式文本。
 

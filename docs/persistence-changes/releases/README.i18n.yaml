@@ -3,29 +3,29 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/persistence-changes/releases/README.md
 /:
-  en: 813000c665a9a00b
-  zh: 7585184354024644
-/persistence-changes-across-dsh-prereleases:
-  en: 779cdacb7f259aae
-  zh: 0e180dd42e04a81b
-/persistence-changes-across-dsh-prereleases/summary:
-  en: 2fb5f2079645f85f
-  zh: 4be7bb6cec10b388
-/persistence-changes-across-dsh-prereleases/table-of-contents:
+  en: 389c74e0f4d6ec5c
+  zh: 0beae75082fa04b8
+/persistence-changes-across-clh-prereleases:
+  en: 03128b5ce120e3df
+  zh: 077a0e3e0fa4059d
+/persistence-changes-across-clh-prereleases/summary:
+  en: 32f0c3995d0499e8
+  zh: c7419079bbd23700
+/persistence-changes-across-clh-prereleases/table-of-contents:
   en: 66af6c63111e0d4f
   zh: d2cda8c92eda8473
-/persistence-changes-across-dsh-prereleases/archived-releases:
-  en: 995581f72b7d7bf7
-  zh: 7f73f08036618bed
-/persistence-changes-across-dsh-prereleases/files-and-scope:
+/persistence-changes-across-clh-prereleases/archived-releases:
+  en: 24ab4525a3e72b7c
+  zh: 1880142af3f58e5e
+/persistence-changes-across-clh-prereleases/files-and-scope:
   en: c7b3012355eec9c6
   zh: c31da79dc5cf326c
-/persistence-changes-across-dsh-prereleases/extraction-and-limitations:
+/persistence-changes-across-clh-prereleases/extraction-and-limitations:
   en: 2212c587e280c935
   zh: e1e12ec7d87f9bd2
-/persistence-changes-across-dsh-prereleases/verification:
-  en: 67fc6c81917f57d0
-  zh: 60ee3b746a6115dc
-/persistence-changes-across-dsh-prereleases/dev-note:
+/persistence-changes-across-clh-prereleases/verification:
+  en: dd897fad71b40d1c
+  zh: 1608db124af54fba
+/persistence-changes-across-clh-prereleases/dev-note:
   en: 5de1d6304e00c58f
   zh: e58fc8dda0bea8d5

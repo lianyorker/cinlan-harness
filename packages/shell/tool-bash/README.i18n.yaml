@@ -5,123 +5,123 @@
 /:
   en: aa0f6a31440050d2
   zh: 388fc575115b9a4f
-/cinlan-ai-dsh-tool-bash:
-  en: 76af715ac8c82942
-  zh: d24ef2eef9e8f386
-/cinlan-ai-dsh-tool-bash/summary:
+/cinlan-clh-tool-bash:
+  en: 867982d663e7892c
+  zh: 61806217c7084c7d
+/cinlan-clh-tool-bash/summary:
   en: fea9162fe27f9091
   zh: 267c460b81aeddf6
-/cinlan-ai-dsh-tool-bash/table-of-contents:
+/cinlan-clh-tool-bash/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-tool-bash/use-this-package:
+/cinlan-clh-tool-bash/use-this-package:
   en: b38c1a304e18185c
   zh: 05275ff8d127c9c0
-/cinlan-ai-dsh-tool-bash/use-this-package/minimal-configuration:
-  en: 9a16909fc013c6e5
-  zh: ba740dbce3cd2e93
-/cinlan-ai-dsh-tool-bash/use-this-package/running-a-command:
+/cinlan-clh-tool-bash/use-this-package/minimal-configuration:
+  en: fc067a1ff4daebc7
+  zh: 6bcbbd8494ab3992
+/cinlan-clh-tool-bash/use-this-package/running-a-command:
   en: 7610fa7c373e339a
   zh: e3001ca072f53734
-/cinlan-ai-dsh-tool-bash/use-this-package/running-long-commands-in-the-background:
+/cinlan-clh-tool-bash/use-this-package/running-long-commands-in-the-background:
   en: a5eecea7bb7a75e8
   zh: fae7f08e0e11594e
-/cinlan-ai-dsh-tool-bash/use-this-package/foreground-commands-as-jobs:
+/cinlan-clh-tool-bash/use-this-package/foreground-commands-as-jobs:
   en: d6da2d08afdca324
   zh: 606b7b1da7447874
-/cinlan-ai-dsh-tool-bash/use-this-package/sandboxed-execution-and-escalation:
+/cinlan-clh-tool-bash/use-this-package/sandboxed-execution-and-escalation:
   en: 73433b803d582dd2
   zh: f51ce91d568ef68e
-/cinlan-ai-dsh-tool-bash/use-this-package/what-can-go-wrong:
-  en: 52c02853f32bf6f9
-  zh: 77355e3df066527b
-/cinlan-ai-dsh-tool-bash/understand-the-implementation:
+/cinlan-clh-tool-bash/use-this-package/what-can-go-wrong:
+  en: f068f9ea54edb98b
+  zh: a445028deffe6b19
+/cinlan-clh-tool-bash/understand-the-implementation:
   en: 165313776a851b51
   zh: 828f48807036aff0
-/cinlan-ai-dsh-tool-bash/understand-the-implementation/design-philosophy:
-  en: 9332353fda6ac7be
-  zh: 45c17e5e83478032
-/cinlan-ai-dsh-tool-bash/understand-the-implementation/source-map:
+/cinlan-clh-tool-bash/understand-the-implementation/design-philosophy:
+  en: 7dd1e5aec2d022fc
+  zh: 37ce7bbc54de0711
+/cinlan-clh-tool-bash/understand-the-implementation/source-map:
   en: 0547d68864628d08
   zh: 5adb79f945b17a0d
-/cinlan-ai-dsh-tool-bash/understand-the-implementation/request-resolution:
+/cinlan-clh-tool-bash/understand-the-implementation/request-resolution:
   en: 56dae7757fab0a79
   zh: 7930235dc0490c73
-/cinlan-ai-dsh-tool-bash/understand-the-implementation/rendering-story:
+/cinlan-clh-tool-bash/understand-the-implementation/rendering-story:
   en: 167c045d6a6278cc
   zh: 3f17ee8d31e0bbad
-/cinlan-ai-dsh-tool-bash/further-exploration:
-  en: 15b7464d9a8ddd6a
-  zh: 471dba4b69e29aab
-/cinlan-ai-dsh-tool-bash/model-experience:
+/cinlan-clh-tool-bash/further-exploration:
+  en: 70581601abc80ebe
+  zh: 136c0e90c3b63278
+/cinlan-clh-tool-bash/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-tool-bash/model-experience/system-prompt:
+/cinlan-clh-tool-bash/model-experience/system-prompt:
   en: cf78b9dd5596495f
   zh: bd44560f8c2435e8
-/cinlan-ai-dsh-tool-bash/model-experience/system-prompt/what-the-model-sees:
+/cinlan-clh-tool-bash/model-experience/system-prompt/what-the-model-sees:
   en: f8173d0103e0c6b6
   zh: ed8b92539ee74156
-/cinlan-ai-dsh-tool-bash/model-experience/system-prompt/what-the-model-sees/bash-guidance:
+/cinlan-clh-tool-bash/model-experience/system-prompt/what-the-model-sees/bash-guidance:
   en: 2d65d6ca9b82df1d
   zh: 016a14eee33eba62
-/cinlan-ai-dsh-tool-bash/model-experience/system-prompt/token-effect:
+/cinlan-clh-tool-bash/model-experience/system-prompt/token-effect:
   en: a38d59e3e6d8a1c9
   zh: 96d60abecd38307b
-/cinlan-ai-dsh-tool-bash/model-experience/system-prompt/kv-cache-effect:
+/cinlan-clh-tool-bash/model-experience/system-prompt/kv-cache-effect:
   en: 06f29b209347522f
   zh: 4dd39a5a3b738c59
-/cinlan-ai-dsh-tool-bash/model-experience/tool-schemas:
+/cinlan-clh-tool-bash/model-experience/tool-schemas:
   en: 3039bc5e7a796b21
   zh: 6b7a9eaf69c9ea53
-/cinlan-ai-dsh-tool-bash/model-experience/tool-schemas/what-the-model-sees:
-  en: d1ac6102f35ec68c
-  zh: 43d7e605b95096c5
-/cinlan-ai-dsh-tool-bash/model-experience/tool-schemas/token-effect:
+/cinlan-clh-tool-bash/model-experience/tool-schemas/what-the-model-sees:
+  en: bf717e8aee458b10
+  zh: 02a4fc8b26e562f8
+/cinlan-clh-tool-bash/model-experience/tool-schemas/token-effect:
   en: cdbd4262314e6856
   zh: e8c12c0cf5492386
-/cinlan-ai-dsh-tool-bash/model-experience/tool-schemas/kv-cache-effect:
+/cinlan-clh-tool-bash/model-experience/tool-schemas/kv-cache-effect:
   en: 8b821a8b34948af9
   zh: 858244c080bfc5cb
-/cinlan-ai-dsh-tool-bash/model-experience/foreground-result:
+/cinlan-clh-tool-bash/model-experience/foreground-result:
   en: d83f1f25a3719c54
   zh: 445ca808e28dc936
-/cinlan-ai-dsh-tool-bash/model-experience/foreground-result/what-the-model-sees:
+/cinlan-clh-tool-bash/model-experience/foreground-result/what-the-model-sees:
   en: 1cf435133078b803
   zh: 3e7eb766a62b7e77
-/cinlan-ai-dsh-tool-bash/model-experience/foreground-result/token-effect:
+/cinlan-clh-tool-bash/model-experience/foreground-result/token-effect:
   en: b2018adbda15b8a7
   zh: 79521073a45c7f80
-/cinlan-ai-dsh-tool-bash/model-experience/foreground-result/kv-cache-effect:
+/cinlan-clh-tool-bash/model-experience/foreground-result/kv-cache-effect:
   en: f5d5f97a153f7c70
   zh: 31911b4f3506d6c8
-/cinlan-ai-dsh-tool-bash/model-experience/background-job-context-and-results:
+/cinlan-clh-tool-bash/model-experience/background-job-context-and-results:
   en: 38ce70c1818a5694
   zh: ed3ad10f12ed1b8e
-/cinlan-ai-dsh-tool-bash/model-experience/background-job-context-and-results/what-the-model-sees:
+/cinlan-clh-tool-bash/model-experience/background-job-context-and-results/what-the-model-sees:
   en: b2586ae30256dda7
   zh: 03000224da9a68d1
-/cinlan-ai-dsh-tool-bash/model-experience/background-job-context-and-results/token-effect:
+/cinlan-clh-tool-bash/model-experience/background-job-context-and-results/token-effect:
   en: 3a0d2d43640158d6
   zh: 45ae711aedaa1d41
-/cinlan-ai-dsh-tool-bash/model-experience/background-job-context-and-results/kv-cache-effect:
+/cinlan-clh-tool-bash/model-experience/background-job-context-and-results/kv-cache-effect:
   en: f5d5f97a153f7c70
   zh: 31911b4f3506d6c8
-/cinlan-ai-dsh-tool-bash/model-experience/tool-errors:
+/cinlan-clh-tool-bash/model-experience/tool-errors:
   en: 2d4f2c8605eccab3
   zh: 67f1f0218f73c6bf
-/cinlan-ai-dsh-tool-bash/model-experience/tool-errors/what-the-model-sees:
-  en: a59c3d16f59c7577
-  zh: 24dd44d419e240a0
-/cinlan-ai-dsh-tool-bash/model-experience/tool-errors/token-effect:
+/cinlan-clh-tool-bash/model-experience/tool-errors/what-the-model-sees:
+  en: f79d4a42023fb5ad
+  zh: ddf6ff3a7e6b971b
+/cinlan-clh-tool-bash/model-experience/tool-errors/token-effect:
   en: a3a78ef476ec5e56
   zh: dd2c8ad0f69e8ff1
-/cinlan-ai-dsh-tool-bash/model-experience/tool-errors/kv-cache-effect:
+/cinlan-clh-tool-bash/model-experience/tool-errors/kv-cache-effect:
   en: f5d5f97a153f7c70
   zh: 31911b4f3506d6c8
-/cinlan-ai-dsh-tool-bash/known-limitations-and-deferred-work:
+/cinlan-clh-tool-bash/known-limitations-and-deferred-work:
   en: ccf18075dcff3d1f
   zh: 3f4cf9e14465f3d8
-/cinlan-ai-dsh-tool-bash/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-tool-bash/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

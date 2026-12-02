@@ -544,7 +544,7 @@ describe('client bundle purity gate', () => {
     expect(() => resolveId('@cinlan/clh-goal/remote/nested')).toThrow(/purity/)
   })
 
-  it('throws on any other @cinlan-ai leak', () => {
+  it('throws on any other @cinlan leak', () => {
     expect(() => resolveId('@cinlan/clh-agent')).toThrow(/purity/)
     expect(() => resolveId('@cinlan/clh-client-web')).toThrow(/purity/)
   })

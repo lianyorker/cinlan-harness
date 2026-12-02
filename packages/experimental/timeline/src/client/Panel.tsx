@@ -119,7 +119,7 @@ export function Panel({
   const tabIds = ['tasks', 'timeline'] as const
   return (
     <div
-      className="dsh-timeline"
+      className="clh-timeline"
       data-detail={page?.target.kind}
       ref={container}
       data-timeline-dock-open={tabInfo.sidebar.expanded && tabInfo.tab.visible}

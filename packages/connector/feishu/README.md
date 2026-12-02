@@ -70,7 +70,7 @@ A check runs `auth status --verify --json`. The account reads `connected` only w
 
 An account check or sign-out gets the `commandTimeoutMs` of the [`cli-account` row](../cli-account/README.md#use-this-package), 30 seconds by default. App setup and sign-in wait up to 10 minutes for the user in the browser, and each command keeps at most 1 MiB of stdout; the CLI account Service fixes both limits.
 
-The generated [config catalog](../../../docs/config-catalog.md#cinlan-aidsh-feishu) is the exhaustive source of supported fields.
+The generated [config catalog](../../../docs/config-catalog.md#cinlanclh-feishu) is the exhaustive source of supported fields.
 
 -----
 

@@ -1,6 +1,6 @@
 /**
  * Error taxonomy of the Lark adapter: the code table, the HTTP-status fallbacks and the `published` verdict
- * dsh-im receipts depend on. Pure unit tests — nothing here touches the network.
+ * clh-im receipts depend on. Pure unit tests — nothing here touches the network.
  */
 import { describe, expect, it } from 'vitest'
 import { Http } from '@cinlan/cordis-plugin-http'

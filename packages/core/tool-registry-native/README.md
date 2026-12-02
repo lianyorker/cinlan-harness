@@ -25,7 +25,7 @@ Use this root registry when models should call each visible tool directly. Mount
 <a id="use-this-package"></a>
 ## Use this package
 
-Add this row to a composition with `dsh-tools` mounted. The plugin installs a native root in the mounting scope: `ctx.tools.setRoot()` gives the root the registrations the scope's Agents see, and the root offers each of them as a directly callable entry. Agents use the nearest root, and each scope allows one; the [tools package](../tools/README.md#compose-registries) owns root selection and unavailable roots.
+Add this row to a composition with `clh-tools` mounted. The plugin installs a native root in the mounting scope: `ctx.tools.setRoot()` gives the root the registrations the scope's Agents see, and the root offers each of them as a directly callable entry. Agents use the nearest root, and each scope allows one; the [tools package](../tools/README.md#compose-registries) owns root selection and unavailable roots.
 
 ```yaml
 - name: '@cinlan/clh-tool-registry-native'
@@ -43,7 +43,7 @@ Configure [agent-loop concurrency](../agent-loop/README.md) for Agent steps; the
 
 The registry's entries are its registrations plus the entries of the registries it includes, read at every query; as a root it includes the registrations that `setRoot()` gives it, so it always offers the scope's current tools. `ctx.tools.execute()` receives the raw call batch, resolves each call through the selected root, and owns parsing, scheduling, cancellation, and optional model-step logging. A call carrying a `ToolStep` runs only the definition that step declared, so a same-name replacement fails as `UNKNOWN_TOOL` until the next step. It reuses the shared invocation pipeline for policy, tool bodies, and result notifications. After abort, it waits for started work and returns ordered error results for skipped calls. After the plugin unloads, the scope's root selection stays unavailable, and accepted batches still settle their calls.
 
-- [`src/index.ts`](src/index.ts) — the root plugin; `NativeToolRegistry` is defined in [`dsh-tools/pipeline`](../tools/src/native-registry.ts).
+- [`src/index.ts`](src/index.ts) — the root plugin; `NativeToolRegistry` is defined in [`clh-tools/pipeline`](../tools/src/native-registry.ts).
 
 </details>
 

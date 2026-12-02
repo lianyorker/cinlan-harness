@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Anpassung des Pi-AI-Modells",
-    "description": "Bereitstellung der Cinlan-Modellanpassung über pi-ai für Cinlan Harness als designverifizierte Implementierung von dsh-llm-cinlan."
+    "description": "Bereitstellung der Cinlan-Modellanpassung über pi-ai für Cinlan Harness als designverifizierte Implementierung von clh-llm-cinlan."
   }
 }

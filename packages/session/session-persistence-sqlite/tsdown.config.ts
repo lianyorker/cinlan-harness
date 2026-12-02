@@ -14,7 +14,7 @@ export default defineConfig(({ env }) => env?.CLH_BUILD_FACE === 'client' ? [] :
   },
   {
     entry: ['lib/types/worker.js'],
-    deps: { alwaysBundle: [/^@cinlan-ai\/(?!node-addon-system)/] },
+    deps: { alwaysBundle: [/^@cinlan\/(?!node-addon-system)/] },
     outDir: 'lib',
     format: ['cjs'],
     platform: 'node',

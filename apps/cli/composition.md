@@ -3,215 +3,215 @@
 
 # CLH Base Composition
 
-The dsh-base bundle patch shared by the web, headless, sdk, and acp profiles; their mode bundles and user layers patch over it, while sdk-minimal owns a separate standalone tree.
+The clh-base bundle patch shared by the web, headless, sdk, and acp profiles; their mode bundles and user layers patch over it, while sdk-minimal owns a separate standalone tree.
 
 ```mermaid
 flowchart LR
   cfg["packages/bundle/base/cordis.patch.yml<br/>cordis.yml"]
-  plugin_dsh_base_tool_plugin_manager["tool-plugin-manager<br/>@cinlan/clh-plugin-manager/tools"]
-  cfg --> plugin_dsh_base_tool_plugin_manager
-  plugin_dsh_base_plugin_manager["plugin-manager<br/>@cinlan/clh-plugin-manager"]
-  cfg --> plugin_dsh_base_plugin_manager
-  plugin_dsh_base_timer["timer<br/>@cinlan/cordis-plugin-timer"]
-  cfg --> plugin_dsh_base_timer
-  plugin_dsh_base_hmr["hmr<br/>@cinlan/clh-hmr"]
-  cfg --> plugin_dsh_base_hmr
-  plugin_dsh_base_llm["llm<br/>@cinlan/clh-llm"]
-  cfg --> plugin_dsh_base_llm
-  plugin_dsh_base_deepseek_llm_api_extensions["cinlan-llm-api-extensions<br/>@cinlan/clh-cinlan-llm-api-extensions"]
-  cfg --> plugin_dsh_base_deepseek_llm_api_extensions
-  plugin_dsh_base_session["session<br/>@cinlan/clh-session"]
-  cfg --> plugin_dsh_base_session
-  plugin_dsh_base_session_log_deepseek["session-log-cinlan<br/>@cinlan/clh-session-log-cinlan"]
-  cfg --> plugin_dsh_base_session_log_deepseek
-  plugin_dsh_base_typert["typert<br/>@cinlan/clh-typert-registry"]
-  cfg --> plugin_dsh_base_typert
-  plugin_dsh_base_typert_loader["typert-loader<br/>@cinlan/clh-typert-loader"]
-  cfg --> plugin_dsh_base_typert_loader
-  plugin_dsh_base_typert_gateway["typert-gateway<br/>@cinlan/clh-api-gateway"]
-  cfg --> plugin_dsh_base_typert_gateway
-  plugin_dsh_base_remote_access["remote-access<br/>@cinlan/clh-api-remote-access"]
-  cfg --> plugin_dsh_base_remote_access
-  plugin_dsh_base_session_title["session-title<br/>@cinlan/clh-session-title"]
-  cfg --> plugin_dsh_base_session_title
-  plugin_dsh_base_session_title_llm["session-title-llm<br/>@cinlan/clh-session-title-first-prompt-llm"]
-  cfg --> plugin_dsh_base_session_title_llm
-  plugin_dsh_base_user_questions["user-questions<br/>@cinlan/clh-user-questions"]
-  cfg --> plugin_dsh_base_user_questions
-  plugin_dsh_base_agent["agent<br/>@cinlan/clh-agent"]
-  cfg --> plugin_dsh_base_agent
-  plugin_dsh_base_plugin_package_inventory_deepseek["plugin-package-inventory-cinlan<br/>@cinlan/clh-plugin-package-inventory-cinlan"]
-  cfg --> plugin_dsh_base_plugin_package_inventory_deepseek
-  plugin_dsh_base_agent_default_model["agent-default-model<br/>@cinlan/clh-agent-default-model"]
-  cfg --> plugin_dsh_base_agent_default_model
-  plugin_dsh_base_jobs["jobs<br/>@cinlan/clh-jobs-local"]
-  cfg --> plugin_dsh_base_jobs
-  plugin_dsh_base_llm_retry["llm-retry<br/>@cinlan/clh-llm-retry"]
-  cfg --> plugin_dsh_base_llm_retry
-  plugin_dsh_base_config_editor["config-editor<br/>@cinlan/clh-config-editor"]
-  cfg --> plugin_dsh_base_config_editor
-  plugin_dsh_base_settings["settings<br/>@cinlan/clh-settings"]
-  cfg --> plugin_dsh_base_settings
-  plugin_dsh_base_authorization["authorization<br/>@cinlan/clh-authorization"]
-  cfg --> plugin_dsh_base_authorization
-  plugin_dsh_base_deepseek_account["cinlan-account<br/>@cinlan/clh-cinlan-account"]
-  cfg --> plugin_dsh_base_deepseek_account
-  plugin_dsh_base_deepseek_auth["cinlan-auth<br/>@cinlan/clh-cinlan-auth"]
-  cfg --> plugin_dsh_base_deepseek_auth
-  plugin_dsh_base_credentials["credentials<br/>@cinlan/clh-credentials-local"]
-  cfg --> plugin_dsh_base_credentials
-  plugin_dsh_base_llm_pi_ai["llm-pi-ai<br/>@cinlan/clh-llm-pi-ai"]
-  cfg --> plugin_dsh_base_llm_pi_ai
-  plugin_dsh_base_session_persistence_jsonl["session-persistence-jsonl<br/>@cinlan/clh-session-persistence-jsonl"]
-  cfg --> plugin_dsh_base_session_persistence_jsonl
-  plugin_dsh_base_attachment_local["attachment-local<br/>@cinlan/clh-attachment-local"]
-  cfg --> plugin_dsh_base_attachment_local
-  plugin_dsh_base_session_query_sqlite["session-query-sqlite<br/>@cinlan/clh-session-query-sqlite"]
-  cfg --> plugin_dsh_base_session_query_sqlite
-  plugin_dsh_base_working_directory["working-directory<br/>@cinlan/clh-working-directory"]
-  cfg --> plugin_dsh_base_working_directory
-  plugin_dsh_base_session_projection["session-projection<br/>@cinlan/clh-session-projection"]
-  cfg --> plugin_dsh_base_session_projection
-  plugin_dsh_base_agent_preset_registry["agent-preset-registry<br/>@cinlan/clh-agent-preset-registry"]
-  cfg --> plugin_dsh_base_agent_preset_registry
-  plugin_dsh_base_storage["storage<br/>@cinlan/clh-storage"]
-  cfg --> plugin_dsh_base_storage
-  plugin_dsh_base_storage_json["storage-json<br/>@cinlan/clh-storage-json"]
-  cfg --> plugin_dsh_base_storage_json
-  plugin_dsh_base_storage_domain["storage-domain<br/>@cinlan/clh-storage-domain"]
-  cfg --> plugin_dsh_base_storage_domain
-  plugin_dsh_base_session_projection_cache["session-projection-cache<br/>@cinlan/clh-session-projection-cache"]
-  cfg --> plugin_dsh_base_session_projection_cache
-  plugin_dsh_base_otel["otel<br/>@cinlan/clh-otel"]
-  cfg --> plugin_dsh_base_otel
-  plugin_dsh_base_session_telemetry_otel["session-telemetry-otel<br/>@cinlan/clh-session-telemetry-otel"]
-  cfg --> plugin_dsh_base_session_telemetry_otel
-  plugin_dsh_base_subprocess["subprocess<br/>@cinlan/clh-subprocess-local"]
-  cfg --> plugin_dsh_base_subprocess
-  plugin_dsh_base_cli_account["cli-account<br/>@cinlan/clh-cli-account"]
-  cfg --> plugin_dsh_base_cli_account
-  plugin_dsh_base_sandbox["sandbox<br/>@cinlan/clh-sandbox-local"]
-  cfg --> plugin_dsh_base_sandbox
-  plugin_dsh_base_sandbox_policy["sandbox-policy<br/>@cinlan/clh-sandbox-policy"]
-  cfg --> plugin_dsh_base_sandbox_policy
-  plugin_dsh_base_bash_sandbox["bash-sandbox<br/>@cinlan/clh-bash-sandbox"]
-  cfg --> plugin_dsh_base_bash_sandbox
-  plugin_dsh_base_pwsh_sandbox["pwsh-sandbox<br/>@cinlan/clh-pwsh-sandbox"]
-  cfg --> plugin_dsh_base_pwsh_sandbox
-  plugin_dsh_base_approval["approval<br/>@cinlan/clh-user-approval"]
-  cfg --> plugin_dsh_base_approval
-  plugin_dsh_base_permission["permission<br/>@cinlan/clh-permission-presets"]
-  cfg --> plugin_dsh_base_permission
-  plugin_dsh_base_shell_env["shell-env<br/>@cinlan/clh-shell-env"]
-  cfg --> plugin_dsh_base_shell_env
-  plugin_dsh_base_tool_bash["tool-bash<br/>@cinlan/clh-tool-bash"]
-  cfg --> plugin_dsh_base_tool_bash
-  plugin_dsh_base_tool_pwsh["tool-pwsh<br/>@cinlan/clh-tool-pwsh"]
-  cfg --> plugin_dsh_base_tool_pwsh
-  plugin_dsh_base_tool_jobs["tool-jobs<br/>@cinlan/clh-tool-jobs"]
-  cfg --> plugin_dsh_base_tool_jobs
-  plugin_dsh_base_fs_observation_policy["fs-observation-policy<br/>@cinlan/clh-fs-observation-policy"]
-  cfg --> plugin_dsh_base_fs_observation_policy
-  plugin_dsh_base_tool_fs["tool-fs<br/>@cinlan/clh-tool-fs"]
-  cfg --> plugin_dsh_base_tool_fs
-  plugin_dsh_base_tool_fs_search["tool-fs-search<br/>@cinlan/clh-tool-fs-search"]
-  cfg --> plugin_dsh_base_tool_fs_search
-  plugin_dsh_base_agent_instructions["agent-instructions<br/>@cinlan/clh-agent-instructions"]
-  cfg --> plugin_dsh_base_agent_instructions
-  plugin_dsh_base_skill["skill<br/>@cinlan/clh-skill"]
-  cfg --> plugin_dsh_base_skill
-  plugin_dsh_base_skill_filesystem["skill-filesystem<br/>@cinlan/clh-skill-filesystem"]
-  cfg --> plugin_dsh_base_skill_filesystem
-  plugin_dsh_base_tool_skill["tool-skill<br/>@cinlan/clh-tool-skill"]
-  cfg --> plugin_dsh_base_tool_skill
-  plugin_dsh_base_upstream_skills["upstream-skills<br/>@cinlan/clh-upstream-skills"]
-  cfg --> plugin_dsh_base_upstream_skills
-  plugin_dsh_base_commands["commands<br/>@cinlan/clh-commands"]
-  cfg --> plugin_dsh_base_commands
-  plugin_dsh_base_command_feedback["command-feedback<br/>@cinlan/clh-command-feedback"]
-  cfg --> plugin_dsh_base_command_feedback
-  plugin_dsh_base_goal["goal<br/>@cinlan/clh-goal"]
-  cfg --> plugin_dsh_base_goal
-  plugin_dsh_base_goal_round_driver["goal-round-driver<br/>@cinlan/clh-goal-round-driver"]
-  cfg --> plugin_dsh_base_goal_round_driver
-  plugin_dsh_base_command_goal["command-goal<br/>@cinlan/clh-command-goal"]
-  cfg --> plugin_dsh_base_command_goal
-  plugin_dsh_base_plan_mode["plan-mode<br/>@cinlan/clh-plan-mode"]
-  cfg --> plugin_dsh_base_plan_mode
-  plugin_dsh_base_token_meter["token-meter<br/>@cinlan/clh-token-meter"]
-  cfg --> plugin_dsh_base_token_meter
-  plugin_dsh_base_compaction_basic["compaction-basic<br/>@cinlan/clh-compaction-basic"]
-  cfg --> plugin_dsh_base_compaction_basic
-  plugin_dsh_base_command_compact["command-compact<br/>@cinlan/clh-command-compact"]
-  cfg --> plugin_dsh_base_command_compact
-  plugin_dsh_base_subagent["subagent<br/>@cinlan/clh-subagent"]
-  cfg --> plugin_dsh_base_subagent
-  plugin_dsh_base_agent_team["agent-team<br/>@cinlan/clh-agent-team"]
-  cfg --> plugin_dsh_base_agent_team
-  plugin_dsh_base_tool_agent_team["tool-agent-team<br/>@cinlan/clh-tool-agent-team"]
-  cfg --> plugin_dsh_base_tool_agent_team
-  plugin_dsh_base_subagent_spawn_in_process["subagent-spawn-in-process<br/>@cinlan/clh-subagent-spawn-in-process"]
-  cfg --> plugin_dsh_base_subagent_spawn_in_process
-  plugin_dsh_base_subagent_fork_in_process["subagent-fork-in-process<br/>@cinlan/clh-subagent-fork-in-process"]
-  cfg --> plugin_dsh_base_subagent_fork_in_process
-  plugin_dsh_base_tool_subagent_control["tool-subagent-control<br/>@cinlan/clh-tool-subagent-control"]
-  cfg --> plugin_dsh_base_tool_subagent_control
-  plugin_dsh_base_tool_subagent["tool-subagent<br/>@cinlan/clh-tool-subagent"]
-  cfg --> plugin_dsh_base_tool_subagent
-  plugin_dsh_base_tool_subagent_fork["tool-subagent-fork<br/>@cinlan/clh-tool-subagent"]
-  cfg --> plugin_dsh_base_tool_subagent_fork
-  plugin_dsh_base_ptc_runtime["ptc-runtime<br/>@cinlan/clh-ptc-runtime-node"]
-  cfg --> plugin_dsh_base_ptc_runtime
-  plugin_dsh_base_workflow_ptc["workflow-ptc<br/>@cinlan/clh-workflow-ptc"]
-  cfg --> plugin_dsh_base_workflow_ptc
-  plugin_dsh_base_tool_workflow["tool-workflow<br/>@cinlan/clh-tool-workflow"]
-  cfg --> plugin_dsh_base_tool_workflow
-  plugin_dsh_base_timeout_policy["timeout-policy<br/>@cinlan/clh-tool-call-timeout-policy"]
-  cfg --> plugin_dsh_base_timeout_policy
-  plugin_dsh_base_spill_local["spill-local<br/>@cinlan/clh-spill-local"]
-  cfg --> plugin_dsh_base_spill_local
-  plugin_dsh_base_spill_policy["spill-policy<br/>@cinlan/clh-spill-policy"]
-  cfg --> plugin_dsh_base_spill_policy
-  plugin_dsh_base_session_checkpoint_policy["session-checkpoint-policy<br/>@cinlan/clh-session-checkpoint-policy"]
-  cfg --> plugin_dsh_base_session_checkpoint_policy
-  plugin_dsh_base_tool_result_pruner["tool-result-pruner<br/>@cinlan/clh-compaction-tool-result-pruner"]
-  cfg --> plugin_dsh_base_tool_result_pruner
-  plugin_dsh_base_image_offload["image-offload<br/>@cinlan/clh-compaction-image-offload"]
-  cfg --> plugin_dsh_base_image_offload
-  plugin_dsh_base_tool_todo["tool-todo<br/>@cinlan/clh-tool-todo"]
-  cfg --> plugin_dsh_base_tool_todo
-  plugin_dsh_base_tool_goal["tool-goal<br/>@cinlan/clh-tool-goal"]
-  cfg --> plugin_dsh_base_tool_goal
-  plugin_dsh_base_repeat_tool_reminder["repeat-tool-reminder<br/>@cinlan/clh-repeat-tool-reminder"]
-  cfg --> plugin_dsh_base_repeat_tool_reminder
-  plugin_dsh_base_web["web<br/>@cinlan/clh-web"]
-  cfg --> plugin_dsh_base_web
-  plugin_dsh_base_web_search_deepseek["web-search-cinlan<br/>@cinlan/clh-web-search-cinlan"]
-  cfg --> plugin_dsh_base_web_search_deepseek
-  plugin_dsh_base_web_deepseek_api["web-cinlan-api<br/>@cinlan/clh-web-cinlan-api"]
-  cfg --> plugin_dsh_base_web_deepseek_api
-  plugin_dsh_base_web_fetch_http["web-fetch-http<br/>@cinlan/clh-web-fetch-http"]
-  cfg --> plugin_dsh_base_web_fetch_http
-  plugin_dsh_base_tool_web["tool-web<br/>@cinlan/clh-tool-web"]
-  cfg --> plugin_dsh_base_tool_web
-  plugin_dsh_base_mcp_resources["mcp-resources<br/>@cinlan/clh-mcp-resources"]
-  cfg --> plugin_dsh_base_mcp_resources
-  plugin_dsh_base_tools["tools<br/>@cinlan/clh-tools"]
-  cfg --> plugin_dsh_base_tools
-  plugin_dsh_base_tool_registry_native["tool-registry-native<br/>@cinlan/clh-tool-registry-native"]
-  cfg --> plugin_dsh_base_tool_registry_native
-  plugin_dsh_base_tool_registry_ptc["tool-registry-ptc<br/>@cinlan/clh-tool-registry-ptc"]
-  cfg --> plugin_dsh_base_tool_registry_ptc
-  plugin_dsh_base_system_prompt["system-prompt<br/>@cinlan/clh-system-prompt"]
-  cfg --> plugin_dsh_base_system_prompt
-  plugin_dsh_base_agent_loop["agent-loop<br/>@cinlan/clh-agent-loop"]
-  cfg --> plugin_dsh_base_agent_loop
-  plugin_dsh_base_fs_sandbox["fs-sandbox<br/>@cinlan/clh-fs-sandbox"]
-  cfg --> plugin_dsh_base_fs_sandbox
-  plugin_dsh_base_llm_deepseek["llm-cinlan<br/>@cinlan/clh-llm-cinlan-api-key"]
-  cfg --> plugin_dsh_base_llm_deepseek
-  plugin_dsh_base_llm_deepseek_account["llm-cinlan-account<br/>@cinlan/clh-llm-cinlan-account"]
-  cfg --> plugin_dsh_base_llm_deepseek_account
+  plugin_clh_base_tool_plugin_manager["tool-plugin-manager<br/>@cinlan/clh-plugin-manager/tools"]
+  cfg --> plugin_clh_base_tool_plugin_manager
+  plugin_clh_base_plugin_manager["plugin-manager<br/>@cinlan/clh-plugin-manager"]
+  cfg --> plugin_clh_base_plugin_manager
+  plugin_clh_base_timer["timer<br/>@cinlan/cordis-plugin-timer"]
+  cfg --> plugin_clh_base_timer
+  plugin_clh_base_hmr["hmr<br/>@cinlan/clh-hmr"]
+  cfg --> plugin_clh_base_hmr
+  plugin_clh_base_llm["llm<br/>@cinlan/clh-llm"]
+  cfg --> plugin_clh_base_llm
+  plugin_clh_base_cinlan_llm_api_extensions["cinlan-llm-api-extensions<br/>@cinlan/clh-cinlan-llm-api-extensions"]
+  cfg --> plugin_clh_base_cinlan_llm_api_extensions
+  plugin_clh_base_session["session<br/>@cinlan/clh-session"]
+  cfg --> plugin_clh_base_session
+  plugin_clh_base_session_log_cinlan["session-log-cinlan<br/>@cinlan/clh-session-log-cinlan"]
+  cfg --> plugin_clh_base_session_log_cinlan
+  plugin_clh_base_typert["typert<br/>@cinlan/clh-typert-registry"]
+  cfg --> plugin_clh_base_typert
+  plugin_clh_base_typert_loader["typert-loader<br/>@cinlan/clh-typert-loader"]
+  cfg --> plugin_clh_base_typert_loader
+  plugin_clh_base_typert_gateway["typert-gateway<br/>@cinlan/clh-api-gateway"]
+  cfg --> plugin_clh_base_typert_gateway
+  plugin_clh_base_remote_access["remote-access<br/>@cinlan/clh-api-remote-access"]
+  cfg --> plugin_clh_base_remote_access
+  plugin_clh_base_session_title["session-title<br/>@cinlan/clh-session-title"]
+  cfg --> plugin_clh_base_session_title
+  plugin_clh_base_session_title_llm["session-title-llm<br/>@cinlan/clh-session-title-first-prompt-llm"]
+  cfg --> plugin_clh_base_session_title_llm
+  plugin_clh_base_user_questions["user-questions<br/>@cinlan/clh-user-questions"]
+  cfg --> plugin_clh_base_user_questions
+  plugin_clh_base_agent["agent<br/>@cinlan/clh-agent"]
+  cfg --> plugin_clh_base_agent
+  plugin_clh_base_plugin_package_inventory_cinlan["plugin-package-inventory-cinlan<br/>@cinlan/clh-plugin-package-inventory-cinlan"]
+  cfg --> plugin_clh_base_plugin_package_inventory_cinlan
+  plugin_clh_base_agent_default_model["agent-default-model<br/>@cinlan/clh-agent-default-model"]
+  cfg --> plugin_clh_base_agent_default_model
+  plugin_clh_base_jobs["jobs<br/>@cinlan/clh-jobs-local"]
+  cfg --> plugin_clh_base_jobs
+  plugin_clh_base_llm_retry["llm-retry<br/>@cinlan/clh-llm-retry"]
+  cfg --> plugin_clh_base_llm_retry
+  plugin_clh_base_config_editor["config-editor<br/>@cinlan/clh-config-editor"]
+  cfg --> plugin_clh_base_config_editor
+  plugin_clh_base_settings["settings<br/>@cinlan/clh-settings"]
+  cfg --> plugin_clh_base_settings
+  plugin_clh_base_authorization["authorization<br/>@cinlan/clh-authorization"]
+  cfg --> plugin_clh_base_authorization
+  plugin_clh_base_cinlan_account["cinlan-account<br/>@cinlan/clh-cinlan-account"]
+  cfg --> plugin_clh_base_cinlan_account
+  plugin_clh_base_cinlan_auth["cinlan-auth<br/>@cinlan/clh-cinlan-auth"]
+  cfg --> plugin_clh_base_cinlan_auth
+  plugin_clh_base_credentials["credentials<br/>@cinlan/clh-credentials-local"]
+  cfg --> plugin_clh_base_credentials
+  plugin_clh_base_llm_pi_ai["llm-pi-ai<br/>@cinlan/clh-llm-pi-ai"]
+  cfg --> plugin_clh_base_llm_pi_ai
+  plugin_clh_base_session_persistence_jsonl["session-persistence-jsonl<br/>@cinlan/clh-session-persistence-jsonl"]
+  cfg --> plugin_clh_base_session_persistence_jsonl
+  plugin_clh_base_attachment_local["attachment-local<br/>@cinlan/clh-attachment-local"]
+  cfg --> plugin_clh_base_attachment_local
+  plugin_clh_base_session_query_sqlite["session-query-sqlite<br/>@cinlan/clh-session-query-sqlite"]
+  cfg --> plugin_clh_base_session_query_sqlite
+  plugin_clh_base_working_directory["working-directory<br/>@cinlan/clh-working-directory"]
+  cfg --> plugin_clh_base_working_directory
+  plugin_clh_base_session_projection["session-projection<br/>@cinlan/clh-session-projection"]
+  cfg --> plugin_clh_base_session_projection
+  plugin_clh_base_agent_preset_registry["agent-preset-registry<br/>@cinlan/clh-agent-preset-registry"]
+  cfg --> plugin_clh_base_agent_preset_registry
+  plugin_clh_base_storage["storage<br/>@cinlan/clh-storage"]
+  cfg --> plugin_clh_base_storage
+  plugin_clh_base_storage_json["storage-json<br/>@cinlan/clh-storage-json"]
+  cfg --> plugin_clh_base_storage_json
+  plugin_clh_base_storage_domain["storage-domain<br/>@cinlan/clh-storage-domain"]
+  cfg --> plugin_clh_base_storage_domain
+  plugin_clh_base_session_projection_cache["session-projection-cache<br/>@cinlan/clh-session-projection-cache"]
+  cfg --> plugin_clh_base_session_projection_cache
+  plugin_clh_base_otel["otel<br/>@cinlan/clh-otel"]
+  cfg --> plugin_clh_base_otel
+  plugin_clh_base_session_telemetry_otel["session-telemetry-otel<br/>@cinlan/clh-session-telemetry-otel"]
+  cfg --> plugin_clh_base_session_telemetry_otel
+  plugin_clh_base_subprocess["subprocess<br/>@cinlan/clh-subprocess-local"]
+  cfg --> plugin_clh_base_subprocess
+  plugin_clh_base_cli_account["cli-account<br/>@cinlan/clh-cli-account"]
+  cfg --> plugin_clh_base_cli_account
+  plugin_clh_base_sandbox["sandbox<br/>@cinlan/clh-sandbox-local"]
+  cfg --> plugin_clh_base_sandbox
+  plugin_clh_base_sandbox_policy["sandbox-policy<br/>@cinlan/clh-sandbox-policy"]
+  cfg --> plugin_clh_base_sandbox_policy
+  plugin_clh_base_bash_sandbox["bash-sandbox<br/>@cinlan/clh-bash-sandbox"]
+  cfg --> plugin_clh_base_bash_sandbox
+  plugin_clh_base_pwsh_sandbox["pwsh-sandbox<br/>@cinlan/clh-pwsh-sandbox"]
+  cfg --> plugin_clh_base_pwsh_sandbox
+  plugin_clh_base_approval["approval<br/>@cinlan/clh-user-approval"]
+  cfg --> plugin_clh_base_approval
+  plugin_clh_base_permission["permission<br/>@cinlan/clh-permission-presets"]
+  cfg --> plugin_clh_base_permission
+  plugin_clh_base_shell_env["shell-env<br/>@cinlan/clh-shell-env"]
+  cfg --> plugin_clh_base_shell_env
+  plugin_clh_base_tool_bash["tool-bash<br/>@cinlan/clh-tool-bash"]
+  cfg --> plugin_clh_base_tool_bash
+  plugin_clh_base_tool_pwsh["tool-pwsh<br/>@cinlan/clh-tool-pwsh"]
+  cfg --> plugin_clh_base_tool_pwsh
+  plugin_clh_base_tool_jobs["tool-jobs<br/>@cinlan/clh-tool-jobs"]
+  cfg --> plugin_clh_base_tool_jobs
+  plugin_clh_base_fs_observation_policy["fs-observation-policy<br/>@cinlan/clh-fs-observation-policy"]
+  cfg --> plugin_clh_base_fs_observation_policy
+  plugin_clh_base_tool_fs["tool-fs<br/>@cinlan/clh-tool-fs"]
+  cfg --> plugin_clh_base_tool_fs
+  plugin_clh_base_tool_fs_search["tool-fs-search<br/>@cinlan/clh-tool-fs-search"]
+  cfg --> plugin_clh_base_tool_fs_search
+  plugin_clh_base_agent_instructions["agent-instructions<br/>@cinlan/clh-agent-instructions"]
+  cfg --> plugin_clh_base_agent_instructions
+  plugin_clh_base_skill["skill<br/>@cinlan/clh-skill"]
+  cfg --> plugin_clh_base_skill
+  plugin_clh_base_skill_filesystem["skill-filesystem<br/>@cinlan/clh-skill-filesystem"]
+  cfg --> plugin_clh_base_skill_filesystem
+  plugin_clh_base_tool_skill["tool-skill<br/>@cinlan/clh-tool-skill"]
+  cfg --> plugin_clh_base_tool_skill
+  plugin_clh_base_upstream_skills["upstream-skills<br/>@cinlan/clh-upstream-skills"]
+  cfg --> plugin_clh_base_upstream_skills
+  plugin_clh_base_commands["commands<br/>@cinlan/clh-commands"]
+  cfg --> plugin_clh_base_commands
+  plugin_clh_base_command_feedback["command-feedback<br/>@cinlan/clh-command-feedback"]
+  cfg --> plugin_clh_base_command_feedback
+  plugin_clh_base_goal["goal<br/>@cinlan/clh-goal"]
+  cfg --> plugin_clh_base_goal
+  plugin_clh_base_goal_round_driver["goal-round-driver<br/>@cinlan/clh-goal-round-driver"]
+  cfg --> plugin_clh_base_goal_round_driver
+  plugin_clh_base_command_goal["command-goal<br/>@cinlan/clh-command-goal"]
+  cfg --> plugin_clh_base_command_goal
+  plugin_clh_base_plan_mode["plan-mode<br/>@cinlan/clh-plan-mode"]
+  cfg --> plugin_clh_base_plan_mode
+  plugin_clh_base_token_meter["token-meter<br/>@cinlan/clh-token-meter"]
+  cfg --> plugin_clh_base_token_meter
+  plugin_clh_base_compaction_basic["compaction-basic<br/>@cinlan/clh-compaction-basic"]
+  cfg --> plugin_clh_base_compaction_basic
+  plugin_clh_base_command_compact["command-compact<br/>@cinlan/clh-command-compact"]
+  cfg --> plugin_clh_base_command_compact
+  plugin_clh_base_subagent["subagent<br/>@cinlan/clh-subagent"]
+  cfg --> plugin_clh_base_subagent
+  plugin_clh_base_agent_team["agent-team<br/>@cinlan/clh-agent-team"]
+  cfg --> plugin_clh_base_agent_team
+  plugin_clh_base_tool_agent_team["tool-agent-team<br/>@cinlan/clh-tool-agent-team"]
+  cfg --> plugin_clh_base_tool_agent_team
+  plugin_clh_base_subagent_spawn_in_process["subagent-spawn-in-process<br/>@cinlan/clh-subagent-spawn-in-process"]
+  cfg --> plugin_clh_base_subagent_spawn_in_process
+  plugin_clh_base_subagent_fork_in_process["subagent-fork-in-process<br/>@cinlan/clh-subagent-fork-in-process"]
+  cfg --> plugin_clh_base_subagent_fork_in_process
+  plugin_clh_base_tool_subagent_control["tool-subagent-control<br/>@cinlan/clh-tool-subagent-control"]
+  cfg --> plugin_clh_base_tool_subagent_control
+  plugin_clh_base_tool_subagent["tool-subagent<br/>@cinlan/clh-tool-subagent"]
+  cfg --> plugin_clh_base_tool_subagent
+  plugin_clh_base_tool_subagent_fork["tool-subagent-fork<br/>@cinlan/clh-tool-subagent"]
+  cfg --> plugin_clh_base_tool_subagent_fork
+  plugin_clh_base_ptc_runtime["ptc-runtime<br/>@cinlan/clh-ptc-runtime-node"]
+  cfg --> plugin_clh_base_ptc_runtime
+  plugin_clh_base_workflow_ptc["workflow-ptc<br/>@cinlan/clh-workflow-ptc"]
+  cfg --> plugin_clh_base_workflow_ptc
+  plugin_clh_base_tool_workflow["tool-workflow<br/>@cinlan/clh-tool-workflow"]
+  cfg --> plugin_clh_base_tool_workflow
+  plugin_clh_base_timeout_policy["timeout-policy<br/>@cinlan/clh-tool-call-timeout-policy"]
+  cfg --> plugin_clh_base_timeout_policy
+  plugin_clh_base_spill_local["spill-local<br/>@cinlan/clh-spill-local"]
+  cfg --> plugin_clh_base_spill_local
+  plugin_clh_base_spill_policy["spill-policy<br/>@cinlan/clh-spill-policy"]
+  cfg --> plugin_clh_base_spill_policy
+  plugin_clh_base_session_checkpoint_policy["session-checkpoint-policy<br/>@cinlan/clh-session-checkpoint-policy"]
+  cfg --> plugin_clh_base_session_checkpoint_policy
+  plugin_clh_base_tool_result_pruner["tool-result-pruner<br/>@cinlan/clh-compaction-tool-result-pruner"]
+  cfg --> plugin_clh_base_tool_result_pruner
+  plugin_clh_base_image_offload["image-offload<br/>@cinlan/clh-compaction-image-offload"]
+  cfg --> plugin_clh_base_image_offload
+  plugin_clh_base_tool_todo["tool-todo<br/>@cinlan/clh-tool-todo"]
+  cfg --> plugin_clh_base_tool_todo
+  plugin_clh_base_tool_goal["tool-goal<br/>@cinlan/clh-tool-goal"]
+  cfg --> plugin_clh_base_tool_goal
+  plugin_clh_base_repeat_tool_reminder["repeat-tool-reminder<br/>@cinlan/clh-repeat-tool-reminder"]
+  cfg --> plugin_clh_base_repeat_tool_reminder
+  plugin_clh_base_web["web<br/>@cinlan/clh-web"]
+  cfg --> plugin_clh_base_web
+  plugin_clh_base_web_search_cinlan["web-search-cinlan<br/>@cinlan/clh-web-search-cinlan"]
+  cfg --> plugin_clh_base_web_search_cinlan
+  plugin_clh_base_web_cinlan_api["web-cinlan-api<br/>@cinlan/clh-web-cinlan-api"]
+  cfg --> plugin_clh_base_web_cinlan_api
+  plugin_clh_base_web_fetch_http["web-fetch-http<br/>@cinlan/clh-web-fetch-http"]
+  cfg --> plugin_clh_base_web_fetch_http
+  plugin_clh_base_tool_web["tool-web<br/>@cinlan/clh-tool-web"]
+  cfg --> plugin_clh_base_tool_web
+  plugin_clh_base_mcp_resources["mcp-resources<br/>@cinlan/clh-mcp-resources"]
+  cfg --> plugin_clh_base_mcp_resources
+  plugin_clh_base_tools["tools<br/>@cinlan/clh-tools"]
+  cfg --> plugin_clh_base_tools
+  plugin_clh_base_tool_registry_native["tool-registry-native<br/>@cinlan/clh-tool-registry-native"]
+  cfg --> plugin_clh_base_tool_registry_native
+  plugin_clh_base_tool_registry_ptc["tool-registry-ptc<br/>@cinlan/clh-tool-registry-ptc"]
+  cfg --> plugin_clh_base_tool_registry_ptc
+  plugin_clh_base_system_prompt["system-prompt<br/>@cinlan/clh-system-prompt"]
+  cfg --> plugin_clh_base_system_prompt
+  plugin_clh_base_agent_loop["agent-loop<br/>@cinlan/clh-agent-loop"]
+  cfg --> plugin_clh_base_agent_loop
+  plugin_clh_base_fs_sandbox["fs-sandbox<br/>@cinlan/clh-fs-sandbox"]
+  cfg --> plugin_clh_base_fs_sandbox
+  plugin_clh_base_llm_cinlan["llm-cinlan<br/>@cinlan/clh-llm-cinlan-api-key"]
+  cfg --> plugin_clh_base_llm_cinlan
+  plugin_clh_base_llm_cinlan_account["llm-cinlan-account<br/>@cinlan/clh-llm-cinlan-account"]
+  cfg --> plugin_clh_base_llm_cinlan_account
 ```
 
 | Plugin id | Package / module |

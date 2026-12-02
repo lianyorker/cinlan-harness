@@ -82,7 +82,7 @@
 .clh-filterable-table > thead {
   position: relative;
   z-index: 1;
-  transform: translateY(var(--dsh-table-header-offset, 0px));
+  transform: translateY(var(--clh-table-header-offset, 0px));
 }
 
 @media print {

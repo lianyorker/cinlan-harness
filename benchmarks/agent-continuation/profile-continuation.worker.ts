@@ -3,7 +3,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { performance } from 'node:perf_hooks'
-import { DeepSeekHarness } from '@cinlan/clh-sdk-client'
+import { CinlanHarness } from '@cinlan/clh-sdk-client'
 import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
 import { PARENT_ID, resultText, WORKLOAD } from './workload.ts'
 
@@ -37,7 +37,7 @@ async function run(root: string): Promise<ProfileReport> {
     PATH: process.env.PATH, HOME: home, USERPROFILE: home,
     CLH_AGENTS_HOME: join(home, 'agents'),
   }
-  const harness = new DeepSeekHarness({
+  const harness = new CinlanHarness({
     clhBin: join(import.meta.dirname, '..', '..', '..', 'apps', 'cli', 'lib', 'bin.js'),
     profile: 'sdk-minimal', clhHome: home, processCwd: cwd, cwd,
     provider: 'bench', model: 'bench', patches: [patch], env,

@@ -48,7 +48,7 @@ it('sends the Creator customization intent without taking actions for an ordinar
       const catalog = agent.session.snapshotEvents().flatMap(event =>
         event.type === 'user/message' && event.data.source.kind === 'skill-catalog'
           ? event.data.source.entries.map(entry => entry.name) : [])
-      expect(catalog).toContain('dsh-doc')
+      expect(catalog).toContain('clh-doc')
       expect(catalog).not.toContain('official-plugins')
       expect(catalog).not.toContain('personalized-pages')
       expect(agent.session.snapshotEvents().filter(event => event.type === 'tool/call')).toEqual([])

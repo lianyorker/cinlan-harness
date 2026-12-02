@@ -6,15 +6,15 @@ import type { DesktopLocale } from './locale.ts'
 
 /** Private native welcome channels, installed only while its window exists. */
 export const WELCOME_IPC = {
-  saveApiKey: 'dsh-welcome:save-api-key',
-  analytics: 'dsh-welcome:analytics',
-  analyticsEnabled: 'dsh-welcome:analytics-enabled',
-  skip: 'dsh-welcome:skip',
-  start: 'dsh-welcome:start',
-  cancel: 'dsh-welcome:cancel',
-  copyLink: 'dsh-welcome:copy-link',
-  state: 'dsh-welcome:state',
-  takeNotice: 'dsh-welcome:take-notice',
+  saveApiKey: 'clh-welcome:save-api-key',
+  analytics: 'clh-welcome:analytics',
+  analyticsEnabled: 'clh-welcome:analytics-enabled',
+  skip: 'clh-welcome:skip',
+  start: 'clh-welcome:start',
+  cancel: 'clh-welcome:cancel',
+  copyLink: 'clh-welcome:copy-link',
+  state: 'clh-welcome:state',
+  takeNotice: 'clh-welcome:take-notice',
 } as const
 
 /** Credential writes return a safe outcome without exposing Host diagnostics. */

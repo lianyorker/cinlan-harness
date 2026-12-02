@@ -85,8 +85,8 @@ async function settleDockProbe(page: Page): Promise<void> {
       const scroll = body?.querySelector<HTMLElement>('[data-conversation-scroll]')
       if (body === undefined || body === null || scroll === undefined || scroll === null) return false
       return document.querySelector('[data-sidebar-drawer]') === null
-        && body.style.getPropertyValue('--dsh-conversation-column-width') === `${Math.round(body.getBoundingClientRect().width)}px`
-        && body.style.getPropertyValue('--dsh-conversation-viewport-width') === `${scroll.clientWidth}px`
+        && body.style.getPropertyValue('--clh-conversation-column-width') === `${Math.round(body.getBoundingClientRect().width)}px`
+        && body.style.getPropertyValue('--clh-conversation-viewport-width') === `${scroll.clientWidth}px`
     }
     const frame = (): void => {
       requestAnimationFrame(settled() ? () => { resolve() } : frame)

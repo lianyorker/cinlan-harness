@@ -81,7 +81,7 @@ function fixture() {
   })
   const entries = formats.map((format) => {
     const controller = new AbortController()
-    const address = `dsh-resource://file/session/fixture/file.${format.extension}`
+    const address = `clh-resource://file/session/fixture/file.${format.extension}`
     const info: ReturnType<PreviewProps['useTabInfo']> = {
       sidebar: { expanded: true, fullscreen: false }, panel: { id: brandString<PaneId>('pane'), isFloating: false },
       tab: { id: brandString<TabId>(format.extension), title: `file.${format.extension}`, kind: 'file',

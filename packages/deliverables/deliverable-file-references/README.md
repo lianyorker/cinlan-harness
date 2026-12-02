@@ -32,7 +32,7 @@ The Web and `sdk` bundles mount this plugin independently of the `present` tool.
   name: '@cinlan/clh-deliverable-file-references'
 ```
 
-There are no configuration fields. Mount [`dsh-tool-present`](../tool-present/README.md) separately to execute file deliveries. Disable this row to omit its guidance.
+There are no configuration fields. Mount [`clh-tool-present`](../tool-present/README.md) separately to execute file deliveries. Disable this row to omit its guidance.
 
 -----
 

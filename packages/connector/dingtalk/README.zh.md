@@ -69,7 +69,7 @@ clh plugin --profile web remove @cinlan/clh-dingtalk
 
 账号检查和退出登录使用 [`cli-account` 行](../cli-account/README.zh.md#use-this-package)的 `commandTimeoutMs`，默认 30 秒。登录最多等待用户 10 分钟，每条命令最多保留 1 MiB stdout；这两个上限由 CLI 账号 Service 固定。dws 自身在 6 分钟后停止等待授权。
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#cinlan-aidsh-dingtalk)是支持字段的完整来源。
+生成的[配置目录](../../../docs/config-catalog.zh.md#cinlanclh-dingtalk)是支持字段的完整来源。
 
 -----
 

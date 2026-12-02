@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/architecture.md
 /cinlan-harness-architecture:
-  en: 20678ed3f962afba
-  zh: 87a2b81675d93346
+  en: 7a71a53074930a68
+  zh: 4295543deb432749
 /cinlan-harness-architecture/cordis:
-  en: da5060e577578ea7
-  zh: 2e77d570e32d8938
+  en: 6972710a5319ebd6
+  zh: 09cd507eb12b1ab6
 /cinlan-harness-architecture/profiles-and-bundles:
-  en: 21423f481b18b0be
-  zh: 5343bd7ea0fae5bc
+  en: 4b283865d04c5d83
+  zh: 3cda67799cb86e85
 /cinlan-harness-architecture/application-launch:
-  en: 334b4f390b6e376b
-  zh: ce094f24c6162be3
+  en: 4fb8870fb9c8cf39
+  zh: 85a3063e6dc0381d
 /cinlan-harness-architecture/desktop-application:
-  en: b9eeb18645121a8b
-  zh: 70d87a12c43e042a
+  en: eaeab1622ae05287
+  zh: a7817122d6f70b6d
 /cinlan-harness-architecture/core-packages:
   en: 24b3cbbce1d7391f
   zh: c10c3934ed5570e9
@@ -27,11 +27,11 @@
   en: fd8e639264b820ef
   zh: 3d21f61de3571a37
 /cinlan-harness-architecture/session-log:
-  en: b3b63d8fe7cab9fe
-  zh: 3703fcf30b1639d0
+  en: f262274a364eaad6
+  zh: 568777615e228ee1
 /cinlan-harness-architecture/capability-seams:
   en: 1d425c445bfcc931
   zh: 834d486f88e68edf
 /cinlan-harness-architecture/where-new-behavior-goes:
-  en: 9242b0a1f24e7894
-  zh: 88cfd6e67f6637c5
+  en: 1e8f6b87c4f82223
+  zh: cc5f8e884a8103d2

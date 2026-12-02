@@ -4,7 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { DeepSeekHarness, type SdkUserQuestionRequest } from '@cinlan/clh-sdk-client'
+import { CinlanHarness, type SdkUserQuestionRequest } from '@cinlan/clh-sdk-client'
 import { clearAmbientProxyEnv } from '../../../../../scripts/test-proxy-environment.ts'
 import { expect, it, onTestFinished } from 'vitest'
 import { messagesResponse } from './fixtures/messages-response.ts'
@@ -31,7 +31,7 @@ it.each([
         requests.length === 1 ? 'tool_use' : 'end_turn'))
     })
   })
-  const state: { harness?: DeepSeekHarness } = {}
+  const state: { harness?: CinlanHarness } = {}
   onTestFinished(async () => {
     try { await state.harness?.close() } finally {
       try {
@@ -53,7 +53,7 @@ it.each([
   clearAmbientProxyEnv(env)
   const seen: SdkUserQuestionRequest[] = []
   const entered = Promise.withResolvers<AbortSignal>()
-  const harness = state.harness = new DeepSeekHarness({
+  const harness = state.harness = new CinlanHarness({
     cwd: root, clhHome: join(root, '.clh'), env, model: 'cinlan-v4-pro', maxTokens: 1234, initializeTimeoutMs: 30_000,
     patches: mode === 'ptc' ? [fileURLToPath(new URL('../../../config/examples/ptc.yml', import.meta.url))] : [],
     onUserQuestion: async (request, { signal }) => {

@@ -2266,7 +2266,7 @@ describe('Policy workflows', () => {
   })
 
   it('runs on the release branches as well as master, on both pull requests and base-branch pushes', () => {
-    const branches = ['master', 'release/dsh-[0-9]+.[0-9]+.[0-9]+']
+    const branches = ['master', 'release/clh-[0-9]+.[0-9]+.[0-9]+']
     for (const file of ['pr-check-on-head-branch.yml', 'pr-check-after-approve.yml']) {
       const workflow = loadWorkflow('.github/workflows/' + file)
       const events = workflow.on

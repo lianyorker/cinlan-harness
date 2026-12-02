@@ -74,8 +74,8 @@ describe('ToolRow.module.css summary line', () => {
     // tier (one step under the body), matching think text.
     for (const selector of ['.summary', '.summarySuffix', '.fileLink']) {
       expect(declarations(selector)).toEqual(expect.arrayContaining([
-        'font-size: var(--dsh-content-font-size-secondary, 13px)',
-        'line-height: calc(24px + var(--dsh-content-font-delta, 0px))',
+        'font-size: var(--clh-content-font-size-secondary, 13px)',
+        'line-height: calc(24px + var(--clh-content-font-delta, 0px))',
       ]))
     }
   })
@@ -102,7 +102,7 @@ describe('ToolCallTree.module.css current sub-call row', () => {
   it('clips the row to the height of one disclosure row', () => {
     // The dispatched view owns its own markup, so the container bounds what a collapsed program call shows.
     expect(declarations('.currentSubCall', sheet)).toEqual(expect.arrayContaining([
-      'overflow: hidden', 'height: calc(24px + var(--dsh-content-font-delta, 0px))',
+      'overflow: hidden', 'height: calc(24px + var(--clh-content-font-delta, 0px))',
     ]))
   })
 })

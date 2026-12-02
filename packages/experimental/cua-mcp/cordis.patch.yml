@@ -5,7 +5,7 @@
 # stdio connection owns one Agent whose cua_run_code programs retain state until
 # the client disconnects or calls cua_reset.
 #
-# Row ids match dsh-base where the plugin is the same, so a profile or home
+# Row ids match clh-base where the plugin is the same, so a profile or home
 # cordis.patch.yml written for a base-backed profile addresses them unchanged.
 
 - insert:

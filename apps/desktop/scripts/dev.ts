@@ -50,7 +50,7 @@ async function run(command: string, args: readonly string[], cwd: string, enviro
   })
 }
 
-/** Workspace packages declaring `dsh.native`; development loads them in place, so they build in their own directories. */
+/** Workspace packages declaring `clh.native`; development loads them in place, so they build in their own directories. */
 function workspaceNativePackages(): NativePackageBuild[] {
   const packages = join(REPOSITORY_ROOT, 'packages')
   return readdirSync(packages, { withFileTypes: true }).filter(group => group.isDirectory())

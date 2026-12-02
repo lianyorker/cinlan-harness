@@ -5,81 +5,81 @@
 /:
   en: 86941ae0e2ae97a3
   zh: ca2acb7bff6d53ab
-/cinlan-ai-dsh-subagent-acp:
-  en: 552b89c7ea49f58f
-  zh: 30ae54c119cb58b9
-/cinlan-ai-dsh-subagent-acp/summary:
+/cinlan-clh-subagent-acp:
+  en: 76051bd14176f3e8
+  zh: db9e9eb098fac311
+/cinlan-clh-subagent-acp/summary:
   en: 39559d1c5892fed9
   zh: efd0fc17460a0b14
-/cinlan-ai-dsh-subagent-acp/table-of-contents:
+/cinlan-clh-subagent-acp/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-subagent-acp/use-this-package:
+/cinlan-clh-subagent-acp/use-this-package:
   en: 78623be74507229d
   zh: b0ed9c9d0c6eb040
-/cinlan-ai-dsh-subagent-acp/use-this-package/when-to-choose-it:
+/cinlan-clh-subagent-acp/use-this-package/when-to-choose-it:
   en: d18adbe82d4a362d
   zh: 3b9c0cca1f67a587
-/cinlan-ai-dsh-subagent-acp/use-this-package/configuration:
-  en: 8d725f040ad14301
-  zh: 379664b42a38b3e5
-/cinlan-ai-dsh-subagent-acp/use-this-package/what-you-get:
+/cinlan-clh-subagent-acp/use-this-package/configuration:
+  en: d09e841e5cc7ae54
+  zh: beb81957eb5fc7e7
+/cinlan-clh-subagent-acp/use-this-package/what-you-get:
   en: 0a809bd7b8cebddc
   zh: e2c1edf8f485e8f8
-/cinlan-ai-dsh-subagent-acp/use-this-package/failure-and-recovery:
+/cinlan-clh-subagent-acp/use-this-package/failure-and-recovery:
   en: 312094fb2d293247
   zh: c9b48a6127532308
-/cinlan-ai-dsh-subagent-acp/use-this-package/safe-diagnostics:
+/cinlan-clh-subagent-acp/use-this-package/safe-diagnostics:
   en: 11a38ce5f9a97e1f
   zh: 617ad40f3e37f742
-/cinlan-ai-dsh-subagent-acp/understand-the-implementation:
+/cinlan-clh-subagent-acp/understand-the-implementation:
   en: 663322a5de5a2112
   zh: 37d0602bb7e58c0e
-/cinlan-ai-dsh-subagent-acp/understand-the-implementation/design-concept:
+/cinlan-clh-subagent-acp/understand-the-implementation/design-concept:
   en: c98e6bcd784bbf8a
   zh: b96218f6e639755c
-/cinlan-ai-dsh-subagent-acp/understand-the-implementation/start-and-ownership-flow:
+/cinlan-clh-subagent-acp/understand-the-implementation/start-and-ownership-flow:
   en: 4a857c21457f917d
   zh: ef980a48deb2fca0
-/cinlan-ai-dsh-subagent-acp/understand-the-implementation/stop-reason-mapping:
+/cinlan-clh-subagent-acp/understand-the-implementation/stop-reason-mapping:
   en: 88bb2b62c6e2f114
   zh: f6b720ca8ce90343
-/cinlan-ai-dsh-subagent-acp/understand-the-implementation/process-boundary:
+/cinlan-clh-subagent-acp/understand-the-implementation/process-boundary:
   en: 7217618a1d396333
   zh: c8f47e31c815bec8
-/cinlan-ai-dsh-subagent-acp/further-exploration:
-  en: 03bfe655b4b27ef7
-  zh: dc9bdb7a6a56c42c
-/cinlan-ai-dsh-subagent-acp/model-experience:
+/cinlan-clh-subagent-acp/further-exploration:
+  en: 56ee1f62e2bdd4df
+  zh: 3340a84e9af0c70a
+/cinlan-clh-subagent-acp/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-subagent-acp/model-experience/child-agent-request:
+/cinlan-clh-subagent-acp/model-experience/child-agent-request:
   en: 05e6180f1498fdf9
   zh: 2b05d2b97bfa67da
-/cinlan-ai-dsh-subagent-acp/model-experience/child-agent-request/what-the-model-sees:
+/cinlan-clh-subagent-acp/model-experience/child-agent-request/what-the-model-sees:
   en: 5d8a1acb2e0510ce
   zh: 34b446c2770f35ff
-/cinlan-ai-dsh-subagent-acp/model-experience/child-agent-request/token-effect:
+/cinlan-clh-subagent-acp/model-experience/child-agent-request/token-effect:
   en: c0b78d334d5d0a9c
   zh: d54bf504933e132d
-/cinlan-ai-dsh-subagent-acp/model-experience/child-agent-request/kv-cache-effect:
+/cinlan-clh-subagent-acp/model-experience/child-agent-request/kv-cache-effect:
   en: e9423135f647a086
   zh: 6b50cc215a8b4403
-/cinlan-ai-dsh-subagent-acp/model-experience/parent-tool-result-indirectly:
+/cinlan-clh-subagent-acp/model-experience/parent-tool-result-indirectly:
   en: 75d061c2151624a7
   zh: 71e58e020b60ff90
-/cinlan-ai-dsh-subagent-acp/model-experience/parent-tool-result-indirectly/what-the-model-sees:
+/cinlan-clh-subagent-acp/model-experience/parent-tool-result-indirectly/what-the-model-sees:
   en: bacf407400c5a362
   zh: 7c9e3daea29508e9
-/cinlan-ai-dsh-subagent-acp/model-experience/parent-tool-result-indirectly/token-effect:
+/cinlan-clh-subagent-acp/model-experience/parent-tool-result-indirectly/token-effect:
   en: 4fae54e2ff0c4874
   zh: 1574bfe874f66a1f
-/cinlan-ai-dsh-subagent-acp/model-experience/parent-tool-result-indirectly/kv-cache-effect:
+/cinlan-clh-subagent-acp/model-experience/parent-tool-result-indirectly/kv-cache-effect:
   en: f5d5f97a153f7c70
   zh: 3d6bc05b9eadfbc2
-/cinlan-ai-dsh-subagent-acp/known-limitations-and-deferred-work:
+/cinlan-clh-subagent-acp/known-limitations-and-deferred-work:
   en: eb44a9bebc00b3f7
   zh: 6e65866e85086207
-/cinlan-ai-dsh-subagent-acp/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-subagent-acp/known-limitations-and-deferred-work/dev-note:
   en: d8323b3200db6ac9
   zh: f8a5273b887b9552

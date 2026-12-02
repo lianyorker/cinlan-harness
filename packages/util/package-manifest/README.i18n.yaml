@@ -3,35 +3,35 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/util/package-manifest/README.md
 /:
-  en: 8cffb2f57844db66
-  zh: 20b158511886ac50
-/cinlan-ai-dsh-package-manifest:
-  en: 90fdf4daddb42135
-  zh: 42350a2d78d2bd81
-/cinlan-ai-dsh-package-manifest/summary:
-  en: f68bfdd934eb4af6
-  zh: 41a873a9f251c814
-/cinlan-ai-dsh-package-manifest/table-of-contents:
+  en: 1d23aac801f6b64b
+  zh: 7412395215fc85fc
+/cinlan-clh-package-manifest:
+  en: b431c6c75d630142
+  zh: 6598533ffa0c2d9f
+/cinlan-clh-package-manifest/summary:
+  en: 2f960e755cb02f18
+  zh: baf3bad6b07727f8
+/cinlan-clh-package-manifest/table-of-contents:
   en: d152484eb41ac6b4
   zh: 1db86285abf6c499
-/cinlan-ai-dsh-package-manifest/use-this-package:
-  en: ac9b9f0adac9bbfa
-  zh: 0c6a9548836e756e
-/cinlan-ai-dsh-package-manifest/understand-the-implementation:
+/cinlan-clh-package-manifest/use-this-package:
+  en: 003a14f9a7078ff5
+  zh: 621d4dc9fbcef29a
+/cinlan-clh-package-manifest/understand-the-implementation:
   en: 41ec449dee927f04
   zh: ec1b583bd9025d84
-/cinlan-ai-dsh-package-manifest/further-exploration:
+/cinlan-clh-package-manifest/further-exploration:
   en: f2352ec5d94ac3bd
   zh: c2eb0889554f1a7f
-/cinlan-ai-dsh-package-manifest/model-experience:
+/cinlan-clh-package-manifest/model-experience:
   en: 0b5aaa4787068a57
   zh: bdb5dabe0b33ff9d
-/cinlan-ai-dsh-package-manifest/model-experience/kv-cache-effect:
+/cinlan-clh-package-manifest/model-experience/kv-cache-effect:
   en: 2ed74a2a33958543
   zh: 7d63c3a3801bef13
-/cinlan-ai-dsh-package-manifest/known-limitations-and-deferred-work:
-  en: e64464780f3e36b6
-  zh: fec64944da4710ce
-/cinlan-ai-dsh-package-manifest/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-package-manifest/known-limitations-and-deferred-work:
+  en: 5198ce56d3768050
+  zh: 40d7e60e43ad2135
+/cinlan-clh-package-manifest/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

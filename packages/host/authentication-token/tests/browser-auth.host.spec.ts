@@ -362,7 +362,7 @@ describe('BrowserAuth', () => {
 
     // Request order is unrelated to issue order; the three earliest sign-ins go.
     const crowded = exchange(auth, '127.0.0.1:3080', false, [
-      'theme=dark', ...[...others].reverse(), previous, 'dsh-auth-fixture=signed', 'flag',
+      'theme=dark', ...[...others].reverse(), previous, 'other-app-session=signed', 'flag',
     ].join('; '))
     expect(setCookies(crowded.state)).toEqual([
       expect.stringMatching(new RegExp(`^${cookieNameOf(previous)}=v1\\..*; Max-Age=2592000; Path=/; `, 'u')),

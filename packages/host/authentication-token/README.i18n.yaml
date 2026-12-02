@@ -5,33 +5,33 @@
 /:
   en: 887c38cd3455317c
   zh: 838eaef05fb7666d
-/cinlan-ai-dsh-host-authentication-token:
-  en: debb5f97934d02dc
-  zh: f9360a99b39be788
-/cinlan-ai-dsh-host-authentication-token/summary:
+/cinlan-clh-host-authentication-token:
+  en: 827095e4212c7659
+  zh: 4ec3d7a0802fa046
+/cinlan-clh-host-authentication-token/summary:
   en: ad43733f78bfc6b1
   zh: 1d963c3c2666b7a8
-/cinlan-ai-dsh-host-authentication-token/table-of-contents:
+/cinlan-clh-host-authentication-token/table-of-contents:
   en: d152484eb41ac6b4
   zh: 6e85873f6f5f222a
-/cinlan-ai-dsh-host-authentication-token/use-this-package:
-  en: 380390d48b2a753d
-  zh: cd77322ae033f4e8
-/cinlan-ai-dsh-host-authentication-token/understand-the-implementation:
+/cinlan-clh-host-authentication-token/use-this-package:
+  en: 5e873c910b99da02
+  zh: ab8b2685534525e7
+/cinlan-clh-host-authentication-token/understand-the-implementation:
   en: 6a5250377ab73cd3
   zh: b1c6a2f94f19efa0
-/cinlan-ai-dsh-host-authentication-token/further-exploration:
+/cinlan-clh-host-authentication-token/further-exploration:
   en: 51496d45cfab2cb5
   zh: bd7a00185da780af
-/cinlan-ai-dsh-host-authentication-token/model-experience:
+/cinlan-clh-host-authentication-token/model-experience:
   en: 203cd258d4e8a181
   zh: 740c4f6410ae6919
-/cinlan-ai-dsh-host-authentication-token/model-experience/kv-cache-effect:
+/cinlan-clh-host-authentication-token/model-experience/kv-cache-effect:
   en: bc510c5c25c0204f
   zh: 55366b46ba23f1eb
-/cinlan-ai-dsh-host-authentication-token/known-limitations-and-deferred-work:
+/cinlan-clh-host-authentication-token/known-limitations-and-deferred-work:
   en: 5a62f0fb6027d148
   zh: f410098162e94f2e
-/cinlan-ai-dsh-host-authentication-token/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-host-authentication-token/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 8ec3e73528ddb1a6

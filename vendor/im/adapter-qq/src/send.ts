@@ -15,7 +15,7 @@
  * - The platform answers `40054005` for a sequence this part has not carried yet: another client (koishi) used it, so
  * the adapter bumps to the next sequence and retries **once**.
  * - The platform answers `40054005` for a sequence this part already carried: the earlier attempt *did* publish, and
- * only the id is unknown — the failure is reported as `published: 'unknown'` (dsh-im records `uncertain`) instead of
+ * only the id is unknown — the failure is reported as `published: 'unknown'` (clh-im records `uncertain`) instead of
  * sending a duplicate.
  *
  * A click's `event_id` goes out as `INTERACTION_CREATE:<id>` ({@link eventIdOf}): the gateway reports the interaction
@@ -28,7 +28,7 @@
  *
  * The reuse above needs `SendOptions.idempotencyKey`: without one, nothing correlates two attempts of the same part,
  * so every attempt books a fresh sequence and a transport failure whose request did reach the platform could publish
- * the content twice. dsh-im's send funnel passes an operation id and the stream drivers a `${key}:resend` id, so
+ * the content twice. clh-im's send funnel passes an operation id and the stream drivers a `${key}:resend` id, so
  * the paths that retry are the paths that carry a key.
  *
  * `message_reference` (the `message.quote` capability) is filled from `SendContext.quote` when the serialized body

@@ -19,7 +19,7 @@ it.each([
   { event: 'shutdown', phase: 'startup', fail: true },
 ] as const)('settles $event while waiting for $phase (failure: $fail)', async ({ event, phase, fail }) => {
   const root = mkdtempSync(join(tmpdir(), 'desktop-disconnect-'))
-  const modules = join(root, 'node_modules', '@cinlan-ai')
+  const modules = join(root, 'node_modules', '@cinlan')
   const hostDirectory = fileURLToPath(new URL('../../desktop-host/', import.meta.url))
   const manifest = JSON.parse(readFileSync(join(hostDirectory, 'package.json'), 'utf8')) as { dependencies: Record<string, string> }
   const stubbed = new Set(['@cinlan/clh-app-boot', '@cinlan/clh'])
@@ -30,8 +30,8 @@ it.each([
     else symlinkSync(realpathSync(join(hostDirectory, 'node_modules', name)), destination, 'junction')
   }
   writeFileSync(join(root, 'package.json'), '{"type":"module"}')
-  writeFileSync(join(modules, 'dsh-app-boot', 'package.json'), '{"type":"module","exports":"./index.js"}')
-  writeFileSync(join(modules, 'dsh-app-boot', 'index.js'), `
+  writeFileSync(join(modules, 'clh-app-boot', 'package.json'), '{"type":"module","exports":"./index.js"}')
+  writeFileSync(join(modules, 'clh-app-boot', 'index.js'), `
     import { writeFileSync } from 'node:fs';
     export class StartupError extends Error {}
     export const loadProfileDirectory = () => {

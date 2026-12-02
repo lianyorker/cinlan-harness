@@ -14,7 +14,7 @@ const WEB_TITLE_KEYS = {
   web_fetch: 'tool.title.webFetch',
 } as const
 
-/** Collapsed-row summaries for the transport failure codes of `dsh-web-fetch-http` (`src/transport-failure.ts`). */
+/** Collapsed-row summaries for the transport failure codes of `clh-web-fetch-http` (`src/transport-failure.ts`). */
 const WEB_FETCH_FAILURE_KEYS = {
   WEB_FETCH_DNS_FAILED: 'tool.webFetch.failure.dns',
   WEB_FETCH_CONNECTION_REFUSED: 'tool.webFetch.failure.refused',

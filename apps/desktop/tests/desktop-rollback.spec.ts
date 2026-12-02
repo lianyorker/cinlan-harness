@@ -105,7 +105,7 @@ it('reconstructs a nightly rollback plan from a stable-marked retained package',
     await writeFile(join(artifacts, `${base}.exe.blockmap`), 'blockmap')
     await writeFile(join(artifacts, 'win-x64-release.json'), JSON.stringify({
       schemaVersion: 1, channel: 'stable', target: 'win-x64', environment: 'production', version: '1.0.0', commit, dirty: false,
-      publicUrl: 'https://download.cinlan.com/dsh-desk/feeds/win-x64/',
+      publicUrl: 'https://download.cinlan.com/clh-desk/feeds/win-x64/',
     }))
     await writeFile(join(artifacts, 'stable.yml'), JSON.stringify({
       version: '1.0.0', files: [{ url: `${base}.exe`, size: Buffer.byteLength(exeBytes),
@@ -125,11 +125,11 @@ it('reconstructs a nightly rollback plan from a stable-marked retained package',
     const rollbackPlan = prepared.plan!
     expect(prepared.manifest.source.channel).toBe('stable')
     expect(`${rollbackPlan.bucket}/${rollbackPlan.publicUrl}nightly`)
-      .toBe('prod-1250000000/https://download.cinlan.com/dsh-desk/feeds/win-x64/nightly')
+      .toBe('prod-1250000000/https://download.cinlan.com/clh-desk/feeds/win-x64/nightly')
     expect(rollbackPlan.artifacts.map(file => file.key)).toEqual([
-      'dsh-desk/bin/win-x64/cinlan-harness-1.0.0-win-x64.exe',
-      'dsh-desk/bin/win-x64/cinlan-harness-1.0.0-win-x64.exe.blockmap',
-      'dsh-desk/feeds/win-x64/nightly.yml',
+      'clh-desk/bin/win-x64/cinlan-harness-1.0.0-win-x64.exe',
+      'clh-desk/bin/win-x64/cinlan-harness-1.0.0-win-x64.exe.blockmap',
+      'clh-desk/feeds/win-x64/nightly.yml',
     ])
   } finally { await rm(root, { recursive: true, force: true }) }
 })

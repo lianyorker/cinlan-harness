@@ -3,59 +3,59 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-settings-models/README.md
 /:
-  en: d1bc4d9ef67bfb19
-  zh: d095e4dc76f1c5e0
-/cinlan-ai-dsh-client-ui-settings-models:
-  en: 0db6fa836e1ff511
-  zh: 0e2968763e1fb7a5
-/cinlan-ai-dsh-client-ui-settings-models/summary:
-  en: 51252c1e9fa6da0a
-  zh: 227b54d7898417fa
-/cinlan-ai-dsh-client-ui-settings-models/table-of-contents:
+  en: 62dc96c16e818789
+  zh: d698b3e22e21a182
+/cinlan-clh-client-ui-settings-models:
+  en: b75d2b2b23fc7842
+  zh: 8e62cccea56a4280
+/cinlan-clh-client-ui-settings-models/summary:
+  en: 626f577c653b5e74
+  zh: 84168b2d87f83394
+/cinlan-clh-client-ui-settings-models/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-client-ui-settings-models/use-this-package:
-  en: 2860318201a86096
-  zh: 0db16b337340d4c9
-/cinlan-ai-dsh-client-ui-settings-models/use-this-package/api-keys:
+/cinlan-clh-client-ui-settings-models/use-this-package:
+  en: 7bc1c02e65be763e
+  zh: 3e348616f84c594f
+/cinlan-clh-client-ui-settings-models/use-this-package/api-keys:
   en: 5a79f06ed1bb265c
   zh: 440b5386379b12b9
-/cinlan-ai-dsh-client-ui-settings-models/use-this-package/editing-a-provider:
-  en: d9ddeda1fc154ad0
-  zh: ef6c63956dc4be40
-/cinlan-ai-dsh-client-ui-settings-models/use-this-package/adding-and-deleting-providers:
+/cinlan-clh-client-ui-settings-models/use-this-package/editing-a-provider:
+  en: 0f0dcd74759b0c1e
+  zh: 61fc50a3feb855af
+/cinlan-clh-client-ui-settings-models/use-this-package/adding-and-deleting-providers:
   en: c5f9d20f0e469951
   zh: 2d25b6d0ad1fd925
-/cinlan-ai-dsh-client-ui-settings-models/use-this-package/first-run-dialogs:
-  en: 589397a35f82244e
-  zh: 342fbceee2c173a2
-/cinlan-ai-dsh-client-ui-settings-models/use-this-package/extension-slots:
-  en: 906a56fc8801d5ec
-  zh: aab5515be83ed613
-/cinlan-ai-dsh-client-ui-settings-models/understand-the-implementation:
+/cinlan-clh-client-ui-settings-models/use-this-package/first-run-dialogs:
+  en: 4006f6150e0e7d30
+  zh: ad87c56960f438a9
+/cinlan-clh-client-ui-settings-models/use-this-package/extension-slots:
+  en: 1878c8e26d31a779
+  zh: e081a146db488dbc
+/cinlan-clh-client-ui-settings-models/understand-the-implementation:
   en: 67733ee2be01bc6c
   zh: c25299102c1b77ef
-/cinlan-ai-dsh-client-ui-settings-models/understand-the-implementation/validation:
-  en: 7ebb4f43b619d8dd
-  zh: 3cdb6dd893cb8c8e
-/cinlan-ai-dsh-client-ui-settings-models/understand-the-implementation/concurrency-and-credentials:
+/cinlan-clh-client-ui-settings-models/understand-the-implementation/validation:
+  en: 8db944eec16fa080
+  zh: 2f4faee8f6c118a8
+/cinlan-clh-client-ui-settings-models/understand-the-implementation/concurrency-and-credentials:
   en: 6e04c00818f014cd
   zh: 2d57f8d8944e67ed
-/cinlan-ai-dsh-client-ui-settings-models/understand-the-implementation/onboarding-coordinator:
-  en: dc515a31212e477a
-  zh: 770ba77cd9a69f73
-/cinlan-ai-dsh-client-ui-settings-models/further-exploration:
+/cinlan-clh-client-ui-settings-models/understand-the-implementation/onboarding-coordinator:
+  en: 6affc2c96789ffbc
+  zh: ea6a11bd2b672f4a
+/cinlan-clh-client-ui-settings-models/further-exploration:
   en: 20abd8b98b6c20e2
   zh: 6dfda7955ce5f33f
-/cinlan-ai-dsh-client-ui-settings-models/model-experience:
+/cinlan-clh-client-ui-settings-models/model-experience:
   en: 3120df665299c634
   zh: 1d9f365d091d0d2a
-/cinlan-ai-dsh-client-ui-settings-models/model-experience/kv-cache-effect:
+/cinlan-clh-client-ui-settings-models/model-experience/kv-cache-effect:
   en: ca75c51c89c2c9b0
   zh: 9779c98fff4c949a
-/cinlan-ai-dsh-client-ui-settings-models/known-limitations-and-deferred-work:
-  en: 7299ff86a4b2d235
-  zh: d69ff67f2c1e14d4
-/cinlan-ai-dsh-client-ui-settings-models/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-client-ui-settings-models/known-limitations-and-deferred-work:
+  en: eacdb3aafa2b2750
+  zh: 39b0036401b65c6e
+/cinlan-clh-client-ui-settings-models/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

@@ -1,5 +1,5 @@
 ---
-name: dsh-doc
+name: clh-doc
 description: Use when a task needs facts about Cinlan Harness (CLH) itself, such as how a feature, setting, plugin, agent preset, tool, or Cordis API of the running installation works; when the user asks to design, review, build, install, enable, or debug a CLH plugin, bundle, MCP connection, agent preset, plugin icon or detail page, or a CLH tool definition or skill; and when upgrading a plugin or profile to a newer CLH release. Loading it grants no permission to change files or the profile.
 ---
 

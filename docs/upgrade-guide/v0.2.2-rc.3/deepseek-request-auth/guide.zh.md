@@ -1,6 +1,6 @@
 ---
 kind: upgrade-guide
-description: "Cinlan 模型路由和 Web 提供方要求挂载新的 dsh-cinlan-auth 插件；移除 llm-cinlan 的凭据辅助函数、dsh-llm 的 API 密钥检查、路由插件的配置导出和账号服务对 Agent 的检查。"
+description: "Cinlan 模型路由和 Web 提供方要求挂载新的 clh-cinlan-auth 插件；移除 llm-cinlan 的凭据辅助函数、clh-llm 的 API 密钥检查、路由插件的配置导出和账号服务对 Agent 的检查。"
 ---
 
 # Cinlan 消费方通过 ctx.deepseekAuth 鉴权
@@ -17,7 +17,7 @@ description: "Cinlan 模型路由和 Web 提供方要求挂载新的 dsh-cinlan-
 
 `@cinlan/clh-llm-cinlan-api-key` 不再导出 `plainOptions` 和 `resolveAdapterOptions`；`@cinlan/clh-llm-cinlan-account` 不再导出 `plainAccountOptions` 和 `resolveAccountOptions`。账号路由插件在退登后取消其运行中的 Agent，并注册运行中任务报告。
 
-`@cinlan/clh-cinlan-account` 新增仅限 Host 的 `resolveRequestCredential(url)` 与 `registerRunningTaskReport(report)`，并将 `resolveToken(url)` 与 `rejectToken(token)` 改为私有；`hasRunningAccountTasks()` 根据注册的报告作答，不再读取 `ctx.agents`。退登会中止已释放凭据的 `revoked` 信号，从而结束在途的账号请求：回合之外的模型请求以 `ACCOUNT_SIGN_IN_REQUIRED` 失败，Search 与 Fetch 以 `WEB_PROVIDER_ERROR` 失败。该包移除 `dsh-agent` 与 `dsh-llm` 对等依赖，并以不变的名字从 `packages/credentials/` 移至 `packages/account/`。
+`@cinlan/clh-cinlan-account` 新增仅限 Host 的 `resolveRequestCredential(url)` 与 `registerRunningTaskReport(report)`，并将 `resolveToken(url)` 与 `rejectToken(token)` 改为私有；`hasRunningAccountTasks()` 根据注册的报告作答，不再读取 `ctx.agents`。退登会中止已释放凭据的 `revoked` 信号，从而结束在途的账号请求：回合之外的模型请求以 `ACCOUNT_SIGN_IN_REQUIRED` 失败，Search 与 Fetch 以 `WEB_PROVIDER_ERROR` 失败。该包移除 `clh-agent` 与 `clh-llm` 对等依赖，并以不变的名字从 `packages/credentials/` 移至 `packages/account/`。
 
 没有账号路由时，Search 与 Fetch API 把账号凭据发往 `DEEPSEEK_BASE_URL` 所指的 origin，并拒绝不是不含内嵌凭据的 HTTP(S) URL 的值。在 `auto` 计费下，`cinlan-account` 或 `cinlan-official` 上的会话在其路由插件未挂载时先尝试 API 密钥，再尝试账号凭据。`DeepSeekSearchProviderOptions` 用 `authorize(endpoint, signal)` 替换 `resolveAccountToken`、`rejectAccountToken` 与 `resolveApiKey`。
 

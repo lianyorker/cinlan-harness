@@ -3,38 +3,38 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/filesystem.md
 /filesystem:
-  en: 7f7941ec6f70a8b8
-  zh: 450937984b6a8748
+  en: 9a72280b21f54c6b
+  zh: 261c92e3003a99bf
 /filesystem/target-identity-and-metadata-provider-contract:
   en: 1e55f1c74f0ade3f
   zh: faecf389a2fb0a93
 /filesystem/patch-syntax-records:
-  en: 3ab3a02918d41178
-  zh: 78ff80be8599ba43
+  en: af876cdf82dee0d7
+  zh: 1402c63a38a8026c
 /filesystem/write-and-edit-guards-provider-contract:
   en: a7c449176367a0d6
   zh: ecb49a885304db62
 /filesystem/the-fs-policy-events-provider-contract-vocabulary:
-  en: b25951ca185a890e
-  zh: 42a1344a2cc860a9
+  en: ada39e626402d900
+  zh: b7dcd502cdc60daf
 /filesystem/execution-context-policy-plugin:
-  en: a23c12fc81bb4786
-  zh: 9dc12d18f9c97e6a
+  en: 90c6d046785a31c0
+  zh: a6242117ad13a378
 /filesystem/read-outcome-consumer-read-rendering:
-  en: 9315d84e53db33e9
-  zh: 86426ffbfa487504
+  en: 2df78785c0f918a0
+  zh: 09f67e7ca9a8ae1b
 /filesystem/observed-file-state-policy-plugin:
-  en: cfa56ed5d1eb2ff9
-  zh: 04be764f3dc8a48c
+  en: 1396b1fc2f50fc12
+  zh: 8e8f6c5d4d41f42c
 /filesystem/patch-execution-consumer:
   en: 7b462db42ab89b10
   zh: 968219ded2b55d69
 /filesystem/error-taxonomy-provider-contract:
-  en: dbab88fbb60fcb8f
-  zh: f90be1352b1e05f8
+  en: 1dcc5d8d2a753a2c
+  zh: bc084b4a5f49e750
 /filesystem/no-timeouts-on-file-io:
-  en: ae18af906f3f7e50
-  zh: 24a1aa6f903fe08d
+  en: e3b342d4e7179558
+  zh: 5978f1bf7f2643be
 /filesystem/the-service-and-the-plugin:
-  en: a5e2474038c20e73
-  zh: 0b8c7a9f504226b8
+  en: 528160da1b896c3e
+  zh: ec363d8b606a87a9

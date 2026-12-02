@@ -36,7 +36,7 @@ it('shows shortcuts, a Plan outline, and Session review steps before restoring t
   const installedReview = await mkdtemp(join(tmpdir(), 'dsh-composer-review-session-'))
   onTestFinished(() => rm(installedReview, { recursive: true, force: true }))
   await cp(reviewBundle, installedReview, { recursive: true })
-  const scopeDir = join(installedReview, 'node_modules', '@cinlan-ai')
+  const scopeDir = join(installedReview, 'node_modules', '@cinlan')
   await mkdir(scopeDir, { recursive: true })
   await symlink(schemastery, join(scopeDir, 'schemastery'), 'junction')
   const { scaffold, browser, page, tripwire } = await fixture([

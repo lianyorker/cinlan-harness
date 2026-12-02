@@ -102,7 +102,7 @@ export interface SessionRowOwnerProps {
  * Drag data type a Session row sets to its Session id. The drag allows `copy`, and `move` while the row can be reordered;
  * a drop target outside the list that accepts the Session sets `dropEffect` to `copy`, which discards the pending reorder.
  */
-export type SessionDragType = 'application/x-dsh-session'
+export type SessionDragType = 'application/x-clh-session'
 
 /** The row menu's open state as its owner holds it: the `useState` pair. */
 export type MenuOpenState = readonly [open: boolean, setOpen: (open: boolean) => void]

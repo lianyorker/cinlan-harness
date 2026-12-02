@@ -47,7 +47,7 @@ async function main() {
         windows.push(window)
         // Palette checks exclude the user's pointer so hover cannot select an interaction color.
         window.setIgnoreMouseEvents(true)
-        await window.loadURL(`dsh-app://shell/${document}.html`)
+        await window.loadURL(`clh-app://shell/${document}.html`)
         for (const source of [initial, initial === 'light' ? 'dark' : 'light', 'system']) {
           nativeTheme.themeSource = source
           const dark = nativeTheme.shouldUseDarkColors

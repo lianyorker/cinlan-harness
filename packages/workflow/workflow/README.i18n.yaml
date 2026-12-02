@@ -5,57 +5,57 @@
 /:
   en: 2db6c7ad9f69f2b8
   zh: ccfc28844ee5cebd
-/cinlan-ai-dsh-workflow:
-  en: 66b7ebaf4283775e
-  zh: 70e7cef1a19a52d4
-/cinlan-ai-dsh-workflow/summary:
+/cinlan-clh-workflow:
+  en: d258e1936f7cbbe5
+  zh: 8c5297961315e3f6
+/cinlan-clh-workflow/summary:
   en: c7603bd9094b5102
   zh: 661b875a7683e5fc
-/cinlan-ai-dsh-workflow/table-of-contents:
+/cinlan-clh-workflow/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-workflow/use-this-package:
+/cinlan-clh-workflow/use-this-package:
   en: bda974ed11bff0cb
   zh: 91724b1f624a4ca6
-/cinlan-ai-dsh-workflow/use-this-package/the-model-facing-path:
+/cinlan-clh-workflow/use-this-package/the-model-facing-path:
   en: ce15aee67cce8b25
   zh: 1a7a812f5fd77492
-/cinlan-ai-dsh-workflow/use-this-package/running-a-workflow-script:
+/cinlan-clh-workflow/use-this-package/running-a-workflow-script:
   en: 938a268642212305
   zh: 08d094d12060e349
-/cinlan-ai-dsh-workflow/use-this-package/programmatic-runs:
+/cinlan-clh-workflow/use-this-package/programmatic-runs:
   en: 7a7173fc43e9e5f4
   zh: 2488e8bb8c69bb4b
-/cinlan-ai-dsh-workflow/use-this-package/failures-and-recovery:
+/cinlan-clh-workflow/use-this-package/failures-and-recovery:
   en: 69e3e5358c089908
   zh: 1d17b4e8aad5f028
-/cinlan-ai-dsh-workflow/understand-the-implementation:
+/cinlan-clh-workflow/understand-the-implementation:
   en: 32d9c2e2fd581462
   zh: 04ed23a3d3bb4e19
-/cinlan-ai-dsh-workflow/understand-the-implementation/design-concept:
+/cinlan-clh-workflow/understand-the-implementation/design-concept:
   en: 274b3de2f7b713ec
   zh: e3953c1ae1f59442
-/cinlan-ai-dsh-workflow/understand-the-implementation/source-map:
+/cinlan-clh-workflow/understand-the-implementation/source-map:
   en: 4980d54aca90b591
   zh: 73a828842b6c6f6a
-/cinlan-ai-dsh-workflow/understand-the-implementation/lifecycle-and-ownership:
+/cinlan-clh-workflow/understand-the-implementation/lifecycle-and-ownership:
   en: 95b074d816b52323
   zh: dfa070a1531651f9
-/cinlan-ai-dsh-workflow/understand-the-implementation/failure-discipline:
+/cinlan-clh-workflow/understand-the-implementation/failure-discipline:
   en: aea4d2fb4510cbc7
   zh: ae330837b06c23bb
-/cinlan-ai-dsh-workflow/further-exploration:
+/cinlan-clh-workflow/further-exploration:
   en: 6b3752bee67372c3
   zh: 92492c01c4d786d3
-/cinlan-ai-dsh-workflow/model-experience:
+/cinlan-clh-workflow/model-experience:
   en: e8bb1d12900a4025
   zh: b8936a40dc5867d6
-/cinlan-ai-dsh-workflow/model-experience/kv-cache-effect:
+/cinlan-clh-workflow/model-experience/kv-cache-effect:
   en: 243e59cc08420e3b
   zh: 14d648f12ae48786
-/cinlan-ai-dsh-workflow/known-limitations-and-deferred-work:
+/cinlan-clh-workflow/known-limitations-and-deferred-work:
   en: 5f6f60fbb44f67e9
   zh: 0b1b9018f09aad25
-/cinlan-ai-dsh-workflow/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-workflow/known-limitations-and-deferred-work/dev-note:
   en: e225f492e530edc1
   zh: 62234cac2367cc97

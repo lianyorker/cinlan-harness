@@ -5,36 +5,36 @@
 /:
   en: 70a732877b62b2ce
   zh: 8b0603f007dcb53e
-/cinlan-ai-dsh-mcp-account:
-  en: 242b31ad72982f4c
-  zh: 28217fb48fbb80d6
-/cinlan-ai-dsh-mcp-account/summary:
+/cinlan-clh-mcp-account:
+  en: e13e9e9e9395e282
+  zh: 01c8230cd10cf21c
+/cinlan-clh-mcp-account/summary:
   en: e6d15981d2185957
   zh: 21fb93bc5feee4c2
-/cinlan-ai-dsh-mcp-account/table-of-contents:
+/cinlan-clh-mcp-account/table-of-contents:
   en: d152484eb41ac6b4
   zh: 5b6bd00fce5371c3
-/cinlan-ai-dsh-mcp-account/use-this-package:
+/cinlan-clh-mcp-account/use-this-package:
   en: c81f20eaecbf94ae
   zh: 37b3f44b9c4a3d31
-/cinlan-ai-dsh-mcp-account/use-this-package/what-the-section-shows:
-  en: 8e77264958c92b51
-  zh: bf63b1ec6d1dbf6a
-/cinlan-ai-dsh-mcp-account/understand-the-implementation:
+/cinlan-clh-mcp-account/use-this-package/what-the-section-shows:
+  en: cdbab8d6a9656da9
+  zh: e4efa0c73a155824
+/cinlan-clh-mcp-account/understand-the-implementation:
   en: 018642ea2f9b80fb
   zh: 4354a1bbbcc0c39f
-/cinlan-ai-dsh-mcp-account/further-exploration:
+/cinlan-clh-mcp-account/further-exploration:
   en: f5234aa65b221346
   zh: bc864c87acee3562
-/cinlan-ai-dsh-mcp-account/model-experience:
+/cinlan-clh-mcp-account/model-experience:
   en: 6a165deca1c0ba7f
   zh: c39a92c3be7c7d0a
-/cinlan-ai-dsh-mcp-account/model-experience/kv-cache-effect:
+/cinlan-clh-mcp-account/model-experience/kv-cache-effect:
   en: 6f892e97e5702f38
   zh: 8313f317ae847a4e
-/cinlan-ai-dsh-mcp-account/known-limitations-and-deferred-work:
+/cinlan-clh-mcp-account/known-limitations-and-deferred-work:
   en: 317096eba7461d0e
   zh: f1e0b412fce3cc16
-/cinlan-ai-dsh-mcp-account/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-mcp-account/known-limitations-and-deferred-work/dev-note:
   en: df33b77a86b1d1cb
   zh: 6936bb9d4704a10b

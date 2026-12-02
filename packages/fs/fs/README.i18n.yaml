@@ -5,54 +5,54 @@
 /:
   en: a94eb1470c498a2c
   zh: cdd5faa0a8fcb562
-/cinlan-ai-dsh-fs:
-  en: c4c564fe43efe006
-  zh: 736312b9959f58bc
-/cinlan-ai-dsh-fs/summary:
+/cinlan-clh-fs:
+  en: 85692929b560db9f
+  zh: acf6dfbc48a78355
+/cinlan-clh-fs/summary:
   en: ac24e6ad53b50d3f
   zh: b2489c715e5cf711
-/cinlan-ai-dsh-fs/table-of-contents:
+/cinlan-clh-fs/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-fs/use-this-package:
+/cinlan-clh-fs/use-this-package:
   en: 130aa12ccf7a1752
   zh: 22d69bb7b5793fc9
-/cinlan-ai-dsh-fs/use-this-package/choosing-and-mounting-a-backend:
+/cinlan-clh-fs/use-this-package/choosing-and-mounting-a-backend:
   en: 8e2f904a21ba4dfb
   zh: 76d9ce7503c84a5c
-/cinlan-ai-dsh-fs/use-this-package/what-the-service-lets-you-do:
+/cinlan-clh-fs/use-this-package/what-the-service-lets-you-do:
   en: 37170f96c2697d80
   zh: f4b409e6c1e67f8d
-/cinlan-ai-dsh-fs/understand-the-implementation:
+/cinlan-clh-fs/understand-the-implementation:
   en: 7e13d669ecc96d59
   zh: b5fe7ae65812d926
-/cinlan-ai-dsh-fs/understand-the-implementation/design-philosophy:
+/cinlan-clh-fs/understand-the-implementation/design-philosophy:
   en: 955232f787df6d64
   zh: ab572b040ab3554e
-/cinlan-ai-dsh-fs/understand-the-implementation/source-map:
+/cinlan-clh-fs/understand-the-implementation/source-map:
   en: 8ab63fdfa9f95759
   zh: bb88918900d7458b
-/cinlan-ai-dsh-fs/understand-the-implementation/how-a-call-flows:
+/cinlan-clh-fs/understand-the-implementation/how-a-call-flows:
   en: 3cefede64907731c
   zh: 529ef3851c2fb5c1
-/cinlan-ai-dsh-fs/understand-the-implementation/the-fs-policy-events:
+/cinlan-clh-fs/understand-the-implementation/the-fs-policy-events:
   en: 9addf6fbfab04db1
   zh: b29942be20c13558
-/cinlan-ai-dsh-fs/understand-the-implementation/invariants:
+/cinlan-clh-fs/understand-the-implementation/invariants:
   en: 15b98bc9800b6eae
   zh: 434d9dd05fa1a332
-/cinlan-ai-dsh-fs/further-exploration:
+/cinlan-clh-fs/further-exploration:
   en: faca30b042b7f72d
   zh: e436ca4c5bbfd3e4
-/cinlan-ai-dsh-fs/model-experience:
+/cinlan-clh-fs/model-experience:
   en: 8ef3a43a11a7e187
   zh: 0fee346e68f6e2ac
-/cinlan-ai-dsh-fs/model-experience/kv-cache-effect:
+/cinlan-clh-fs/model-experience/kv-cache-effect:
   en: 40294c1c31b74824
   zh: 0857e9b4dd363e0a
-/cinlan-ai-dsh-fs/known-limitations-and-deferred-work:
+/cinlan-clh-fs/known-limitations-and-deferred-work:
   en: 0c44899389afdfb4
   zh: 16e237d728f25848
-/cinlan-ai-dsh-fs/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-fs/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

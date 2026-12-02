@@ -89,7 +89,7 @@ export function officeViewFixture(kind: 'text' | 'spreadsheet' | 'presentation' 
   let tab: ReturnType<Props['useTabInfo']> = {
     sidebar: { expanded: true, fullscreen: false }, panel: { id: brandString<ReturnType<Props['useTabInfo']>['panel']['id']>('pane'), isFloating: !docked },
     tab: { id: brandString<ReturnType<Props['useTabInfo']>['tab']['id']>('tab'), title: 'file.docx', kind: 'office-editor',
-      contentId: 'dsh-resource://file/session/fixture/file.docx', visible: true, signal: controller.signal,
+      contentId: 'clh-resource://file/session/fixture/file.docx', visible: true, signal: controller.signal,
       navigation: { address: 'document-address', params: undefined, revision: 1 },
       actions: { bindCommands: (commands) => { refresh = commands.refresh; return () => {} },
         openResource: () => {}, openTab: () => {}, close: () => {} } },

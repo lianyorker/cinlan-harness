@@ -56,7 +56,7 @@ export class AppWebEntry {
       // next microtask; an asynchronous bootstrap resolves it after its last
       // row, or rejects it into the failure rendering below. An absent global
       // means no bootstrap owns the document and there is nothing to wait for.
-      await (globalThis as { __DSH_BOOT_READY__?: { promise: Promise<void> } }).__DSH_BOOT_READY__?.promise
+      await (globalThis as { __CLH_BOOT_READY__?: { promise: Promise<void> } }).__CLH_BOOT_READY__?.promise
       const win = globalThis as ClhWindow
       const moduleLoader = win.__ModuleLoader__
       if (moduleLoader === undefined) {
@@ -68,10 +68,10 @@ export class AppWebEntry {
       // this structural slice reads two optional members without adding a
       // package edge.
       const transport = (globalThis as {
-        __DSH_TRANSPORT__?: Pick<ClientModuleCreateOptions, 'loadBundle' | 'resolveAsset'>
-      }).__DSH_TRANSPORT__
+        __CLH_TRANSPORT__?: Pick<ClientModuleCreateOptions, 'loadBundle' | 'resolveAsset'>
+      }).__CLH_TRANSPORT__
       const modules = moduleLoader.create({
-        boot: win.__DSH_BOOT__,
+        boot: win.__CLH_BOOT__,
         staticModules: getStaticModules(),
         ...transport?.loadBundle === undefined ? {} : { loadBundle: transport.loadBundle },
         ...transport?.resolveAsset === undefined ? {} : { resolveAsset: transport.resolveAsset },

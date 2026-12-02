@@ -12,7 +12,7 @@ export interface DesktopElectronBuilderConfig {
   readonly files: readonly [
     ...string[],
     { readonly from: string, readonly to: 'clh', readonly filter: readonly ['**/*'] },
-    { readonly from: string, readonly to: 'dsh/node_modules', readonly filter: readonly ['**/*'] },
+    { readonly from: string, readonly to: 'clh/node_modules', readonly filter: readonly ['**/*'] },
   ]
   readonly extraMetadata: { readonly clhDesktopAppId: string }
   readonly asarUnpack: readonly string[]

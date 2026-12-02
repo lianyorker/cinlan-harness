@@ -1,6 +1,6 @@
 /**
  * @cinlan/clh-headless — one-shot direct Agent driver. The bundle patch
- * rides over dsh-base without Host, HTTP, or browser plugins; this runner
+ * rides over clh-base without Host, HTTP, or browser plugins; this runner
  * creates one Agent through the core registry (or adopts the exact Session a
  * `--session-id` names), drives the task to quiescence, streams provider
  * reasoning to stderr, flushes its Session, prints the final assistant text to
@@ -182,7 +182,7 @@ interface AdoptableHeader {
 function requirePresets(ctx: Context): Context['agentPresets'] {
   const presets = ctx.get('agentPresets')
   if (presets === undefined) {
-    throw new Error('headless --session-id requires the agentPresets service; the dsh-headless bundle mounts it')
+    throw new Error('headless --session-id requires the agentPresets service; the clh-headless bundle mounts it')
   }
   return presets
 }
@@ -239,7 +239,7 @@ async function resolveAgent(
   // query service, so every --session-id run requires it.
   const query = ctx.get('sessionQuery')
   if (query === undefined) {
-    throw new Error('headless --session-id requires the sessionQuery service; dsh-base provides it')
+    throw new Error('headless --session-id requires the sessionQuery service; clh-base provides it')
   }
   const presets = requirePresets(ctx)
   const live = agents.get(sessionId)

@@ -102,9 +102,9 @@ describe('RepositoryCleaner', () => {
 
     await new RepositoryCleaner(root).clean()
 
-    expect(readdirSync(join(hoisted, '@cinlan-ai'))).toEqual(['dsh-live'])
-    expect(readdirSync(hoisted)).toEqual(['@cinlan-ai'])
-    expect(readdirSync(join(root, 'node_modules/@cinlan-ai'))).toEqual([])
+    expect(readdirSync(join(hoisted, '@cinlan'))).toEqual(['clh-live'])
+    expect(readdirSync(hoisted)).toEqual(['@cinlan'])
+    expect(readdirSync(join(root, 'node_modules/@cinlan'))).toEqual([])
     expect(existsSync(join(hoisted, '@cinlan/clh-live/package.json'))).toBe(true)
   })
 

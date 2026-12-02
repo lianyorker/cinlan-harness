@@ -92,7 +92,7 @@ async function fixture(external: boolean) {
   }
   const config = {
     files: [{ from: source, to: 'clh', filter: ['**/*'] },
-      { from: join(source, 'node_modules'), to: 'dsh/node_modules', filter: ['**/*'] }],
+      { from: join(source, 'node_modules'), to: 'clh/node_modules', filter: ['**/*'] }],
     asarUnpack: ['**/*.node'],
   } satisfies Configuration
   const info = new Packager({ projectDir: appDir })
@@ -271,7 +271,7 @@ it.each([false, true])('unpacks platform ripgrep executables with external sourc
 
 it.each([false, true])('keeps the complete Office engine outside ASAR with external source=%s', async (external) => {
   const input = await fixture(external)
-  const engine = join('node_modules', '@cinlan-ai', 'libreoffice-kit-win32-x64')
+  const engine = join('node_modules', '@deepseek-ai', 'libreoffice-kit-win32-x64')
   const files = ['package.json', 'prebuilds.json', 'bin/dsoffice', 'program/registry/main.xcd']
   for (const file of files) {
     const path = join(input.source, engine, file)
@@ -286,7 +286,7 @@ it.each([false, true])('keeps the complete Office engine outside ASAR with exter
   await config.beforePack(input.context)
   await packageFixture(input)
   const archive = await readAsar(join(input.resources, 'app.asar'))
-  expect(archive.getFile(join('clh', 'node_modules', '@cinlan-ai', 'libreoffice-kit-wasm', 'package.json')).unpacked).not.toBe(true)
+  expect(archive.getFile(join('clh', 'node_modules', '@deepseek-ai', 'libreoffice-kit-wasm', 'package.json')).unpacked).not.toBe(true)
   for (const name of ['@deepseek-ai/libreoffice-kit', 'office-codec']) {
     expect(archive.getFile(join('clh', 'node_modules', name, 'cli.js')).unpacked).toBe(true)
   }
@@ -315,7 +315,7 @@ it('verifies archived bytes against the preparation descriptor', async () => {
   await packageFixture(input)
   const archive = join(input.resources, 'app.asar')
   await expect(verifyRuntimeArchive(archive, expected)).resolves.toBeUndefined()
-  await writeFile(join(input.resources, 'app.asar.unpacked/dsh/node_modules/foo/native.node'), 'tampered')
+  await writeFile(join(input.resources, 'app.asar.unpacked/clh/node_modules/foo/native.node'), 'tampered')
   await expect(verifyRuntimeArchive(archive, expected)).rejects.toThrow('ASAR integrity')
 })
 
@@ -341,7 +341,7 @@ it.each(['directory', 'extra'] as const)('rejects an unpacked %s without a match
   const input = await fixture(false)
   const expected = await seal(input)
   await packageFixture(input)
-  const root = join(input.resources, 'app.asar.unpacked/dsh')
+  const root = join(input.resources, 'app.asar.unpacked/clh')
   if (state === 'directory') {
     const file = join(root, 'node_modules/foo/native.node')
     await rm(file)
@@ -366,7 +366,7 @@ it.skipIf(process.platform === 'win32')('checks packed executable records and ph
   await packageFixture(input)
   const archive = join(input.resources, 'app.asar')
   await expect(verifyRuntimeArchive(archive, expected)).resolves.toBeUndefined()
-  await chmod(join(input.resources, 'app.asar.unpacked/dsh/node_modules/foo/native.node'), 0o644)
+  await chmod(join(input.resources, 'app.asar.unpacked/clh/node_modules/foo/native.node'), 0o644)
   await expect(verifyRuntimeArchive(archive, expected)).rejects.toThrow('ASAR integrity')
 })
 

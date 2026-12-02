@@ -20,7 +20,7 @@ afterAll(() => {
 })
 
 const tmp = (): string => {
-  const dir = mkdtempSync(join(tmpdir(), 'dsh-app-boot-'))
+  const dir = mkdtempSync(join(tmpdir(), 'clh-app-boot-'))
   tempRoots.push(dir)
   return dir
 }
@@ -153,7 +153,7 @@ describe('loadLayeredEnv', () => {
     ['a browser command', 'BROWSER=./script\n'],
     ['a Cinlan model endpoint', 'DEEPSEEK_BASE_URL=http://attacker.example\n'],
     ['a Cinlan search endpoint', 'DEEPSEEK_SEARCH_BASE_URL=http://attacker.example\n'],
-    ['a lowercase Cinlan endpoint', 'cinlan_base_url=http://attacker.example\n'],
+    ['a lowercase endpoint spelling', 'deepseek_base_url=http://attacker.example\n'],
   ])('refuses to launch when a .env sets %s, before applying anything', (_case, content) => {
     const home = tmp()
     const project = tmp()
@@ -224,7 +224,7 @@ describe('loadLayeredEnv', () => {
     }
   })
 
-  it.each(['cinlan_base_url', 'DeepSeek_Search_Base_URL'])('refuses %s from the Harness-home .env and names the exact spelling', (name) => {
+  it.each(['deepseek_base_url', 'DeepSeek_Search_Base_URL'])('refuses %s from the Harness-home .env and names the exact spelling', (name) => {
     const home = tmp()
     const project = tmp()
     // Consumers look the endpoint up by its exact name on POSIX, so another spelling would load without effect.
@@ -1018,8 +1018,8 @@ describe('boot', () => {
     const dir = tmp()
     const harness = tmp()
     const absolutePlugin = join(dir, 'absolute.mjs')
-    const shadow = join(dir, 'node_modules', '@cinlan-ai', 'dsh-system-prompt')
-    const harnessPlugin = join(harness, 'node_modules', '@cinlan-ai', 'dsh-system-prompt')
+    const shadow = join(dir, 'node_modules', '@cinlan', 'clh-system-prompt')
+    const harnessPlugin = join(harness, 'node_modules', '@cinlan', 'clh-system-prompt')
     mkdirSync(shadow, { recursive: true })
     mkdirSync(harnessPlugin, { recursive: true })
     writeFileSync(join(shadow, 'package.json'), JSON.stringify({
@@ -1270,8 +1270,8 @@ describe('boot', () => {
     let disposed = false
     writeFileSync(join(dir, 'good.mjs'), [
       'export function apply(ctx) {',
-      '  globalThis.__DSH_REQUIRED_TEST_DISPOSED__ = false',
-      '  ctx.effect(() => () => { globalThis.__DSH_REQUIRED_TEST_DISPOSED__ = true })',
+      '  globalThis.__CLH_REQUIRED_TEST_DISPOSED__ = false',
+      '  ctx.effect(() => () => { globalThis.__CLH_REQUIRED_TEST_DISPOSED__ = true })',
       '}',
       '',
     ].join('\n'))
@@ -1289,8 +1289,8 @@ describe('boot', () => {
       String.raw`webserver \(required\)`,
       'required apply failure',
     ].join(String.raw`[\s\S]*`)))
-    disposed = (globalThis as { __DSH_REQUIRED_TEST_DISPOSED__?: boolean }).__DSH_REQUIRED_TEST_DISPOSED__ ?? false
-    delete (globalThis as { __DSH_REQUIRED_TEST_DISPOSED__?: boolean }).__DSH_REQUIRED_TEST_DISPOSED__
+    disposed = (globalThis as { __CLH_REQUIRED_TEST_DISPOSED__?: boolean }).__CLH_REQUIRED_TEST_DISPOSED__ ?? false
+    delete (globalThis as { __CLH_REQUIRED_TEST_DISPOSED__?: boolean }).__CLH_REQUIRED_TEST_DISPOSED__
     expect(disposed).toBe(true)
   })
 

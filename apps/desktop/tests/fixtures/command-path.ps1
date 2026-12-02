@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 . $Worker
 $identity = [Guid]::NewGuid().ToString('N')
-$keyRoot = 'Software\DeepSeekHarness\CommandTests\' + $identity
+$keyRoot = 'Software\CinlanHarness\CommandTests\' + $identity
 $environmentKey = $keyRoot + '\Environment'
 $ownerKey = $keyRoot + '\Owner'
 $options = @{ EnvironmentKey=$environmentKey; OwnerKey=$ownerKey; MachinePath=''; MutexName=('Local\ClhCommandTest-' + $identity) }
@@ -24,9 +24,9 @@ try {
     $npm = Join-Path $Root 'npm'
     $system = Join-Path $Root 'system'
     New-Item -ItemType Directory -Force $desktop, $other, $npm, $system | Out-Null
-    [IO.File]::WriteAllText((Join-Path $desktop 'dsh.cmd'), 'fixture')
-    [IO.File]::WriteAllText((Join-Path $other 'dsh.cmd'), 'fixture')
-    [IO.File]::WriteAllText((Join-Path $npm 'dsh.cmd'), 'fixture')
+    [IO.File]::WriteAllText((Join-Path $desktop 'clh.cmd'), 'fixture')
+    [IO.File]::WriteAllText((Join-Path $other 'clh.cmd'), 'fixture')
+    [IO.File]::WriteAllText((Join-Path $npm 'clh.cmd'), 'fixture')
     $key = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($environmentKey)
     try { $key.SetValue('Path', $npm, [Microsoft.Win32.RegistryValueKind]::ExpandString) }
     finally { $key.Dispose() }
@@ -34,7 +34,7 @@ try {
     # .NET may expand a CI runner's short temporary-directory name.
     $desktop = $before.directory
     $other = (State $other).directory
-    Require ($before.activeCommand -eq (Join-Path $npm 'dsh.cmd')) 'existing npm command was not detected'
+    Require ($before.activeCommand -eq (Join-Path $npm 'clh.cmd')) 'existing npm command was not detected'
     [void](Apply 'install' $desktop)
     Require ((UserPath) -eq ($desktop + ';' + $npm)) 'installation changed unrelated PATH entries'
     $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($environmentKey, $true)
@@ -77,7 +77,7 @@ try {
     finally { $key.Dispose() }
     [void](Apply 'remove' $desktop)
     Require ((UserPath) -eq $manualPath) 'removal deleted a retained entry after the owned entry was removed manually'
-    [IO.File]::Delete((Join-Path $npm 'dsh.cmd'))
+    [IO.File]::Delete((Join-Path $npm 'clh.cmd'))
     [IO.File]::WriteAllText((Join-Path $npm 'dsh.ps1'), 'fixture')
     $options.MachinePath = ''
     Require ((State $desktop).activeCommand -eq (Join-Path $npm 'dsh.ps1')) 'PowerShell launcher was not detected'
@@ -96,7 +96,7 @@ try {
     $app = Join-Path $Root 'Uninstall A'
     $bin = Join-Path $app 'resources\runtime\cli\bin'
     New-Item -ItemType Directory -Force $bin | Out-Null
-    [IO.File]::WriteAllText((Join-Path $bin 'dsh.cmd'), 'fixture')
+    [IO.File]::WriteAllText((Join-Path $bin 'clh.cmd'), 'fixture')
     [void](Apply 'install' $other)
     $protocolKey = $keyRoot + '\Protocol'
     $foreignCommand = '"' + (Join-Path $other 'Cinlan Harness.exe') + '" "%1"'

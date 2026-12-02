@@ -5,7 +5,7 @@
  * catalog with contributions by availability, gives built-in Host rows their
  * localized face (presentation.ts), then position-filters; an empty query
  * lists the Add and Commands sections in usage order, a typed query ranks
- * every row through the shared search filter (`dsh-util-text-search`) over
+ * every row through the shared search filter (`clh-util-text-search`) over
  * name and label. Descriptions stay unmatched: this source shares one menu and
  * its default highlight with other sources, so a description-only hit would
  * take Enter from a name another group matched. A host/contribution name collision fails loud. Every

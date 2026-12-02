@@ -11,7 +11,7 @@ declare module '@cinlan/clh-client-ui-slots/client' {
   interface ResourceProtocolMap {
     /**
      * One workspace file's metadata, addressed as
-     * `dsh-resource://file/session/<sessionId>/<path>` (absolute or workspace-relative).
+     * `clh-resource://file/session/<sessionId>/<path>` (absolute or workspace-relative).
      */
     file: WorkspaceFileStat
   }
@@ -26,7 +26,7 @@ export interface WorkspaceFileParams {
 declare module '@cinlan/clh-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /**
-     * The address is not a `dsh-resource://file/` address in a scope the
+     * The address is not a `clh-resource://file/` address in a scope the
      * provider recognizes: `session/<sessionId>/<path>` or
      * `absolute/<absolute path>`. Raised by the Client provider; the Host never
      * emits it.

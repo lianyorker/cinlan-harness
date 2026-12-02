@@ -3,62 +3,62 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/attachment/attachment-local/README.md
 /:
-  en: 5d8d225549347391
-  zh: 0fc0e5ee73acf917
-/cinlan-ai-dsh-attachment-local:
-  en: d43be6d0218e5f22
-  zh: 444ec4f8125c08b9
-/cinlan-ai-dsh-attachment-local/summary:
-  en: 2350024cee2e9954
-  zh: 73a4900b1e40013b
-/cinlan-ai-dsh-attachment-local/table-of-contents:
+  en: 07f54eb4a9f09e65
+  zh: 8ad266bd44e56ca5
+/cinlan-clh-attachment-local:
+  en: cbaffd16a24967d7
+  zh: 52792db927348dc7
+/cinlan-clh-attachment-local/summary:
+  en: 598c7e7dff929a1d
+  zh: 48d0b04637125473
+/cinlan-clh-attachment-local/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-attachment-local/use-this-package:
+/cinlan-clh-attachment-local/use-this-package:
   en: 912a19be4b59ff8a
   zh: 9c14694cf2ebbaf2
-/cinlan-ai-dsh-attachment-local/use-this-package/minimal-configuration:
-  en: 407c75c6f2e8834b
-  zh: 35dbcf0974fa78bb
-/cinlan-ai-dsh-attachment-local/use-this-package/where-your-images-are-stored-and-how-long-they-last:
-  en: 4ee90b8f74baa38c
-  zh: 9c577709ec55eb82
-/cinlan-ai-dsh-attachment-local/use-this-package/what-happens-when-you-attach-an-image:
+/cinlan-clh-attachment-local/use-this-package/minimal-configuration:
+  en: 6cc4aad3985b060f
+  zh: b25066a301392c1e
+/cinlan-clh-attachment-local/use-this-package/where-your-images-are-stored-and-how-long-they-last:
+  en: bf18a3f621e91f4b
+  zh: b3661b3bdc0e27c6
+/cinlan-clh-attachment-local/use-this-package/what-happens-when-you-attach-an-image:
   en: 75ba799b1e4edba4
   zh: 06c5f76200e8da8a
-/cinlan-ai-dsh-attachment-local/use-this-package/request-image-byte-limits:
+/cinlan-clh-attachment-local/use-this-package/request-image-byte-limits:
   en: d2ad0b047828baf8
   zh: 9c22a4b87fafdbec
-/cinlan-ai-dsh-attachment-local/use-this-package/what-can-go-wrong:
+/cinlan-clh-attachment-local/use-this-package/what-can-go-wrong:
   en: 377696b2dc08b170
   zh: 6b831ef31c93f712
-/cinlan-ai-dsh-attachment-local/understand-the-implementation:
+/cinlan-clh-attachment-local/understand-the-implementation:
   en: e44b0aa3e234a0ef
   zh: b7dd6829478eb7f1
-/cinlan-ai-dsh-attachment-local/understand-the-implementation/design-decisions:
+/cinlan-clh-attachment-local/understand-the-implementation/design-decisions:
   en: dcd9857653645420
   zh: a27259a09f17465d
-/cinlan-ai-dsh-attachment-local/understand-the-implementation/write-and-read-paths:
-  en: 93c691ba1845b5bf
-  zh: c9902789a6611746
-/cinlan-ai-dsh-attachment-local/understand-the-implementation/source-map:
+/cinlan-clh-attachment-local/understand-the-implementation/write-and-read-paths:
+  en: d80499c9fef1ad69
+  zh: db441268ffb49e37
+/cinlan-clh-attachment-local/understand-the-implementation/source-map:
   en: 05af85aa85934d01
   zh: 1c89e80d496dc0a3
-/cinlan-ai-dsh-attachment-local/further-exploration:
-  en: f8b09b2542211379
-  zh: 57a8fa44aa76b737
-/cinlan-ai-dsh-attachment-local/model-experience:
+/cinlan-clh-attachment-local/further-exploration:
+  en: 90fe5e318c997b0e
+  zh: 29f0d3f4c8ed1ee0
+/cinlan-clh-attachment-local/model-experience:
   en: 2e18b3dfbc5af126
   zh: aaee1745632c561a
-/cinlan-ai-dsh-attachment-local/model-experience/kv-cache-effect:
+/cinlan-clh-attachment-local/model-experience/kv-cache-effect:
   en: 64670486210bdab7
   zh: 44c988dd6268c1ff
-/cinlan-ai-dsh-attachment-local/known-limitations-and-deferred-work:
+/cinlan-clh-attachment-local/known-limitations-and-deferred-work:
   en: 46a33da5b3740127
   zh: c3ac244228b81d8f
-/cinlan-ai-dsh-attachment-local/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-attachment-local/known-limitations-and-deferred-work/dev-note:
   en: d56846da29ad869c
   zh: 41e655e01351fd1d
-/cinlan-ai-dsh-attachment-local/known-limitations-and-deferred-work/dev-note/future-retention-and-remote-storage:
-  en: d4bbda6aadc3c879
-  zh: 97a22323e77affb3
+/cinlan-clh-attachment-local/known-limitations-and-deferred-work/dev-note/future-retention-and-remote-storage:
+  en: fbc56c2ec2ebe575
+  zh: da79098f704fcec4

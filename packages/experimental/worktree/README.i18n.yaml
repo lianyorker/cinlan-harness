@@ -5,33 +5,33 @@
 /:
   en: 734dfee12501df90
   zh: f927271b878df1dc
-/cinlan-ai-dsh-experimental-worktree:
-  en: 0fbe7569a8801a86
-  zh: 794c1773e8825da5
-/cinlan-ai-dsh-experimental-worktree/summary:
+/cinlan-clh-experimental-worktree:
+  en: b415d1a8572d44ea
+  zh: e65a4735e9278f33
+/cinlan-clh-experimental-worktree/summary:
   en: 2a42bb18e98089c3
   zh: ca21002331357f8f
-/cinlan-ai-dsh-experimental-worktree/table-of-contents:
+/cinlan-clh-experimental-worktree/table-of-contents:
   en: d152484eb41ac6b4
   zh: 2f8a621b991260a1
-/cinlan-ai-dsh-experimental-worktree/use-this-package:
-  en: 970b6012a5d40fdf
-  zh: 381d54542e0b5969
-/cinlan-ai-dsh-experimental-worktree/understand-the-implementation:
+/cinlan-clh-experimental-worktree/use-this-package:
+  en: c005d4942daa9aa4
+  zh: 1c4e6446e1e60b7d
+/cinlan-clh-experimental-worktree/understand-the-implementation:
   en: 8ea3030a792177a0
   zh: f953ee23511b5f37
-/cinlan-ai-dsh-experimental-worktree/further-exploration:
+/cinlan-clh-experimental-worktree/further-exploration:
   en: 5bcd45f0bba56207
   zh: fd6342fd6bac5179
-/cinlan-ai-dsh-experimental-worktree/model-experience:
+/cinlan-clh-experimental-worktree/model-experience:
   en: 4a3506885138c925
   zh: 7ac65dc18dc5c292
-/cinlan-ai-dsh-experimental-worktree/model-experience/kv-cache-effect:
+/cinlan-clh-experimental-worktree/model-experience/kv-cache-effect:
   en: 6826dfaadb24f3da
   zh: 2e2ee715247fc015
-/cinlan-ai-dsh-experimental-worktree/known-limitations-and-deferred-work:
+/cinlan-clh-experimental-worktree/known-limitations-and-deferred-work:
   en: df3f1f588c8b1a25
   zh: a9749e12525fb7fe
-/cinlan-ai-dsh-experimental-worktree/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-experimental-worktree/known-limitations-and-deferred-work/dev-note:
   en: ad12746a6cc96d8a
   zh: 66275f30a35c88e4

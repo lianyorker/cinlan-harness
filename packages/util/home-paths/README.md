@@ -63,7 +63,7 @@ const agents = resolveAgentsHome()   // configured path, else $CLH_AGENTS_HOME, 
 agentsHomeDisplay(agents)            // ~/.agents, or $CLH_AGENTS_HOME for any configured root
 ```
 
-`resolveAgentsHome` applies the same precedence, blank-value handling, and tilde expansion as `resolveClhHome`. The root is deliberately outside `$CLH_HOME` because other agent tools share it; `dsh-agent-instructions` reads its user-global `AGENTS.md`, and `dsh-skill-filesystem` scans its `skills/` directory.
+`resolveAgentsHome` applies the same precedence, blank-value handling, and tilde expansion as `resolveClhHome`. The root is deliberately outside `$CLH_HOME` because other agent tools share it; `clh-agent-instructions` reads its user-global `AGENTS.md`, and `clh-skill-filesystem` scans its `skills/` directory.
 
 ### Displaying a home
 

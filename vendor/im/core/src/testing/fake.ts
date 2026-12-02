@@ -1,5 +1,5 @@
 /**
- * `FakeAdapter`: an in-memory platform implementing the whole `Adapter` contract, so core and dsh-im tests can drive
+ * `FakeAdapter`: an in-memory platform implementing the whole `Adapter` contract, so core and clh-im tests can drive
  * the real pipeline (`bot.send`, `bot.edit`, `bot.stream`, `bot.render`, `prepare`) without a network.
  *
  * What it records: every platform operation in {@link FakeAdapter.operations} — `send`, `edit`, `delete`, `upload`,

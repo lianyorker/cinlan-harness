@@ -9,7 +9,7 @@ description: "桌面正式更新渠道由 latest 更名为 stable。"
 
 ## 变更
 
-桌面安装包、更新清单及渠道配置使用 `stable`，不再使用 `latest`。`nightly` 渠道不变。旧渠道值会被拒绝，不提供别名。网站名为 `dsh-latest-*` 的固定下载文件保持不变。
+桌面安装包、更新清单及渠道配置使用 `stable`，不再使用 `latest`。`nightly` 渠道不变。旧渠道值会被拒绝，不提供别名。网站名为 `clh-latest-*` 的固定下载文件保持不变。
 
 ## 迁移
 

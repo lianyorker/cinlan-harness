@@ -115,7 +115,7 @@ function composer(page: Page) {
 
 function selectedSession(page: Page): Promise<string | null> {
   return page.evaluate(() => {
-    const raw = localStorage.getItem('dsh.sessions.current')
+    const raw = localStorage.getItem('clh.sessions.current')
     const value: unknown = raw === null ? null : JSON.parse(raw)
     return typeof value === 'object' && value !== null && 'sessionId' in value
       && typeof value.sessionId === 'string' ? value.sessionId : null
@@ -124,7 +124,7 @@ function selectedSession(page: Page): Promise<string | null> {
 
 function storedDraft(page: Page, sessionId: SessionId): Promise<unknown> {
   return page.evaluate((id) => {
-    const raw = localStorage.getItem(`dsh.conversation.${id}`)
+    const raw = localStorage.getItem(`clh.conversation.${id}`)
     const value: unknown = raw === null ? null : JSON.parse(raw)
     return typeof value === 'object' && value !== null && 'draft' in value ? value.draft : null
   }, sessionId)
@@ -133,7 +133,7 @@ function storedDraft(page: Page, sessionId: SessionId): Promise<unknown> {
 async function writeStoredDrafts(page: Page, drafts: readonly { sessionId: SessionId; draft: string | DraftSnapshot }[]): Promise<void> {
   await page.evaluate((drafts) => {
     for (const { sessionId, draft } of drafts) {
-      const key = `dsh.conversation.${sessionId}`
+      const key = `clh.conversation.${sessionId}`
       const raw = localStorage.getItem(key)
       const saved: unknown = raw === null ? { view: null, viewRequest: null } : JSON.parse(raw)
       if (typeof saved !== 'object' || saved === null || Array.isArray(saved)) {

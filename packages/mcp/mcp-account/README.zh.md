@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-Linear、Notion 等 MCP 连接器插件通过 `ctx.mcpAccounts` 注册其 OAuth 服务器，在插件页显示账号。本服务把账号注册到[连接器账号注册表](../../client/ui-connector-account/README.zh.md)，并把 [MCP 管理器](../mcp-manager/README.zh.md)对该服务器的视图映射为区块：状态、进行中的授权，以及适用的按钮。连接、取消、退出登录和重试都通过 Host 上的管理器执行。每个连接器只提供点出其服务名称的文案。Web 与桌面端组合通过 [`dsh-web-app`](../../bundle/web-app/README.zh.md) 加载本包。
+Linear、Notion 等 MCP 连接器插件通过 `ctx.mcpAccounts` 注册其 OAuth 服务器，在插件页显示账号。本服务把账号注册到[连接器账号注册表](../../client/ui-connector-account/README.zh.md)，并把 [MCP 管理器](../mcp-manager/README.zh.md)对该服务器的视图映射为区块：状态、进行中的授权，以及适用的按钮。连接、取消、退出登录和重试都通过 Host 上的管理器执行。每个连接器只提供点出其服务名称的文案。Web 与桌面端组合通过 [`clh-web-app`](../../bundle/web-app/README.zh.md) 加载本包。
 
 ## 目录
 

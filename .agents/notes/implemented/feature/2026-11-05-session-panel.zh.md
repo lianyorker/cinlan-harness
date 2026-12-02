@@ -10,7 +10,7 @@ Status: implemented
 
 ## Decision
 
-[`dsh-client-ui-session-panel`](../../../../packages/client/ui-session-panel/README.zh.md) 新增一个会话标题栏开关（`conversation.session.header.utilities`，order −10）和一块悬浮面板，面板占用 `conversation.chat.aside`：这是 [`ui-chat`](../../../../packages/client/ui-chat/README.zh.md#scroll-ownership) 在 Chat 视图中、轮次轨道旁渲染的 slot。侧边层是 Chat 外框顶部的零高度图层，与轮次轨道一样在共享滚动容器内 sticky 定位：面板不随正文滚动，继承滚动容器的输入框区域与视口高度，也不需要 Conversation 外壳提供落位。Chat 以外的视图不显示面板。
+[`clh-client-ui-session-panel`](../../../../packages/client/ui-session-panel/README.zh.md) 新增一个会话标题栏开关（`conversation.session.header.utilities`，order −10）和一块悬浮面板，面板占用 `conversation.chat.aside`：这是 [`ui-chat`](../../../../packages/client/ui-chat/README.zh.md#scroll-ownership) 在 Chat 视图中、轮次轨道旁渲染的 slot。侧边层是 Chat 外框顶部的零高度图层，与轮次轨道一样在共享滚动容器内 sticky 定位：面板不随正文滚动，继承滚动容器的输入框区域与视口高度，也不需要 Conversation 外壳提供落位。Chat 以外的视图不显示面板。
 
 ### 停靠取决于正文留白
 
@@ -35,7 +35,7 @@ Status: implemented
 ## Alternatives considered
 
 - **落位在 `conversation.content`。** 已否决：这种做法让 `ui-conversation` 在宽度拖拽条旁、滚动容器之外渲染面板，由宽度控件把留白测量结果写入按会话划分的 `ctx.uiConversation.layouts` source，并把输入框区域与视口高度变量从滚动容器挪到正文容器上，使落位能读到它们。Conversation 外壳因此要为单个功能承担几何测量和变量位置；而不随滚动的界面元素可以像轮次轨道那样在滚动容器内 sticky 定位，要测量的正文列也本来就归 Chat 视图所有。
-- **右侧栏标签页。** 变更请求已有这种实现，但它显示时会压窄正文，一次只显示一个标签页，而且 [UI 指南](../../../skills/dsh-client-ui-ux/SKILL.md#reuse-before-adding)把侧栏留给按需打开的内容，而不是常驻摘要。
+- **右侧栏标签页。** 变更请求已有这种实现，但它显示时会压窄正文，一次只显示一个标签页，而且 [UI 指南](../../../skills/clh-client-ui-ux/SKILL.md#reuse-before-adding)把侧栏留给按需打开的内容，而不是常驻摘要。
 - **dock kit 的悬浮窗。** `FloatLayer` 窗口可拖拽、可缩放、按视口坐标定位；锚定在正文留白的摘要用不上这些能力，还要对抗窗口自身的定位规则。
 - **按视口宽度断点。** 正文宽度自适应、可拖拽，右侧栏占用可变宽度，视口断点要么遮挡正文，要么在空间充足时也隐藏面板。
 - **纯 CSS 隐藏加点击时读取。** 对留白做容器查询可以隐藏停靠面板，开关在按下时读取计算结果，与后台任务按钮的做法相同。但开关渲染时仍不知道面板是否显示，偏好为停靠而留白不足时，`aria-expanded` 与提示文字都会出错。

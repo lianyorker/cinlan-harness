@@ -45,7 +45,7 @@ CLI 应用插件的 Host 行注入 `upstreamSkills` 并调用一次 `register`�
 | `skillsUrls` | `['https://codeload.github.com']` | 按顺序尝试的 HTTPS 归档下载前缀，不含查询串、片段或凭据；对每个已注册的插件生效 |
 | `skillsTimeoutMs` | `120000` | 一个前缀送达完整归档的时限（整数毫秒），超时后尝试下一个；对每个已注册的插件生效 |
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#cinlan-aidsh-upstream-skills)是每个可接受字段的完整来源。`skillsUrls` 为空、某个前缀无法解析为这样的 URL，或 `skillsTimeoutMs` 小于 1 或大于 2147483647，都在加载时失败。
+生成的[配置目录](../../../docs/config-catalog.zh.md#cinlanclh-upstream-skills)是每个可接受字段的完整来源。`skillsUrls` 为空、某个前缀无法解析为这样的 URL，或 `skillsTimeoutMs` 小于 1 或大于 2147483647，都在加载时失败。
 
 ### 注册入口技能
 
@@ -136,11 +136,11 @@ Service 按顺序从每个 `skillsUrls` 前缀下载 `<前缀>/<owner>/<reposito
 <a id="model-experience"></a>
 ## 模型体验
 
-间接影响：上游文件发布后，`dsh-tool-skill` 在目录中列出入口技能，并在返回入口正文时以句柄的 `directory` 作为技能的基础目录。没有插件注册时，Service 不向模型请求添加任何内容。
+间接影响：上游文件发布后，`clh-tool-skill` 在目录中列出入口技能，并在返回入口正文时以句柄的 `directory` 作为技能的基础目录。没有插件注册时，Service 不向模型请求添加任何内容。
 
 #### KV Cache 影响
 
-加载时文件已在位，入口技能就出现在会话的第一份目录中。下载在第一份目录之后完成时，`dsh-tool-skill` 追加一份包含入口技能的替换目录；之前的请求 token 不变。
+加载时文件已在位，入口技能就出现在会话的第一份目录中。下载在第一份目录之后完成时，`clh-tool-skill` 追加一份包含入口技能的替换目录；之前的请求 token 不变。
 
 ## 已知限制与后续工作
 

@@ -173,7 +173,7 @@ class UiWorkspaceService extends Service implements UiWorkspace {
   }>()
   private readonly lifetime = new AbortController()
   private readonly selection = createSnapshotStore<MainSelection>(
-    {}, { persist: { name: 'dsh.sessions.current' } },
+    {}, { persist: { name: 'clh.sessions.current' } },
   )
   private mainReference: SessionReference | undefined
   private readonly recentViews: RecentSessionViews

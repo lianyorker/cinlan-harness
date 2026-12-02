@@ -68,8 +68,8 @@ describe('desktop macOS release signature', () => {
     }
     expect(portablePath(clhFiles.from)).toContain('/.desktop-build/targets/mac-arm64/dsh')
     expect(clhFiles.to).toBe('clh')
-    expect(portablePath(clhNodeModules.from)).toContain('/.desktop-build/targets/mac-arm64/dsh/node_modules')
-    expect(clhNodeModules.to).toBe('dsh/node_modules')
+    expect(portablePath(clhNodeModules.from)).toContain('/.desktop-build/targets/mac-arm64/clh/node_modules')
+    expect(clhNodeModules.to).toBe('clh/node_modules')
     expect(config.asarUnpack).toEqual(expect.arrayContaining([
       '**/*.{node,dylib,dll,so,exe}',
       '**/@vscode/ripgrep-*/bin/rg',
@@ -81,7 +81,7 @@ describe('desktop macOS release signature', () => {
         identity: RELEASE_ENVIRONMENT.CLH_DESKTOP_MACOS_SIGNING_IDENTITY,
         forceCodeSigning: true,
         notarize: true,
-        signIgnore: ['/Contents/Resources/app\\.asar\\.unpacked/dsh(?:/|$)', '/Contents/Resources/runtime/primary-runtime(?:/|$)', '\\.pak$'],
+        signIgnore: ['/Contents/Resources/app\\.asar\\.unpacked/clh(?:/|$)', '/Contents/Resources/runtime/primary-runtime(?:/|$)', '\\.pak$'],
       },
       dmg: {
         format: 'ULMO',
@@ -90,7 +90,7 @@ describe('desktop macOS release signature', () => {
       },
       publish: [{
         provider: 'generic',
-        url: 'https://desktop-updates.example.com/dsh-desk/0123456789abcdef0123456789abcdef/feeds/mac-arm64/',
+        url: 'https://desktop-updates.example.com/clh-desk/0123456789abcdef0123456789abcdef/feeds/mac-arm64/',
         channel: 'stable',
       }],
     })

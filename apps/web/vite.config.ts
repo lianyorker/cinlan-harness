@@ -9,7 +9,7 @@ import { productWebBundleIsolation } from './product-isolation.ts'
 import { katexWoff2Fonts } from './katex-fonts.ts'
 
 const src = (rel: string): string => fileURLToPath(new URL(rel, import.meta.url))
-const STANDALONE_ERROR = 'apps/web is not a standalone application: bare Vite cannot inject window.__DSH_BOOT__. '
+const STANDALONE_ERROR = 'apps/web is not a standalone application: bare Vite cannot inject window.__CLH_BOOT__. '
   + 'From a repository checkout, run `pnpm clh web`; an installed package uses `clh web`. '
   + 'For client-plugin HMR, run `pnpm run dev:web`, which starts `clh web` and the rebuild watchers together.'
 const DEFAULT_CLIENT_TITLE = 'CLH Local Build'

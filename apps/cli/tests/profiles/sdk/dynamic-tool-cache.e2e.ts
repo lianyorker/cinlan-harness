@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { lastAssistantStreamChunk, type RetryPolicyConfig, type TokenUsage } from '@cinlan/clh-llm'
-import { DeepSeekHarness } from '@cinlan/clh-sdk-client'
+import { CinlanHarness } from '@cinlan/clh-sdk-client'
 import type { SessionEvent } from '@cinlan/clh-session'
 import { describe, expect, it, onTestFinished } from 'vitest'
 
@@ -89,7 +89,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('SDK native tool updates with rea
       { id: 'plugin-package-inventory-cinlan', disabled: true },
       { insert: [{ id: 'sdk-dynamic-tool-cache-fixture', name: fixturePath, config: { evidencePath, callsPath, sampleLabel, updatePrompt } }] },
     ]))
-    const harness = new DeepSeekHarness({
+    const harness = new CinlanHarness({
       clhBin, profile: 'sdk', patches: [patch], clhHome: join(root, 'home'),
       cwd: root, processCwd: root, provider: 'cinlan-official', model: 'cinlan-flash',
       env: { ...process.env, CLH_TELEMETRY_DISABLED: '1', CLH_PERMISSION_MODE: 'danger-full-access' },

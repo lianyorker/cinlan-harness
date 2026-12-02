@@ -471,9 +471,9 @@ describe('ModelSelect reasoning effort', () => {
     // Outside the composer subtree — column overflow clips cannot crop it.
     expect(container.contains(menu)).toBe(false)
     expect(document.body.contains(menu)).toBe(true)
-    const anchor = trigger.style.getPropertyValue('--dsh-model-anchor')
-    expect(anchor).toMatch(/^--dsh-model-/)
-    expect(menu.style.getPropertyValue('--dsh-model-anchor')).toBe(anchor)
+    const anchor = trigger.style.getPropertyValue('--clh-model-anchor')
+    expect(anchor).toMatch(/^--clh-model-/)
+    expect(menu.style.getPropertyValue('--clh-model-anchor')).toBe(anchor)
     expect(menu.style.left).toBe('')
     expect(menu.style.top).toBe('')
     expect(measure).not.toHaveBeenCalled()

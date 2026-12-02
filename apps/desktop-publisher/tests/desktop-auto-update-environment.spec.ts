@@ -30,9 +30,9 @@ describe('desktop auto-update environment', () => {
     expect(resolveDesktopAutoUpdateConfig({ DOWNLOAD_TEST_ORIGIN: 'https://updates.example.com',
       DOWNLOAD_TEST_RELEASE_ID: RELEASE_ID }, platform, arch)).toMatchObject({
       channel: 'stable',
-      publicUrl: `https://updates.example.com/dsh-desk/${RELEASE_ID}/feeds/${target}/`,
-      keyPrefix: `dsh-desk/${RELEASE_ID}/feeds/${target}`,
-      binaryKeyPrefix: `dsh-desk/${RELEASE_ID}/bin/${target}/stable`,
+      publicUrl: `https://updates.example.com/clh-desk/${RELEASE_ID}/feeds/${target}/`,
+      keyPrefix: `clh-desk/${RELEASE_ID}/feeds/${target}`,
+      binaryKeyPrefix: `clh-desk/${RELEASE_ID}/bin/${target}/stable`,
     })
   })
 
@@ -45,9 +45,9 @@ describe('desktop auto-update environment', () => {
       environment: 'test', channel: 'stable',
       target: 'mac-arm64',
       origin: 'https://desktop-updates.example.com',
-      publicUrl: `https://desktop-updates.example.com/dsh-desk/${RELEASE_ID}/feeds/mac-arm64/`,
-      keyPrefix: `dsh-desk/${RELEASE_ID}/feeds/mac-arm64`,
-      binaryKeyPrefix: `dsh-desk/${RELEASE_ID}/bin/mac-arm64/stable`,
+      publicUrl: `https://desktop-updates.example.com/clh-desk/${RELEASE_ID}/feeds/mac-arm64/`,
+      keyPrefix: `clh-desk/${RELEASE_ID}/feeds/mac-arm64`,
+      binaryKeyPrefix: `clh-desk/${RELEASE_ID}/bin/mac-arm64/stable`,
     })
     expect(resolveDesktopUploadConfig({
       DOWNLOAD_TEST_ORIGIN: 'https://desktop-updates.example.com/',
@@ -68,8 +68,8 @@ describe('desktop auto-update environment', () => {
       environment: 'production',
       channel: 'stable',
       target: 'win-x64',
-      publicUrl: 'https://download.cinlan.com/dsh-desk/feeds/win-x64/',
-      binaryKeyPrefix: 'dsh-desk/bin/win-x64/stable',
+      publicUrl: 'https://download.cinlan.com/clh-desk/feeds/win-x64/',
+      binaryKeyPrefix: 'clh-desk/bin/win-x64/stable',
     })
     expect(resolveDesktopUploadConfig({
       CLH_DESKTOP_AUTO_UPDATE_ENV: 'production',
@@ -125,7 +125,7 @@ describe('desktop auto-update environment', () => {
       CLH_DESKTOP_UPDATE_CHANNEL: 'nightly',
     }, 'win32', 'x64')).toMatchObject({
       channel: 'nightly',
-      binaryKeyPrefix: 'dsh-desk/bin/win-x64',
+      binaryKeyPrefix: 'clh-desk/bin/win-x64',
     })
     expect(() => desktopUpdateMetadataFilename('not-semver', 'darwin')).toThrow(/invalid Desktop version/u)
     expect(() => desktopUpdateMetadataFilename('1.2.3', 'linux')).toThrow(/unsupported metadata platform/u)
@@ -133,9 +133,9 @@ describe('desktop auto-update environment', () => {
 })
 
 it.each([
-  ['mac-arm64', 'dsh-latest-macos-arm64.dmg'],
-  ['mac-x64', 'dsh-latest-macos-x64.dmg'],
-  ['win-x64', 'dsh-latest-windows-x64.exe'],
+  ['mac-arm64', 'clh-latest-macos-arm64.dmg'],
+  ['mac-x64', 'clh-latest-macos-x64.dmg'],
+  ['win-x64', 'clh-latest-windows-x64.exe'],
 ] as const)('uses the production origin for website target %s', (target, filename) => {
   expect(desktopWebsiteInstallerUrl(target)).toBe(`https://download.cinlan.com/desktop/${filename}`)
 })
@@ -144,8 +144,8 @@ it.each([['darwin', 'arm64', 'mac-arm64', 'stable-mac.yml'], ['darwin', 'x64', '
 ('routes stable metadata and binaries separately for %s %s', (platform, arch, target, filename) => {
   const config = resolveDesktopAutoUpdateConfig({ CLH_DESKTOP_AUTO_UPDATE_ENV: 'production', CLH_DESKTOP_UPDATE_CHANNEL: 'stable' }, platform, arch)
   expect(config.channel).toBe('stable')
-  expect(config.keyPrefix).toBe(`dsh-desk/feeds/${target}`)
-  expect(config.binaryKeyPrefix).toBe(`dsh-desk/bin/${target}/stable`)
+  expect(config.keyPrefix).toBe(`clh-desk/feeds/${target}`)
+  expect(config.binaryKeyPrefix).toBe(`clh-desk/bin/${target}/stable`)
   expect(desktopUpdateMetadataFilename('1.0.0', platform, config.channel)).toBe(filename)
   expect(() => resolveDesktopAutoUpdateConfig({ CLH_DESKTOP_UPDATE_CHANNEL: 'latest' }, platform, arch)).toThrow(/channel/u)
 })

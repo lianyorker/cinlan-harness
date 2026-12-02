@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.1-alpha.3/plugin-engines-dsh/guide.md
 /:
-  en: 8b4090927cfab760
-  zh: 47917ce765e1930a
-/plugin-compatibility-reads-engines-dsh-first:
-  en: 99c73d9da5c7552d
-  zh: 9b7165d489c1960e
-/plugin-compatibility-reads-engines-dsh-first/change:
-  en: 3f4e014fb77f956b
-  zh: 33faefae854d381e
-/plugin-compatibility-reads-engines-dsh-first/migration:
-  en: 57676d075c62d8c9
-  zh: 460daff143c5d044
+  en: fe0eff756db1c60b
+  zh: 7b395435d85c40b8
+/plugin-compatibility-reads-engines-clh-first:
+  en: 430428eff687d4b4
+  zh: 2349cbae249b68b8
+/plugin-compatibility-reads-engines-clh-first/change:
+  en: 0b9d836722ee0042
+  zh: 513228a7bddd9e11
+/plugin-compatibility-reads-engines-clh-first/migration:
+  en: 295ff84aff154c65
+  zh: c40b644a0bbff67c

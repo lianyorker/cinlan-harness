@@ -5,7 +5,7 @@ import type { SessionId } from '@cinlan/clh-session/types'
 import { RemoteError, remoteErrorOf } from '@cinlan/clh-typert-protocol'
 
 /** Resource prefix for a side conversation; the remainder is the encoded child Session identity. */
-export const SIDECHAT_ADDRESS = 'dsh-resource://sidechat/session/'
+export const SIDECHAT_ADDRESS = 'clh-resource://sidechat/session/'
 
 declare module '@cinlan/clh-api-session-controller/client' {
   interface SessionReferenceSourceMap {

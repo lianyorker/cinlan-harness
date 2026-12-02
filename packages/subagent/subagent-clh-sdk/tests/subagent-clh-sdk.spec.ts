@@ -18,13 +18,13 @@ import SubagentRuntime from '@cinlan/clh-subagent'
 import SessionProjectionRegistry from '@cinlan/clh-session-projection'
 import type { Agent, AgentOptions } from '@cinlan/clh-agent'
 import {
-  DeepSeekHarness,
+  CinlanHarness,
   HarnessClient,
   SdkProtocolError,
 } from '@cinlan/clh-sdk-client'
-import { createProcessDeepSeekHarness } from '../../../sdk/client/src/api.ts'
+import { createProcessCinlanHarness } from '../../../sdk/client/src/api.ts'
 import type { RuntimeProcessOptions } from '../../../sdk/client/src/launch.ts'
-import type { DeepSeekHarnessOptions } from '@cinlan/clh-sdk-client'
+import type { CinlanHarnessOptions } from '@cinlan/clh-sdk-client'
 import { brandString } from '@cinlan/clh-brand'
 import type { ReasoningEffortId } from '@cinlan/clh-llm/types'
 import * as sdk from '../src/index.ts'
@@ -44,7 +44,7 @@ const existingPatch = fileURLToPath(new URL(
   import.meta.url,
 ))
 const defaultCreateHarness = runInternals.createHarness.bind(runInternals)
-let createdHarnessOptions: DeepSeekHarnessOptions[] = []
+let createdHarnessOptions: CinlanHarnessOptions[] = []
 
 beforeEach(() => {
   createdHarnessOptions = []
@@ -62,7 +62,7 @@ beforeEach(() => {
       ...options.disposeEofGraceMs === undefined ? {} : { disposeEofGraceMs: options.disposeEofGraceMs },
       ...options.disposeGraceMs === undefined ? {} : { disposeGraceMs: options.disposeGraceMs },
     }
-    return createProcessDeepSeekHarness(runtime, options)
+    return createProcessCinlanHarness(runtime, options)
   }
 })
 
@@ -155,10 +155,10 @@ describe('sdkChildOutcome', () => {
   })
 })
 
-describe('dsh-subagent-clh-sdk provider', () => {
+describe('clh-subagent-clh-sdk provider', () => {
   it('constructs the production dsh-backed harness lazily', async () => {
     const harness = defaultCreateHarness({})
-    expect(harness).toBeInstanceOf((await import('@cinlan/clh-sdk-client')).DeepSeekHarness)
+    expect(harness).toBeInstanceOf((await import('@cinlan/clh-sdk-client')).CinlanHarness)
     await harness.close()
   })
 
@@ -416,7 +416,7 @@ describe('dsh-subagent-clh-sdk provider', () => {
 
   it('reports only safe shutdown facts when cancelled startup rollback fails', async () => {
     const rawCleanup = 'cancelled shutdown leaked SECRET_TOKEN'
-    const spy = vi.spyOn(DeepSeekHarness.prototype, 'close').mockImplementation(async function (this: DeepSeekHarness) {
+    const spy = vi.spyOn(CinlanHarness.prototype, 'close').mockImplementation(async function (this: CinlanHarness) {
       spy.mockRestore()
       await this.close()
       throw new Error(rawCleanup)
@@ -450,8 +450,8 @@ describe('dsh-subagent-clh-sdk provider', () => {
 
   it('keeps an initialize failure authoritative when a later abort flag is already set', async () => {
     const rawFailure = new SdkProtocolError('scripted initialize rejection')
-    const start = vi.spyOn(DeepSeekHarness.prototype, 'start').mockRejectedValue(rawFailure)
-    const close = vi.spyOn(DeepSeekHarness.prototype, 'close').mockResolvedValue()
+    const start = vi.spyOn(CinlanHarness.prototype, 'start').mockRejectedValue(rawFailure)
+    const close = vi.spyOn(CinlanHarness.prototype, 'close').mockResolvedValue()
     try {
       const controller = new AbortController()
       const pending = startSdkRun(request('p', controller.signal), {
@@ -816,7 +816,7 @@ describe('dsh-subagent-clh-sdk provider', () => {
   it('wraps a shutdown rejection with safe facts after the runtime is reaped', async () => {
     const rawCleanup = 'shutdown failed at /private/path SECRET_TOKEN'
     const ctx = await setup()
-    const spy = vi.spyOn(DeepSeekHarness.prototype, 'close').mockImplementation(async function (this: DeepSeekHarness) {
+    const spy = vi.spyOn(CinlanHarness.prototype, 'close').mockImplementation(async function (this: CinlanHarness) {
       spy.mockRestore()
       await this.close()
       throw new Error(rawCleanup)

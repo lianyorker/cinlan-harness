@@ -25,7 +25,7 @@ declare module '@cinlan/clh-client-ui-slots/client' {
   }
 }
 
-const A = 'dsh-resource://feed/one'
+const A = 'clh-resource://feed/one'
 let runtime: SlotTestRuntime | undefined
 
 afterEach(async () => {

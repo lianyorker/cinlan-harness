@@ -5,33 +5,33 @@
 /:
   en: 5c5d7b5f1329ac1b
   zh: b68d332df957109f
-/cinlan-ai-dsh-computer-use:
-  en: 2efee0c5f0d577bc
-  zh: fef4b81bfc121052
-/cinlan-ai-dsh-computer-use/summary:
-  en: 4cb331c550852b23
-  zh: d638995ab250397b
-/cinlan-ai-dsh-computer-use/table-of-contents:
+/cinlan-clh-computer-use:
+  en: 9a54ca3f61147a3f
+  zh: 9744608e0a1682a3
+/cinlan-clh-computer-use/summary:
+  en: 411e6fafca233ff6
+  zh: 290c12b045108dca
+/cinlan-clh-computer-use/table-of-contents:
   en: d152484eb41ac6b4
   zh: 405b30feaf48c087
-/cinlan-ai-dsh-computer-use/use-this-package:
-  en: 66ffc2bb7d3fde41
-  zh: 4066645e046da98a
-/cinlan-ai-dsh-computer-use/understand-the-implementation:
+/cinlan-clh-computer-use/use-this-package:
+  en: 5cda78dc54ca84c2
+  zh: cf023286045f8772
+/cinlan-clh-computer-use/understand-the-implementation:
   en: 181679887837591a
   zh: cc2e96766ce0aa63
-/cinlan-ai-dsh-computer-use/further-exploration:
-  en: e990ed841c860934
-  zh: 9c0f6ff0f5ff758a
-/cinlan-ai-dsh-computer-use/model-experience:
+/cinlan-clh-computer-use/further-exploration:
+  en: 0299688fb7906472
+  zh: ac044bd2697fe47b
+/cinlan-clh-computer-use/model-experience:
   en: 8780c250dfaefaaa
   zh: 1c4b3598a131fb65
-/cinlan-ai-dsh-computer-use/model-experience/kv-cache-effect:
+/cinlan-clh-computer-use/model-experience/kv-cache-effect:
   en: 0cc866a67a19d08b
   zh: e1c3bb5ee2fed596
-/cinlan-ai-dsh-computer-use/known-limitations-and-deferred-work:
-  en: 6b8a90585a227a46
-  zh: 7e0e3bf026fd67e9
-/cinlan-ai-dsh-computer-use/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-computer-use/known-limitations-and-deferred-work:
+  en: 563f16f5b32058b6
+  zh: 8cad7175edc99127
+/cinlan-clh-computer-use/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 6c5f9788c6536776

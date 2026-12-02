@@ -1,7 +1,7 @@
 // Web e2e scenarios: live-turn interactions — running-draft submission,
 // cancellation, error surfacing, transient-retry recovery, and retry
 // exhaustion, all through the real composition and wire. The model adapter is
-// dsh-llm-replay with override
+// clh-llm-replay with override
 // sidecars: `hang` (+ a readyFile marker) makes mid-stream cancel
 // deterministic by construction, `throw` entries express provider failures by
 // stable code, and `{ patches }` augmentation injects transient throws before

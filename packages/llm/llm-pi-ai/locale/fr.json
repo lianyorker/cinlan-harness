@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "adaptation du modèle pi-ai",
-    "description": "Fournir une adaptation de modèle Cinlan via pi-ai pour Cinlan Harness en tant qu'implémentation vérifiée par la conception de dsh-llm-cinlan."
+    "description": "Fournir une adaptation de modèle Cinlan via pi-ai pour Cinlan Harness en tant qu'implémentation vérifiée par la conception de clh-llm-cinlan."
   }
 }

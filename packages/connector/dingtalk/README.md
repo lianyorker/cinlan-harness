@@ -69,7 +69,7 @@ A check runs `auth status --format json`, which refreshes an expired access toke
 
 An account check or sign-out gets the `commandTimeoutMs` of the [`cli-account` row](../cli-account/README.md#use-this-package), 30 seconds by default. Sign-in waits up to 10 minutes for the user, and each command keeps at most 1 MiB of stdout; the CLI account Service fixes both limits. dws itself stops waiting for authorization after 6 minutes.
 
-The generated [config catalog](../../../docs/config-catalog.md#cinlan-aidsh-dingtalk) is the exhaustive source of supported fields.
+The generated [config catalog](../../../docs/config-catalog.md#cinlanclh-dingtalk) is the exhaustive source of supported fields.
 
 -----
 

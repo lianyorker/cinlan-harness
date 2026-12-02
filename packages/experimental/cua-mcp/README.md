@@ -28,7 +28,7 @@ This experimental bundle composes the standalone `cua-mcp` profile, an MCP stdio
 
 ### Start the server
 
-The bundle is a runtime dependency of the `clh` installation, so a profile that selects it as its only layer loads it from the installation; no pnpm, registry, or network access is involved. Create the profile once under the Harness home (`$CLH_HOME`, by default `~/.clh`); `clh --profile cua-mcp` is then the stdio command, and a source checkout runs it through `pnpm clh` after `pnpm run build`. Do not add the bundle to a profile that already composes `dsh-base`, such as the one `clh plugin --profile cua-mcp add` creates: both compositions declare the same row ids, which is also why the Web plugin page hides this bundle while the Host inventory still reports it as optional.
+The bundle is a runtime dependency of the `clh` installation, so a profile that selects it as its only layer loads it from the installation; no pnpm, registry, or network access is involved. Create the profile once under the Harness home (`$CLH_HOME`, by default `~/.clh`); `clh --profile cua-mcp` is then the stdio command, and a source checkout runs it through `pnpm clh` after `pnpm run build`. Do not add the bundle to a profile that already composes `clh-base`, such as the one `clh plugin --profile cua-mcp add` creates: both compositions declare the same row ids, which is also why the Web plugin page hides this bundle while the Host inventory still reports it as optional.
 
 ```sh
 mkdir -p "${CLH_HOME:-$HOME/.clh}/profiles/cua-mcp"
@@ -38,7 +38,7 @@ printf '%s\n' '{ "name": "dsh-profile-cua-mcp", "private": true, "dependencies":
 The Python runtime wheel ships the same installation: write the same manifest under the home the harness passes as `CLH_HOME`, then use its executable as the stdio command:
 
 ```python
-from deepseek_harness_runtime import resolve_bundled_launch_args
+from cinlan_harness_runtime import resolve_bundled_launch_args
 
 command = [*resolve_bundled_launch_args(), "--profile", "cua-mcp"]  # the MCP stdio command
 ```
@@ -72,13 +72,13 @@ For Claude Code, register the same entry with a ten-minute tool timeout:
 claude mcp add-json clh_cua '{"type":"stdio","command":"/absolute/path/to/dsh","args":["--profile","cua-mcp"],"env":{"CLH_HOME":"/absolute/path/to/dsh-home","CLH_CUA_CONSENT":"elicit"},"timeout":600000,"alwaysLoad":true}'
 ```
 
-Other clients take the same `command`, `args`, and `env` under `mcpServers`. The Claude Code, `dsh-mcp-client`, and Codex entries were exercised against a real macOS desktop, Codex through `codex exec` on codex-cli 0.153.2 and 0.166.0-alpha.5.1 with `CLH_CUA_CONSENT=allow`; no client has driven a Windows desktop through this profile. Codex's interactive approval prompts and its elicitation forwarding were not exercised here; per the Codex configuration reference as of 2026-11-11, Codex forwards elicitations only with `approval_policy.granular.mcp_elicitations = true`. CLH's own `dsh-mcp-client` declares no elicitation capability, and Claude Code 2.1 print mode declines elicitations, so unattended runs through those clients need `CLH_CUA_CONSENT=allow`.
+Other clients take the same `command`, `args`, and `env` under `mcpServers`. The Claude Code, `clh-mcp-client`, and Codex entries were exercised against a real macOS desktop, Codex through `codex exec` on codex-cli 0.153.2 and 0.166.0-alpha.5.1 with `CLH_CUA_CONSENT=allow`; no client has driven a Windows desktop through this profile. Codex's interactive approval prompts and its elicitation forwarding were not exercised here; per the Codex configuration reference as of 2026-11-11, Codex forwards elicitations only with `approval_policy.granular.mcp_elicitations = true`. CLH's own `clh-mcp-client` declares no elicitation capability, and Claude Code 2.1 print mode declines elicitations, so unattended runs through those clients need `CLH_CUA_CONSENT=allow`.
 
 A client that allows tools by name must allow all three: without `cua_get_api_reference` its model has no `cua` API reference. Give the server a Harness home that no profile with uncompressed Session logs shares: this profile writes zstd-compressed logs under `sessions`, and a profile that sets `compression: none`, such as `sdk-minimal`, fails Session queries on a directory that holds them.
 
 On macOS the profile prepares the signed Computer Use helper on first start and needs Accessibility and Screen Recording permissions for it; the [macOS provider](../cua-macos/README.md) owns that setup. This profile has no permission page, so grant both in System Settings → Privacy & Security by adding the helper application: a source checkout prepares `CLH Computer Use Dev.app` under the macOS provider package's `native/.build/prepared/<arch>/<build>/` directory, where `current.json` names the selected build; an installed package ships `CLH Computer Use.app`. Until both are granted, `await cua.getCapabilities()` reports the missing flags and application operations fail; a locked desktop fails them with `SESSION_LOCKED`.
 
-On native Windows the profile mounts the [Windows provider](../cua-windows/README.md), which owns helper setup: a source checkout builds the helper with the .NET 10 SDK on PATH, and an npm installation ships none. For such an installation, name the helper with `helperPath` on the `cua-mcp-provider-windows` row in the profile's `cordis.patch.yml`: the absolute path of `dsh-cua-windows.exe`, from the extracted standalone ZIP on x64 or a matching build on ARM64. A patch replaces the row's whole config, so restate the bundle's fields:
+On native Windows the profile mounts the [Windows provider](../cua-windows/README.md), which owns helper setup: a source checkout builds the helper with the .NET 10 SDK on PATH, and an npm installation ships none. For such an installation, name the helper with `helperPath` on the `cua-mcp-provider-windows` row in the profile's `cordis.patch.yml`: the absolute path of `clh-cua-windows.exe`, from the extracted standalone ZIP on x64 or a matching build on ARM64. A patch replaces the row's whole config, so restate the bundle's fields:
 
 ```yaml
 - id: cua-mcp-provider-windows
@@ -87,7 +87,7 @@ On native Windows the profile mounts the [Windows provider](../cua-windows/READM
     screenshotTarget:
       longEdge: 2048
       maxBytes: 2097152
-    helperPath: 'C:\absolute\path\to\dsh-cua-windows.exe'
+    helperPath: 'C:\absolute\path\to\clh-cua-windows.exe'
 ```
 
 In `elicit` mode, choosing `Always allow` for a Windows application lets subsequent connections in this profile reuse the grant. Choosing `Allow for this session` covers the current connection.
@@ -157,7 +157,7 @@ The connected harness's model sees `cua_get_api_reference`, the Agent's `cua_run
 
 #### Token effect
 
-The tool description carries the registration's execution rules, about 3,200 characters; a `cua_get_api_reference` result is the API reference, about 13,000 characters with the current macOS provider, about 3,300 tokens by the repository's four-character estimate, spent once per call. Screenshots are inline images at the provider's `screenshotTarget` size. Clients cap tool output; the documented Codex configuration raises the `cua_run_code` budget to 25,000 tokens. Clients also cap tool descriptions and server instructions: Claude Code 2.1.309 forwards the first 4,096 characters of either and appends `… [truncated]`; CLH's `dsh-mcp-client` forwards a 20,000-character description intact. The registration's description and the instructions, about 600 characters, fit that budget; the reference does not and travels as a tool result.
+The tool description carries the registration's execution rules, about 3,200 characters; a `cua_get_api_reference` result is the API reference, about 13,000 characters with the current macOS provider, about 3,300 tokens by the repository's four-character estimate, spent once per call. Screenshots are inline images at the provider's `screenshotTarget` size. Clients cap tool output; the documented Codex configuration raises the `cua_run_code` budget to 25,000 tokens. Clients also cap tool descriptions and server instructions: Claude Code 2.1.309 forwards the first 4,096 characters of either and appends `… [truncated]`; CLH's `clh-mcp-client` forwards a 20,000-character description intact. The registration's description and the instructions, about 600 characters, fit that budget; the reference does not and travels as a tool result.
 
 #### KV Cache effect
 

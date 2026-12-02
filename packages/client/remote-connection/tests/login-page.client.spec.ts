@@ -89,7 +89,7 @@ it.each(['en-US', 'zh-CN'])('shows the anonymous Token form without Client boot 
   expect(fixture.input.required).toBe(true)
   expect(fixture.input.getAttribute('aria-describedby')).toBe('token-hint token-error')
   expect(fixture.submit.textContent).toBe(t.tokenSubmit)
-  expect(document.documentElement.innerHTML).not.toContain('__DSH_BOOT__')
+  expect(document.documentElement.innerHTML).not.toContain('__CLH_BOOT__')
   expect(document.documentElement.innerHTML).not.toContain('authPages')
   expect((document.getElementById('qr-notice') as HTMLElement).hidden).toBe(true)
   expect(document.getElementById('status')?.textContent).toBe('')
@@ -412,11 +412,11 @@ it.each(['en-US', 'zh-CN'])('keeps device pairing available without the Token pr
   const t = language.startsWith('zh') ? loginLocales.zh : loginLocales.en
   expect(document.getElementById('description')?.textContent).toBe(t.authenticationDescription)
   expect(document.getElementById('token-form')).toBeNull()
-  expect(document.querySelectorAll('dsh-device-pairing')).toHaveLength(1)
+  expect(document.querySelectorAll('clh-device-pairing')).toHaveLength(1)
   const script = document.querySelector<HTMLScriptElement>('script[src]')!
   expect(script.getAttribute('src')).toBe('./pairing/client.js')
   expect(script.defer).toBe(true)
-  expect(document.documentElement.innerHTML).not.toContain('__DSH_BOOT__')
+  expect(document.documentElement.innerHTML).not.toContain('__CLH_BOOT__')
   expect(document.documentElement.innerHTML).not.toContain('authPages')
   expect(fixture.exchange).not.toHaveBeenCalled()
 })
@@ -424,11 +424,11 @@ it.each(['en-US', 'zh-CN'])('keeps device pairing available without the Token pr
 it('renders the Token form and pairing as separate sign-in actions in the same document', () => {
   const fixture = authenticationPage({ tokenLoginEnabled: true, pairingEnabled: true })
   enterAuthenticationPage(loginLocales)
-  expect(fixture.form.querySelector('dsh-device-pairing')).toBeNull()
+  expect(fixture.form.querySelector('clh-device-pairing')).toBeNull()
   expect(fixture.form.nextElementSibling?.tagName).toBe('CLH-DEVICE-PAIRING')
   expect(document.querySelectorAll('script[src]')).toHaveLength(1)
   expect(renderAuthenticationPage({ tokenLoginEnabled: true, pairingEnabled: true }))
-    .toContain(`<dsh-device-pairing><noscript><p>${loginLocales.en.pairingScriptRequired}</p></noscript></dsh-device-pairing>`)
+    .toContain(`<clh-device-pairing><noscript><p>${loginLocales.en.pairingScriptRequired}</p></noscript></clh-device-pairing>`)
 })
 
 
@@ -442,7 +442,7 @@ it.each([
   const methods = document.querySelector('.methods')!
   expect(methods.children).toHaveLength(count)
   expect(document.getElementById('token-form')?.parentElement).toBe(tokenLoginEnabled ? methods : undefined)
-  expect(document.querySelector('dsh-device-pairing')?.parentElement).toBe(pairingEnabled ? methods : undefined)
+  expect(document.querySelector('clh-device-pairing')?.parentElement).toBe(pairingEnabled ? methods : undefined)
   expect(document.getElementById('title')?.parentElement).toBe(methods.parentElement)
   expect(document.getElementById('description')?.parentElement).toBe(methods.parentElement)
   expect(document.getElementById('qr-notice')?.parentElement).toBe(methods.parentElement)

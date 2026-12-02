@@ -772,7 +772,7 @@ describe('spill failure reporting without an owner logger', () => {
       expect(result.stdout.truncated).toBe(true)
       expect(result.stdout.text).toContain('line-0200')
       expect(result.stdout.spillPath).toBeUndefined()
-      const lines = stderr.mock.calls.map(call => String(call[0])).filter(line => line.includes('dsh-subprocess-local:'))
+      const lines = stderr.mock.calls.map(call => String(call[0])).filter(line => line.includes('clh-subprocess-local:'))
       expect(lines).toHaveLength(1)
       expect(lines[0]).toContain('stdout spill failed; only the in-memory tail is retained')
       expect(lines[0]).toContain('ENOENT')
@@ -1500,7 +1500,7 @@ describe('environment and spill-file hardening', () => {
     }
   })
 
-  it('forwards explicit DSH_* env entries while scrubbing ambient ones', async () => {
+  it('forwards explicit CLH_* env entries while scrubbing ambient ones', async () => {
     // Both facts through one explicit map: the ambient CLH_STALE is dropped by
     // the scrub, and the deliberately supplied current values merge after it.
     process.env.CLH_STALE = 'old-value'

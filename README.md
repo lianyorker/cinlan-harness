@@ -1,5 +1,7 @@
 # Cinlan Harness (`clh`)
 
+English | [中文](README.zh.md)
+
 > **This is a fork.** Cinlan Harness is built on the upstream Cinlan Harness
 > source tree (`dsh-v0.2.3-alpha.2`) and ships under its own command (`clh`),
 > home (`~/.clh`) and desktop identity. Read
@@ -15,7 +17,6 @@
 
 # Cinlan Harness
 
-English | [中文](README.zh.md)
 
 Cinlan Harness (`clh`) is an open-source agent harness developed by [Cinlan AI](https://cinlan.com).
 

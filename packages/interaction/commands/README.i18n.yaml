@@ -5,72 +5,72 @@
 /:
   en: d331b9706513154d
   zh: 20e08461c498d058
-/cinlan-ai-dsh-commands:
-  en: 1f9f0eb541c10a2f
-  zh: c5998cda404abf36
-/cinlan-ai-dsh-commands/summary:
-  en: 534b063e88bcf17e
-  zh: 10ac9af2797f6dee
-/cinlan-ai-dsh-commands/table-of-contents:
+/cinlan-clh-commands:
+  en: 9f918685a67b1d1f
+  zh: 56a3e0b36b6bdf96
+/cinlan-clh-commands/summary:
+  en: 21a21d6f3c0c1889
+  zh: c71c71bb58333bdd
+/cinlan-clh-commands/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-commands/use-this-package:
+/cinlan-clh-commands/use-this-package:
   en: 6eee80c31dad122b
   zh: 8f261f844a22ddad
-/cinlan-ai-dsh-commands/use-this-package/registering-a-command:
-  en: c1457d64a4855cac
-  zh: 5013345e7ca82b59
-/cinlan-ai-dsh-commands/use-this-package/command-syntax:
+/cinlan-clh-commands/use-this-package/registering-a-command:
+  en: fa44089ca27b8ca1
+  zh: 708609e4cfdf522a
+/cinlan-clh-commands/use-this-package/command-syntax:
   en: f9160436da4939e7
   zh: 90af200afaf3bb4c
-/cinlan-ai-dsh-commands/use-this-package/agent-scoped-commands:
+/cinlan-clh-commands/use-this-package/agent-scoped-commands:
   en: b2e46875757e31c8
   zh: 6f97db278fcbc58a
-/cinlan-ai-dsh-commands/use-this-package/attachments:
+/cinlan-clh-commands/use-this-package/attachments:
   en: 5239ef9c245c3a6b
   zh: 34e2f89e4e7f5554
-/cinlan-ai-dsh-commands/use-this-package/dispatching-from-an-adapter:
-  en: b22ebb74d34d4574
-  zh: 7050ff1cbeb1196c
-/cinlan-ai-dsh-commands/use-this-package/cancellation:
+/cinlan-clh-commands/use-this-package/dispatching-from-an-adapter:
+  en: 7a0ae6a111c9761c
+  zh: c22a60498f7bf2db
+/cinlan-clh-commands/use-this-package/cancellation:
   en: ee26e9855ce39626
   zh: 7c092436d03b84a9
-/cinlan-ai-dsh-commands/understand-the-implementation:
+/cinlan-clh-commands/understand-the-implementation:
   en: 063b49f26f48d628
   zh: 2ec899aa6f01359f
-/cinlan-ai-dsh-commands/understand-the-implementation/source-map:
+/cinlan-clh-commands/understand-the-implementation/source-map:
   en: dd971f6e1c972756
   zh: b61651b56a2856bf
-/cinlan-ai-dsh-commands/understand-the-implementation/lifecycle-events:
+/cinlan-clh-commands/understand-the-implementation/lifecycle-events:
   en: c9fcc06089f8035d
   zh: 74072476994a2093
-/cinlan-ai-dsh-commands/understand-the-implementation/scoping:
+/cinlan-clh-commands/understand-the-implementation/scoping:
   en: d2d9d05bb5efbec4
   zh: 85ab0abcf728c56d
-/cinlan-ai-dsh-commands/understand-the-implementation/attachment-admission:
+/cinlan-clh-commands/understand-the-implementation/attachment-admission:
   en: ee0efa5308dcf1e3
   zh: da5a1d938301426c
-/cinlan-ai-dsh-commands/further-exploration:
+/cinlan-clh-commands/further-exploration:
   en: c221545424b96d68
   zh: f2e2261ac9e59dfa
-/cinlan-ai-dsh-commands/model-experience:
+/cinlan-clh-commands/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-commands/model-experience/direct-human-commands:
+/cinlan-clh-commands/model-experience/direct-human-commands:
   en: 47824d39a7117a5c
   zh: 05fefe83ee7f8ad6
-/cinlan-ai-dsh-commands/model-experience/direct-human-commands/what-the-model-sees:
+/cinlan-clh-commands/model-experience/direct-human-commands/what-the-model-sees:
   en: a6c574fb3a59ac88
   zh: 8b0a365ea1528844
-/cinlan-ai-dsh-commands/model-experience/direct-human-commands/token-effect:
+/cinlan-clh-commands/model-experience/direct-human-commands/token-effect:
   en: d212d42f4315c80c
   zh: 433dd07e1a167f12
-/cinlan-ai-dsh-commands/model-experience/direct-human-commands/kv-cache-effect:
+/cinlan-clh-commands/model-experience/direct-human-commands/kv-cache-effect:
   en: a0683fff79d40075
   zh: 3d14d36c8a640031
-/cinlan-ai-dsh-commands/known-limitations-and-deferred-work:
+/cinlan-clh-commands/known-limitations-and-deferred-work:
   en: 7e930763024d2644
   zh: 351bbea360cab6d3
-/cinlan-ai-dsh-commands/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-commands/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

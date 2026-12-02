@@ -489,7 +489,7 @@ it('omits the Windows helper PID while retaining its diagnostic name and path', 
   const f = await setup()
   await f.ctx.cuaAccess.systemStatus()
   const status = { platform: 'windows', sessionLocked: null, captureAvailable: true, elevated: false }
-  const helper = { name: 'dsh-cua-windows', path: 'C:/fixture/dsh-cua-windows.exe' }
+  const helper = { name: 'clh-cua-windows', path: 'C:/fixture/dsh-cua-windows.exe' }
   native.instances.at(-1)!.request.mockResolvedValueOnce({ ...status, helper: { ...helper, pid: 4 } })
   expect(await f.ctx.cuaAccess.systemStatus()).toEqual({ ...status, helper })
 })

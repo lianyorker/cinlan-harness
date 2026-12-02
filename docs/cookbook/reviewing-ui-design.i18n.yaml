@@ -3,23 +3,23 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/cookbook/reviewing-ui-design.md
 /:
-  en: 7a1a3135b7683184
-  zh: b518133afc663a6e
+  en: 00079914b262d032
+  zh: 60e59e82b60be60c
 /cookbook-review-a-ui-design:
   en: d42b121ca63177aa
   zh: 68b637fae3252c7b
 /cookbook-review-a-ui-design/summary:
-  en: 8a1ff691b28a2533
-  zh: 8c54ae85df6f6e12
+  en: 85245da05658c685
+  zh: 60081214f20cdc58
 /cookbook-review-a-ui-design/table-of-contents:
   en: 84af073b2a7eca95
   zh: 750633fa3c458d5b
 /cookbook-review-a-ui-design/1-define-the-page-or-modal-in-scope:
-  en: c9ee94acd903d809
-  zh: c8d07c75ba94531b
+  en: f8aba402aad5b172
+  zh: f33169c73fd45c9b
 /cookbook-review-a-ui-design/1-define-the-page-or-modal-in-scope/select-scope-by-visual-impact:
-  en: ef9ad1428375f1d9
-  zh: 8f59cd04947c16dd
+  en: 0b4b4ee092dca28c
+  zh: 5c236059cbdf2abb
 /cookbook-review-a-ui-design/2-inspect-the-task-and-its-implementation:
   en: 86301e7487e9cd74
   zh: f13bc3da0b2ac2d3
@@ -42,14 +42,14 @@
   en: 437f3a735dbfa486
   zh: 7d6ccfd8da698c49
 /cookbook-review-a-ui-design/6-deliver-the-complete-evidence:
-  en: cea04ecd81785ca2
-  zh: b321ae244f050b1c
+  en: ab23f04e26f68343
+  zh: 33a5d0b9af72d9cf
 /cookbook-review-a-ui-design/6-deliver-the-complete-evidence/comparison-delivery-and-cumulative-changes:
   en: c81cdec4ac3decca
   zh: 9dcb16b292414fda
 /cookbook-review-a-ui-design/further-exploration:
-  en: 98ac3512211d94ae
-  zh: 055418a72f29a15b
+  en: f19fd902be9aba9e
+  zh: da32f39321ebbe67
 /cookbook-review-a-ui-design/dev-note:
   en: b75c8458928b72b9
   zh: 003ba4e17b4b5269

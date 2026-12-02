@@ -59,14 +59,14 @@ describe('web e2e: the slash menu follows plugin switches', () => {
 
   /**
    * Retype the query in the open Session and read whether the badge skill is listed.
-   * @returns whether the menu lists `dsh-badge` beside the global skill.
+   * @returns whether the menu lists `clh-badge` beside the global skill.
    */
   async function badgeListed(): Promise<boolean> {
     await writeComposerDraft(page, page.locator('[data-composer-input]').first(), '/dsh-')
     const menu = page.getByRole('listbox', { name: 'Trigger suggestions' })
     // The skill source answers with one list, so the global entry marks a settled skill group.
     await menu.getByRole('option', { name: new RegExp(`^${GLOBAL_SKILL} `) }).waitFor({ timeout: 10_000 })
-    return await menu.getByRole('option', { name: /^dsh-badge / }).count() === 1
+    return await menu.getByRole('option', { name: /^clh-badge / }).count() === 1
   }
 
   /**

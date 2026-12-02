@@ -15,41 +15,41 @@
   en: a6203dc2e690c7e1
   zh: 07b516549b8e3328
 /desktop-packaging/choose-a-build-path:
-  en: 0b35c7471c09b27a
-  zh: cc4a382b99fc3210
+  en: 3994de0528a32aa3
+  zh: ffe596362c73eb93
 /desktop-packaging/release-versions:
-  en: 12dcd94e8d332b08
-  zh: ba304a623902c9be
+  en: 4a84911fa42ad739
+  zh: 59792e48d3fd370a
 /desktop-packaging/configuration-and-local-builds:
-  en: 5b4f0f80a117f202
-  zh: ff05be196c181087
+  en: 429fa518d53515eb
+  zh: bdbaabd4c28d1d72
 /desktop-packaging/windows-actions-packaging:
   en: b39449c2f945cab9
   zh: a742ba9efa282be8
 /desktop-packaging/macos-self-hosted-packaging:
-  en: b7c6668f451d2e16
-  zh: d3125c2bb6cf8e7b
+  en: 89a1ba5aba8f571f
+  zh: 0a16035005904910
 /desktop-packaging/unsigned-windows-test-installer:
-  en: f429bc0c280e2dfa
-  zh: 4adbcc9e906bdf80
+  en: 1ea30e19f0fa506d
+  zh: 1f98bf015f31da8c
 /desktop-packaging/local-macos-dmg-without-release-signing:
-  en: 1146bbc11be43960
-  zh: 7c13543a0513c059
+  en: 02dc68075aa8b6a6
+  zh: ce96517fe4f06045
 /desktop-packaging/macos-release-signing-and-diagnostics:
-  en: a0b4aa1080ecf6fb
-  zh: 37d4b8934f89bee8
+  en: fc0fe2721f4aba84
+  zh: c016c3367278a381
 /desktop-packaging/directory-builds-and-preparation:
-  en: 5860c306375ddd63
-  zh: a76e3cdbbe25c79e
+  en: abc67c1ab483fea8
+  zh: 58e34bbd0521e2bb
 /desktop-packaging/local-official-bundles-from-a-loopback-registry:
-  en: b42f103358d0dfd7
-  zh: a534164ad9eb00da
+  en: faec5e6b1e2b8965
+  zh: 4c961b35714db175
 /desktop-packaging/runtime-file-selection-and-installation-checks:
-  en: 268cb7868641cf6e
-  zh: ff9a2abcd0370628
+  en: 4b7b16655bae6c0b
+  zh: 4781fff4a8ccf7bb
 /desktop-packaging/desktop-runtime-preparation:
-  en: 84be38ab3136fff7
-  zh: bb4ed12ee0e1dfa0
+  en: 98410b4bdadaa0ac
+  zh: 83f91945988a8242
 /desktop-packaging/installation-and-release-verification:
   en: 641d23eb85707224
   zh: 361c3732a0421c74

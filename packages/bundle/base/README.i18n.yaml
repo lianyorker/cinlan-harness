@@ -3,56 +3,56 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/bundle/base/README.md
 /:
-  en: 21c1b63e74134d34
-  zh: 78c69828d5930a86
-/cinlan-ai-dsh-base:
-  en: 501b1b61d4739d2a
-  zh: 5faba14f2480be3b
-/cinlan-ai-dsh-base/summary:
-  en: 5c15f68a65aadc7d
-  zh: 7ac9ace622e161ae
-/cinlan-ai-dsh-base/table-of-contents:
+  en: de9a384b1461297e
+  zh: bd3b6f9ad857461d
+/cinlan-clh-base:
+  en: 52c00a9236b8f890
+  zh: 53c46bb961e746a0
+/cinlan-clh-base/summary:
+  en: c71561fa44a24876
+  zh: 1c3d3800a8673546
+/cinlan-clh-base/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-base/use-this-package:
-  en: 4c0d7045f95ff79c
-  zh: 456bb24bd1d35db1
-/cinlan-ai-dsh-base/use-this-package/a-minimal-custom-profile:
-  en: 0f971f7ac7c09139
-  zh: ceb866da681c709c
-/cinlan-ai-dsh-base/use-this-package/what-you-get:
-  en: 2be4427d168b5bf1
-  zh: cdb6481a466c32f6
-/cinlan-ai-dsh-base/use-this-package/shell-tools-per-platform:
+/cinlan-clh-base/use-this-package:
+  en: 480c8d5140ad384b
+  zh: 1be8b551d19d5d73
+/cinlan-clh-base/use-this-package/a-minimal-custom-profile:
+  en: e6567e20ac6a1d45
+  zh: e6ed71868f0e5b3f
+/cinlan-clh-base/use-this-package/what-you-get:
+  en: c683ebb410fb641b
+  zh: a1fb652f8d9fa76f
+/cinlan-clh-base/use-this-package/shell-tools-per-platform:
   en: 2dce12f82d6ee955
   zh: d4599eb899a3cd88
-/cinlan-ai-dsh-base/use-this-package/changing-the-defaults:
+/cinlan-clh-base/use-this-package/changing-the-defaults:
   en: 96a55abd5f7007dd
   zh: d94f020708c38a17
-/cinlan-ai-dsh-base/understand-the-implementation:
+/cinlan-clh-base/understand-the-implementation:
   en: 094cfca8e26a0042
   zh: de435e3e38420c01
-/cinlan-ai-dsh-base/understand-the-implementation/composition-mechanics:
+/cinlan-clh-base/understand-the-implementation/composition-mechanics:
   en: fd37bc66e39ac5e7
   zh: 1a039afb8bf2d517
-/cinlan-ai-dsh-base/understand-the-implementation/platform-gating:
-  en: 8c2444fa7b237783
-  zh: 82002a8b9ddf5942
-/cinlan-ai-dsh-base/understand-the-implementation/source-map:
+/cinlan-clh-base/understand-the-implementation/platform-gating:
+  en: 83cce20256987b18
+  zh: 4ea140b04174ed06
+/cinlan-clh-base/understand-the-implementation/source-map:
   en: a8efda71d444155e
   zh: c8221593709fbb99
-/cinlan-ai-dsh-base/further-exploration:
+/cinlan-clh-base/further-exploration:
   en: 39701b25b209fb67
   zh: 2b7ce98365f1ecfc
-/cinlan-ai-dsh-base/model-experience:
+/cinlan-clh-base/model-experience:
   en: f6c4d2609b5f4bb6
   zh: 869a9565a133fb01
-/cinlan-ai-dsh-base/model-experience/kv-cache-effect:
+/cinlan-clh-base/model-experience/kv-cache-effect:
   en: e6e907c99df7cd0a
   zh: f19f2f84a5f95177
-/cinlan-ai-dsh-base/known-limitations-and-deferred-work:
-  en: ce8558ab18184bf2
-  zh: 3b3fb98cf1bd4652
-/cinlan-ai-dsh-base/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-base/known-limitations-and-deferred-work:
+  en: d0a177c87d1173f1
+  zh: 0e2e8068d8f9b067
+/cinlan-clh-base/known-limitations-and-deferred-work/dev-note:
   en: ca037cb236aa841a
   zh: e06f3899be43b572

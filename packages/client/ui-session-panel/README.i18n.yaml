@@ -5,42 +5,42 @@
 /:
   en: 9cfd79fbc4ba3dcb
   zh: e5e498e99e2bebd2
-/cinlan-ai-dsh-client-ui-session-panel:
-  en: aff5b9d70836e810
-  zh: 2cb8c75d3c82fba9
-/cinlan-ai-dsh-client-ui-session-panel/summary:
+/cinlan-clh-client-ui-session-panel:
+  en: 24b741ff02040a2f
+  zh: 844d981308e676d1
+/cinlan-clh-client-ui-session-panel/summary:
   en: dffaf73a0d9c9f39
   zh: cee2c2a16a33f3a2
-/cinlan-ai-dsh-client-ui-session-panel/table-of-contents:
+/cinlan-clh-client-ui-session-panel/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-client-ui-session-panel/use-this-package:
-  en: 6a4b6cec0c5a4e2a
-  zh: 8aaec4b24bed0151
-/cinlan-ai-dsh-client-ui-session-panel/use-this-package/docking-and-the-overlay:
+/cinlan-clh-client-ui-session-panel/use-this-package:
+  en: 957afd13d4fe4edf
+  zh: d862721adc52cac8
+/cinlan-clh-client-ui-session-panel/use-this-package/docking-and-the-overlay:
   en: 2287f52f2afc47ea
   zh: b26dbedb72e3ff18
-/cinlan-ai-dsh-client-ui-session-panel/use-this-package/section-order:
+/cinlan-clh-client-ui-session-panel/use-this-package/section-order:
   en: a79443ad18500a6d
   zh: 897877419e695d87
-/cinlan-ai-dsh-client-ui-session-panel/use-this-package/contribute-a-section:
+/cinlan-clh-client-ui-session-panel/use-this-package/contribute-a-section:
   en: 8cb8621b87797245
   zh: a34a23a2600c6074
-/cinlan-ai-dsh-client-ui-session-panel/understand-the-implementation:
+/cinlan-clh-client-ui-session-panel/understand-the-implementation:
   en: 25ec4a4c26443b98
   zh: c0fbbbd05d13c8b8
-/cinlan-ai-dsh-client-ui-session-panel/further-exploration:
+/cinlan-clh-client-ui-session-panel/further-exploration:
   en: decfa1b92e25ec6c
   zh: 255c7862690a2f23
-/cinlan-ai-dsh-client-ui-session-panel/model-experience:
+/cinlan-clh-client-ui-session-panel/model-experience:
   en: 7e8bbe318a76fd54
   zh: c60e87da2a37642a
-/cinlan-ai-dsh-client-ui-session-panel/model-experience/kv-cache-effect:
+/cinlan-clh-client-ui-session-panel/model-experience/kv-cache-effect:
   en: 47f982e326fe77fd
   zh: 275b2ef7eec3ab19
-/cinlan-ai-dsh-client-ui-session-panel/known-limitations-and-deferred-work:
+/cinlan-clh-client-ui-session-panel/known-limitations-and-deferred-work:
   en: 10f0bfd677de5d91
   zh: 06ce985318d900b9
-/cinlan-ai-dsh-client-ui-session-panel/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-client-ui-session-panel/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: b532016223ceceef

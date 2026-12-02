@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Command-line entry for dsh.
+ * Command-line entry for clh.
  * @module @cinlan/clh/bin
  */
 

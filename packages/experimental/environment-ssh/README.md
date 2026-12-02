@@ -50,7 +50,7 @@ Install `ssh` and `ssh-keygen` locally. The destination needs an SSH server, a P
 | `killGraceMs` | 2000 | Grace before forcibly terminating SSH processes |
 | `maxOutputBytes` | 64 KiB | Retained helper output and SSH stderr |
 
-The [configuration catalog](../../../docs/config-catalog.md#cinlan-aidsh-environment-ssh) owns the exhaustive field reference. Set a distinct handle when separate registrations would otherwise collide. Display names never select an environment.
+The [configuration catalog](../../../docs/config-catalog.md#cinlanclh-environment-ssh) owns the exhaustive field reference. Set a distinct handle when separate registrations would otherwise collide. Display names never select an environment.
 
 ### Host keys
 

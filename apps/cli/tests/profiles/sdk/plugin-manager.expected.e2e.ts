@@ -4,7 +4,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { DeepSeekHarness } from '@cinlan/clh-sdk-client'
+import { CinlanHarness } from '@cinlan/clh-sdk-client'
 import { expect, it } from 'vitest'
 import { z } from 'zod'
 import { profileEnvironment } from './fixtures/profile-environment.ts'
@@ -72,7 +72,7 @@ it.for(['standard', 'ptc'] as const)('keeps %s plugin changes pending until the 
     patches: mode === 'ptc' ? [fileURLToPath(new URL('../../../config/examples/ptc.yml', import.meta.url))] : [],
   }
   async function run(restarted: boolean): Promise<void> {
-    const harness = new DeepSeekHarness(options)
+    const harness = new CinlanHarness(options)
     const abort = (): void => { void harness.close() }
     test.signal.addEventListener('abort', abort, { once: true })
     try {
@@ -138,7 +138,7 @@ it.for(['unavailable', 'approved', 'missing-pnpm'] as const)('reports the %s plu
     for (const key of Object.keys(env)) if (key.toLowerCase() === 'path') Reflect.deleteProperty(env, key)
     env.PATH = root
   }
-  const harness = new DeepSeekHarness({ cwd: root, processCwd: root, clhHome: join(root, 'home'),
+  const harness = new CinlanHarness({ cwd: root, processCwd: root, clhHome: join(root, 'home'),
     env, model: 'cinlan-v4-pro', approvalRequests: scenario === 'approved' })
   let approvals = 0
   const abort = (): void => { void harness.close() }

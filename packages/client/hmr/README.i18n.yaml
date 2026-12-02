@@ -5,60 +5,60 @@
 /:
   en: dbe480205dbca85a
   zh: 850b3210c588960c
-/cinlan-ai-dsh-client-hmr:
-  en: 3f8aceed1a3a4221
-  zh: d48ff0e88eefa046
-/cinlan-ai-dsh-client-hmr/summary:
+/cinlan-clh-client-hmr:
+  en: cc1b3fcf1e2abfcc
+  zh: b41ce1066d8d78ab
+/cinlan-clh-client-hmr/summary:
   en: b27f1dc15a6e9f90
   zh: 76c4c84a18637def
-/cinlan-ai-dsh-client-hmr/table-of-contents:
+/cinlan-clh-client-hmr/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-client-hmr/use-this-package:
+/cinlan-clh-client-hmr/use-this-package:
   en: be71f36f66f316cb
   zh: 63cd12c0ad40bd88
-/cinlan-ai-dsh-client-hmr/use-this-package/starting-the-reload-chain:
+/cinlan-clh-client-hmr/use-this-package/starting-the-reload-chain:
   en: e1c5d886bc7da5bc
   zh: da8f0c309e178b74
-/cinlan-ai-dsh-client-hmr/use-this-package/what-a-reload-does:
+/cinlan-clh-client-hmr/use-this-package/what-a-reload-does:
   en: 4c72f150b89c2bb7
   zh: a6773cfd92c72f61
-/cinlan-ai-dsh-client-hmr/use-this-package/configuration:
-  en: 8b4b8f929cf0ba25
-  zh: 626779afc1132e4f
-/cinlan-ai-dsh-client-hmr/use-this-package/observing-success:
+/cinlan-clh-client-hmr/use-this-package/configuration:
+  en: ed1adba1e48e920a
+  zh: 9df723fa1fc88056
+/cinlan-clh-client-hmr/use-this-package/observing-success:
   en: 751c7ff7f8a4e70d
   zh: 34da8830a069f7f5
-/cinlan-ai-dsh-client-hmr/understand-the-implementation:
+/cinlan-clh-client-hmr/understand-the-implementation:
   en: e5cdd3f10a344b10
   zh: 70c8efd12531039d
-/cinlan-ai-dsh-client-hmr/understand-the-implementation/design-concept:
+/cinlan-clh-client-hmr/understand-the-implementation/design-concept:
   en: 3925d19184d37198
   zh: 9917f64db546fe03
-/cinlan-ai-dsh-client-hmr/understand-the-implementation/the-browser-swap:
+/cinlan-clh-client-hmr/understand-the-implementation/the-browser-swap:
   en: 269ff43822114dc8
   zh: 8604c39c8050858a
-/cinlan-ai-dsh-client-hmr/understand-the-implementation/cascade-and-self-reload:
+/cinlan-clh-client-hmr/understand-the-implementation/cascade-and-self-reload:
   en: 191b6aa1dfd7de08
   zh: f7a4e65bea2e2bd8
-/cinlan-ai-dsh-client-hmr/understand-the-implementation/failure-policy:
+/cinlan-clh-client-hmr/understand-the-implementation/failure-policy:
   en: cc2114489f83dc70
   zh: 6268962333946c82
-/cinlan-ai-dsh-client-hmr/understand-the-implementation/source-map:
+/cinlan-clh-client-hmr/understand-the-implementation/source-map:
   en: e8ae5ad4073c5774
   zh: ee0c6e11f2e78f45
-/cinlan-ai-dsh-client-hmr/further-exploration:
-  en: 684aff651f59a12d
-  zh: 671bcfc50918508e
-/cinlan-ai-dsh-client-hmr/model-experience:
+/cinlan-clh-client-hmr/further-exploration:
+  en: 38674eb17e567116
+  zh: 45155ee9fea8200f
+/cinlan-clh-client-hmr/model-experience:
   en: b8a047df4bc523aa
   zh: 2cec909a451a8929
-/cinlan-ai-dsh-client-hmr/model-experience/kv-cache-effect:
+/cinlan-clh-client-hmr/model-experience/kv-cache-effect:
   en: ca75c51c89c2c9b0
   zh: de54f3467ef3b9be
-/cinlan-ai-dsh-client-hmr/known-limitations-and-deferred-work:
+/cinlan-clh-client-hmr/known-limitations-and-deferred-work:
   en: 98abf5b8b1a9c32a
   zh: 579fd09b1946966c
-/cinlan-ai-dsh-client-hmr/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-client-hmr/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

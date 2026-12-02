@@ -16,7 +16,7 @@ export default defineConfig(({ env }) => env?.CLH_BUILD_FACE === 'client' ? [] :
     entry: ['lib/types/worker.js'],
     // Fresh verifiers need no host singleton identity. Inline their JavaScript
     // closure to avoid resolving and compiling workspace packages on every open.
-    deps: { alwaysBundle: [/^@cinlan-ai\/(?!node-addon-system)/] },
+    deps: { alwaysBundle: [/^@cinlan\/(?!node-addon-system)/] },
     outDir: 'lib',
     format: ['cjs'],
     platform: 'node',

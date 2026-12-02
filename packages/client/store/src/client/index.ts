@@ -165,6 +165,18 @@ export function createSnapshotStore<T>(
 }
 
 /**
+ * Storage key this build wrote before the brand rename, for a key that now
+ * starts with `clh.`. A browser that used the previous release still holds its
+ * draft, view, or preference under the old name, so the first read falls back to
+ * it and the first write copies it forward; the old entry is then removed.
+ * @param name - current storage key.
+ * @returns the legacy key, or `undefined` when the name never changed.
+ */
+function legacyStorageName(name: string): string | undefined {
+  return name.startsWith('clh.') ? `dsh.${name.slice('clh.'.length)}` : undefined
+}
+
+/**
  * Whole-value JSON persistence to localStorage. Hand-rolled instead of the
  * zustand persist middleware: its write path spreads state into an object
  * (`partialize({ ...get() })`), exploding primitive state (a persisted string
@@ -178,10 +190,12 @@ function attachPersistence<T>(api: StoreApi<T>, name: string): void {
   // the per-store console noise a ReferenceError would produce.
   if (typeof localStorage === 'undefined') return
   try {
-    const raw = localStorage.getItem(name)
+    const legacy = legacyStorageName(name)
+    const raw = localStorage.getItem(name) ?? (legacy === undefined ? null : localStorage.getItem(legacy))
     if (raw !== null) {
       api.setState(devFreeze(JSON.parse(raw) as T), true)
     }
+    if (legacy !== undefined && localStorage.getItem(legacy) !== null) localStorage.removeItem(legacy)
   } catch (error) {
     console.error(`snapshot store '${name}' rehydration failed:`, error)
   }

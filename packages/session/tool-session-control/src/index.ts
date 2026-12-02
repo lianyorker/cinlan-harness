@@ -117,7 +117,7 @@ export function apply(ctx: Context): void {
       }
       exec.signal.throwIfAborted()
       assertUnarchived(id)
-      // The source is the agent-message kind dsh-subagent declares. The prefix differs from send_message,
+      // The source is the agent-message kind clh-subagent declares. The prefix differs from send_message,
       // whose `Agent <name>` senders resolve only inside the recipient's subagent tree.
       const message = createUserMessage({
         content: [{ type: 'text', text: `Session ${caller.id} sent a message: ` }, { type: 'text', text: args.message }],

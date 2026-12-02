@@ -58,7 +58,7 @@ it('uses the private readiness Cookie for every packaged runtime HTTP probe', as
     python: '3.12.0', pythonPackages: {},
   }))
   const secret = Buffer.alloc(32, 7).toString('base64url')
-  const cookie = `dsh-desktop-session=${secret}`
+  const cookie = `clh-desktop-session=${secret}`
   await ctx.plugin(WebServer, { host: '127.0.0.1', port: 0 }).await()
   await ctx.plugin(Connection).await()
   await ctx.plugin(DesktopAuthentication, { readSecret: () => secret }).await()
@@ -96,7 +96,7 @@ it('uses the private readiness Cookie for every packaged runtime HTTP probe', as
       if (args.includes('add')) cpSync(join(home, 'desktop-installed-smoke-plugin'), installed, { recursive: true })
       else {
         if (!args.includes('remove') || !isAbsolute(home) || dirname(home) !== resolve(tmpdir())
-          || !basename(home).startsWith('dsh-desktop-smoke-')) throw new Error('unexpected package-manager fixture operation')
+          || !basename(home).startsWith('clh-desktop-smoke-')) throw new Error('unexpected package-manager fixture operation')
         expect(readFileSync(join(installed, 'index.js'), 'utf8')).toContain('installed plugin ready')
         rmSync(installed, { recursive: true })
       }

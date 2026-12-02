@@ -5,33 +5,33 @@
 /:
   en: 68783acbf26e5790
   zh: 8e04cbad03340c77
-/cinlan-ai-dsh-config-editor:
-  en: 8ea66af3a8192149
-  zh: 3581118c2b5cb4ab
-/cinlan-ai-dsh-config-editor/summary:
+/cinlan-clh-config-editor:
+  en: d446239016b7853d
+  zh: 673712798f63576c
+/cinlan-clh-config-editor/summary:
   en: 3f553e268eb928ba
   zh: b2e3714980953ab0
-/cinlan-ai-dsh-config-editor/table-of-contents:
+/cinlan-clh-config-editor/table-of-contents:
   en: 23386452a66b2fbd
   zh: 70bba862b949b652
-/cinlan-ai-dsh-config-editor/use-this-package:
+/cinlan-clh-config-editor/use-this-package:
   en: b552c02b63c50dbf
   zh: 960aca0a95e062b6
-/cinlan-ai-dsh-config-editor/understand-the-implementation:
+/cinlan-clh-config-editor/understand-the-implementation:
   en: b641b12e57ba94c9
   zh: 910263bf0698dd1c
-/cinlan-ai-dsh-config-editor/further-exploration:
+/cinlan-clh-config-editor/further-exploration:
   en: 0c9e1d1401a865cc
   zh: 6130d52636e84676
-/cinlan-ai-dsh-config-editor/model-experience:
+/cinlan-clh-config-editor/model-experience:
   en: 358d1a5b1d9f2fde
   zh: a40c6e95f39032e8
-/cinlan-ai-dsh-config-editor/model-experience/kv-cache-effect:
+/cinlan-clh-config-editor/model-experience/kv-cache-effect:
   en: f49cb624cd503dd1
   zh: 9944f21ab3458e4b
-/cinlan-ai-dsh-config-editor/known-limitations-and-deferred-work:
+/cinlan-clh-config-editor/known-limitations-and-deferred-work:
   en: 7b777a8c692e3da4
   zh: 65120c40c526fdaf
-/cinlan-ai-dsh-config-editor/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-config-editor/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea

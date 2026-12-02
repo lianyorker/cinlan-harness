@@ -730,11 +730,11 @@ it.each(['unset', 'empty', 'full', 'python-only', 'python-only-patched', 'wrong-
   await expect(readFile(join(home, 'dsh-runtimes', 'dsh-primary-runtime', 'runtime.json'))).rejects.toMatchObject({ code: 'ENOENT' })
 })
 
-it.each(['standard', 'ptc'] as const)('lists and loads the packaged dsh-doc skill through the SDK profile (%s)', async (mode) => {
-  const root = await mkdtemp(join(tmpdir(), 'sdk-dsh-doc-'))
+it.each(['standard', 'ptc'] as const)('lists and loads the packaged clh-doc skill through the SDK profile (%s)', async (mode) => {
+  const root = await mkdtemp(join(tmpdir(), 'sdk-clh-doc-'))
   onTestFinished(() => rm(root, { recursive: true, force: true }))
   const requests: { tools: { name: string }[]; messages: unknown }[] = []
-  const toolUses = mode === 'standard' ? [{ type: 'tool_use', id: 'dsh-doc', name: 'skill', input: { name: 'dsh-doc' } } as const] : []
+  const toolUses = mode === 'standard' ? [{ type: 'tool_use', id: 'clh-doc', name: 'skill', input: { name: 'clh-doc' } } as const] : []
   const server = createServer((request, response) => {
     let body = ''
     request.setEncoding('utf8').on('data', (chunk: string) => { body += chunk })
@@ -771,18 +771,18 @@ it.each(['standard', 'ptc'] as const)('lists and loads the packaged dsh-doc skil
     return waitForLine(lines, value => value.id === id, () => stderr)
   }
   expect(await send(1, 'initialize', { cwd: root, provider: 'cinlan-official', model: 'cinlan-v4-pro' })).toHaveProperty('result')
-  await send(2, 'session/prompt', { sessionId: 'dsh-doc', contentBlocks: [{ type: 'text', text: 'How do CLH presets work?' }] })
+  await send(2, 'session/prompt', { sessionId: 'clh-doc', contentBlocks: [{ type: 'text', text: 'How do CLH presets work?' }] })
   await waitForLine(lines, (value) => {
     const params = value.params as { sessionId?: string; event?: { type?: string } } | undefined
-    return value.method === 'session.event' && params?.sessionId === 'dsh-doc' && params.event?.type === 'turn/end'
+    return value.method === 'session.event' && params?.sessionId === 'clh-doc' && params.event?.type === 'turn/end'
   }, () => stderr)
   expect(requests).toHaveLength(toolUses.length + 1)
-  expect(JSON.stringify(requests[0]!.messages)).toMatch(/- `dsh-doc`: Use when a task needs facts about Cinlan Harness/)
+  expect(JSON.stringify(requests[0]!.messages)).toMatch(/- `clh-doc`: Use when a task needs facts about Cinlan Harness/)
   if (mode === 'ptc') expect(requests[0]!.tools.map(tool => tool.name)).toEqual(['run_code'])
   else {
     const messages = requests[1]!.messages as { content: { tool_use_id?: string }[] }[]
-    const loaded = JSON.stringify(messages.flatMap(message => message.content).find(block => block.tool_use_id === 'dsh-doc'))
-    const directory = join(repoRoot, 'packages/preset/agent-preset/skills/dsh-doc').split(sep).join('/')
+    const loaded = JSON.stringify(messages.flatMap(message => message.content).find(block => block.tool_use_id === 'clh-doc'))
+    const directory = join(repoRoot, 'packages/preset/agent-preset/skills/clh-doc').split(sep).join('/')
     expect(loaded).toContain(JSON.stringify(`Base directory for this skill: ${directory}`).slice(1, -1))
     expect(loaded).toContain('# Cinlan Harness documentation')
   }

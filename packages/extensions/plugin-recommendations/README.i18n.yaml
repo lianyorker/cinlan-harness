@@ -5,45 +5,45 @@
 /:
   en: 4afb0a8ae73c91cc
   zh: 91fcce1c95ff04fd
-/cinlan-ai-dsh-plugin-recommendations:
-  en: be5d25a9293babda
-  zh: 237b629f2543f9bc
-/cinlan-ai-dsh-plugin-recommendations/summary:
-  en: 520aaf6217d609a2
-  zh: f19f2dcad940a091
-/cinlan-ai-dsh-plugin-recommendations/table-of-contents:
+/cinlan-clh-plugin-recommendations:
+  en: 1e0d82f9b890c1c8
+  zh: 6ece9540643dc00e
+/cinlan-clh-plugin-recommendations/summary:
+  en: 164cbcf650801779
+  zh: 5b4e71e0300aed6a
+/cinlan-clh-plugin-recommendations/table-of-contents:
   en: d152484eb41ac6b4
   zh: 59094206ec49ad20
-/cinlan-ai-dsh-plugin-recommendations/use-this-package:
+/cinlan-clh-plugin-recommendations/use-this-package:
   en: 68046104fda265ed
   zh: 826dbff62b98d080
-/cinlan-ai-dsh-plugin-recommendations/use-this-package/outcomes-and-recovery:
-  en: 6df9bdbdfddf5f50
-  zh: 97a39838811548be
-/cinlan-ai-dsh-plugin-recommendations/understand-the-implementation:
-  en: a300b44f2ddc60df
-  zh: be380e672b99f098
-/cinlan-ai-dsh-plugin-recommendations/further-exploration:
+/cinlan-clh-plugin-recommendations/use-this-package/outcomes-and-recovery:
+  en: fcd0de82a32e6f9b
+  zh: 77ff05a58e085396
+/cinlan-clh-plugin-recommendations/understand-the-implementation:
+  en: 28223baeb446743c
+  zh: c122dfe4051cbd5d
+/cinlan-clh-plugin-recommendations/further-exploration:
   en: f57d3dc1da179deb
   zh: c788eeecd8acaf60
-/cinlan-ai-dsh-plugin-recommendations/model-experience:
+/cinlan-clh-plugin-recommendations/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-plugin-recommendations/model-experience/official-plugin-recommendations:
+/cinlan-clh-plugin-recommendations/model-experience/official-plugin-recommendations:
   en: 79e932b35e50619a
   zh: 821b4d95d6ce1d22
-/cinlan-ai-dsh-plugin-recommendations/model-experience/official-plugin-recommendations/what-the-model-sees:
-  en: d2fc396cab3dc9b8
-  zh: 608d06ee19bd7d3b
-/cinlan-ai-dsh-plugin-recommendations/model-experience/official-plugin-recommendations/token-effect:
+/cinlan-clh-plugin-recommendations/model-experience/official-plugin-recommendations/what-the-model-sees:
+  en: 26adaf0a7cd8871f
+  zh: f42201259ee8b148
+/cinlan-clh-plugin-recommendations/model-experience/official-plugin-recommendations/token-effect:
   en: 3deeb1c795dbd38c
   zh: 7a33f2ef283edd73
-/cinlan-ai-dsh-plugin-recommendations/model-experience/official-plugin-recommendations/kv-cache-effect:
+/cinlan-clh-plugin-recommendations/model-experience/official-plugin-recommendations/kv-cache-effect:
   en: 1ec45a21d19d6d3f
   zh: 68dce7e6f445b1bd
-/cinlan-ai-dsh-plugin-recommendations/known-limitations-and-deferred-work:
-  en: 64d85c3209588bd5
-  zh: 6d3f1b8dde087e15
-/cinlan-ai-dsh-plugin-recommendations/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-plugin-recommendations/known-limitations-and-deferred-work:
+  en: 8d8797cb8d52f0ba
+  zh: 8d5f913f72f0086e
+/cinlan-clh-plugin-recommendations/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea

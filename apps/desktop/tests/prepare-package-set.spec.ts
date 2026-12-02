@@ -66,7 +66,7 @@ describe('desktop package-set selection', () => {
     expect(() => selectDesktopPackageClosure(available, { platform: 'win32', arch: 'x64' })).toThrow(/unpacked package/u)
     expect(() => selectDesktopPackageClosure(new Map([
       ['@cinlan/clh', packed('@cinlan/clh')],
-    ]), { platform: 'win32', arch: 'x64' })).toThrow(/omit @cinlan-ai\/dsh-desktop-host/u)
+    ]), { platform: 'win32', arch: 'x64' })).toThrow(/omit @cinlan\/clh-desktop-host/u)
   })
 
   it('leaves independently published Office packages to npm resolution', () => {
@@ -157,8 +157,8 @@ it('copies no macOS tarball into the Windows package set', () => {
   }
   const output = join(root, 'output')
   prepareDesktopPackageSet([inputs], output, { platform: 'win32', arch: 'x64' })
-  expect(readdirSync(join(output, DESKTOP_PACKAGES_DIR))).not.toContain('dsh-cua-macos.tgz')
+  expect(readdirSync(join(output, DESKTOP_PACKAGES_DIR))).not.toContain('clh-cua-macos.tgz')
   prepareDesktopPackageSet([inputs], output, { platform: 'darwin', arch: 'arm64' })
-  expect(readFileSync(join(output, DESKTOP_PACKAGES_DIR, 'dsh-cua-macos.tgz')))
-    .toEqual(readFileSync(join(inputs, 'dsh-cua-macos.tgz')))
+  expect(readFileSync(join(output, DESKTOP_PACKAGES_DIR, 'clh-cua-macos.tgz')))
+    .toEqual(readFileSync(join(inputs, 'clh-cua-macos.tgz')))
 })

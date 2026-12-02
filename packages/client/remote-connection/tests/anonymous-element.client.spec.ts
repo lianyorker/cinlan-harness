@@ -36,7 +36,7 @@ afterEach(() => {
 })
 
 function mount(): PairingElement {
-  const element = document.createElement('dsh-device-pairing')
+  const element = document.createElement('clh-device-pairing')
   if (!(element instanceof DevicePairingElement)) throw new Error('Pairing element is not defined')
   document.body.append(element)
   return element
@@ -51,8 +51,8 @@ it('defines and mounts independently of authenticated Client modules, with insta
   const element = mount()
   expect(element.querySelector('h2')?.textContent).toBe('Pair this device')
   expect(element.querySelectorAll('style')).toHaveLength(1)
-  expect(element.querySelector('button')?.classList.contains('dsh-device-pairing-button')).toBe(true)
-  expect(element.querySelector('button')?.classList.contains('dsh-device-pairing-primary')).toBe(true)
+  expect(element.querySelector('button')?.classList.contains('clh-device-pairing-button')).toBe(true)
+  expect(element.querySelector('button')?.classList.contains('clh-device-pairing-primary')).toBe(true)
   expect(element.querySelector('button')?.textContent).toBe('Request to pair')
   expect(element.querySelector('p')?.textContent).toContain('Settings → Remote connection')
   expect(element.querySelector('p')?.closest('[hidden]')).toBeNull()
@@ -116,7 +116,7 @@ it('retains the private ticket across BFCache suspension and resumes its status 
 
 it('waits for a browsing context before mounting an adopted element', () => {
   const doc = document.implementation.createHTMLDocument('Detached document')
-  const element = document.createElement('dsh-device-pairing')
+  const element = document.createElement('clh-device-pairing')
   doc.adoptNode(element)
   doc.body.append(element)
   expect(element.childNodes).toHaveLength(0)

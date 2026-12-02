@@ -214,7 +214,7 @@ describe('web e2e: one-use QR browser login', () => {
       const startupToken = new URL(secure.authenticatedUrl).searchParams.get('token')!
       const body = await response!.text()
       expect(body).not.toContain(startupToken)
-      expect(body).not.toContain('__DSH_BOOT__')
+      expect(body).not.toContain('__CLH_BOOT__')
       await page.getByRole('heading', { name: '连接到此 Host', exact: true }).waitFor()
       const input = page.locator('#token')
       const submit = page.getByRole('button', { name: '继续', exact: true })
@@ -349,7 +349,7 @@ describe('web e2e: one-use QR browser login', () => {
       await page.getByRole('button', { name: '账号菜单', exact: true, includeHidden: true }).waitFor({ state: 'attached' })
       expect(page.url()).toBe(secure.url)
       expect((await phone.cookies()).filter(cookie => cookie.name.startsWith('dsh-auth-'))).toHaveLength(1)
-      expect((await phone.cookies()).filter(cookie => cookie.name.startsWith('dsh-remote-'))).toEqual([])
+      expect((await phone.cookies()).filter(cookie => cookie.name.startsWith('clh-remote-'))).toEqual([])
       expect(await page.evaluate(async () => {
         const reply = await fetch('./', { method: 'HEAD', credentials: 'same-origin', cache: 'no-store', redirect: 'manual' })
         return { status: reply.status, body: await reply.text() }
@@ -402,7 +402,7 @@ describe('web e2e: one-use QR browser login', () => {
       expect(await request.textContent()).toBe(creating)
       expect(await status.textContent()).toBe(limited)
       await compareOrRefreshGolden(join(EXPECTED, `pairing-rate-limited.${language}.expected.md`),
-        await captureStableAria(page, 'dsh-device-pairing', fixture.root), MODE)
+        await captureStableAria(page, 'clh-device-pairing', fixture.root), MODE)
       const screenshots = process.env['CLH_REMOTE_CONNECTION_SCREENSHOTS']
       const screenshotDirectory = screenshots === undefined ? undefined : join(screenshots, 'pairing-rate-limited')
       if (screenshotDirectory !== undefined) await mkdir(screenshotDirectory, { recursive: true })
@@ -974,7 +974,7 @@ describe('web e2e: one-use QR browser login', () => {
       expect((await exchanged).status()).toBe(204)
       await phonePage.getByRole('button', { name: '账号菜单', exact: true, includeHidden: true }).waitFor({ state: 'attached' })
       expect(phonePage.url()).toBe(secure.url)
-      expect((await phone.cookies()).filter(cookie => cookie.name.startsWith('dsh-remote-'))).toEqual([
+      expect((await phone.cookies()).filter(cookie => cookie.name.startsWith('clh-remote-'))).toEqual([
         expect.objectContaining({ httpOnly: true, secure: true, sameSite: 'Strict', domain: 'qr-login.test' }),
       ])
       expect((await phone.cookies()).filter(cookie => cookie.name.startsWith('dsh-auth-'))).toEqual([])
@@ -1040,7 +1040,7 @@ describe('web e2e: one-use QR browser login', () => {
       await reusedPage.goto(qrUrl)
       expect((await refused).status()).toBe(410)
       await expect.poll(() => new URL(reusedPage.url()).hash).toBe('')
-      expect((await stranger.cookies()).filter(cookie => cookie.name.startsWith('dsh-remote-'))).toEqual([])
+      expect((await stranger.cookies()).filter(cookie => cookie.name.startsWith('clh-remote-'))).toEqual([])
       expect(await reusedPage.getByRole('button', { name: '账号菜单', exact: true }).count()).toBe(0)
       expect(pageErrors).toEqual([])
     } finally {
@@ -1068,7 +1068,7 @@ describe('web e2e: one-use QR browser login', () => {
       expect(await input.isEnabled()).toBe(true)
       expect(await submit.isEnabled()).toBe(true)
       expect(new URL(page.url()).hash).toBe('')
-      expect((await phone.cookies()).some(cookie => cookie.name.startsWith('dsh-remote-'))).toBe(false)
+      expect((await phone.cookies()).some(cookie => cookie.name.startsWith('clh-remote-'))).toBe(false)
       const screenshots = process.env['CLH_REMOTE_CONNECTION_SCREENSHOTS']
       if (screenshots !== undefined) await mkdir(screenshots, { recursive: true })
       for (const viewport of [{ width: 1200, height: 900 }, MOBILE]) {
@@ -1137,14 +1137,14 @@ describe('web e2e: one-use QR browser login', () => {
       await page.goto(secure.authenticatedUrl)
       await page.getByRole('button', { name: '账号菜单', exact: true, includeHidden: true }).waitFor({ state: 'attached' })
       expect((await phone.cookies()).some(cookie => cookie.name.startsWith('dsh-auth-'))).toBe(true)
-      expect((await phone.cookies()).some(cookie => cookie.name.startsWith('dsh-remote-'))).toBe(false)
+      expect((await phone.cookies()).some(cookie => cookie.name.startsWith('clh-remote-'))).toBe(false)
       const exchanged = page.waitForResponse(response => new URL(response.url()).pathname === '/' && new URL(response.url()).search === '?login=qr'
         && response.request().method() === 'POST')
       await page.goto(qrUrl)
       expect((await exchanged).status()).toBe(204)
       await page.getByRole('button', { name: '账号菜单', exact: true, includeHidden: true }).waitFor({ state: 'attached' })
       expect(page.url()).toBe(secure.url)
-      expect((await phone.cookies()).some(cookie => cookie.name.startsWith('dsh-remote-'))).toBe(true)
+      expect((await phone.cookies()).some(cookie => cookie.name.startsWith('clh-remote-'))).toBe(true)
       await settings.getByText('二维码已使用，请在手机上确认是否已登录', { exact: true }).waitFor()
     } finally {
       await Promise.all([desktop.close(), phone.close()])
@@ -1290,7 +1290,7 @@ describe('web e2e: one-use QR browser login', () => {
         && response.request().method() === 'POST')
       await other.goto(qrUrl)
       expect((await refused).status()).toBe(410)
-      expect((await phone.cookies()).filter(cookie => cookie.name.startsWith('dsh-remote-'))).toEqual([])
+      expect((await phone.cookies()).filter(cookie => cookie.name.startsWith('clh-remote-'))).toEqual([])
       expect(await createCode(page, section)).not.toBe(qrUrl)
       await page.reload()
       await page.getByRole('button', { name: '账号菜单', exact: true, includeHidden: true }).waitFor({ state: 'attached' })
@@ -1491,7 +1491,7 @@ describe('web e2e: one-use QR browser login', () => {
       expect((await exchanged).status()).toBe(204)
       await phonePage.getByRole('button', { name: '账号菜单', exact: true, includeHidden: true }).waitFor({ state: 'attached' })
       expect(phonePage.url()).toBe(fixture.url)
-      expect((await phone.cookies()).filter(cookie => cookie.name.startsWith('dsh-remote-'))).toEqual([
+      expect((await phone.cookies()).filter(cookie => cookie.name.startsWith('clh-remote-'))).toEqual([
         expect.objectContaining({ httpOnly: true, secure: false, sameSite: 'Strict', domain: 'qr-login.test' }),
       ])
       expect((await phone.cookies()).filter(cookie => cookie.name.startsWith('dsh-auth-'))).toEqual([])
@@ -1512,7 +1512,7 @@ describe('web e2e: one-use QR browser login', () => {
       await reusedPage.goto(qrUrl)
       expect((await refused).status()).toBe(410)
       await expect.poll(() => new URL(reusedPage.url()).hash).toBe('')
-      expect((await stranger.cookies()).filter(cookie => cookie.name.startsWith('dsh-remote-'))).toEqual([])
+      expect((await stranger.cookies()).filter(cookie => cookie.name.startsWith('clh-remote-'))).toEqual([])
       expect(await reusedPage.getByRole('button', { name: '账号菜单', exact: true }).count()).toBe(0)
     } finally {
       try {

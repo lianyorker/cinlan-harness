@@ -1566,7 +1566,7 @@ export class SubagentManager {
     const persistence = this.ctx.get('sessionPersistence')
     if (persistence === undefined) {
       throw new SubagentError(
-        'continuable subagents require session persistence (load a dsh-session-persistence backend)',
+        'continuable subagents require session persistence (load a clh-session-persistence backend)',
         'PERSISTENCE_UNAVAILABLE',
       )
     }

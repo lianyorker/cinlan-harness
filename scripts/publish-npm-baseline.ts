@@ -255,7 +255,7 @@ class WorkspacePackageSet {
       // Vendored packages are rescoped too (vendor/README.md), so publication
       // never carries an upstream name that would squat it on the registry.
       if (!name.startsWith('@cinlan/')) {
-        throw new Error(`${manifestPath} must name an @cinlan-ai package`)
+        throw new Error(`${manifestPath} must name an @cinlan package`)
       }
       if (name === '@cinlan/clh-root') {
         throw new Error(`${manifestPath} unexpectedly selected the workspace root`)
@@ -425,7 +425,7 @@ class InstalledBundleSmoke {
         pathToFileURL(this.bundle.tarballPath(pkg)).href,
       ]))
       writeFileSync(resolve(consumerRoot, 'package.json'), `${JSON.stringify({
-        name: 'dsh-npm-baseline-consumer',
+        name: 'clh-npm-baseline-consumer',
         version: '0.0.0',
         private: true,
         dependencies,

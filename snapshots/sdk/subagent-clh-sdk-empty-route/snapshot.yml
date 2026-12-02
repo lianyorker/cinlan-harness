@@ -1,0 +1,9 @@
+version: 1
+scenario: subagent-clh-sdk-empty-route
+profile: sdk
+composition: sdk-clh-sdk-dynamic-route
+recording: authored
+header:
+  class: sdk-clh-sdk-dynamic-route
+  childSystemPrompts: [1]
+  childToolSchemas: [1]

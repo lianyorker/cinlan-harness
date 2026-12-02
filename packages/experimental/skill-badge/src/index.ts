@@ -1,5 +1,5 @@
 /**
- * Bundled `dsh-badge` skill provider.
+ * Bundled `clh-badge` skill provider.
  *
  * @module @cinlan/clh-skill-badge
  */
@@ -14,8 +14,8 @@ import {
   type SkillProvider,
 } from '@cinlan/clh-skill'
 
-const PROVIDER_NAME = 'dsh-badge'
-const SKILL_BODY_URL = new URL('../assets/dsh-badge.md', import.meta.url)
+const PROVIDER_NAME = 'clh-badge'
+const SKILL_BODY_URL = new URL('../assets/clh-badge.md', import.meta.url)
 const RESOURCE_BASE = {
   kind: 'directory',
   path: fileURLToPath(new URL('../assets/', import.meta.url)),
@@ -23,7 +23,7 @@ const RESOURCE_BASE = {
 const INVOCATION = { modelInvocable: true, userInvocable: true } as const
 const DESCRIPTION = 'Add the official “powered by clh” badge to documents, pull requests, merge requests, and other content produced with Cinlan Harness. Use whenever creating a pull request or merge request. Also use when the user asks for a clh badge, powered-by-dsh attribution, or a reusable clh badge asset or snippet.'
 const CANDIDATE: SkillCandidate = {
-  name: 'dsh-badge',
+  name: 'clh-badge',
   description: DESCRIPTION,
   invocation: INVOCATION,
   provider: PROVIDER_NAME,
@@ -54,7 +54,7 @@ export const name = 'skill-badge'
 /** Service required by the bundled provider. */
 export const inject = ['skills']
 
-/** Register the bundled `dsh-badge` provider on `ctx.skills`. */
+/** Register the bundled `clh-badge` provider on `ctx.skills`. */
 export function apply(ctx: Context): void {
   ctx.skills.registerProvider(() => provider)
 }

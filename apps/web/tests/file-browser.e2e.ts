@@ -683,7 +683,7 @@ it('searches the whole workspace, respects .gitignore on request, saves exclusio
   await page.keyboard.press('Escape')
   await expect.poll(() => settings.count()).toBe(0)
   expect(await trigger.evaluate(node => node === document.activeElement)).toBe(true)
-  const stored = (): Promise<string | null> => page.evaluate(() => localStorage.getItem('dsh.sidebar-files.workspace-search.v1'))
+  const stored = (): Promise<string | null> => page.evaluate(() => localStorage.getItem('clh.sidebar-files.workspace-search.v1'))
   expect(await stored()).toContain('"vendor"')
   // Exclusion rules narrow only the search; the tree still lists the directory.
   await field.fill('widget')

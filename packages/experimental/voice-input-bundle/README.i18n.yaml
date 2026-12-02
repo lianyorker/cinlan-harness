@@ -5,33 +5,33 @@
 /:
   en: a610a36da32c92ad
   zh: 19434bfe1701828d
-/cinlan-ai-dsh-experimental-voice-input-bundle:
-  en: 338585d3575a8f90
-  zh: 22a493cbeefec8f0
-/cinlan-ai-dsh-experimental-voice-input-bundle/summary:
-  en: 1c29181a3fd5793f
-  zh: 7cf08ce00f2f6f59
-/cinlan-ai-dsh-experimental-voice-input-bundle/table-of-contents:
+/cinlan-clh-experimental-voice-input-bundle:
+  en: ac72cec9a47269fe
+  zh: 63e8fa95aa377eca
+/cinlan-clh-experimental-voice-input-bundle/summary:
+  en: e378a3f01451894c
+  zh: 05bc9e9fcd1faea1
+/cinlan-clh-experimental-voice-input-bundle/table-of-contents:
   en: d152484eb41ac6b4
   zh: 364c80ee00a374ff
-/cinlan-ai-dsh-experimental-voice-input-bundle/use-this-package:
-  en: b2a427d877e11209
-  zh: 12fbbf966e8237d2
-/cinlan-ai-dsh-experimental-voice-input-bundle/understand-the-implementation:
-  en: 5bfdbed7273d1c6d
-  zh: ae98b1fe3945147e
-/cinlan-ai-dsh-experimental-voice-input-bundle/further-exploration:
+/cinlan-clh-experimental-voice-input-bundle/use-this-package:
+  en: 1a45b839f9bcab48
+  zh: 72fc95c2df6a6291
+/cinlan-clh-experimental-voice-input-bundle/understand-the-implementation:
+  en: c8d6733fd1c0d728
+  zh: cffef41a84d39bfb
+/cinlan-clh-experimental-voice-input-bundle/further-exploration:
   en: 5c64426add9d79d6
   zh: 4e06aa2ead8d2ccd
-/cinlan-ai-dsh-experimental-voice-input-bundle/model-experience:
+/cinlan-clh-experimental-voice-input-bundle/model-experience:
   en: 3c5a85f8b7129ce8
   zh: d5f491ca88d9a810
-/cinlan-ai-dsh-experimental-voice-input-bundle/model-experience/kv-cache-effect:
+/cinlan-clh-experimental-voice-input-bundle/model-experience/kv-cache-effect:
   en: b5ec79db2e1d0dbc
   zh: e5aff567ae5ee6fc
-/cinlan-ai-dsh-experimental-voice-input-bundle/known-limitations-and-deferred-work:
-  en: 5902690fdf87d30f
-  zh: 2c25dd18bd5859a5
-/cinlan-ai-dsh-experimental-voice-input-bundle/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-experimental-voice-input-bundle/known-limitations-and-deferred-work:
+  en: d6d60a73e4d7a772
+  zh: 9ca7fd4dee2cbafb
+/cinlan-clh-experimental-voice-input-bundle/known-limitations-and-deferred-work/dev-note:
   en: 0225ba087c5266f3
   zh: 4e706f1b2b984e63

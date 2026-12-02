@@ -1,4 +1,4 @@
-# The SDK application over dsh-base. Stdout belongs exclusively to JSON-RPC.
+# The SDK application over clh-base. Stdout belongs exclusively to JSON-RPC.
 
 - id: system-prompt
   config:
@@ -66,7 +66,7 @@
       config:
         pythonEnvironment: !!js "process.env.CLH_PRIMARY_RUNTIME ? 'workspace-dependencies' : 'user'"
 
-# The skill catalog lists dsh-doc, as the Desktop standard, PTC, and Creator
+# The skill catalog lists clh-doc, as the Desktop standard, PTC, and Creator
 # presets do; its instructions load only when the model calls `skill`. The
 # path resolves through this package's `@cinlan/clh-agent-preset`
 # dependency, which no plugin row names.

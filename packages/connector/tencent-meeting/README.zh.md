@@ -67,7 +67,7 @@ clh plugin --profile web remove @cinlan/clh-tencent-meeting
 
 账号检查和退出登录使用 [`cli-account` 行](../cli-account/README.zh.md#use-this-package)的 `commandTimeoutMs`，默认 30 秒。登录最多等待用户 10 分钟，每条命令最多保留 1 MiB stdout；这两个上限由 CLI 账号 Service 固定。tmeet 自身在 5 分钟后停止等待授权。子指南从 [`upstream-skills` 行](../upstream-skills/README.zh.md#use-this-package)的 `skillsUrls` 下载，每个前缀的时限是该行的 `skillsTimeoutMs`。
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#cinlan-aidsh-tencent-meeting)是受支持字段的完整来源。
+生成的[配置目录](../../../docs/config-catalog.zh.md#cinlanclh-tencent-meeting)是受支持字段的完整来源。
 
 -----
 

@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-`dsh-cinlan-auth` authenticates requests to Cinlan APIs through `ctx.deepseekAuth`. A consumer names the credential kinds its API accepts, the API key, the account sign-in, or both, and the billing its settings choose. The service orders the kinds, binds each to the deployment its credential belongs to, and releases the headers of the first kind that has a credential. The Cinlan model routes, the Search and Fetch APIs, Messages search, and the experimental speech recognition provider use it. It stores nothing: keys come from the credential store or the launch environment, and the sign-in from the account service.
+`clh-cinlan-auth` authenticates requests to Cinlan APIs through `ctx.deepseekAuth`. A consumer names the credential kinds its API accepts, the API key, the account sign-in, or both, and the billing its settings choose. The service orders the kinds, binds each to the deployment its credential belongs to, and releases the headers of the first kind that has a credential. The Cinlan model routes, the Search and Fetch APIs, Messages search, and the experimental speech recognition provider use it. It stores nothing: keys come from the credential store or the launch environment, and the sign-in from the account service.
 
 ## Table of Contents
 
@@ -95,7 +95,7 @@ ctx.effect(() => ctx.deepseekAuth.connect('api-key', 'cinlan-official', () => {
 
 The service calls the function for each request, so a settings change reaches the next request. While the connection exists, `auto` billing orders a conversation on that route by the connected kind. A request can carry its own connection of a kind in `connections`, which replaces the connected or default one: a model route passes the configuration generation it captured for one model request, and a consumer with its own endpoint and key passes those.
 
-A key is read through the credentials service when one is mounted and through the launch environment otherwise, as [`dsh-credentials`](../../credentials/credentials/README.md) defines for references.
+A key is read through the credentials service when one is mounted and through the launch environment otherwise, as [`clh-credentials`](../../credentials/credentials/README.md) defines for references.
 
 ### What can go wrong
 

@@ -55,7 +55,7 @@ These entries have no user-facing convention. Each row names the category it bel
 | `liveshare/` | `data` | [liveshare](../../../../packages/experimental/liveshare/README.md) owner state and credential | Holds management tokens |
 | `.anonymous-user-id` | `state` | [anonymous-user-id](../../../../packages/identity/anonymous-user-id/README.md) | Losing it only issues a new id |
 | `logs/` | `state` | CLI startup failure reports | Logs |
-| `llm-deepseek/files-v3.json` | `state` | [llm-deepseek](../../../../packages/llm/llm-deepseek/README.md) upload index | Derived index |
+| `llm-deepseek/files-v3.json` | `state` | [llm-deepseek](../../../../packages/llm/llm-cinlan/README.md) upload index | Derived index |
 | `office-kit/outputs/` | `state` | [office-kit](../../../../packages/document/office-kit/README.md) | Retained conversion outputs removed after their retention period |
 | `speech-to-text/sensevoice/` | `cache` | voice-input-bundle | Downloadable models |
 | `cache/attachments/` | `cache` | attachment-local request images | Already in `cache` |

@@ -59,7 +59,7 @@ it('mounts the Office tools in the standard and PTC presets and omits it from th
 })
 
 async function boot(profile: string, primaryRuntime: (root: string) => string | undefined, mounted: readonly string[] = ROWS) {
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-desktop-office-rows-')))
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'clh-desktop-office-rows-')))
   onTestFinished(() => rm(root, { recursive: true, force: true }))
   vi.stubEnv('CLH_HOME', join(root, 'home'))
   vi.stubEnv('CLH_PRIMARY_RUNTIME', primaryRuntime(root))

@@ -1,4 +1,4 @@
-/** Shared Cinlan Messages API endpoint and header policy. @module dsh-llm-cinlan/messages-api */
+/** Shared Cinlan Messages API endpoint and header policy. @module clh-llm-cinlan/messages-api */
 
 /** Required opt-in for Messages file operations and file-referenced image requests. */
 export const MESSAGES_FILES_BETA = 'files-api-2025-04-14'

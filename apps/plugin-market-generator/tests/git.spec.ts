@@ -158,14 +158,14 @@ it('reads a root package, reports repositories without a public one, and refuses
   repo.commit(1790000100)
   expect(await run()).toEqual([[], []])
   // A private package is not listed, and a release tag on a private manifest lists no version.
-  repo.write({ 'package.json': bundle('dsh-root', '0.9.0', { private: true }) })
+  repo.write({ 'package.json': bundle('clh-root', '0.9.0', { private: true }) })
   repo.commit(1790000150)
   repo.git(['tag', 'v0.9.0'])
   expect(await run()).toEqual([[], []])
-  repo.write({ 'package.json': bundle('dsh-root', '1.0.0') })
+  repo.write({ 'package.json': bundle('clh-root', '1.0.0') })
   const commit = repo.commit(1790000200)
   expect(await run()).toEqual([[{
-    name: 'dsh-root', title: 'dsh-root', versions: [{ version: '1.0.0', publishTimestamp: 1790000200, source: { type: 'git', url: REPOSITORY, commit } }],
+    name: 'clh-root', title: 'clh-root', versions: [{ version: '1.0.0', publishTimestamp: 1790000200, source: { type: 'git', url: REPOSITORY, commit } }],
   }], []])
   expect(warnings).toEqual([
     `${REPOSITORY}: ${REPOSITORY}: no HEAD commit`, expect.stringContaining('not allowed') as string, `${REPOSITORY}: no package declares clh.bundle`,
@@ -176,7 +176,7 @@ it('reads a root package, reports repositories without a public one, and refuses
 it('skips a release tag it cannot read, refuses oversized manifests, and ignores Git overrides from the environment', GIT_TEST, async () => {
   const repo = repository()
   repo.write({
-    'package.json': bundle('dsh-root', '1.0.0'),
+    'package.json': bundle('clh-root', '1.0.0'),
   })
   repo.commit(1790000000)
   const blob = repo.git(['hash-object', '-w', 'package.json'])
@@ -191,7 +191,7 @@ it('skips a release tag it cannot read, refuses oversized manifests, and ignores
   expect(result.failures).toEqual([])
   expect(warnings).toEqual([expect.stringMatching(new RegExp(`^${REPOSITORY}: ${blob}: skipped: `, 'u')) as string])
 
-  repo.write({ 'package.json': JSON.stringify({ name: 'dsh-root', version: '1.1.0', padding: 'x'.repeat(1024 * 1024) }) })
+  repo.write({ 'package.json': JSON.stringify({ name: 'clh-root', version: '1.1.0', padding: 'x'.repeat(1024 * 1024) }) })
   repo.commit(1790000100)
   const oversized = await generate(options(scratch(), warnings))
   expect(oversized.failures).toEqual([`${REPOSITORY}: package.json exceeds 1048576 bytes`])

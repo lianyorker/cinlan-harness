@@ -37,8 +37,8 @@ The extensions group provides read-only runtime API discovery for agents, proces
 ## Related documentation
 
 - [Extensions subsystem](../../docs/subsystems/extensions.md) — the generated `ctx.cordisInspect` and `ctx.dynamicCordisRunner` service API.
-- [Generated tool catalog](../../docs/tool-catalog.md#cinlan-aidsh-tool-cordis) — the read-only inspection tool schema.
-- [Generated configuration catalog](../../docs/config-catalog.md#cinlan-aidsh-cordis-host-runner) — the runner's accepted config fields.
+- [Generated tool catalog](../../docs/tool-catalog.md#cinlanclh-tool-cordis) — the read-only inspection tool schema.
+- [Generated configuration catalog](../../docs/config-catalog.md#cinlanclh-cordis-host-runner) — the runner's accepted config fields.
 - [Self-referential Cordis toolset reference](cordis-host-runner/README.md) — design home for sandbox semantics, lifecycle, and composition.
 - [Client shells and dynamic packages Agent Note](../../.agents/notes/implemented/architecture/2026-08-15-client-shells-and-dynamic-packages.md) — package placement and build faces for the client halves.
 

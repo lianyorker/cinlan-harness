@@ -141,7 +141,7 @@ it.each(['src', 'lib'] as const)('selects %s launch and package resolution for t
     expect(entries.map(entry => entry.name)).toContain('@cinlan/clh-api-session-controller')
     expect(entries.map(entry => entry.name)).toContain(scheduleProvider)
     for (const { name } of entries) {
-      if (name !== scheduleProvider) expect(name).toMatch(/^@cinlan-ai\/dsh-[a-z0-9-]+$/u)
+      if (name !== scheduleProvider) expect(name).toMatch(/^@cinlan\/clh-[a-z0-9-]+$/u)
     }
   } finally {
     await rm(cwd, { recursive: true, force: true })

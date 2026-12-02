@@ -22,7 +22,7 @@ function BootHandoff(props: { app: () => ReactNode; boot: BootSnapshot }): React
   if (ready) return props.app()
   return createElement('div', {
     className: props.boot.className,
-    'data-dsh-boot': '',
+    'data-clh-boot': '',
     dangerouslySetInnerHTML: { __html: props.boot.html },
   })
 }
@@ -32,7 +32,7 @@ function BootHandoff(props: { app: () => ReactNode; boot: BootSnapshot }): React
  * fresh root renders synchronously, so an uncaught initial render error fails the mount.
  */
 function mountApp(container: HTMLElement, app: () => ReactNode, errors: RootErrorCapture): Root {
-  const boot = container.querySelector<HTMLElement>(':scope > [data-dsh-boot]')
+  const boot = container.querySelector<HTMLElement>(':scope > [data-clh-boot]')
   if (boot !== null) {
     return hydrateRoot(container, createElement(BootHandoff, {
       app,

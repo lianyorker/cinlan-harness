@@ -1,4 +1,4 @@
-# The dsh-base bundle patch: the shared core of each base-backed profile, applied as
+# The clh-base bundle patch: the shared core of each base-backed profile, applied as
 # ONE insert over the empty profile root. Later bundle patches and the user's
 # profile cordis.patch.yml address these rows by id, with the last write
 # winning per row.
@@ -481,7 +481,7 @@
     # The shared base enables the stable model-facing web_search and web_fetch
     # tools. The Web app disables this host row and composes both tools per agent
     # preset; products with a stricter network policy override tool-web. Search
-    # composes no fixed provider, so dsh-web selects per model provider route:
+    # composes no fixed provider, so clh-web selects per model provider route:
     # legacy Messages search (cinlan-official) for a conversation on a Cinlan
     # model route, because Cinlan makes no per-search charge for it, and the
     # Cinlan Search API (cinlan-search-api) for every other route. Fetch

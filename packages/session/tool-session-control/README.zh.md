@@ -38,7 +38,7 @@ kind: "package-reference"
   disabled: false
 ```
 
-本包不声明 `Config` 字段。它注入 `ctx.tools`、来自 [`@cinlan/clh-api-session-controller`](../../api/session-controller/README.zh.md) 的 `ctx.sessionController`，以及来自 [`@cinlan/clh-workspace`](../../workspace/workspace/README.zh.md) 的 `ctx.workspaceRegistry`；dsh-web-app bundle 会挂载这两个 Host 服务，缺少它们的组合不会注册本工具。
+本包不声明 `Config` 字段。它注入 `ctx.tools`、来自 [`@cinlan/clh-api-session-controller`](../../api/session-controller/README.zh.md) 的 `ctx.sessionController`，以及来自 [`@cinlan/clh-workspace`](../../workspace/workspace/README.zh.md) 的 `ctx.workspaceRegistry`；clh-web-app bundle 会挂载这两个 Host 服务，缺少它们的组合不会注册本工具。
 
 ### 投递与失败
 
@@ -92,7 +92,7 @@ kind: "package-reference"
 
 #### 模型看到什么
 
-[工具目录](../../../docs/tool-catalog.zh.md#cinlan-aidsh-tool-session-control)定义确切 schema。描述向模型发出指令："Use this tool only when the user explicitly asks you to send a message to another session." Schema 既不提供发送者身份，也不提供权限覆盖参数。成功调用返回一个 JSON 文本块 `{"message_id":"..."}`，确认消息已入队，不表示执行完成或对方已回复。目标取消或释放可能使消息未被处理。被拒绝的调用返回 `Error: <message>`；subagent 目标的消息为 `session "<id>" is not available to session_send_message`。
+[工具目录](../../../docs/tool-catalog.zh.md#cinlanclh-tool-session-control)定义确切 schema。描述向模型发出指令："Use this tool only when the user explicitly asks you to send a message to another session." Schema 既不提供发送者身份，也不提供权限覆盖参数。成功调用返回一个 JSON 文本块 `{"message_id":"..."}`，确认消息已入队，不表示执行完成或对方已回复。目标取消或释放可能使消息未被处理。被拒绝的调用返回 `Error: <message>`；subagent 目标的消息为 `session "<id>" is not available to session_send_message`。
 
 #### Token 影响
 
@@ -120,7 +120,7 @@ kind: "package-reference"
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- **仅限 Web 组合** — 只有 dsh-web-app bundle 声明该行；`headless`、`sdk`、`sdk-minimal` 和 `acp` profile 不挂载 Session 控制器，也不提供 `session_send_message`。
+- **仅限 Web 组合** — 只有 clh-web-app bundle 声明该行；`headless`、`sdk`、`sdk-minimal` 和 `acp` profile 不挂载 Session 控制器，也不提供 `session_send_message`。
 - **subagent 目标不可用** — subagent 可以向普通 Session 发消息，但该 Session 无法通过本工具回复它。独立的 `send_message` 工具只能访问调用方自身 subagent 树内的成员。
 - **自动回复循环** — 自动回复可能反复唤醒两个 Session 并消耗 token。仅在用户明确要求时使用的指令依赖模型遵循；运行时不限制消息发送速率或转发跳数。
 - **仅文本，不等待回复** — 消息只包含文本；工具不附加文件，也不等待接收方的轮次或回答。

@@ -115,7 +115,7 @@ it('hides stalled requests during a read failure and shows the latest requests a
 
     useResource.mockReturnValue({ status: 'loading', value: undefined, failure: undefined })
     fireEvent.click(screen.getByRole('button', { name: en['pairing.retry'] }))
-    expect(useResource).toHaveBeenLastCalledWith('dsh-resource://device-pairing/requests?retry=1')
+    expect(useResource).toHaveBeenLastCalledWith('clh-resource://device-pairing/requests?retry=1')
     expect(screen.getByRole('status', { name: en['pairing.loading'] })).toBeTruthy()
     expect(screen.queryByRole('note')).toBeNull()
 

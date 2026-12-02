@@ -108,7 +108,7 @@ describe.skipIf(MODE === 'record')('web e2e: GitHub ready-for-review', () => {
     browser = await chromium.launch()
     page = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: 'en-US' })
     await startWithSessionPanelHidden(page)
-    await page.addInitScript(() => { localStorage.setItem('dsh.locale', 'en') })
+    await page.addInitScript(() => { localStorage.setItem('clh.locale', 'en') })
     tripwire = watchConsole(page)
     // Startup restoration opens a blank Session in the most recent Workspace it
     // lists. It asks the Host for a default Workspace only after listing none,

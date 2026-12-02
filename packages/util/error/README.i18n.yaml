@@ -5,30 +5,30 @@
 /:
   en: 765d60b0cc7f8cf1
   zh: 66b731f7143ccc5c
-/cinlan-ai-dsh-error:
-  en: 78fc89983568c13f
-  zh: 12bb37d45b49562b
-/cinlan-ai-dsh-error/summary:
+/cinlan-clh-error:
+  en: 0b976de0ff323bb1
+  zh: ba93d990ba8af5b4
+/cinlan-clh-error/summary:
   en: eefb4278f326243a
   zh: 681e25fc7d65865e
-/cinlan-ai-dsh-error/table-of-contents:
+/cinlan-clh-error/table-of-contents:
   en: c992e0cd2e7042d6
   zh: 2e8cd826664632d1
-/cinlan-ai-dsh-error/use-this-package:
-  en: 1b8c9b68ec9b48fc
-  zh: 4b0b54d3330b288b
-/cinlan-ai-dsh-error/understand-the-implementation:
+/cinlan-clh-error/use-this-package:
+  en: c189aa9957c58224
+  zh: 70f9761e20e09558
+/cinlan-clh-error/understand-the-implementation:
   en: 42b15ac6321706aa
   zh: 4ed0861911abaf5d
-/cinlan-ai-dsh-error/understand-the-implementation/source-map:
+/cinlan-clh-error/understand-the-implementation/source-map:
   en: a2e80abfe169f97f
   zh: eb37e22c32f66add
-/cinlan-ai-dsh-error/understand-the-implementation/why-it-stays-dependency-free:
+/cinlan-clh-error/understand-the-implementation/why-it-stays-dependency-free:
   en: 79564181c4c59db6
   zh: 845856fa121b3ff7
-/cinlan-ai-dsh-error/further-exploration:
+/cinlan-clh-error/further-exploration:
   en: 530bc3a0690a4012
   zh: 192682c5a8571dfe
-/cinlan-ai-dsh-error/dev-note:
+/cinlan-clh-error/dev-note:
   en: 5de1d6304e00c58f
   zh: 0087361e6f535488

@@ -5,81 +5,81 @@
 /:
   en: 96519565b888c154
   zh: 015dcb81826e5305
-/cinlan-ai-dsh-subagent-clh-sdk:
-  en: 27cd27cb43ed149c
-  zh: 31efe5a8ecffada3
-/cinlan-ai-dsh-subagent-clh-sdk/summary:
-  en: 0b7768cbc0d34ed5
-  zh: 89af162c917e4ec0
-/cinlan-ai-dsh-subagent-clh-sdk/table-of-contents:
+/cinlan-clh-subagent-clh-sdk:
+  en: e1d579a81d18bb5d
+  zh: 64ed1b9ef521f2cd
+/cinlan-clh-subagent-clh-sdk/summary:
+  en: 2ce70c0788828eaa
+  zh: 73fcb1363d6547ae
+/cinlan-clh-subagent-clh-sdk/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-subagent-clh-sdk/use-this-package:
-  en: d6eb16d8fc690671
-  zh: 5865ee3bed0b36ca
-/cinlan-ai-dsh-subagent-clh-sdk/use-this-package/when-to-choose-it:
+/cinlan-clh-subagent-clh-sdk/use-this-package:
+  en: 8e0a85af9d4e870b
+  zh: 1095ddf82a2a11fb
+/cinlan-clh-subagent-clh-sdk/use-this-package/when-to-choose-it:
   en: 8e24d667f376ae01
   zh: 5b05c7dc46ebb040
-/cinlan-ai-dsh-subagent-clh-sdk/use-this-package/configuration:
-  en: 67cf17bbc985cad7
-  zh: ea432ae524f4ade9
-/cinlan-ai-dsh-subagent-clh-sdk/use-this-package/what-you-get:
+/cinlan-clh-subagent-clh-sdk/use-this-package/configuration:
+  en: 74793b96929ffce4
+  zh: 8879b042b807be85
+/cinlan-clh-subagent-clh-sdk/use-this-package/what-you-get:
   en: b9ccfa85b40b07eb
   zh: 4f84e7327b4ff188
-/cinlan-ai-dsh-subagent-clh-sdk/use-this-package/failure-and-recovery:
-  en: 9e3838df9eba09bb
-  zh: fbd00b9d72e41adc
-/cinlan-ai-dsh-subagent-clh-sdk/understand-the-implementation:
+/cinlan-clh-subagent-clh-sdk/use-this-package/failure-and-recovery:
+  en: cc693185a1a640a6
+  zh: b3ecbfbb121830c1
+/cinlan-clh-subagent-clh-sdk/understand-the-implementation:
   en: 00d076edd7fee716
   zh: 7aea818c13fe3cc1
-/cinlan-ai-dsh-subagent-clh-sdk/understand-the-implementation/design-concept:
+/cinlan-clh-subagent-clh-sdk/understand-the-implementation/design-concept:
   en: e2f233b7d6e9ada8
   zh: 7e61dd4872b5a0aa
-/cinlan-ai-dsh-subagent-clh-sdk/understand-the-implementation/source-map:
+/cinlan-clh-subagent-clh-sdk/understand-the-implementation/source-map:
   en: 1bed6c1577997df6
   zh: 8c99f132377f6ca2
-/cinlan-ai-dsh-subagent-clh-sdk/understand-the-implementation/run-flow:
+/cinlan-clh-subagent-clh-sdk/understand-the-implementation/run-flow:
   en: 6c50e4e8dc5e0698
   zh: 9d0011e28341bbde
-/cinlan-ai-dsh-subagent-clh-sdk/understand-the-implementation/stop-reason-mapping:
+/cinlan-clh-subagent-clh-sdk/understand-the-implementation/stop-reason-mapping:
   en: e040a57202916f91
   zh: 196bf38f0f0db310
-/cinlan-ai-dsh-subagent-clh-sdk/understand-the-implementation/process-boundary:
+/cinlan-clh-subagent-clh-sdk/understand-the-implementation/process-boundary:
   en: 82aae1253bbb1b01
   zh: eda8f885542af88d
-/cinlan-ai-dsh-subagent-clh-sdk/further-exploration:
-  en: ffa3e7e1692e0ee1
-  zh: 8800ffd71a35d8e4
-/cinlan-ai-dsh-subagent-clh-sdk/model-experience:
+/cinlan-clh-subagent-clh-sdk/further-exploration:
+  en: 971dce077384308c
+  zh: f115d66aaf1e72e3
+/cinlan-clh-subagent-clh-sdk/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-subagent-clh-sdk/model-experience/child-agent-request:
+/cinlan-clh-subagent-clh-sdk/model-experience/child-agent-request:
   en: 05e6180f1498fdf9
   zh: 2b05d2b97bfa67da
-/cinlan-ai-dsh-subagent-clh-sdk/model-experience/child-agent-request/what-the-model-sees:
+/cinlan-clh-subagent-clh-sdk/model-experience/child-agent-request/what-the-model-sees:
   en: b8e656d956ac5bd2
   zh: 26fa79357d1ce452
-/cinlan-ai-dsh-subagent-clh-sdk/model-experience/child-agent-request/token-effect:
+/cinlan-clh-subagent-clh-sdk/model-experience/child-agent-request/token-effect:
   en: c0b78d334d5d0a9c
   zh: 71d1a375a6ab4109
-/cinlan-ai-dsh-subagent-clh-sdk/model-experience/child-agent-request/kv-cache-effect:
+/cinlan-clh-subagent-clh-sdk/model-experience/child-agent-request/kv-cache-effect:
   en: ab1a7c0bf70e48cd
   zh: bd699112b4067e95
-/cinlan-ai-dsh-subagent-clh-sdk/model-experience/parent-tool-result-indirectly:
+/cinlan-clh-subagent-clh-sdk/model-experience/parent-tool-result-indirectly:
   en: 75d061c2151624a7
   zh: 71e58e020b60ff90
-/cinlan-ai-dsh-subagent-clh-sdk/model-experience/parent-tool-result-indirectly/what-the-model-sees:
+/cinlan-clh-subagent-clh-sdk/model-experience/parent-tool-result-indirectly/what-the-model-sees:
   en: bacf407400c5a362
   zh: 7c9e3daea29508e9
-/cinlan-ai-dsh-subagent-clh-sdk/model-experience/parent-tool-result-indirectly/token-effect:
+/cinlan-clh-subagent-clh-sdk/model-experience/parent-tool-result-indirectly/token-effect:
   en: 4fae54e2ff0c4874
   zh: 1574bfe874f66a1f
-/cinlan-ai-dsh-subagent-clh-sdk/model-experience/parent-tool-result-indirectly/kv-cache-effect:
+/cinlan-clh-subagent-clh-sdk/model-experience/parent-tool-result-indirectly/kv-cache-effect:
   en: f5d5f97a153f7c70
   zh: 3d6bc05b9eadfbc2
-/cinlan-ai-dsh-subagent-clh-sdk/known-limitations-and-deferred-work:
+/cinlan-clh-subagent-clh-sdk/known-limitations-and-deferred-work:
   en: 8f43f79098cfeb37
   zh: a5ded4086e3d8773
-/cinlan-ai-dsh-subagent-clh-sdk/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-subagent-clh-sdk/known-limitations-and-deferred-work/dev-note:
   en: 04a404ccea615ef3
   zh: df2d9d901d75f024

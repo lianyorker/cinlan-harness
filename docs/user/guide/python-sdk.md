@@ -98,11 +98,11 @@ The script prints the final assistant response or the command result supplied by
 ```python
 from pathlib import Path
 
-from deepseek_harness import DeepSeekHarness
+from cinlan_harness import CinlanHarness
 
 workspace = Path("/absolute/path/to/disposable-workspace").resolve()
 clh_home = Path("/absolute/path/to/example-dsh-home").resolve()
-with DeepSeekHarness(
+with CinlanHarness(
     provider="cinlan-official",
     model="cinlan-v4-flash",
     max_tokens=49_152,
@@ -160,7 +160,7 @@ The bundled runtime includes `str_replace_editor`, but `sdk-minimal` omits it fr
       name: '@cinlan/clh-tool-str-replace-editor'
 ```
 
-Pass `patches=("/absolute/path/to/editor.patch.yml",)` when constructing `DeepSeekHarness(profile="sdk-minimal", ...)`, or put the patch in `$CLH_HOME/profiles/sdk-minimal/cordis.patch.yml` for persistent configuration. On the next runtime launch, model requests include `str_replace_editor` beside the default tools. The local filesystem provider uses the runtime working directory for relative paths; like the minimal shell, it does not confine access to that directory. The same patch works with the standard `sdk` profile.
+Pass `patches=("/absolute/path/to/editor.patch.yml",)` when constructing `CinlanHarness(profile="sdk-minimal", ...)`, or put the patch in `$CLH_HOME/profiles/sdk-minimal/cordis.patch.yml` for persistent configuration. On the next runtime launch, model requests include `str_replace_editor` beside the default tools. The local filesystem provider uses the runtime working directory for relative paths; like the minimal shell, it does not confine access to that directory. The same patch works with the standard `sdk` profile.
 
 <a id="enable-team-mode"></a>
 ### Enable Team mode
@@ -189,7 +189,7 @@ Create a new root Session and ask it to create and list a shared task. Its first
 | Context compaction | Automatic; summarizes older history through an additional model request |
 | Session persistence | Uncompressed JSONL under `<clh_home>/sessions` |
 
-The profile's sole bundle inserts the complete tree over an empty root and does not include `dsh-base`; later base-profile tools therefore cannot appear implicitly. It contains the SDK protocol, one environment-configured Cinlan adapter, local execution, and persistence, while text file tools, settings, managed credentials, OTel telemetry, Web tools, subagents, and local instruction discovery are absent. The [Cinlan session-log contributor](../../../packages/session/session-log-cinlan/README.md) uploads unaccepted log events with Cinlan requests by default, at most `maxBytes` (8 MiB) per request; set `session-log-cinlan.enabled: false` in a profile patch to disable it. It pins `danger-full-access`, so the platform-selected persistent shell can modify any path visible to the runtime; use a disposable checkout or container.
+The profile's sole bundle inserts the complete tree over an empty root and does not include `clh-base`; later base-profile tools therefore cannot appear implicitly. It contains the SDK protocol, one environment-configured Cinlan adapter, local execution, and persistence, while text file tools, settings, managed credentials, OTel telemetry, Web tools, subagents, and local instruction discovery are absent. The [Cinlan session-log contributor](../../../packages/session/session-log-cinlan/README.md) uploads unaccepted log events with Cinlan requests by default, at most `maxBytes` (8 MiB) per request; set `session-log-cinlan.enabled: false` in a profile patch to disable it. It pins `danger-full-access`, so the platform-selected persistent shell can modify any path visible to the runtime; use a disposable checkout or container.
 
 Image reading requires an image-capable route. Automatic compaction preserves the complete Session log; see the [bundle reference](../../../packages/bundle/sdk-minimal/README.md) for model and storage effects. In this `sdk-minimal` composition, unsupported slash input remains ordinary prompt text.
 

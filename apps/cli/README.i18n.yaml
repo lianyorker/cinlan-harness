@@ -2,24 +2,24 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write apps/cli/README.md
-/cinlan-ai-dsh:
-  en: ebdc75fa0da18801
-  zh: 5c6cd2554b8f8a98
-/cinlan-ai-dsh/entry-modes:
-  en: a1e035a813554366
-  zh: b87053214afe71b6
-/cinlan-ai-dsh/app-arguments:
-  en: cc03e6b75206661b
-  zh: 99e41f4143198352
-/cinlan-ai-dsh/profiles:
-  en: 85171337ac2fb2ff
-  zh: 705a4eef97d9b519
-/cinlan-ai-dsh/optional-overlays:
+/cinlan-clh:
+  en: 4d00793374fd34d2
+  zh: ebc3e923187d665c
+/cinlan-clh/entry-modes:
+  en: 32be2b67de5e21d6
+  zh: 239c9233eac70f62
+/cinlan-clh/app-arguments:
+  en: a028f7713060b63d
+  zh: 7b49ca65f337588f
+/cinlan-clh/profiles:
+  en: 4d4d93db6be2dfdb
+  zh: 999888197afa7700
+/cinlan-clh/optional-overlays:
   en: bedb55bd3a80599c
   zh: a381da5cd5db885b
-/cinlan-ai-dsh/installed-payload:
+/cinlan-clh/installed-payload:
   en: c19f3d56f611f173
   zh: 5002a7a318414960
-/cinlan-ai-dsh/development:
-  en: 0a289c1235869927
-  zh: a1f473f70036ad37
+/cinlan-clh/development:
+  en: ff4a7abaa726d1af
+  zh: e4e2b24c2eecf407

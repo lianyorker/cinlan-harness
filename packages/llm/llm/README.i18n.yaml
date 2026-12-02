@@ -5,60 +5,60 @@
 /:
   en: 860509fb08c860f4
   zh: b2c4448e8afc1f12
-/cinlan-ai-dsh-llm:
-  en: 919467ab4b4ef583
-  zh: cb5752f140e58813
-/cinlan-ai-dsh-llm/summary:
-  en: 9b9ea6fea3088244
-  zh: 09f2eb6606a030da
-/cinlan-ai-dsh-llm/table-of-contents:
+/cinlan-clh-llm:
+  en: 07c854ff9c8a9ab5
+  zh: d37f7d6b552ea4ca
+/cinlan-clh-llm/summary:
+  en: a0de40e6b38dc312
+  zh: a902c8ed6b1cefc4
+/cinlan-clh-llm/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-llm/use-this-package:
-  en: 0550bcf69eed1b63
-  zh: 8cf2cb165c11595a
-/cinlan-ai-dsh-llm/use-this-package/when-to-choose-it:
-  en: c3ecb5a1421f27db
-  zh: 4bbd3c0e513845e1
-/cinlan-ai-dsh-llm/use-this-package/minimal-composition:
-  en: 3774971ae87ad549
-  zh: db7d1b49d45cce6b
-/cinlan-ai-dsh-llm/use-this-package/what-you-can-do:
-  en: 5d9cf8f9561a5ce3
-  zh: abfee48a26ce63a2
-/cinlan-ai-dsh-llm/use-this-package/failures-and-recovery:
+/cinlan-clh-llm/use-this-package:
+  en: ee9c1ee9b68c4f8b
+  zh: a4170ca30c3b291a
+/cinlan-clh-llm/use-this-package/when-to-choose-it:
+  en: 93c08a77d991d1b1
+  zh: f5d8afdf4a0acabc
+/cinlan-clh-llm/use-this-package/minimal-composition:
+  en: bbfcae4d20feb5f0
+  zh: fd7fbf0adeea2df9
+/cinlan-clh-llm/use-this-package/what-you-can-do:
+  en: 8d59798f3f6c5ab5
+  zh: 3c23e64ce0c2a2ba
+/cinlan-clh-llm/use-this-package/failures-and-recovery:
   en: 47f4dab3c377a4cd
   zh: 49ac1c366de19136
-/cinlan-ai-dsh-llm/understand-the-implementation:
+/cinlan-clh-llm/understand-the-implementation:
   en: 9630d7e26193a512
   zh: 94222c2a487c4b8c
-/cinlan-ai-dsh-llm/understand-the-implementation/design-philosophy:
+/cinlan-clh-llm/understand-the-implementation/design-philosophy:
   en: 12d0444c18a397c7
   zh: 9d4a5468b4bb7fcd
-/cinlan-ai-dsh-llm/understand-the-implementation/source-map:
+/cinlan-clh-llm/understand-the-implementation/source-map:
   en: 13f0803ad4a33ca0
   zh: 3d82860133af4b08
-/cinlan-ai-dsh-llm/understand-the-implementation/main-flow:
-  en: 0599b3bc012b5fcb
-  zh: 6ab3b81c89dcd9b7
-/cinlan-ai-dsh-llm/understand-the-implementation/invariants:
+/cinlan-clh-llm/understand-the-implementation/main-flow:
+  en: daae5176692b21dd
+  zh: 10b7d029b8ac5df9
+/cinlan-clh-llm/understand-the-implementation/invariants:
   en: 0163a050239248e5
   zh: 885c95bedcbe2ff4
-/cinlan-ai-dsh-llm/further-exploration:
-  en: 37e1d696afef8a88
-  zh: 81f99c4507663cad
-/cinlan-ai-dsh-llm/model-experience:
+/cinlan-clh-llm/further-exploration:
+  en: 282349adfc684524
+  zh: 2a4bf1ebf11241aa
+/cinlan-clh-llm/model-experience:
   en: fa5677003ad6bc0a
   zh: ba33cfc860d9c37c
-/cinlan-ai-dsh-llm/model-experience/kv-cache-effect:
+/cinlan-clh-llm/model-experience/kv-cache-effect:
   en: a81634136baef72f
   zh: b92dda883986b0e1
-/cinlan-ai-dsh-llm/known-limitations-and-deferred-work:
-  en: 3dc4b5997e71996f
-  zh: 082a1226bf4c7ea5
-/cinlan-ai-dsh-llm/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-llm/known-limitations-and-deferred-work:
+  en: 75f4eb763ab8017f
+  zh: 94f661abb15e1c08
+/cinlan-clh-llm/known-limitations-and-deferred-work/dev-note:
   en: ecbc333b88e14d88
   zh: 77c725d92efd8646
-/cinlan-ai-dsh-llm/known-limitations-and-deferred-work/dev-note/open-items:
+/cinlan-clh-llm/known-limitations-and-deferred-work/dev-note/open-items:
   en: 6b1a7e903e13ee21
   zh: bb62f2b1cc484bd5

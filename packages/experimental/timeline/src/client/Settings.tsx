@@ -137,7 +137,7 @@ export function Settings({ useSettings, useLocale, useStore, actions, save, t }:
       value.summaryPrompt.length > PROMPT_LIMIT ||
       value.levelPrompts.some(prompt => prompt.length > PROMPT_LIMIT))
   return (
-    <div className="dsh-timeline timeline-settings">
+    <div className="clh-timeline timeline-settings">
       <header className="timeline-page-header">
         <div className="timeline-page-title">
           <h2>{t('settings')}</h2>

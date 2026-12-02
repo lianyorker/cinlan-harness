@@ -7,7 +7,7 @@
     "type": "separator"
   },
   {
-    "id": "dsh-settings-open",
+    "id": "clh-settings-open",
     "label": "设置…",
     "enabled": false
   },

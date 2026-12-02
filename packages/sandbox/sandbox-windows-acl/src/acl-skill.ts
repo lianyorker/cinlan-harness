@@ -25,13 +25,13 @@ const PROVIDER = 'dsh-windows-acl'
 
 function parseSkill(raw: string, path: string): { description: string; content: string } {
   const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/u.exec(raw)
-  if (frontmatter?.[1] === undefined) throw new Error(`dsh-sandbox-windows-acl: ${path} has no YAML frontmatter`)
+  if (frontmatter?.[1] === undefined) throw new Error(`clh-sandbox-windows-acl: ${path} has no YAML frontmatter`)
   const metadata: unknown = parseYaml(frontmatter[1])
   const description = typeof metadata === 'object' && metadata !== null && 'description' in metadata
     ? metadata.description
     : undefined
   if (typeof description !== 'string' || description.length === 0) {
-    throw new Error(`dsh-sandbox-windows-acl: ${path} has no description`)
+    throw new Error(`clh-sandbox-windows-acl: ${path} has no description`)
   }
   return { description, content: raw.slice(frontmatter[0].length).trim() }
 }

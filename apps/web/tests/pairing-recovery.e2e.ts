@@ -22,7 +22,7 @@ it.each(['zh', 'en'])('recovers and replaces a request from the same browser and
   try {
     const owner = await browser.newPage({ locale: ZH_BROWSER_LOCALE })
     await owner.goto(scaffold.authenticatedUrl)
-    await owner.waitForFunction(() => '__DSH_BOOT__' in window)
+    await owner.waitForFunction(() => '__CLH_BOOT__' in window)
     await openSettings(owner, 'zh')
     await owner.getByRole('dialog', { name: '设置', exact: true }).getByRole('button', { name: '远程连接', exact: true }).click()
     const approvals = owner.getByRole('region', { name: '配对申请', exact: true })
@@ -63,7 +63,7 @@ it.each(['zh', 'en'])('recovers and replaces a request from the same browser and
       releaseOldRead.resolve(undefined)
       await oldReadSettled.promise
       await applicant.unrouteAll({ behavior: 'wait' })
-      expect(await applicant.evaluate(() => '__DSH_BOOT__' in window)).toBe(false)
+      expect(await applicant.evaluate(() => '__CLH_BOOT__' in window)).toBe(false)
       expect((await applicant.context().cookies()).filter(cookie => /^dsh-(?:auth|remote)-/u.test(cookie.name))).toEqual([])
       expect(await approvals.innerText()).toContain('127.0.0.1')
 
@@ -102,7 +102,7 @@ it.each(['zh', 'en'])('recovers and replaces a request from the same browser and
       const approved = owner.waitForResponse(response => new URL(response.url()).pathname.endsWith('/remoteConnection/decidePairing'))
       await approvals.getByRole('button', { name: '批准', exact: true }).click()
       await approved
-      await applicant.waitForFunction(() => '__DSH_BOOT__' in window)
+      await applicant.waitForFunction(() => '__CLH_BOOT__' in window)
       expect(errors).toEqual([])
     } finally {
       releaseOldRead.resolve(undefined)

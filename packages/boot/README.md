@@ -35,7 +35,7 @@ The boot group launches profile applications and manages their installed composi
 - [clh app](../../apps/cli/README.md) — the `clh` bin that consumes these helpers for its boot sequence.
 - [Profile bundles](../bundle/README.md) — installable patch layers that `clh --profile` compositions mount.
 - [clh-home-paths](../util/home-paths/README.md) — the harness-home resolver both packages build on.
-- [dsh-cmdline](cmdline/README.md) — how an app owns its flag family instead of the launcher.
+- [clh-cmdline](cmdline/README.md) — how an app owns its flag family instead of the launcher.
 
 - [Profile management](../../docs/subsystems/boot.md) — service methods and result records.
 

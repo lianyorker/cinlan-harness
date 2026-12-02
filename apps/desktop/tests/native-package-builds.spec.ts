@@ -1,4 +1,4 @@
-/** Desktop packaging builds and verifies the native addons runtime packages declare in `dsh.native`, knowing no package by name. */
+/** Desktop packaging builds and verifies the native addons runtime packages declare in `clh.native`, knowing no package by name. */
 import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
@@ -50,8 +50,8 @@ async function runtime(options: { nested?: boolean; native?: unknown; failBuild?
   const runtimeRoot = await mkdtemp(join(tmpdir(), 'native-package-builds-'))
   roots.push(runtimeRoot)
   const packageRoot = options.nested === true
-    ? join(runtimeRoot, 'node_modules', 'host', 'node_modules', '@cinlan-ai', 'dsh-addon-package')
-    : join(runtimeRoot, 'node_modules', '@cinlan-ai', 'dsh-addon-package')
+    ? join(runtimeRoot, 'node_modules', 'host', 'node_modules', '@cinlan', 'clh-addon-package')
+    : join(runtimeRoot, 'node_modules', '@cinlan', 'clh-addon-package')
   await mkdir(join(packageRoot, 'native'), { recursive: true })
   if (options.nested === true) await writeFile(join(runtimeRoot, 'node_modules', 'host', 'package.json'), JSON.stringify({ name: 'host' }))
   await mkdir(join(runtimeRoot, 'node_modules', 'plain'), { recursive: true })
@@ -103,7 +103,7 @@ describe('discovery', () => {
     await mkdir(foreign, { recursive: true })
     await writeFile(join(foreign, 'package.json'), JSON.stringify({ name: 'foreign', clh: { native: { build: 'build.mjs', addons: ['a.node'] } } }))
     await writeFile(join(foreign, 'build.mjs'), 'require(\'node:fs\').writeFileSync(\'ran\', \'\')')
-    const scoped = join(f.runtimeRoot, 'node_modules', '@cinlan-ai', 'libreoffice-kit')
+    const scoped = join(f.runtimeRoot, 'node_modules', '@deepseek-ai', 'libreoffice-kit')
     await mkdir(scoped, { recursive: true })
     await writeFile(join(scoped, 'package.json'), JSON.stringify({ name: '@deepseek-ai/libreoffice-kit', clh: { native: 'invalid' } }))
     expect(nativePackageBuilds(f.runtimeRoot).map(declaration => declaration.name)).toEqual(['@cinlan/clh-addon-package'])
@@ -119,7 +119,7 @@ describe('discovery', () => {
     ['an addon that is not .node', { build: 'native/build.mjs', addons: ['native/a.dll'] }],
   ])('rejects a declaration with %s', async (_name, native) => {
     const f = await runtime({ native })
-    expect(() => nativePackageBuilds(f.runtimeRoot)).toThrow('@cinlan/clh-addon-package declares an invalid dsh.native')
+    expect(() => nativePackageBuilds(f.runtimeRoot)).toThrow('@cinlan/clh-addon-package declares an invalid clh.native')
   })
 })
 

@@ -9,7 +9,7 @@ import '../styles/scrollbar.css'
 import '../styles/gradient-shadow-text.css'
 import '../styles/shiki.css'
 
-const HAIRLINE_WIDTH = '--dsh-hairline-width'
+const HAIRLINE_WIDTH = '--clh-hairline-width'
 
 /**
  * Publish the current document's DPR-aware stroke width for the theme plugin lifetime.

@@ -121,7 +121,7 @@ describe('execution environment daemon', () => {
   })
 
   it('runs shipped source with fs, path, exec and host calls in a fresh context', async () => {
-    directory = await mkdtemp(join(tmpdir(), 'dsh-remote-daemon-'))
+    directory = await mkdtemp(join(tmpdir(), 'clh-remote-daemon-'))
     const calls: unknown[] = []
     const { peer } = await daemon(async (method, params) => {
       calls.push([method, params])
@@ -213,7 +213,7 @@ describe('execution environment daemon', () => {
   })
 
   it('clears the timers a run leaves pending when it ends', async () => {
-    directory = await mkdtemp(join(tmpdir(), 'dsh-remote-daemon-'))
+    directory = await mkdtemp(join(tmpdir(), 'clh-remote-daemon-'))
     const { peer } = await daemon()
     const late = join(directory, 'late')
     await expect(run(peer, (file: string, env) => {
@@ -266,7 +266,7 @@ describe('execution environment daemon', () => {
   })
 
   it('ends the exec process groups of a run whose worker is terminated or dies', async () => {
-    directory = await mkdtemp(join(tmpdir(), 'dsh-remote-daemon-'))
+    directory = await mkdtemp(join(tmpdir(), 'clh-remote-daemon-'))
     const started = Promise.withResolvers<undefined>()
     const { peer, input } = await daemon(async () => { started.resolve(undefined) }, bounds, 400)
     const script = (file: string) => [
@@ -446,7 +446,7 @@ describe('execution environment daemon', () => {
   })
 
   it('ends processes a run leaves running when the run returns', async () => {
-    directory = await mkdtemp(join(tmpdir(), 'dsh-remote-daemon-'))
+    directory = await mkdtemp(join(tmpdir(), 'clh-remote-daemon-'))
     const pidFile = join(directory, 'pid')
     const { peer } = await daemon()
     const pid = Number(await run(peer, async ({ node, file }: { node: string; file: string }, env) => {
@@ -468,7 +468,7 @@ describe('execution environment daemon', () => {
   })
 
   it('kills the process group of an exec that ignores SIGTERM after the run returns', async () => {
-    directory = await mkdtemp(join(tmpdir(), 'dsh-remote-daemon-'))
+    directory = await mkdtemp(join(tmpdir(), 'clh-remote-daemon-'))
     const pidFile = join(directory, 'pids')
     const script = [
       "process.on('SIGTERM', () => {})",
@@ -515,7 +515,7 @@ describe('execution environment daemon', () => {
   })
 
   it('waits for busy runs to stop when the host disconnects, terminating one that does not', async () => {
-    directory = await mkdtemp(join(tmpdir(), 'dsh-remote-daemon-'))
+    directory = await mkdtemp(join(tmpdir(), 'clh-remote-daemon-'))
     const { peer, input, closed } = await daemon(undefined, bounds, 400)
     const file = (name: string): string => join(directory!, name)
     // The functions report through files, so the host writes nothing that could follow the end of its stream.

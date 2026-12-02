@@ -131,7 +131,7 @@ async function guideHeading(path: string): Promise<{ readonly description: strin
   const metadata = yaml === undefined ? undefined : loadYaml(yaml, { schema: JSON_SCHEMA }) as { description?: unknown } | null
   const title = frontmatter === null ? undefined : /^# (?<title>.+?)\r?$/mu.exec(text.slice(frontmatter[0].length))?.groups?.title
   if (typeof metadata?.description !== 'string' || title === undefined) {
-    throw new Error(`stage-dsh-docs: ${path} needs a frontmatter description and a level-one title`)
+    throw new Error(`stage-clh-docs: ${path} needs a frontmatter description and a level-one title`)
   }
   return { description: metadata.description, title }
 }

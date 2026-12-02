@@ -147,7 +147,7 @@ describe.skipIf(MODE === 'record')('web e2e: archiving a running Session stops i
     const input = page.locator('[data-composer-input]').first()
     await input.waitFor({ timeout: 10_000 })
     sessionId = await page.evaluate(() => {
-      const selected = JSON.parse(localStorage.getItem('dsh.sessions.current')!) as { sessionId: string }
+      const selected = JSON.parse(localStorage.getItem('clh.sessions.current')!) as { sessionId: string }
       return selected.sessionId
     }) as SessionId
     await writeComposerDraft(page, input, PROMPT)

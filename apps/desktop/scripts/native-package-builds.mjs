@@ -1,6 +1,6 @@
 /**
  * Build and verify native addons that runtime packages compile from shipped sources. A Cinlan Harness package
- * (`@cinlan/clh-*`) opts in with `package.json` `dsh.native`; packaging ignores the declaration in any other
+ * (`@cinlan/clh-*`) opts in with `package.json` `clh.native`; packaging ignores the declaration in any other
  * package, so no third-party build script runs. `build` names a Node script, relative to the package root, that the
  * packager runs on the target operating system as `node <build> --arch <arch>`, on Windows inside the MSVC developer
  * environment `vcvarsall.bat` sets up for the target, with `CLH_NODE_API_HEADERS` naming the root of Desktop's
@@ -15,7 +15,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 
-/** Only packages with this name prefix may declare `dsh.native`. */
+/** Only packages with this name prefix may declare `clh.native`. */
 const NATIVE_PACKAGE_PREFIX = '@cinlan/clh-'
 /** Separates `vcvarsall.bat` output from the environment it leaves. */
 const ENVIRONMENT_MARKER = '--- clh native build environment ---'
@@ -40,9 +40,9 @@ export function matchingArchitecture(bytes, target) {
 }
 
 /**
- * Validate one package's `dsh.native` declaration.
+ * Validate one package's `clh.native` declaration.
  * @param {string} name - Package name for diagnostics.
- * @param {unknown} value - Raw `dsh.native` value.
+ * @param {unknown} value - Raw `clh.native` value.
  * @returns {{ build: string, addons: string[] }} The declaration.
  */
 function nativeDeclaration(name, value) {
@@ -51,13 +51,13 @@ function nativeDeclaration(name, value) {
   if (typeof value !== 'object' || value === null || !relativePath(declaration.build)
     || !Array.isArray(declaration.addons) || declaration.addons.length === 0
     || !declaration.addons.every(addon => relativePath(addon) && addon.endsWith('.node'))) {
-    throw new Error(`desktop runtime: ${name} declares an invalid dsh.native; expected { build, addons: ["<relative>.node", ...] }`)
+    throw new Error(`desktop runtime: ${name} declares an invalid clh.native; expected { build, addons: ["<relative>.node", ...] }`)
   }
   return { build: /** @type {string} */ (declaration.build), addons: /** @type {string[]} */ (declaration.addons) }
 }
 
 /**
- * Read the `dsh.native` declaration of one package directory.
+ * Read the `clh.native` declaration of one package directory.
  * @param {string} root - Package directory containing `package.json`.
  * @returns {{ name: string, root: string, build: string, addons: string[] } | undefined} The declaration, or undefined when
  *   the package declares none or is not a Cinlan Harness package.
@@ -71,7 +71,7 @@ export function nativePackageBuildAt(root) {
 }
 
 /**
- * Installed packages under a runtime root that declare `dsh.native`, including nested `node_modules`.
+ * Installed packages under a runtime root that declare `clh.native`, including nested `node_modules`.
  * @param {string} runtimeRoot - Desktop runtime root containing `node_modules`.
  * @returns {{ name: string, root: string, build: string, addons: string[] }[]} Declarations in directory order.
  */

@@ -5,36 +5,36 @@
 /:
   en: 8148fef9eb6f852e
   zh: f4419bed153c9760
-/cinlan-ai-dsh-sdk-app:
-  en: 1393fc0c2c6cf60c
-  zh: 61e2f2c46463101b
-/cinlan-ai-dsh-sdk-app/summary:
-  en: 5583f814d74d685f
-  zh: 7d52ecc2cdcd78d4
-/cinlan-ai-dsh-sdk-app/table-of-contents:
+/cinlan-clh-sdk-app:
+  en: ad0364ca65e2a204
+  zh: 8a30d379665b161e
+/cinlan-clh-sdk-app/summary:
+  en: 5d6a45adab606d93
+  zh: bf3984197807a5c5
+/cinlan-clh-sdk-app/table-of-contents:
   en: 4e53164159b5ce41
   zh: 89582dc0294d0776
-/cinlan-ai-dsh-sdk-app/use-this-package:
-  en: 00ad84c64b625aeb
-  zh: 4241b463fdd18870
-/cinlan-ai-dsh-sdk-app/model-experience:
+/cinlan-clh-sdk-app/use-this-package:
+  en: e5e55f17513a07be
+  zh: b64eae498c6dc0c3
+/cinlan-clh-sdk-app/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-sdk-app/model-experience/sdk-model-context:
+/cinlan-clh-sdk-app/model-experience/sdk-model-context:
   en: 4f88e647c6df4f42
   zh: 2bd3e4b0bdfe9412
-/cinlan-ai-dsh-sdk-app/model-experience/sdk-model-context/what-the-model-sees:
-  en: 602988e126aa3500
-  zh: 725916e7d71bacbf
-/cinlan-ai-dsh-sdk-app/model-experience/sdk-model-context/token-effect:
+/cinlan-clh-sdk-app/model-experience/sdk-model-context/what-the-model-sees:
+  en: f37374f4305daa44
+  zh: c6610ba81b936843
+/cinlan-clh-sdk-app/model-experience/sdk-model-context/token-effect:
   en: 9a273e12c82fcc16
   zh: f2478542e8484c39
-/cinlan-ai-dsh-sdk-app/model-experience/sdk-model-context/kv-cache-effect:
+/cinlan-clh-sdk-app/model-experience/sdk-model-context/kv-cache-effect:
   en: 5e19e674e1bed26b
   zh: dda083b85020f33a
-/cinlan-ai-dsh-sdk-app/known-limitations-and-deferred-work:
-  en: a7c9c2fe9bd0deae
-  zh: 675b70d6f41eb9d6
-/cinlan-ai-dsh-sdk-app/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-sdk-app/known-limitations-and-deferred-work:
+  en: 9bfbf58111d62b7b
+  zh: 7dc073cad532834c
+/cinlan-clh-sdk-app/known-limitations-and-deferred-work/dev-note:
   en: d4728807367f8c1c
   zh: f610e8c78eb71683

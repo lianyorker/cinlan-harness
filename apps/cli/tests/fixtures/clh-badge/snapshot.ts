@@ -10,23 +10,23 @@ import type {} from '@cinlan/clh-tools'
 import { unsupportedModel, unsupportedInbox } from '@cinlan/clh-agent-loop-testkit'
 
 const overlayPath = process.argv[2]
-if (overlayPath === undefined) throw new Error('dsh-badge snapshot requires an overlay path')
+if (overlayPath === undefined) throw new Error('clh-badge snapshot requires an overlay path')
 const rootConfigPath = fileURLToPath(new URL('../../../../../packages/bundle/base/tests/fixtures/root.cordis.yml', import.meta.url))
 const basePatchPath = fileURLToPath(new URL('../../../../../packages/bundle/base/cordis.patch.yml', import.meta.url))
 // The fixture owns the optional provider; the base bundle has no dependency on it.
-const overlays = loadOverlayPatches('dsh-badge-snapshot', overlayPath).map(patch => patch.insert === undefined ? patch : {
+const overlays = loadOverlayPatches('clh-badge-snapshot', overlayPath).map(patch => patch.insert === undefined ? patch : {
   ...patch,
   insert: patch.insert.map(row => row.name === '@cinlan/clh-skill-badge'
     ? { ...row, name: import.meta.resolve('@cinlan/clh-skill-badge') }
     : row),
 })
-const ctx = await boot('dsh-badge-snapshot', rootConfigPath, [
-  ...loadOverlayPatches('dsh-badge-snapshot', basePatchPath),
+const ctx = await boot('clh-badge-snapshot', rootConfigPath, [
+  ...loadOverlayPatches('clh-badge-snapshot', basePatchPath),
   ...overlays,
 ])
 
 try {
-  const agentId = brandString<SessionId>('dsh-badge-snapshot')
+  const agentId = brandString<SessionId>('clh-badge-snapshot')
   const session = ctx.sessions.create(agentId, { meta: { cwd: process.cwd() } })
   const agent: Agent = {
     ctx,
@@ -39,7 +39,7 @@ try {
     send: () => {},
     followup: () => {},
     steer: () => {},
-    inject: () => { throw new Error('dsh-badge snapshot must receive the catalog at the step boundary') },
+    inject: () => { throw new Error('clh-badge snapshot must receive the catalog at the step boundary') },
     cancel: () => {},
     runMaintenance: job => job(new AbortController().signal),
     whenIdle: () => Promise.resolve(),
@@ -53,11 +53,11 @@ try {
     ? decision.messages.find(message => message.role === 'user'
       && message.source.kind === 'skill-catalog')?.content
     : undefined
-  const summary = (await ctx.skills.list()).find(skill => skill.name === 'dsh-badge')
+  const summary = (await ctx.skills.list()).find(skill => skill.name === 'clh-badge')
   const result = await executeToolFixture(ctx, {
-    callId: brandString<ToolCallId>('dsh-badge-snapshot'),
+    callId: brandString<ToolCallId>('clh-badge-snapshot'),
     name: 'skill',
-    arguments: { name: 'dsh-badge' },
+    arguments: { name: 'clh-badge' },
     signal: new AbortController().signal,
   })
   process.stdout.write(`${JSON.stringify({ catalog: catalog ?? null, summary: summary ?? null, result })}\n`)

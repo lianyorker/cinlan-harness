@@ -151,6 +151,19 @@ describe('createSnapshotStore', () => {
     expect(revived.getSnapshot().a.n).toBe(42)
   })
 
+  it('rehydrates a renamed key from its pre-rename entry and drops the old one', () => {
+    const backing = new Map<string, string>([['dsh.spec-renamed', JSON.stringify({ ...init(), a: { n: 7 } })]])
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => backing.get(k) ?? null,
+      setItem: (k: string, v: string) => { backing.set(k, v) },
+      removeItem: (k: string) => { backing.delete(k) },
+    })
+    const store = createSnapshotStore(init(), { persist: { name: 'clh.spec-renamed' } })
+    expect(store.getSnapshot().a.n).toBe(7)
+    // The old entry is gone, so the next release reads only the current key.
+    expect(backing.has('dsh.spec-renamed')).toBe(false)
+  })
+
   it('reports rehydration failures without preventing store creation', () => {
     const failure = new Error('storage read failed')
     vi.stubGlobal('localStorage', {

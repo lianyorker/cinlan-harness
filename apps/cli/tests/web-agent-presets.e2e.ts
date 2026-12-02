@@ -43,7 +43,7 @@ import type {} from '@cinlan/clh-plan-mode'
 
 const REPO_ROOT = fileURLToPath(new URL('../../..', import.meta.url))
 const { boot } = createRequire(import.meta.url)(join(REPO_ROOT, 'packages/boot/app-boot/lib/index.js')) as typeof import('@cinlan/clh-app-boot')
-/** The shipped Web surface: the dsh-base and dsh-web-app bundle patches over an empty profile. */
+/** The shipped Web surface: the clh-base and clh-web-app bundle patches over an empty profile. */
 const BASE_PATCH = join(REPO_ROOT, 'packages/bundle/base/cordis.patch.yml')
 const WEB_BUNDLE = join(REPO_ROOT, 'packages/bundle/web-app')
 const WEB_PATCHES = bundlePatchPaths(WEB_BUNDLE, (JSON.parse(readFileSync(join(WEB_BUNDLE, 'package.json'), 'utf8')) as { clh: { bundle: { patch: string[] } } }).clh.bundle)
@@ -634,7 +634,7 @@ describe('the shipped Web composition', () => {
         const names = handle.agent.session.snapshotEvents().flatMap(event =>
           event.type === 'user/message' && event.data.source.kind === 'skill-catalog'
             ? event.data.source.entries.map(entry => entry.name) : [])
-        expect(names).toContain('dsh-doc')
+        expect(names).toContain('clh-doc')
         for (const name of ['official-plugins', 'personalized-pages']) {
           expect(names.includes(name)).toBe(preset === 'standard')
           const load = await executeToolFixture(ctx, {
@@ -671,27 +671,27 @@ describe('the shipped Web composition', () => {
       const packageSkills = realpathSync(join(REPO_ROOT, 'packages/preset/agent-preset/skills'))
       const shipped = (await ctx.skills.list({ scope: handle.agent }))
         .filter(skill => skill.path?.startsWith(packageSkills) === true).map(skill => skill.name)
-      expect(shipped).toEqual(['dsh-doc'])
-      expect((await ctx.skills.list()).map(skill => skill.name)).not.toContain('dsh-doc')
+      expect(shipped).toEqual(['clh-doc'])
+      expect((await ctx.skills.list()).map(skill => skill.name)).not.toContain('clh-doc')
       const loaded = await executeToolFixture(ctx, {
-        callId: brandString<ToolCallId>('preset-cordis-dsh-doc'),
+        callId: brandString<ToolCallId>('preset-cordis-clh-doc'),
         name: 'skill',
-        arguments: { name: 'dsh-doc' },
+        arguments: { name: 'clh-doc' },
         signal: new AbortController().signal,
         agent: handle.agent,
       })
       expect(loaded.isError).toBe(false)
       const output = loaded.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('\n')
-      expect(output).toContain('<skill_content name="dsh-doc">')
-      expect(output).toContain(`Base directory for this skill: ${join(packageSkills, 'dsh-doc')}`)
+      expect(output).toContain('<skill_content name="clh-doc">')
+      expect(output).toContain(`Base directory for this skill: ${join(packageSkills, 'clh-doc')}`)
       expect(output).toContain('Loading this skill does not authorize changes.')
       // The composed `read` tool, behind the fs sandbox, returns each whole reference below the
       // pruner threshold, leaving room for an installation path of up to 256 characters.
-      const references = join(packageSkills, 'dsh-doc', 'references')
+      const references = join(packageSkills, 'clh-doc', 'references')
       for (const file of readdirSync(references).filter(entry => entry !== 'packages.md')) {
         const path = join(references, file)
         const result = await executeToolFixture(ctx, {
-          callId: brandString<ToolCallId>(`preset-cordis-dsh-doc-${file}`),
+          callId: brandString<ToolCallId>(`preset-cordis-clh-doc-${file}`),
           name: 'read',
           arguments: { file_path: path },
           signal: new AbortController().signal,
@@ -795,10 +795,10 @@ describe('the shipped Web composition', () => {
     }
   })
 
-  it('ships the dsh-doc skill in the declaration package', async () => {
-    const skill = join(REPO_ROOT, 'packages/preset/agent-preset', 'skills', 'dsh-doc', 'SKILL.md')
+  it('ships the clh-doc skill in the declaration package', async () => {
+    const skill = join(REPO_ROOT, 'packages/preset/agent-preset', 'skills', 'clh-doc', 'SKILL.md')
 
-    expect((await readFile(skill, 'utf8')).startsWith('---\nname: dsh-doc\n')).toBe(true)
+    expect((await readFile(skill, 'utf8')).startsWith('---\nname: clh-doc\n')).toBe(true)
   })
 
   it('merges the global skill layer into a preset agent\'s catalog, keeping local discovery preset-side', async () => {
@@ -824,20 +824,20 @@ describe('the shipped Web composition', () => {
       // The host (global) view carries the deployment-level providers alone:
       // local discovery moved behind the presets with `skill-filesystem`.
       expect((await ctx.skills.list({ cwd: proj })).map(skill => skill.name)).toEqual([
-        'dsh-badge', 'office', 'official-plugins', 'personalized-pages',
+        'clh-badge', 'office', 'official-plugins', 'personalized-pages',
       ])
 
       // The standard agent's view merges the global layer with its preset's
       // own local discovery over the session cwd.
       const scoped = (await ctx.skills.list({ cwd: proj, scope: handle.agent })).map(skill => skill.name)
-      expect(scoped).toContain('dsh-badge')
+      expect(scoped).toContain('clh-badge')
       expect(scoped).toContain('project-proof')
 
       // The preset's own loader tool resolves the global-layer skill.
       const loaded = await executeToolFixture(ctx, {
         callId: brandString<ToolCallId>('preset-skills-load'),
         name: 'skill',
-        arguments: { name: 'dsh-badge' },
+        arguments: { name: 'clh-badge' },
         signal: new AbortController().signal,
         agent: handle.agent,
       })
@@ -857,7 +857,7 @@ describe('the shipped Web composition', () => {
       // Layer visibility is the registry's; whether an agent can USE skills
       // stays the preset's choice — minimal mounts no `tool-skill`, so its
       // tool table has no loader even though the global layer is readable.
-      expect((await ctx.skills.list({ scope: handle.agent })).map(skill => skill.name)).toContain('dsh-badge')
+      expect((await ctx.skills.list({ scope: handle.agent })).map(skill => skill.name)).toContain('clh-badge')
       expect(await toolNames(ctx, handle.agent)).toEqual(['bash', 'read_image'])
     } finally {
       await handle.dispose()
@@ -1032,20 +1032,20 @@ describe('the standard preset documentation skill', () => {
       const baselineSkills = await testCtx.skills.list({ cwd: root, scope: baseline.agent })
       const skills = await testCtx.skills.list({ cwd: root, scope: standardAgent.agent })
       expect(skills.map(skill => skill.name).sort())
-        .toEqual([...baselineSkills.map(skill => skill.name), 'dsh-doc'].sort())
-      const definition = await testCtx.skills.get('dsh-doc', { cwd: root, scope: standardAgent.agent })
-      expect(definition?.path).toBe(await realpath(join(REPO_ROOT, 'packages/preset/agent-preset/skills/dsh-doc/SKILL.md')))
-      if (definition === undefined) throw new Error('standard has no packaged dsh-doc skill')
+        .toEqual([...baselineSkills.map(skill => skill.name), 'clh-doc'].sort())
+      const definition = await testCtx.skills.get('clh-doc', { cwd: root, scope: standardAgent.agent })
+      expect(definition?.path).toBe(await realpath(join(REPO_ROOT, 'packages/preset/agent-preset/skills/clh-doc/SKILL.md')))
+      if (definition === undefined) throw new Error('standard has no packaged clh-doc skill')
       const creator = await testCtx.agents.create({
         sessionId: brandString<SessionId>('standard-doc-creator'), meta: { cwd: root },
         setup: agentCtx => testCtx.agentPresets.mount(agentCtx, 'cordis').then(() => undefined),
       })
-      expect((await testCtx.skills.get('dsh-doc', { cwd: root, scope: creator.agent }))?.path).toBe(definition.path)
+      expect((await testCtx.skills.get('clh-doc', { cwd: root, scope: creator.agent }))?.path).toBe(definition.path)
       const ptc = await testCtx.agents.create({
         sessionId: brandString<SessionId>('standard-doc-ptc'), meta: { cwd: root },
         setup: agentCtx => testCtx.agentPresets.mount(agentCtx, 'ptc').then(() => undefined),
       })
-      expect((await testCtx.skills.get('dsh-doc', { cwd: root, scope: ptc.agent }))?.path).toBe(definition.path)
+      expect((await testCtx.skills.get('clh-doc', { cwd: root, scope: ptc.agent }))?.path).toBe(definition.path)
       const schemas = toolSchemas(testCtx, standardAgent.agent)
       expect(schemas).toEqual(toolSchemas(testCtx, baseline.agent))
       expect(schemas.map(tool => tool.name)).toContain('cordis_inspect')
@@ -1089,7 +1089,7 @@ describe('the standard preset documentation skill', () => {
       const beforeLoad = toolSchemas(testCtx, standardAgent.agent)
       const loaded = await executeToolFixture(testCtx, {
         agent: standardAgent.agent, callId: brandString<ToolCallId>('standard-doc-load'),
-        name: 'skill', arguments: { name: 'dsh-doc' }, signal: new AbortController().signal,
+        name: 'skill', arguments: { name: 'clh-doc' }, signal: new AbortController().signal,
       })
       expect(loaded.isError).toBe(false)
       expect(loaded.content.some(block => block.type === 'text' && block.text.includes(definition.content))).toBe(true)
@@ -1102,7 +1102,7 @@ describe('the standard preset documentation skill', () => {
       }
     }
   })
-  it('prefers project dsh-doc overrides while packaged guidance wins over user skills', async () => {
+  it('prefers project clh-doc overrides while packaged guidance wins over user skills', async () => {
     const root = await mkdtemp(join(tmpdir(), 'dsh-standard-doc-priority-'))
     const home = join(root, 'home')
     const agentsHome = join(root, 'agents-home')
@@ -1123,9 +1123,9 @@ describe('the standard preset documentation skill', () => {
         [join(projectDsh, '.agents/skills'), 'Lower priority project skill'],
         [join(projectDsh, '.clh/skills'), 'Project CLH skill'],
       ] as const) {
-        const skill = join(directory, 'dsh-doc')
+        const skill = join(directory, 'clh-doc')
         await mkdir(skill, { recursive: true })
-        await writeFile(join(skill, 'SKILL.md'), `---\nname: dsh-doc\ndescription: ${description}\n---\n\n${description}\n`)
+        await writeFile(join(skill, 'SKILL.md'), `---\nname: clh-doc\ndescription: ${description}\n---\n\n${description}\n`)
       }
       priorityCtx = await bootWeb(root)
       const testCtx = priorityCtx
@@ -1134,13 +1134,13 @@ describe('the standard preset documentation skill', () => {
         setup: agentCtx => testCtx.agentPresets.mount(agentCtx, 'standard').then(() => undefined),
       })
       for (const [cwd, path] of [
-        [workspace, join(REPO_ROOT, 'packages/preset/agent-preset/skills/dsh-doc/SKILL.md')],
-        [projectAgents, join(projectAgents, '.agents/skills/dsh-doc/SKILL.md')],
-        [projectDsh, join(projectDsh, '.clh/skills/dsh-doc/SKILL.md')],
+        [workspace, join(REPO_ROOT, 'packages/preset/agent-preset/skills/clh-doc/SKILL.md')],
+        [projectAgents, join(projectAgents, '.agents/skills/clh-doc/SKILL.md')],
+        [projectDsh, join(projectDsh, '.clh/skills/clh-doc/SKILL.md')],
       ] as const) {
         const skills = await testCtx.skills.list({ cwd, scope: handle.agent })
-        expect(skills.filter(skill => skill.name === 'dsh-doc')).toHaveLength(1)
-        expect((await testCtx.skills.get('dsh-doc', { cwd, scope: handle.agent }))?.path).toBe(await realpath(path))
+        expect(skills.filter(skill => skill.name === 'clh-doc')).toHaveLength(1)
+        expect((await testCtx.skills.get('clh-doc', { cwd, scope: handle.agent }))?.path).toBe(await realpath(path))
       }
     } finally {
       try { await priorityCtx?.fiber.dispose() } finally {

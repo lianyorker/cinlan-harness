@@ -62,7 +62,7 @@ if actual_exit != 130:
 `
 
 async function runHeadlessPtySmoke(): Promise<string> {
-  const cwd = await mkdtemp(join(tmpdir(), 'dsh-headless-shutdown-'))
+  const cwd = await mkdtemp(join(tmpdir(), 'clh-headless-shutdown-'))
   try {
     const home = join(cwd, '.clh')
     // Pre-initialize the headless profile with the never-dispose row in its

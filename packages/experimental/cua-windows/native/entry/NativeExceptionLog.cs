@@ -6,7 +6,7 @@ namespace DeepSeek.Cua.Windows;
 
 internal sealed class NativeExceptionLog : IDisposable
 {
-    private readonly string path = Path.Combine(AppContext.BaseDirectory, "dsh-cua-windows.log");
+    private readonly string path = Path.Combine(AppContext.BaseDirectory, "clh-cua-windows.log");
     private readonly object gate = new();
     private bool writing;
     private bool disposed;

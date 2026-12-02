@@ -45,7 +45,7 @@ export function installFileActions(
   }>()
   session.defaultSession.on('will-download', (_event, item, contents) => {
     const url = item.getURLChain()[0]
-    if (url === undefined || !new URL(url).hash.startsWith('#dsh-download=')) return
+    if (url === undefined || !new URL(url).hash.startsWith('#clh-download=')) return
     const entry = pending.get(url)
     if (entry === undefined || entry.owner.webContents !== contents) { item.cancel(); return }
     entry.started()
@@ -101,7 +101,7 @@ export function installFileActions(
     const owner = assertOwner(event)
     const request = saveRequest(value)
     // Fragments do not change the fetched resource; each native request has its own completion identity.
-    request.url.hash = `dsh-download=${randomUUID()}`
+    request.url.hash = `clh-download=${randomUUID()}`
     const url = request.url.href
     return new Promise((resolve, reject) => {
       const contents = owner.webContents

@@ -28,8 +28,8 @@ The identity group provides one anonymous id per harness home that the installat
 ## Related documentation
 
 - [Session telemetry subsystem](../../docs/subsystems/session-telemetry.md) — the telemetry feature that carries the id on exports.
-- [dsh-llm-cinlan](../llm/llm-cinlan/README.md) — the Cinlan provider that carries the id on requests.
-- [dsh-command-feedback](../feedback/command-feedback/README.md) — the feedback command that names the anonymous installation in its acknowledgement.
+- [clh-llm-cinlan](../llm/llm-cinlan/README.md) — the Cinlan provider that carries the id on requests.
+- [clh-command-feedback](../feedback/command-feedback/README.md) — the feedback command that names the anonymous installation in its acknowledgement.
 
 <a id="dev-note"></a>
 ## Dev Note

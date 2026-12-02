@@ -5,54 +5,54 @@
 /:
   en: 837f60ce18bd6470
   zh: cb329560601b38a4
-/cinlan-ai-dsh-cua-mcp:
-  en: c0bca87ff2983e2e
-  zh: da83dd66b8feafab
-/cinlan-ai-dsh-cua-mcp/summary:
-  en: bc050868d6516402
-  zh: b87be90c2ad7fe19
-/cinlan-ai-dsh-cua-mcp/table-of-contents:
+/cinlan-clh-cua-mcp:
+  en: 63231a87d044aa33
+  zh: 2ed9f1678a00197d
+/cinlan-clh-cua-mcp/summary:
+  en: 734d9038e3e9f253
+  zh: fbd08732b9d4c5e7
+/cinlan-clh-cua-mcp/table-of-contents:
   en: dcb583a860af8206
   zh: 0a0d02b6e7e4e0b6
-/cinlan-ai-dsh-cua-mcp/use-this-package:
+/cinlan-clh-cua-mcp/use-this-package:
   en: bbff250eba0f1b89
   zh: 0a618f05cc88ee2b
-/cinlan-ai-dsh-cua-mcp/use-this-package/start-the-server:
-  en: ce44d68f2ede2c0f
-  zh: 1d7bbd8a9aabc7f5
-/cinlan-ai-dsh-cua-mcp/use-this-package/connect-a-client:
-  en: bdb381acc1ed6339
-  zh: 54fc0dade8a40c7b
-/cinlan-ai-dsh-cua-mcp/use-this-package/what-you-get:
-  en: c263504d27bff382
-  zh: dd468ec9da26b7cf
-/cinlan-ai-dsh-cua-mcp/configuration:
-  en: 3fc42ffbb107d5ac
-  zh: 1fda41e53d3b4c9f
-/cinlan-ai-dsh-cua-mcp/understand-the-implementation:
+/cinlan-clh-cua-mcp/use-this-package/start-the-server:
+  en: 43476e64a04c493a
+  zh: 33045a28e24793cc
+/cinlan-clh-cua-mcp/use-this-package/connect-a-client:
+  en: 456787dceaa5fdc5
+  zh: 1e5226fb0359c981
+/cinlan-clh-cua-mcp/use-this-package/what-you-get:
+  en: 42e3e5bb99e90513
+  zh: 547540136916a853
+/cinlan-clh-cua-mcp/configuration:
+  en: eb80cd0dfb0b8f76
+  zh: 5a164a058daa813d
+/cinlan-clh-cua-mcp/understand-the-implementation:
   en: 76df7326c8157329
   zh: 03e6bf161d07ab09
-/cinlan-ai-dsh-cua-mcp/further-exploration:
+/cinlan-clh-cua-mcp/further-exploration:
   en: 5b8bd3e71ebbb316
   zh: f1c8b9ae63ce3aac
-/cinlan-ai-dsh-cua-mcp/model-experience:
+/cinlan-clh-cua-mcp/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-cua-mcp/model-experience/external-harness-model:
+/cinlan-clh-cua-mcp/model-experience/external-harness-model:
   en: 75ba5b40dac5fdbc
   zh: 690d784248b15542
-/cinlan-ai-dsh-cua-mcp/model-experience/external-harness-model/what-the-model-sees:
-  en: b4b85192e7287a64
-  zh: 82457adbaa7c2454
-/cinlan-ai-dsh-cua-mcp/model-experience/external-harness-model/token-effect:
-  en: a1e565f3662c01d9
-  zh: 26467072decb772b
-/cinlan-ai-dsh-cua-mcp/model-experience/external-harness-model/kv-cache-effect:
+/cinlan-clh-cua-mcp/model-experience/external-harness-model/what-the-model-sees:
+  en: 67af40250d7ffead
+  zh: f469c1bc7ad8e77c
+/cinlan-clh-cua-mcp/model-experience/external-harness-model/token-effect:
+  en: 613908a59ed59c0c
+  zh: 53206c7a2416d214
+/cinlan-clh-cua-mcp/model-experience/external-harness-model/kv-cache-effect:
   en: 0b0c63281111993b
   zh: 45716a56b5a5ad12
-/cinlan-ai-dsh-cua-mcp/known-limitations-and-deferred-work:
-  en: ff13c4ee1f8df64e
-  zh: 7067dce9e1a1ba06
-/cinlan-ai-dsh-cua-mcp/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-cua-mcp/known-limitations-and-deferred-work:
+  en: 6b15aa08259f62e2
+  zh: cd5b249c1e633472
+/cinlan-clh-cua-mcp/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 8ec3e73528ddb1a6

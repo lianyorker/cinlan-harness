@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-alpha.2/web-search-credential-modes/guide.md
 /:
-  en: 5b07a9a586fe0ef8
-  zh: 957123dc3a23c9a9
+  en: c4c11a06b21c5db9
+  zh: 2a389f0bee901266
 /cinlan-web-search-and-fetch-follow-the-cinlan-model-route:
-  en: bf3ccc3a2347cdbf
-  zh: ff4557b79d972e56
+  en: 6ee52d6992de7147
+  zh: 61852aabd86e7c82
 /cinlan-web-search-and-fetch-follow-the-cinlan-model-route/change:
-  en: ff12048c0d6a6e11
-  zh: 159e178776739bbe
+  en: d94a14f7f2c3dc0a
+  zh: 68e4915aa3d2ab5f
 /cinlan-web-search-and-fetch-follow-the-cinlan-model-route/migration:
-  en: 97da49ad7b5342fa
-  zh: ce0f49d638045891
+  en: 19515997f214d293
+  zh: a49d01f80a75ece9

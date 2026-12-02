@@ -11,7 +11,7 @@ English | [中文](guide.zh.md)
 
 `@cinlan/clh-agent-instructions` removed its `clhHome` config field. The plugin resolves the harness home through `resolveClhHome()` from `@cinlan/clh-home-paths`, like every other harness consumer: the home is `$CLH_HOME` when it is set and non-blank, otherwise `~/.clh`, with tilde expansion.
 
-A `cordis.yml`, profile patch, or `--patch` overlay that still sets `clhHome` on the `agent-instructions` row has no effect: the row keeps the stray key and the plugin ignores it, so instruction loading follows the process home. Other providers, such as `dsh-skill-filesystem` and `dsh-shell-env`, keep their own home fields; this removal covers the instruction loader only.
+A `cordis.yml`, profile patch, or `--patch` overlay that still sets `clhHome` on the `agent-instructions` row has no effect: the row keeps the stray key and the plugin ignores it, so instruction loading follows the process home. Other providers, such as `clh-skill-filesystem` and `clh-shell-env`, keep their own home fields; this removal covers the instruction loader only.
 
 ## Migration
 

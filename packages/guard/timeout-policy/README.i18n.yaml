@@ -5,63 +5,63 @@
 /:
   en: 7020f47046dc8148
   zh: 191dea4c788f374b
-/cinlan-ai-dsh-tool-call-timeout-policy:
-  en: 0bab94e0d9903464
-  zh: 417ef898055734ba
-/cinlan-ai-dsh-tool-call-timeout-policy/summary:
-  en: 745e3c8642ed9ea9
-  zh: c8cfd6a3b0c3c9bf
-/cinlan-ai-dsh-tool-call-timeout-policy/table-of-contents:
+/cinlan-clh-tool-call-timeout-policy:
+  en: d7ff338a3a6c7c7b
+  zh: fb289996d0306341
+/cinlan-clh-tool-call-timeout-policy/summary:
+  en: e842e53b5e07b10f
+  zh: a54033cf1d55f58e
+/cinlan-clh-tool-call-timeout-policy/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-tool-call-timeout-policy/use-this-package:
-  en: 1235dce86c24bdd6
-  zh: d96b544b0b745766
-/cinlan-ai-dsh-tool-call-timeout-policy/use-this-package/when-to-choose-it:
+/cinlan-clh-tool-call-timeout-policy/use-this-package:
+  en: 8ec7c2234dd9d6d5
+  zh: 04129c29da7de889
+/cinlan-clh-tool-call-timeout-policy/use-this-package/when-to-choose-it:
   en: 2c6495054dfaf09c
   zh: 7f2d65c3202d75f3
-/cinlan-ai-dsh-tool-call-timeout-policy/use-this-package/setting-it-up:
-  en: 42c3fee6ddf0e952
-  zh: 6b7728300cf5bfdc
-/cinlan-ai-dsh-tool-call-timeout-policy/use-this-package/what-you-get:
+/cinlan-clh-tool-call-timeout-policy/use-this-package/setting-it-up:
+  en: 19f541041ad02251
+  zh: 9c17f43efe1be273
+/cinlan-clh-tool-call-timeout-policy/use-this-package/what-you-get:
   en: 339ff1d6001f3def
   zh: c3e378abc7c58fa4
-/cinlan-ai-dsh-tool-call-timeout-policy/understand-the-implementation:
+/cinlan-clh-tool-call-timeout-policy/understand-the-implementation:
   en: 9bdd0f9388915825
   zh: c101ec504869d187
-/cinlan-ai-dsh-tool-call-timeout-policy/understand-the-implementation/design-philosophy:
+/cinlan-clh-tool-call-timeout-policy/understand-the-implementation/design-philosophy:
   en: 4cf352fe67e95d13
   zh: 0e87fb4b54630289
-/cinlan-ai-dsh-tool-call-timeout-policy/understand-the-implementation/how-a-deadline-is-armed-and-mapped:
+/cinlan-clh-tool-call-timeout-policy/understand-the-implementation/how-a-deadline-is-armed-and-mapped:
   en: 372ae838ab14b29a
   zh: e5420a9dd35ca8b7
-/cinlan-ai-dsh-tool-call-timeout-policy/understand-the-implementation/composing-with-other-wrappers:
+/cinlan-clh-tool-call-timeout-policy/understand-the-implementation/composing-with-other-wrappers:
   en: 09fba7333cf511f6
   zh: 965c60634d370287
-/cinlan-ai-dsh-tool-call-timeout-policy/understand-the-implementation/source-map:
+/cinlan-clh-tool-call-timeout-policy/understand-the-implementation/source-map:
   en: 1fa5646d5e9d18eb
   zh: d09dfc46cbc654f4
-/cinlan-ai-dsh-tool-call-timeout-policy/further-exploration:
-  en: fb2426b1c4c3da4a
-  zh: ff9a7cd6a6b9f631
-/cinlan-ai-dsh-tool-call-timeout-policy/model-experience:
+/cinlan-clh-tool-call-timeout-policy/further-exploration:
+  en: d95bfe639ac2b52f
+  zh: 71c75729d202411f
+/cinlan-clh-tool-call-timeout-policy/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-tool-call-timeout-policy/model-experience/conditional-tool-result:
+/cinlan-clh-tool-call-timeout-policy/model-experience/conditional-tool-result:
   en: 7877631ca859b191
   zh: fb6f2aa33f70b82c
-/cinlan-ai-dsh-tool-call-timeout-policy/model-experience/conditional-tool-result/what-the-model-sees:
+/cinlan-clh-tool-call-timeout-policy/model-experience/conditional-tool-result/what-the-model-sees:
   en: 1fd9832261036f56
   zh: 245b04969f3bc26d
-/cinlan-ai-dsh-tool-call-timeout-policy/model-experience/conditional-tool-result/token-effect:
+/cinlan-clh-tool-call-timeout-policy/model-experience/conditional-tool-result/token-effect:
   en: 063d0485b8631d04
   zh: 13c1a680cfa9f02b
-/cinlan-ai-dsh-tool-call-timeout-policy/model-experience/conditional-tool-result/kv-cache-effect:
+/cinlan-clh-tool-call-timeout-policy/model-experience/conditional-tool-result/kv-cache-effect:
   en: 2fbf2175168e8244
   zh: f681f89596f500f5
-/cinlan-ai-dsh-tool-call-timeout-policy/known-limitations-and-deferred-work:
+/cinlan-clh-tool-call-timeout-policy/known-limitations-and-deferred-work:
   en: 8b51b07b2fc6d1bc
   zh: f65e3760a6ea5f2f
-/cinlan-ai-dsh-tool-call-timeout-policy/known-limitations-and-deferred-work/dev-note:
-  en: 93e2b2a5ae84f266
-  zh: 63283f6b1b2da63f
+/cinlan-clh-tool-call-timeout-policy/known-limitations-and-deferred-work/dev-note:
+  en: cd230a0a91ce39c6
+  zh: 76a28a2582d86a40

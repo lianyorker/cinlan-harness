@@ -49,7 +49,7 @@ it.skipIf(process.platform !== 'win32')('loads the Windows provider, rejects inv
   const { agent } = await ctx.agents.create({ sessionId: brandString<SessionId>('cua-windows-loader') })
   expect(ctx.tools.get('cua', agent)).toBeDefined()
   const prompt = await ctx.systemPrompt.assemble({ scope: agent })
-  const promptText = prompt.sections.find(section => section.name === 'computer-use:dsh-cua')?.text
+  const promptText = prompt.sections.find(section => section.name === 'computer-use:clh-cua')?.text
   if (promptText === undefined) throw new Error('Windows CUA prompt section is missing')
   expect(promptText).toContain('Windows:')
   expect(promptText).not.toContain('useSystemInput')

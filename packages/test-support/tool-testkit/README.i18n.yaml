@@ -5,33 +5,33 @@
 /:
   en: bc862221379109aa
   zh: 29486a4cde34b381
-/cinlan-ai-dsh-tool-testkit:
-  en: 6f5f9186228a4b87
-  zh: e05d9c94ad8a6c2e
-/cinlan-ai-dsh-tool-testkit/summary:
+/cinlan-clh-tool-testkit:
+  en: 4a79df9dd24a21ac
+  zh: a07d879cc0cb5106
+/cinlan-clh-tool-testkit/summary:
   en: 36a296389a56ac64
   zh: f1aecbfb8f0ce528
-/cinlan-ai-dsh-tool-testkit/table-of-contents:
+/cinlan-clh-tool-testkit/table-of-contents:
   en: d152484eb41ac6b4
   zh: 1db86285abf6c499
-/cinlan-ai-dsh-tool-testkit/use-this-package:
-  en: 7f07c3ab8e8251d4
-  zh: 57a6e1e0219c96fa
-/cinlan-ai-dsh-tool-testkit/understand-the-implementation:
+/cinlan-clh-tool-testkit/use-this-package:
+  en: 9a905b52941a6e54
+  zh: 8b0892f97c45629d
+/cinlan-clh-tool-testkit/understand-the-implementation:
   en: 236c624cc2445cd1
   zh: 60d9dbafe03332b9
-/cinlan-ai-dsh-tool-testkit/further-exploration:
+/cinlan-clh-tool-testkit/further-exploration:
   en: db619f3ee3d024ef
   zh: 02e35fcebaebd40e
-/cinlan-ai-dsh-tool-testkit/model-experience:
+/cinlan-clh-tool-testkit/model-experience:
   en: 478835c82631e8c3
   zh: cb4f938bcaa046be
-/cinlan-ai-dsh-tool-testkit/model-experience/kv-cache-effect:
+/cinlan-clh-tool-testkit/model-experience/kv-cache-effect:
   en: be3fa044c8f27bf0
   zh: 35fdb79b58ba91f6
-/cinlan-ai-dsh-tool-testkit/known-limitations-and-deferred-work:
+/cinlan-clh-tool-testkit/known-limitations-and-deferred-work:
   en: c21236a743177477
   zh: 8cc8678c2133a8be
-/cinlan-ai-dsh-tool-testkit/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-tool-testkit/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea

@@ -3,68 +3,68 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/experimental/cinlan-chat-import/README.md
 /:
-  en: 68134bddc70ca270
-  zh: 56bbe0a3794ad728
-/cinlan-ai-dsh-cinlan-chat-import:
-  en: 25b748a601692e3b
-  zh: 5c639272cfca4a71
-/cinlan-ai-dsh-cinlan-chat-import/summary:
-  en: f06a7cd3d343e196
-  zh: ecb02ff15f6440c2
-/cinlan-ai-dsh-cinlan-chat-import/table-of-contents:
+  en: 2773dc17009ca2e4
+  zh: 084afaf8022586cb
+/cinlan-clh-cinlan-chat-import:
+  en: d5de5968d0200bbd
+  zh: 845e25e518b1d78c
+/cinlan-clh-cinlan-chat-import/summary:
+  en: 881625e4f3d17fa0
+  zh: 272b8c3bdbeed5bd
+/cinlan-clh-cinlan-chat-import/table-of-contents:
   en: b563e4ec4727d0de
   zh: 44c7102c1efbf197
-/cinlan-ai-dsh-cinlan-chat-import/use-this-package:
-  en: d03624fa0de6f49f
-  zh: 785f75ed1ca4e7f7
-/cinlan-ai-dsh-cinlan-chat-import/use-this-package/import-a-chat-export:
-  en: b7c739f34052a302
-  zh: e39bdb3d4f41fbc7
-/cinlan-ai-dsh-cinlan-chat-import/use-this-package/configuration:
+/cinlan-clh-cinlan-chat-import/use-this-package:
+  en: 01e55307de4d301f
+  zh: a996c0a6b291dd45
+/cinlan-clh-cinlan-chat-import/use-this-package/import-a-chat-export:
+  en: 039fb8dd3079fbc2
+  zh: 5e375a871f0f084f
+/cinlan-clh-cinlan-chat-import/use-this-package/configuration:
   en: beea8ad32b34feb4
   zh: 267e1ede6fd13b7b
-/cinlan-ai-dsh-cinlan-chat-import/use-this-package/import-results:
-  en: cc7e1dbbff7fcbf1
-  zh: f11aeec38ce7d23f
-/cinlan-ai-dsh-cinlan-chat-import/use-this-package/failures:
+/cinlan-clh-cinlan-chat-import/use-this-package/import-results:
+  en: 2e5addb9aac3013b
+  zh: 14e575acea2be895
+/cinlan-clh-cinlan-chat-import/use-this-package/failures:
   en: 4902099a5445983d
   zh: 32cbb073284032b9
-/cinlan-ai-dsh-cinlan-chat-import/understand-the-implementation:
+/cinlan-clh-cinlan-chat-import/understand-the-implementation:
   en: 42b15ac6321706aa
   zh: e15901d8462ec7c7
-/cinlan-ai-dsh-cinlan-chat-import/understand-the-implementation/modules:
-  en: 29729f79e3034582
-  zh: 15b9cb9842b7ee37
-/cinlan-ai-dsh-cinlan-chat-import/understand-the-implementation/upload:
-  en: e8515279f51bac3a
-  zh: 12e0d7960a2625c1
-/cinlan-ai-dsh-cinlan-chat-import/understand-the-implementation/event-mapping:
-  en: 05ade59232b3604b
-  zh: 3174025d9eb3173b
-/cinlan-ai-dsh-cinlan-chat-import/understand-the-implementation/writes:
+/cinlan-clh-cinlan-chat-import/understand-the-implementation/modules:
+  en: 2006a71f909d991b
+  zh: bbaca5b4310ea893
+/cinlan-clh-cinlan-chat-import/understand-the-implementation/upload:
+  en: b37d9496f6ec0007
+  zh: 5fc5975646d56bfe
+/cinlan-clh-cinlan-chat-import/understand-the-implementation/event-mapping:
+  en: 6e96ffb018210164
+  zh: 5da81d9cd26ecc17
+/cinlan-clh-cinlan-chat-import/understand-the-implementation/writes:
   en: 9c5d86f4f1e864f5
   zh: 9e884134234b89c8
-/cinlan-ai-dsh-cinlan-chat-import/further-exploration:
-  en: f71d6e6824792caf
-  zh: ac6ff901fad93a6e
-/cinlan-ai-dsh-cinlan-chat-import/model-experience:
+/cinlan-clh-cinlan-chat-import/further-exploration:
+  en: 8b8645f76cc2de97
+  zh: 7868ea38cf8c318e
+/cinlan-clh-cinlan-chat-import/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-cinlan-chat-import/model-experience/imported-history:
+/cinlan-clh-cinlan-chat-import/model-experience/imported-history:
   en: 9cdfa5c1981e07c4
   zh: 89aa74f317ed5862
-/cinlan-ai-dsh-cinlan-chat-import/model-experience/imported-history/what-the-model-sees:
+/cinlan-clh-cinlan-chat-import/model-experience/imported-history/what-the-model-sees:
   en: 8c7f74983502dea6
   zh: 3ce28fe38df55485
-/cinlan-ai-dsh-cinlan-chat-import/model-experience/imported-history/token-effect:
+/cinlan-clh-cinlan-chat-import/model-experience/imported-history/token-effect:
   en: 4089ec9e1b4dff0d
   zh: 39019590c45a13a1
-/cinlan-ai-dsh-cinlan-chat-import/model-experience/imported-history/kv-cache-effect:
+/cinlan-clh-cinlan-chat-import/model-experience/imported-history/kv-cache-effect:
   en: e1e24cae9826663a
   zh: dfe9c44dba9edd8d
-/cinlan-ai-dsh-cinlan-chat-import/known-limitations-and-deferred-work:
-  en: 73fe50a3fda57690
-  zh: 22f4f4b867d56b71
-/cinlan-ai-dsh-cinlan-chat-import/known-limitations-and-deferred-work/dev-note:
-  en: c48fda408d6da0e1
-  zh: 4c484c202694553c
+/cinlan-clh-cinlan-chat-import/known-limitations-and-deferred-work:
+  en: 349a49978b93a889
+  zh: e206e115f7ea02a7
+/cinlan-clh-cinlan-chat-import/known-limitations-and-deferred-work/dev-note:
+  en: efcc4c6333939dc9
+  zh: 641a2c5e3983f651

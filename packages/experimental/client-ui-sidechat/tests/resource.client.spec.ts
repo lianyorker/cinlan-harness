@@ -37,9 +37,9 @@ describe('sidechat resources', () => {
   it('round trips escaped Session identities and rejects malformed input', () => {
     const id = 'session/a b' as SessionId
     expect(parseSidechatAddress(sidechatAddress(id))).toBe(id)
-    for (const value of ['sidebar://sidechat', 'dsh-resource://sidechat/session/',
-      'dsh-resource://sidechat/session/a/b', 'dsh-resource://sidechat/session/%ZZ',
-      'dsh-resource://sidechat/session/a?b']) expect(parseSidechatAddress(value)).toBeUndefined()
+    for (const value of ['sidebar://sidechat', 'clh-resource://sidechat/session/',
+      'clh-resource://sidechat/session/a/b', 'clh-resource://sidechat/session/%ZZ',
+      'clh-resource://sidechat/session/a?b']) expect(parseSidechatAddress(value)).toBeUndefined()
   })
 
   it('releases its independent reference when the tab resource closes', async () => {

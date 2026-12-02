@@ -16,7 +16,7 @@ import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-a
 import { createSessionTestRemote } from './test-remote.ts'
 
 async function fixture() {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-remote-fork-source-'))
+  const root = await mkdtemp(join(tmpdir(), 'clh-remote-fork-source-'))
   onTestFinished(() => rm(root, { recursive: true, force: true }))
   const ctx = new Context()
   onTestFinished(() => ctx.fiber.dispose())

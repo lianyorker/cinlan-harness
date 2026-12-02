@@ -3,7 +3,7 @@ description: "Multilingual fuzzy search index for maintainers adding a search bo
 kind: "package-library"
 ---
 
-# dsh-util-text-search
+# clh-util-text-search
 
 English | [中文](README.zh.md)
 

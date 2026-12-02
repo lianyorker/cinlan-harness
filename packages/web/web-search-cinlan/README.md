@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-With `dsh-web-search-cinlan`, the harness searches the web through Cinlan's native search using the Cinlan account sign-in or an existing `DEEPSEEK_API_KEY`. Choose it when a deployment wants Cinlan native search and accepts that one search costs a full model turn in latency and tokens; the Cinlan Search and Fetch APIs in [dsh-web-cinlan-api](../web-cinlan-api/README.md) retrieve without one. Results come from Cinlan's structured search blocks, never from reply text. It is not ready for a model request without a credential, so `dsh-tool-web` withholds `web_search` from that request; a call that still arrives, or a response without a search-result block, fails with a structured error.
+With `clh-web-search-cinlan`, the harness searches the web through Cinlan's native search using the Cinlan account sign-in or an existing `DEEPSEEK_API_KEY`. Choose it when a deployment wants Cinlan native search and accepts that one search costs a full model turn in latency and tokens; the Cinlan Search and Fetch APIs in [clh-web-cinlan-api](../web-cinlan-api/README.md) retrieve without one. Results come from Cinlan's structured search blocks, never from reply text. It is not ready for a model request without a credential, so `clh-tool-web` withholds `web_search` from that request; a call that still arrives, or a response without a search-result block, fails with a structured error.
 
 ## Table of Contents
 
@@ -25,7 +25,7 @@ With `dsh-web-search-cinlan`, the harness searches the web through Cinlan's nati
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount the provider in a composition that already loads the web service and [`dsh-cinlan-auth`](../../account/cinlan-auth/README.md), which releases its credentials; it registers as the `cinlan-official` search provider, so `ctx.web.search()` resolves it automatically when it is the only usable search backend, and while no search provider is configured also for a model request on the `cinlan-official` or `cinlan-account` model route ([provider selection](../web/README.md#provider-selection)) — or pin it with `searchProvider: cinlan-official`.
+Mount the provider in a composition that already loads the web service and [`clh-cinlan-auth`](../../account/cinlan-auth/README.md), which releases its credentials; it registers as the `cinlan-official` search provider, so `ctx.web.search()` resolves it automatically when it is the only usable search backend, and while no search provider is configured also for a model request on the `cinlan-official` or `cinlan-account` model route ([provider selection](../web/README.md#provider-selection)) — or pin it with `searchProvider: cinlan-official`.
 
 ### When to choose it
 
@@ -54,16 +54,16 @@ Load the web service, Cinlan authentication, and the provider; the key resolves 
 | `maxTokens` | `4096` | Positive-integer upper bound on generated tokens for the Messages request |
 | `maxUses` | `5` | Positive-integer maximum `web_search` server-tool uses per request |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#cinlan-aidsh-web-search-cinlan) lists every accepted field. Each search captures options from the live Config references.
+The generated [configuration catalog](../../../docs/config-catalog.md#cinlanclh-web-search-cinlan) lists every accepted field. Each search captures options from the live Config references.
 
 <a id="authentication"></a>
 ### Authentication
 
 A search authenticates with the Cinlan account when the latest `request/context` event of the initiating Session names the `cinlan-account` model route, the search endpoint has the origin of that route's base URL, and `ctx.deepseekAuth` releases the account sign-in for the search endpoint. The sign-in is asked for only at that origin, so it is never sent to the search endpoint of another deployment. The account service releases one only while signed in and only for its deployment-configured inference origin, `https://api.cinlan.com` by default. That search sends only the credential's headers, `x-dsh-auth-token`, even when an API key is configured. Every other search, including a call without an initiating Session and a search whose endpoint has another origin, sends the API key as both `x-api-key` and `Authorization: Bearer`. An HTTP 401 response to an account-authenticated search fails as `WEB_PROVIDER_ERROR` with sign-in guidance instead of endpoint guidance, and invalidates only the credential that search sent through the credential's own invalidation: a newer sign-in is preserved, and a credential-removal failure or a cancelled error-body read does not skip invalidation or replace the reported failure. An API-key 401 and every HTTP 403 leave the account signed in. An account-authenticated search in flight when the account signs out ends through the credential's `revoked` signal and fails as `WEB_PROVIDER_ERROR` with sign-in guidance.
 
-The provider's `ready()` answers whether the search a model request would make has a credential, on any model route: on the `cinlan-account` route the account sign-in is configured for the search endpoint, which requires that endpoint to be under the origin of that route's base URL, or a literal `apiKey` is set or `ctx.credentials.describe` reports the `apiKeyEnv` reference configured (without that service, the process environment must carry it). It checks them in the order a search resolves them, and a route whose settings do not resolve, or a failed account-credential or credential-store read, answers false, because the search fails there instead of trying the next credential. While this provider is the selected search provider, [`dsh-tool-web`](../tool-web/README.md#search-readiness) withholds `web_search` and its prompt guidance from each request for which it answers false. Only presence is checked: a wrong key, or an endpoint that does not serve the native `web_search_20250305` server tool, counts as ready and fails each call. A call that still arrives resolves credentials when it runs.
+The provider's `ready()` answers whether the search a model request would make has a credential, on any model route: on the `cinlan-account` route the account sign-in is configured for the search endpoint, which requires that endpoint to be under the origin of that route's base URL, or a literal `apiKey` is set or `ctx.credentials.describe` reports the `apiKeyEnv` reference configured (without that service, the process environment must carry it). It checks them in the order a search resolves them, and a route whose settings do not resolve, or a failed account-credential or credential-store read, answers false, because the search fails there instead of trying the next credential. While this provider is the selected search provider, [`clh-tool-web`](../tool-web/README.md#search-readiness) withholds `web_search` and its prompt guidance from each request for which it answers false. Only presence is checked: a wrong key, or an endpoint that does not serve the native `web_search_20250305` server tool, counts as ready and fails each call. A call that still arrives resolves credentials when it runs.
 
-`ctx.deepseekAuth` reads referenced keys through the credential reference helpers of [`dsh-credentials`](../../credentials/credentials/README.md) and applies the same whitespace normalization and format validation as model requests. A malformed referenced key fails before dispatch; readiness remains a presence-only check.
+`ctx.deepseekAuth` reads referenced keys through the credential reference helpers of [`clh-credentials`](../../credentials/credentials/README.md) and applies the same whitespace normalization and format validation as model requests. A malformed referenced key fails before dispatch; readiness remains a presence-only check.
 
 ### What a search returns
 
@@ -119,11 +119,11 @@ Read these pages when the package-level contract is not enough. They move from t
 
 - [Web subsystem](../../../docs/subsystems/web.md) — the exhaustive search request/result vocabulary and error codes.
 - [Web package map](../README.md) — the web package family and each role.
-- [dsh-web](../web/README.md) — the web service this provider registers into.
-- [dsh-tool-web](../tool-web/README.md) — the model-facing `web_search` tool that renders this provider's sources.
-- [Generated configuration catalog](../../../docs/config-catalog.md#cinlan-aidsh-web-search-cinlan) — every accepted config field and its source declaration.
+- [clh-web](../web/README.md) — the web service this provider registers into.
+- [clh-tool-web](../tool-web/README.md) — the model-facing `web_search` tool that renders this provider's sources.
+- [Generated configuration catalog](../../../docs/config-catalog.md#cinlanclh-web-search-cinlan) — every accepted config field and its source declaration.
 - [Web capability seam decision](../../../.agents/notes/implemented/architecture/2026-06-24-web-capability-seam.md) — why search and fetch share one provider-selection service.
-- [Search readiness decision](../../../.agents/notes/implemented/architecture/2026-09-27-web-search-offered-by-provider-readiness.md) — why this provider reports readiness while `dsh-tool-web` withholds `web_search`.
+- [Search readiness decision](../../../.agents/notes/implemented/architecture/2026-09-27-web-search-offered-by-provider-readiness.md) — why this provider reports readiness while `clh-tool-web` withholds `web_search`.
 
 -----
 
@@ -148,7 +148,7 @@ Independent of the conversation request cache. The auxiliary instruction and nat
 
 #### What the model sees
 
-Through `dsh-tool-web`, the conversation model sees deduplicated URLs, titles, dates, and snippets from structured search blocks; provider prose is not trusted as an answer. This provider's exact failures include the actionable missing-credential message, which also names Cinlan Account sign-in, `Cinlan search credential resolution failed: <error>`, and `Cinlan search aborted`. An HTTP 401 to an account-authenticated search appends an instruction to guide the user to sign in to Cinlan again. A search the account's sign-out ended reports `The Cinlan account signed out before this web search finished. Guide the user to sign in to Cinlan again; the search endpoint does not need changing.` Other request, HTTP, native-search, and response-body failures append the resolved endpoint and the conditional configuration instruction described above. The consumer owns the error wrapper.
+Through `clh-tool-web`, the conversation model sees deduplicated URLs, titles, dates, and snippets from structured search blocks; provider prose is not trusted as an answer. This provider's exact failures include the actionable missing-credential message, which also names Cinlan Account sign-in, `Cinlan search credential resolution failed: <error>`, and `Cinlan search aborted`. An HTTP 401 to an account-authenticated search appends an instruction to guide the user to sign in to Cinlan again. A search the account's sign-out ended reports `The Cinlan account signed out before this web search finished. Guide the user to sign in to Cinlan again; the search endpoint does not need changing.` Other request, HTTP, native-search, and response-body failures append the resolved endpoint and the conditional configuration instruction described above. The consumer owns the error wrapper.
 
 #### Token effect
 
@@ -162,7 +162,7 @@ Append-only; newly visible content follows the reusable request prefix and does 
 
 #### What the model sees
 
-While this provider is selected, a conversation request for which it is not ready carries neither the `web_search` schema nor its prompt guidance; [`dsh-tool-web`](../tool-web/README.md#search-readiness) owns that effect.
+While this provider is selected, a conversation request for which it is not ready carries neither the `web_search` schema nor its prompt guidance; [`clh-tool-web`](../tool-web/README.md#search-readiness) owns that effect.
 
 #### Token effect
 
@@ -170,7 +170,7 @@ Withholding removes the `web_search` schema and its prompt guidance from the req
 
 #### KV Cache effect
 
-A returning or removed `web_search` changes the declared tools as [`dsh-tool-web`](../tool-web/README.md#search-readiness) describes.
+A returning or removed `web_search` changes the declared tools as [`clh-tool-web`](../tool-web/README.md#search-readiness) describes.
 
 ## Known Limitations and Deferred Work
 
@@ -179,7 +179,7 @@ A returning or removed `web_search` changes the declared tools as [`dsh-tool-web
 
 These limits define when the provider is expensive or incomplete. They are current package constraints.
 
-- **One search costs a full Messages model turn** — latency plus generated tokens, with up to `maxUses` server-side searches; [dsh-web-cinlan-api](../web-cinlan-api/README.md) uses the dedicated Search API instead.
+- **One search costs a full Messages model turn** — latency plus generated tokens, with up to `maxUses` server-side searches; [clh-web-cinlan-api](../web-cinlan-api/README.md) uses the dedicated Search API instead.
 - **Provider selection cannot see a missing key** — the synchronous availability check can establish that a resolver exists but cannot query an asynchronous credential store, so `ctx.web` still selects a keyless provider and a direct search fails with `WEB_PROVIDER_CREDENTIAL_MISSING`; the asynchronous `ready()` affects only which model requests are offered `web_search`.
 - **Readiness checks presence, not validity** — a wrong key, or an endpoint without the native `web_search_20250305` server tool, counts as ready, so `web_search` stays offered and each call fails with a structured error.
 - **Search does not follow the chat endpoint** — when the official route chats through a gateway, search still sends its key to the configured search endpoint, the official one by default, and fails unless that endpoint accepts the key.
@@ -196,6 +196,6 @@ This Dev Note is working context for maintainers: open questions and undecided d
 
 #### Dedicated retrieval endpoint
 
-Cinlan's Search and Fetch APIs, which avoid the full model turn, live in [dsh-web-cinlan-api](../web-cinlan-api/README.md) and are selected with the Search and Fetch menus on the Web search and fetch settings page. Shipped profiles fix no search provider, so this provider runs for model requests on the Cinlan model routes and the Search API runs on other routes; `searchProvider: cinlan-official` selects this provider for every route (for example, on gateways without Search API routes).
+Cinlan's Search and Fetch APIs, which avoid the full model turn, live in [clh-web-cinlan-api](../web-cinlan-api/README.md) and are selected with the Search and Fetch menus on the Web search and fetch settings page. Shipped profiles fix no search provider, so this provider runs for model requests on the Cinlan model routes and the Search API runs on other routes; `searchProvider: cinlan-official` selects this provider for every route (for example, on gateways without Search API routes).
 
 </details>

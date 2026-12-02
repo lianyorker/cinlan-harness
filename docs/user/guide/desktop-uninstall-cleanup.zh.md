@@ -44,7 +44,7 @@ rm -rf -- \
 $ErrorActionPreference = 'Stop'
 @(
     (Join-Path $env:USERPROFILE '.clh'),
-    (Join-Path $env:APPDATA '@cinlan-ai\dsh-desktop'),
+    (Join-Path $env:APPDATA 'Cinlan Harness'),
     (Join-Path $env:LOCALAPPDATA '@cinlan/clh-desktop-updater')
 ) | ForEach-Object {
     if (Test-Path -LiteralPath $_) {

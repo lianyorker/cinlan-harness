@@ -5,33 +5,33 @@
 /:
   en: 13b131457d03a224
   zh: 6dedd0706d5ffc0a
-/cinlan-ai-dsh-client-connection:
-  en: 142fb403b92c8af8
-  zh: bb52a8ccf7ca4402
-/cinlan-ai-dsh-client-connection/summary:
+/cinlan-clh-client-connection:
+  en: 9d2d98de9952140c
+  zh: 45930425f50c9525
+/cinlan-clh-client-connection/summary:
   en: a83b5e9fd1968062
   zh: ac68628e185a4bff
-/cinlan-ai-dsh-client-connection/table-of-contents:
+/cinlan-clh-client-connection/table-of-contents:
   en: 18792bf2fb4f8030
   zh: 84c63acc7e0099ae
-/cinlan-ai-dsh-client-connection/use-this-package:
-  en: f8c22736fe2eb9df
-  zh: b2d7a4ab8a6cd280
-/cinlan-ai-dsh-client-connection/browser-authentication-and-request-trust:
-  en: 22e629db9745aae9
-  zh: 7004b8b10f2f031d
-/cinlan-ai-dsh-client-connection/connection-generation:
-  en: d23cf1cd3830e886
-  zh: ef8f899080e638d6
-/cinlan-ai-dsh-client-connection/model-experience:
+/cinlan-clh-client-connection/use-this-package:
+  en: 545a0914d1801587
+  zh: 439cb55a58920eb2
+/cinlan-clh-client-connection/browser-authentication-and-request-trust:
+  en: b1bc6969382a14de
+  zh: 19209e438845b683
+/cinlan-clh-client-connection/connection-generation:
+  en: f17dcd0a17719ce8
+  zh: 926225d70aff87c4
+/cinlan-clh-client-connection/model-experience:
   en: 88bbc33fe9ae9df8
   zh: bfbab6d51b4abd40
-/cinlan-ai-dsh-client-connection/model-experience/kv-cache-effect:
+/cinlan-clh-client-connection/model-experience/kv-cache-effect:
   en: ca75c51c89c2c9b0
   zh: de54f3467ef3b9be
-/cinlan-ai-dsh-client-connection/known-limitations-and-deferred-work:
+/cinlan-clh-client-connection/known-limitations-and-deferred-work:
   en: 58fa6081ac988bad
   zh: a81ec93b6e286343
-/cinlan-ai-dsh-client-connection/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-client-connection/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea

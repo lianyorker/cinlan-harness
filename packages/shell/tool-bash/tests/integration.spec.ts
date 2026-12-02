@@ -139,7 +139,7 @@ describe('bash tool through the agent loop', () => {
     }
   })
 
-  it('first-turn bash receives session identity in a scrubbed DSH_* namespace', async () => {
+  it('first-turn bash receives session identity in a scrubbed CLH_* namespace', async () => {
     const root = mkdtempSync(join(tmpdir(), 'dsh-bash-session-env-'))
     dirs.push(root)
     const clhHome = join(root, 'dsh-home')

@@ -236,7 +236,7 @@ export function createNpmResolutionEnvironment(
   const globalConfig = join(temporary, '.npmrc-global')
   writeFileSync(userConfig, '')
   writeFileSync(globalConfig, '')
-  writeFileSync(join(temporary, '.npmrc'), `registry=${REGISTRY}\n@cinlan-ai:registry=${REGISTRY}\ninstall-strategy=hoisted\n`)
+  writeFileSync(join(temporary, '.npmrc'), `registry=${REGISTRY}\n@cinlan:registry=${REGISTRY}\ninstall-strategy=hoisted\n`)
   return {
     ...Object.fromEntries(Object.entries(inherited).filter(([name]) => !name.toLowerCase().startsWith('npm_config_'))),
     npm_config_userconfig: userConfig,
@@ -260,7 +260,7 @@ async function refreshResolution(): Promise<void> {
   const temporary = await mkdtemp(join(tmpdir(), 'dsh-dependency-catalog-'))
   try {
     writeFileSync(join(temporary, 'package.json'), `${JSON.stringify({
-      name: 'dsh-dependency-catalog', version: '0.0.0', private: true, dependencies: { [PACKAGE]: 'latest' },
+      name: 'clh-dependency-catalog', version: '0.0.0', private: true, dependencies: { [PACKAGE]: 'latest' },
     }, null, 2)}\n`)
     const environment = createNpmResolutionEnvironment(temporary)
     const npm = await runNpm(['--version'], temporary, environment)

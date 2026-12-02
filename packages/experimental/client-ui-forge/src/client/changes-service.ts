@@ -122,7 +122,7 @@ export class ForgeChangesService {
   /**
    * Mint the address of a changes view.
    * @param target - Session and source.
-   * @returns the `dsh-resource://forge-changes/…` address.
+   * @returns the `clh-resource://forge-changes/…` address.
    */
   address(target: ChangesTarget): string {
     return changesAddress(target)

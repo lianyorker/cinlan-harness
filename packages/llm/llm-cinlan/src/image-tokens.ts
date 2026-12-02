@@ -8,7 +8,7 @@
  * configuration has no alignment pad and no aspect-ratio clamp. Actual usage
  * remains authoritative.
  *
- * @module dsh-llm-cinlan/image-tokens
+ * @module clh-llm-cinlan/image-tokens
  */
 
 import { longEdgeDimensions } from '@cinlan/clh-attachment'

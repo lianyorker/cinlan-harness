@@ -1,4 +1,4 @@
-/** Cinlan Files API upload reuse, invalidation, and quota recovery. @module dsh-llm-cinlan/file-store */
+/** Cinlan Files API upload reuse, invalidation, and quota recovery. @module clh-llm-cinlan/file-store */
 
 import { setTimeout as delay } from 'node:timers/promises'
 import { timeoutOf, type TimeoutReason } from '@cinlan/clh-timeout'

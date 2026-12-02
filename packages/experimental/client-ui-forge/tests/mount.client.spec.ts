@@ -628,7 +628,7 @@ describe('mountForgePanel extension API', () => {
     expect(face.keyedHooks.annotations(address)).toBe(view)
     expect(face.keyedHooks.annotations(forgeChanges.address({ sessionId: S1, source: { kind: 'change', url: 'https://github.com/octo/demo/pull/7' } })))
       .not.toBe(view)
-    expect(() => face.keyedHooks.annotations('dsh-resource://forge-changes/s1/remote')).toThrow('forge-panel: not a changes address')
+    expect(() => face.keyedHooks.annotations('clh-resource://forge-changes/s1/remote')).toThrow('forge-panel: not a changes address')
 
     await f.dispose()
     expect(f.extensionStreams[0]?.disposed).toHaveBeenCalled()

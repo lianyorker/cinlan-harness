@@ -5,42 +5,42 @@
 /:
   en: 0df5d6f2b9e2ac15
   zh: d0a9bd1f4e172d25
-/cinlan-ai-dsh-cua-bundle:
-  en: 9084fb48d0f6489c
-  zh: ce692972d91cf663
-/cinlan-ai-dsh-cua-bundle/summary:
-  en: 1ce2746fdcf7af3a
-  zh: 5552393694e233b2
-/cinlan-ai-dsh-cua-bundle/table-of-contents:
+/cinlan-clh-cua-bundle:
+  en: fe795035e0278863
+  zh: edc06f5a9fdff9c8
+/cinlan-clh-cua-bundle/summary:
+  en: 494656cbb5d8c152
+  zh: 753cc99f459054e4
+/cinlan-clh-cua-bundle/table-of-contents:
   en: b563e4ec4727d0de
   zh: d0228da978238e05
-/cinlan-ai-dsh-cua-bundle/use-this-package:
-  en: fd2795bdf5e7928b
-  zh: 0afebad940019250
-/cinlan-ai-dsh-cua-bundle/understand-the-implementation:
+/cinlan-clh-cua-bundle/use-this-package:
+  en: 4a2990e106218a08
+  zh: d75b646b131ebc0f
+/cinlan-clh-cua-bundle/understand-the-implementation:
   en: 9ec4ad894185f523
   zh: 45ddb5c9c23f85da
-/cinlan-ai-dsh-cua-bundle/further-exploration:
+/cinlan-clh-cua-bundle/further-exploration:
   en: 9f15d56b5b16e1ca
   zh: 75eb08e8828c8877
-/cinlan-ai-dsh-cua-bundle/model-experience:
+/cinlan-clh-cua-bundle/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-cua-bundle/model-experience/computer-use-across-presets:
+/cinlan-clh-cua-bundle/model-experience/computer-use-across-presets:
   en: b59f3023a8494477
   zh: 72f91459a6b94e0a
-/cinlan-ai-dsh-cua-bundle/model-experience/computer-use-across-presets/what-the-model-sees:
+/cinlan-clh-cua-bundle/model-experience/computer-use-across-presets/what-the-model-sees:
   en: 856f7ff0f6df6dbf
   zh: 97218b6559b9e64d
-/cinlan-ai-dsh-cua-bundle/model-experience/computer-use-across-presets/token-effect:
+/cinlan-clh-cua-bundle/model-experience/computer-use-across-presets/token-effect:
   en: dd5821cb31405880
   zh: d3b529cee8233dbf
-/cinlan-ai-dsh-cua-bundle/model-experience/computer-use-across-presets/kv-cache-effect:
+/cinlan-clh-cua-bundle/model-experience/computer-use-across-presets/kv-cache-effect:
   en: f818723a618d1917
   zh: 362d5d51d05e56b1
-/cinlan-ai-dsh-cua-bundle/known-limitations-and-deferred-work:
+/cinlan-clh-cua-bundle/known-limitations-and-deferred-work:
   en: df1da8366cdabf92
   zh: 62645b3f849357d6
-/cinlan-ai-dsh-cua-bundle/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-cua-bundle/known-limitations-and-deferred-work/dev-note:
   en: 0a1253c6f7b5e8b9
   zh: ce96645b3e75874e

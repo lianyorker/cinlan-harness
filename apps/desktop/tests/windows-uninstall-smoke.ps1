@@ -21,8 +21,8 @@ $scopePath = Join-Path $roaming $PackageName.Split('/')[0]
 $userDataPath = Join-Path $roaming ($PackageName -replace '/', '\')
 $cachePath = Join-Path $local (($PackageName -replace '[/\\?<>:*|"]', '').ToLowerInvariant() + '-updater')
 $uninstaller = Join-Path $OutputDirectory 'uninstall-copy.exe'
-$environmentKey = "Software\DSHUninstallTests\$RegistryKey\CommandEnvironment"
-$ownerKey = "Software\DSHUninstallTests\$RegistryKey\CommandOwner"
+$environmentKey = "Software\CLHUninstallTests\$RegistryKey\CommandEnvironment"
+$ownerKey = "Software\CLHUninstallTests\$RegistryKey\CommandOwner"
 $protocolKey = "Software\Classes\dsh-test-$RegistryKey"
 $process = $null
 $setup = $null
@@ -358,7 +358,7 @@ try {
     if ($setup) { Stop-InstallerProcess $setup; $setup.Dispose() }
     if ($process) { Stop-InstallerProcess $process; $process.Dispose() }
     if ($ProductName -ne ('Harness Installer Test ' + ([Guid]$RegistryKey).ToString('N').Substring(0, 8))) { throw 'Unexpected fixture identity' }
-    foreach ($key in @("Software\DSHUninstallTests\$RegistryKey", $protocolKey, "Software\$RegistryKey", "Software\Microsoft\Windows\CurrentVersion\Uninstall\$RegistryKey")) {
+    foreach ($key in @("Software\CLHUninstallTests\$RegistryKey", $protocolKey, "Software\$RegistryKey", "Software\Microsoft\Windows\CurrentVersion\Uninstall\$RegistryKey")) {
         [Microsoft.Win32.Registry]::CurrentUser.DeleteSubKeyTree($key, $false)
     }
     foreach ($folder in @('DesktopDirectory', 'Programs')) {

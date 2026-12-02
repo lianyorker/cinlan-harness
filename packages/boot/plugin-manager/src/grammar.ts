@@ -1,14 +1,14 @@
 /**
- * Browser-safe `@[label](dsh-plugin:<package>)` mention grammar shared by the Host resolver and the Web client.
+ * Browser-safe `@[label](clh-plugin:<package>)` mention grammar shared by the Host resolver and the Web client.
  *
  * @module @cinlan/clh-plugin-manager/grammar
  */
 
 /** URI scheme reserved for plugin references. */
-const PLUGIN_REFERENCE_SCHEME = 'dsh-plugin:'
+const PLUGIN_REFERENCE_SCHEME = 'clh-plugin:'
 
 const PACKAGE_NAME = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/u
-const MENTION_SOURCE = String.raw`@\[((?:\\.|[^\\\]])*)\]\((dsh-plugin:[^\s)]+)\)`
+const MENTION_SOURCE = String.raw`@\[((?:\\.|[^\\\]])*)\]\((clh-plugin:[^\s)]+)\)`
 
 /** One plugin package to mention; the label defaults to the package name. */
 export interface PluginReferenceInput {

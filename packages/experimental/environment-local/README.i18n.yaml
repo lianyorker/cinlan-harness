@@ -5,33 +5,33 @@
 /:
   en: 1fad08808577a8b4
   zh: e11ec74ca16b4273
-/cinlan-ai-dsh-environment-local:
-  en: 92c096eac7fc029a
-  zh: c70f809ff75a19bc
-/cinlan-ai-dsh-environment-local/summary:
+/cinlan-clh-environment-local:
+  en: 9c6cfe6ee6421fe1
+  zh: ba960b07318b8938
+/cinlan-clh-environment-local/summary:
   en: 7de3fdfb107d4a3c
-  zh: 7d634abcd3e8891e
-/cinlan-ai-dsh-environment-local/table-of-contents:
+  zh: 1039f1aa57c2563a
+/cinlan-clh-environment-local/table-of-contents:
   en: d152484eb41ac6b4
   zh: 48ba698e3bec8c5a
-/cinlan-ai-dsh-environment-local/use-this-package:
-  en: fd72fda612416095
-  zh: 93c6e3514b546f48
-/cinlan-ai-dsh-environment-local/understand-the-implementation:
+/cinlan-clh-environment-local/use-this-package:
+  en: e4d829254ee8a064
+  zh: c704cac0e8a0259a
+/cinlan-clh-environment-local/understand-the-implementation:
   en: 46ea8737e1568e53
-  zh: eb3a057f4cef41dc
-/cinlan-ai-dsh-environment-local/further-exploration:
-  en: 0b701f1fd074957f
-  zh: c165cde91ce4d8fc
-/cinlan-ai-dsh-environment-local/model-experience:
+  zh: 8bc1f80f637d449d
+/cinlan-clh-environment-local/further-exploration:
+  en: 1351b54fbcdbb48b
+  zh: d0fd54bcb7362556
+/cinlan-clh-environment-local/model-experience:
   en: 720f75fdf763d201
   zh: 3e002feec9acc990
-/cinlan-ai-dsh-environment-local/model-experience/kv-cache-effect:
+/cinlan-clh-environment-local/model-experience/kv-cache-effect:
   en: 4f912e6f343086de
   zh: 617803c558367430
-/cinlan-ai-dsh-environment-local/known-limitations-and-deferred-work:
+/cinlan-clh-environment-local/known-limitations-and-deferred-work:
   en: 54cc9f18156f3fce
   zh: 5d429bd61f34bc81
-/cinlan-ai-dsh-environment-local/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-environment-local/known-limitations-and-deferred-work/dev-note:
   en: c4c9d35466ba707f
   zh: e150ce2c3e0eb63f

@@ -64,7 +64,7 @@ kind: "package-reference"
 | `tools.readOnly` / `tools.maxReadBytes` / `tools.maxHistoryItems` / `tools.maxMembers` / `tools.maxMemberPages` / `tools.fileDir` | `false` / 64 KiB / 50 / 200 / 10 / `.clh/im` | 是否仅注册只读工具、单次工具返回最大字节数、`im_history` 单页最大条数、单次 `im_members` 最多列出的成员数与最多读取的平台页数，以及 `im_read_file` 暂存下载文件的会话内相对目录 |
 | `defaultDispatch` | 不配置 | 可选[默认分派会话](#the-default-dispatcher)：必填 `agentPreset`、`provider`、`model` 与绝对路径 `cwd`，可选 `output`（`'none'`）、`delivery`（`'steer'`）、`restrict`（不限制工具）与 `prompt`（`im:dispatcher`，order 81） |
 
-不匹配任何规则的聊天消息既不会入库也不会发出事件。完整字段定义见生成的[配置目录](../../../docs/config-catalog.zh.md#cinlan-aidsh-im)。
+不匹配任何规则的聊天消息既不会入库也不会发出事件。完整字段定义见生成的[配置目录](../../../docs/config-catalog.zh.md#cinlanclh-im)。
 
 ### 持久性与消息存储
 

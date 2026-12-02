@@ -74,8 +74,8 @@ export async function verifySshTransport(argv: string[]): Promise<void> {
     const workspace = '/home/dsh/workspace'
     const config = join(temporary, 'cordis.yml')
     await writeFile(config, artifactComposition({ id: 'ssh', name: '@cinlan/clh-ssh', config: {
-      host: 'artifact', launch: { kind: 'executable' }, helper: '/opt/dsh-helper/dsh-ssh-helper',
-      helperHash: await fileDigest(join(installed, 'dsh-ssh-helper')), workspace,
+      host: 'artifact', launch: { kind: 'executable' }, helper: '/opt/clh-helper/clh-ssh-helper',
+      helperHash: await fileDigest(join(installed, 'clh-ssh-helper')), workspace,
     } }, workspace))
     const home = join(temporary, 'client-home')
     await mkdir(home)

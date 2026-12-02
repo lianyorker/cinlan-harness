@@ -3,59 +3,59 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/identity/anonymous-user-id/README.md
 /:
-  en: c515895831e237da
-  zh: 34da7fc7898352e2
-/cinlan-ai-dsh-anonymous-user-id:
-  en: 247d162b0bf2d0cb
-  zh: cd2deb79e97d92a7
-/cinlan-ai-dsh-anonymous-user-id/summary:
-  en: 5bc241dbf080664f
-  zh: b4bead686a76981b
-/cinlan-ai-dsh-anonymous-user-id/table-of-contents:
+  en: ef33301526ae152e
+  zh: c01d8361cfd68231
+/cinlan-clh-anonymous-user-id:
+  en: e62a757bbf12bb73
+  zh: 0f82228592cf917b
+/cinlan-clh-anonymous-user-id/summary:
+  en: fa94526f51a40806
+  zh: 3e5a35c4fcacab08
+/cinlan-clh-anonymous-user-id/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-anonymous-user-id/use-this-package:
-  en: 4437fa00c42fcfb1
-  zh: 040a6688deda82d5
-/cinlan-ai-dsh-anonymous-user-id/use-this-package/what-the-id-does-for-you:
-  en: 0b9b81be195a834e
-  zh: 67338c5efaadae4d
-/cinlan-ai-dsh-anonymous-user-id/use-this-package/observing-and-resetting-the-id:
-  en: 44ede1e507c5ee38
-  zh: f2a21b86eb6dfe72
-/cinlan-ai-dsh-anonymous-user-id/use-this-package/using-it-in-your-own-package:
-  en: 4318cb0c4a2b41ed
-  zh: 6dfae5dc73bcb232
-/cinlan-ai-dsh-anonymous-user-id/understand-the-implementation:
+/cinlan-clh-anonymous-user-id/use-this-package:
+  en: 7166afdeb388c9f4
+  zh: cee760bc167fa270
+/cinlan-clh-anonymous-user-id/use-this-package/what-the-id-does-for-you:
+  en: a34e3b6a863dbce3
+  zh: bd73a1f0142a37b2
+/cinlan-clh-anonymous-user-id/use-this-package/observing-and-resetting-the-id:
+  en: cf3f056741e904f1
+  zh: 38a77a62089c2887
+/cinlan-clh-anonymous-user-id/use-this-package/using-it-in-your-own-package:
+  en: 65464f74e3b1e2ee
+  zh: 0001893785a3474d
+/cinlan-clh-anonymous-user-id/understand-the-implementation:
   en: 16370ef642feec6a
   zh: a546774827234300
-/cinlan-ai-dsh-anonymous-user-id/understand-the-implementation/design-philosophy:
+/cinlan-clh-anonymous-user-id/understand-the-implementation/design-philosophy:
   en: d7c0a68199976734
   zh: f78f4ef1d11bde94
-/cinlan-ai-dsh-anonymous-user-id/understand-the-implementation/source-map:
+/cinlan-clh-anonymous-user-id/understand-the-implementation/source-map:
   en: b816e46019ff3b61
   zh: a3c7be6ca0683c03
-/cinlan-ai-dsh-anonymous-user-id/understand-the-implementation/the-api:
+/cinlan-clh-anonymous-user-id/understand-the-implementation/the-api:
   en: 23acd1995e7dfa39
   zh: 18b13b5351458aab
-/cinlan-ai-dsh-anonymous-user-id/understand-the-implementation/storage-contract:
+/cinlan-clh-anonymous-user-id/understand-the-implementation/storage-contract:
   en: 7a5ab3467012c0c2
   zh: 4b297e0fba2fe78b
-/cinlan-ai-dsh-anonymous-user-id/further-exploration:
-  en: 70ecfacbc9d7751b
-  zh: 705cf7bec5fc479b
-/cinlan-ai-dsh-anonymous-user-id/model-experience:
-  en: 6d953a2296ccc992
-  zh: dea7f2642a39d9b5
-/cinlan-ai-dsh-anonymous-user-id/model-experience/kv-cache-effect:
+/cinlan-clh-anonymous-user-id/further-exploration:
+  en: d6d454ea45ae4d93
+  zh: 814ea314e9ca8129
+/cinlan-clh-anonymous-user-id/model-experience:
+  en: fd48691365024ed9
+  zh: 788d77b3b0e167d3
+/cinlan-clh-anonymous-user-id/model-experience/kv-cache-effect:
   en: d34ef1e86eb2635d
   zh: 0d88f82c5f062249
-/cinlan-ai-dsh-anonymous-user-id/known-limitations-and-deferred-work:
-  en: bafdb2e72f2179db
-  zh: 0210830ebafeacc5
-/cinlan-ai-dsh-anonymous-user-id/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-anonymous-user-id/known-limitations-and-deferred-work:
+  en: a94bc0895133f47e
+  zh: c44a28fdfd660615
+/cinlan-clh-anonymous-user-id/known-limitations-and-deferred-work/dev-note:
   en: 124d523659df72f1
   zh: 50c25ecb9268109f
-/cinlan-ai-dsh-anonymous-user-id/known-limitations-and-deferred-work/dev-note/open-file-format-evolution:
+/cinlan-clh-anonymous-user-id/known-limitations-and-deferred-work/dev-note/open-file-format-evolution:
   en: 42a6aabaa8d88937
   zh: 26581bc5f900c9ce

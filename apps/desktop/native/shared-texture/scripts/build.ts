@@ -49,7 +49,7 @@ function buildAddon(name: string, moduleName: string, sources: readonly string[]
   const defines = ['NAPI_VERSION=8', `NODE_GYP_MODULE_NAME=${moduleName}`]
   if (process.platform === 'win32') {
     // Objects, the Node-API import library, and the addon's own import library stay out of the packaged directory.
-    const scratch = mkdtempSync(join(tmpdir(), `dsh-${name}-`))
+    const scratch = mkdtempSync(join(tmpdir(), `clh-${name}-`))
     try {
       const library = join(scratch, 'node.lib')
       run('lib.exe', ['/nologo', `/def:${join(headers, 'def', 'node_api.def')}`, '/name:node.exe', `/machine:${arch}`, `/out:${library}`])

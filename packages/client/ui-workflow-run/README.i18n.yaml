@@ -3,47 +3,47 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-workflow-run/README.md
 /:
-  en: 1310faa1582887b5
-  zh: 16b77855de7f9292
-/cinlan-ai-dsh-client-ui-workflow-run:
-  en: d606bcab47f1b3f3
-  zh: 31fd19010234cbd4
-/cinlan-ai-dsh-client-ui-workflow-run/summary:
+  en: 91a11364ac20e48b
+  zh: bb115da487920ce4
+/cinlan-clh-client-ui-workflow-run:
+  en: 3c957d0f03cab7b7
+  zh: 680f4d7ecf1f39f1
+/cinlan-clh-client-ui-workflow-run/summary:
   en: bbb41a09daa0ed51
   zh: db65a976a21b1972
-/cinlan-ai-dsh-client-ui-workflow-run/table-of-contents:
+/cinlan-clh-client-ui-workflow-run/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-client-ui-workflow-run/use-this-package:
+/cinlan-clh-client-ui-workflow-run/use-this-package:
   en: 9712b1ed5f00f24f
   zh: c8f72b2ef448d9af
-/cinlan-ai-dsh-client-ui-workflow-run/use-this-package/navigating-the-node:
+/cinlan-clh-client-ui-workflow-run/use-this-package/navigating-the-node:
   en: 9f223e9f1e5f84d6
   zh: f9416f079efc7c83
-/cinlan-ai-dsh-client-ui-workflow-run/use-this-package/state-and-completion:
+/cinlan-clh-client-ui-workflow-run/use-this-package/state-and-completion:
   en: de2dbff7df2294ed
   zh: 97a03787caf02e2b
-/cinlan-ai-dsh-client-ui-workflow-run/understand-the-implementation:
+/cinlan-clh-client-ui-workflow-run/understand-the-implementation:
   en: c9eefa2ad7c96ebb
   zh: 2992366d72f9659d
-/cinlan-ai-dsh-client-ui-workflow-run/understand-the-implementation/disclosure-choices:
+/cinlan-clh-client-ui-workflow-run/understand-the-implementation/disclosure-choices:
   en: adf86d983c51865e
   zh: 014a4644d55be111
-/cinlan-ai-dsh-client-ui-workflow-run/understand-the-implementation/composition:
+/cinlan-clh-client-ui-workflow-run/understand-the-implementation/composition:
   en: 364d3c38e5f02149
   zh: ca5dbee6ac27e141
-/cinlan-ai-dsh-client-ui-workflow-run/further-exploration:
+/cinlan-clh-client-ui-workflow-run/further-exploration:
   en: e95928b8d16b4043
   zh: 15f74b81c7c7b6df
-/cinlan-ai-dsh-client-ui-workflow-run/model-experience:
+/cinlan-clh-client-ui-workflow-run/model-experience:
   en: 62a75f801964a0bb
   zh: a247663753a52ae9
-/cinlan-ai-dsh-client-ui-workflow-run/model-experience/kv-cache-effect:
+/cinlan-clh-client-ui-workflow-run/model-experience/kv-cache-effect:
   en: ca75c51c89c2c9b0
   zh: de54f3467ef3b9be
-/cinlan-ai-dsh-client-ui-workflow-run/known-limitations-and-deferred-work:
+/cinlan-clh-client-ui-workflow-run/known-limitations-and-deferred-work:
   en: d89a3727cfdc9db9
   zh: 42ad9b22bb0c356e
-/cinlan-ai-dsh-client-ui-workflow-run/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-client-ui-workflow-run/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

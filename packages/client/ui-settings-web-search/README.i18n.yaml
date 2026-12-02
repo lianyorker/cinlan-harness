@@ -3,35 +3,35 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-settings-web-search/README.md
 /:
-  en: c998138f550b2c5c
-  zh: 7b7998c9801e1bdd
-/cinlan-ai-dsh-client-ui-settings-web-search:
-  en: 968c0f6ba2415331
-  zh: aaf9e2aa22eafc98
-/cinlan-ai-dsh-client-ui-settings-web-search/summary:
-  en: 23c442a512078061
-  zh: f10ddb1d6afe7a82
-/cinlan-ai-dsh-client-ui-settings-web-search/table-of-contents:
+  en: 1df223514d7fdbce
+  zh: 8b8db6b4c2e3422e
+/cinlan-clh-client-ui-settings-web-search:
+  en: 558b535e55190043
+  zh: c6629e745f6133e0
+/cinlan-clh-client-ui-settings-web-search/summary:
+  en: a46342efb4b40fc9
+  zh: d426f2358891aabb
+/cinlan-clh-client-ui-settings-web-search/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-client-ui-settings-web-search/use-this-package:
-  en: 51188b15f7c1549a
-  zh: 4504aa62dd90cd9e
-/cinlan-ai-dsh-client-ui-settings-web-search/understand-the-implementation:
-  en: 836d3f3032033148
-  zh: f5b5c1ee14450ab5
-/cinlan-ai-dsh-client-ui-settings-web-search/further-exploration:
-  en: 892dc41e9012f3c4
-  zh: dc7cf90868141c0d
-/cinlan-ai-dsh-client-ui-settings-web-search/model-experience:
+/cinlan-clh-client-ui-settings-web-search/use-this-package:
+  en: 4a12d8fe3e6a3f6c
+  zh: dcb8ceb08ce383b0
+/cinlan-clh-client-ui-settings-web-search/understand-the-implementation:
+  en: 1b5e53bb89d5b007
+  zh: 17ac4cae250f7b28
+/cinlan-clh-client-ui-settings-web-search/further-exploration:
+  en: d5abfde9fae88de8
+  zh: 99c70ede85cce98b
+/cinlan-clh-client-ui-settings-web-search/model-experience:
   en: 6b7c6f82ab6c8435
   zh: 4517689c899abcbe
-/cinlan-ai-dsh-client-ui-settings-web-search/model-experience/kv-cache-effect:
+/cinlan-clh-client-ui-settings-web-search/model-experience/kv-cache-effect:
   en: ca75c51c89c2c9b0
   zh: 6e1c9a8fdde89577
-/cinlan-ai-dsh-client-ui-settings-web-search/known-limitations-and-deferred-work:
-  en: 2e6d123d575e854b
-  zh: cbcbc049d1f4a03b
-/cinlan-ai-dsh-client-ui-settings-web-search/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-client-ui-settings-web-search/known-limitations-and-deferred-work:
+  en: f161a01732530081
+  zh: 68f701f7fd1e9cfc
+/cinlan-clh-client-ui-settings-web-search/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea

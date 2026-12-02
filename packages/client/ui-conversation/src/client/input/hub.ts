@@ -67,7 +67,7 @@ function draftNeedsHold(input: InputState, session: SessionSnapshot): boolean {
 }
 
 /** Per-Session marker that a page unload discarded the draft's browser-owned attachments. */
-const UNLOAD_MARK_PREFIX = 'dsh.composer-draft-attachments-unloaded'
+const UNLOAD_MARK_PREFIX = 'clh.composer-draft-attachments-unloaded'
 
 /** Record that an unloading page held draft attachments for these Sessions. */
 function writeUnloadMarks(sessionIds: readonly SessionId[]): void {

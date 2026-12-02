@@ -1,4 +1,4 @@
-# The dsh-headless bundle patch: one-shot task mode directly over dsh-base.
+# The clh-headless bundle patch: one-shot task mode directly over clh-base.
 # It mounts no Host, HTTP server, Web runtime, or browser plugin. An ordinary
 # provider plugin injects `cmdlineArgs`, parses the task positional
 # (`clh --profile headless "<task>"`), Session identity, permission and output

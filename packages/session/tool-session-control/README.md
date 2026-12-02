@@ -38,7 +38,7 @@ Enable it when Agents in a Web profile must hand instructions or findings to ind
   disabled: false
 ```
 
-The package declares no `Config` fields. It injects `ctx.tools`, `ctx.sessionController` from [`@cinlan/clh-api-session-controller`](../../api/session-controller/README.md), and `ctx.workspaceRegistry` from [`@cinlan/clh-workspace`](../../workspace/workspace/README.md); the dsh-web-app bundle mounts both Host services, and a composition without them registers no tool.
+The package declares no `Config` fields. It injects `ctx.tools`, `ctx.sessionController` from [`@cinlan/clh-api-session-controller`](../../api/session-controller/README.md), and `ctx.workspaceRegistry` from [`@cinlan/clh-workspace`](../../workspace/workspace/README.md); the clh-web-app bundle mounts both Host services, and a composition without them registers no tool.
 
 ### Delivery and failures
 
@@ -92,7 +92,7 @@ The tool takes the sender from the runtime's calling Agent, so the model cannot 
 
 #### What the model sees
 
-The [tool catalog](../../../docs/tool-catalog.md#cinlan-aidsh-tool-session-control) defines the exact schema. The description instructs the model: "Use this tool only when the user explicitly asks you to send a message to another session." The schema exposes neither sender identity nor permission overrides. A successful call returns one JSON text block, `{"message_id":"..."}`, that confirms inbox insertion, not completion or a reply. Target cancellation or disposal can leave the message unprocessed. A rejected call returns `Error: <message>`; a subagent target reads `session "<id>" is not available to session_send_message`.
+The [tool catalog](../../../docs/tool-catalog.md#cinlanclh-tool-session-control) defines the exact schema. The description instructs the model: "Use this tool only when the user explicitly asks you to send a message to another session." The schema exposes neither sender identity nor permission overrides. A successful call returns one JSON text block, `{"message_id":"..."}`, that confirms inbox insertion, not completion or a reply. Target cancellation or disposal can leave the message unprocessed. A rejected call returns `Error: <message>`; a subagent target reads `session "<id>" is not available to session_send_message`.
 
 #### Token effect
 
@@ -120,7 +120,7 @@ Append-only in the recipient; the message joins at its next input boundary witho
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- **Web compositions only** — only the dsh-web-app bundle declares the row; the `headless`, `sdk`, `sdk-minimal`, and `acp` profiles mount no Session controller and offer no `session_send_message`.
+- **Web compositions only** — only the clh-web-app bundle declares the row; the `headless`, `sdk`, `sdk-minimal`, and `acp` profiles mount no Session controller and offer no `session_send_message`.
 - **Subagent targets are unavailable** — a subagent can send to an ordinary Session, but that Session cannot reply to it with this tool. The separate `send_message` tool can address only members of the caller's own subagent tree.
 - **Automatic reply loops** — automatic replies can repeatedly wake two Sessions and consume tokens. The explicit-user-request instruction relies on the model; the runtime applies no message-rate or hop limit.
 - **Text only, no reply wait** — messages carry text only; the tool attaches no files and does not wait for the recipient's turn or answer.

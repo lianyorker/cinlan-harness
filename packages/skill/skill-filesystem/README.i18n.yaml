@@ -5,63 +5,63 @@
 /:
   en: ef9fab89ad1a57aa
   zh: 6d434e8a3dae16ca
-/cinlan-ai-dsh-skill-filesystem:
-  en: e0af59069c89278b
-  zh: 913d0088b2a7296d
-/cinlan-ai-dsh-skill-filesystem/summary:
+/cinlan-clh-skill-filesystem:
+  en: fd0e6c3d13a85d3f
+  zh: 3a20b3b86ce55148
+/cinlan-clh-skill-filesystem/summary:
   en: ef659bb1fd748f41
   zh: 9d40999be52526f5
-/cinlan-ai-dsh-skill-filesystem/table-of-contents:
+/cinlan-clh-skill-filesystem/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-skill-filesystem/use-this-package:
+/cinlan-clh-skill-filesystem/use-this-package:
   en: 2fcfbaea3c62a766
   zh: 27c917ba822329e5
-/cinlan-ai-dsh-skill-filesystem/use-this-package/when-to-choose-it:
+/cinlan-clh-skill-filesystem/use-this-package/when-to-choose-it:
   en: 012a123601c7d8f2
   zh: 0e13f5e0d2e4ea7a
-/cinlan-ai-dsh-skill-filesystem/use-this-package/skill-format:
+/cinlan-clh-skill-filesystem/use-this-package/skill-format:
   en: 78ac4e731c6a24c1
   zh: e8c33db4aa0cc527
-/cinlan-ai-dsh-skill-filesystem/use-this-package/roots-and-priority:
-  en: 265594f30ba5d848
-  zh: 5de6a94864cab8d6
-/cinlan-ai-dsh-skill-filesystem/use-this-package/mount-and-configure:
-  en: 5e7a4ff37f33f8a5
-  zh: 2f6dd45e696cb92b
-/cinlan-ai-dsh-skill-filesystem/use-this-package/change-detection:
+/cinlan-clh-skill-filesystem/use-this-package/roots-and-priority:
+  en: 64b310307d3404fc
+  zh: 4e427c9bf7d28a37
+/cinlan-clh-skill-filesystem/use-this-package/mount-and-configure:
+  en: e99032497b06e0f1
+  zh: 287ee60d22ae4c25
+/cinlan-clh-skill-filesystem/use-this-package/change-detection:
   en: 77acbd43e89b6043
   zh: 8169bbbc55f3f114
-/cinlan-ai-dsh-skill-filesystem/use-this-package/observable-success-and-failures:
+/cinlan-clh-skill-filesystem/use-this-package/observable-success-and-failures:
   en: f3b8e0cd2a2ae524
   zh: 048645ea79ec1c78
-/cinlan-ai-dsh-skill-filesystem/understand-the-implementation:
+/cinlan-clh-skill-filesystem/understand-the-implementation:
   en: a95eb63f5a570c79
   zh: cd964a36cf8a3715
-/cinlan-ai-dsh-skill-filesystem/understand-the-implementation/design-concept:
+/cinlan-clh-skill-filesystem/understand-the-implementation/design-concept:
   en: 8529fb4c1989d5fc
   zh: 115372aaa959dc6c
-/cinlan-ai-dsh-skill-filesystem/understand-the-implementation/source-map:
+/cinlan-clh-skill-filesystem/understand-the-implementation/source-map:
   en: f9d3b4bdedb897a6
   zh: 962f7638d30741fd
-/cinlan-ai-dsh-skill-filesystem/understand-the-implementation/discovery-flow:
+/cinlan-clh-skill-filesystem/understand-the-implementation/discovery-flow:
   en: 7e26750408a63587
   zh: 9eed631a7bdf00ae
-/cinlan-ai-dsh-skill-filesystem/understand-the-implementation/watching-and-invalidation:
+/cinlan-clh-skill-filesystem/understand-the-implementation/watching-and-invalidation:
   en: e1f03485692f61a0
   zh: 7c3ce24eacc3a047
-/cinlan-ai-dsh-skill-filesystem/further-exploration:
-  en: 4d1bb82d69fadd8a
-  zh: 91f6f8fb6533c976
-/cinlan-ai-dsh-skill-filesystem/model-experience:
+/cinlan-clh-skill-filesystem/further-exploration:
+  en: fc634d7221e1e20a
+  zh: 2b96ab50821b3349
+/cinlan-clh-skill-filesystem/model-experience:
   en: 2276cca067cd120a
   zh: 9986d49d39228243
-/cinlan-ai-dsh-skill-filesystem/model-experience/kv-cache-effect:
+/cinlan-clh-skill-filesystem/model-experience/kv-cache-effect:
   en: 14ddbda337682082
   zh: 2e4dc3c26b45f62c
-/cinlan-ai-dsh-skill-filesystem/known-limitations-and-deferred-work:
+/cinlan-clh-skill-filesystem/known-limitations-and-deferred-work:
   en: 0d5a15f8442b1342
   zh: b07748ab499971f8
-/cinlan-ai-dsh-skill-filesystem/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-skill-filesystem/known-limitations-and-deferred-work/dev-note:
   en: 53584bc8292df1f9
   zh: 921253cd64aa7511

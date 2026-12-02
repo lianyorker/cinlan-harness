@@ -6,7 +6,7 @@
  * token meter through `LlmAdapter.imageRequestPricing`; provider usage
  * remains the authoritative anchor for completed requests.
  *
- * @module dsh-llm-cinlan/request-pricing
+ * @module clh-llm-cinlan/request-pricing
  */
 
 import { MAX_IMAGE_BYTES } from './defaults.ts'

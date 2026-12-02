@@ -30,7 +30,7 @@ export function apply(ctx: Context, config: Config): void {
       let value: string | undefined
       for (const part of cookie.split(';')) {
         const equals = part.indexOf('=')
-        if (equals < 0 || part.slice(0, equals).trim() !== 'dsh-desktop-session') continue
+        if (equals < 0 || part.slice(0, equals).trim() !== 'clh-desktop-session') continue
         if (value !== undefined) return undefined
         value = part.slice(equals + 1).trim()
       }

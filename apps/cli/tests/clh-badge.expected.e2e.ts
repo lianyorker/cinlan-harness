@@ -1,9 +1,9 @@
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { LOADER_SMOKE_TEST_TIMEOUT_MS, runLoaderSmoke } from '@cinlan/clh-loader-smoke'
-const binScript = fileURLToPath(new URL('./fixtures/dsh-badge/snapshot.ts', import.meta.url))
-const configPath = fileURLToPath(new URL('./fixtures/dsh-badge/cordis.yml', import.meta.url))
-const defaultConfigPath = fileURLToPath(new URL('./fixtures/dsh-badge/default.cordis.yml', import.meta.url))
+const binScript = fileURLToPath(new URL('./fixtures/clh-badge/snapshot.ts', import.meta.url))
+const configPath = fileURLToPath(new URL('./fixtures/clh-badge/cordis.yml', import.meta.url))
+const defaultConfigPath = fileURLToPath(new URL('./fixtures/clh-badge/default.cordis.yml', import.meta.url))
 const tsconfigPath = fileURLToPath(new URL('../../../tsconfig.json', import.meta.url))
 const badgeAssetsPath = fileURLToPath(new URL('../../../packages/experimental/skill-badge/assets/', import.meta.url))
 
@@ -11,7 +11,7 @@ describe('clh badge assembled snapshot', () => {
   it('advertises and loads the opt-in bundled skill through the shipped app', async () => {
     const disabled = await runLoaderSmoke({
       label: 'disabled clh badge skill snapshot',
-      tempDirPrefix: 'headless-snapshot-dsh-badge-disabled-',
+      tempDirPrefix: 'headless-snapshot-clh-badge-disabled-',
       binScript,
       libBinScript: binScript,
       configPath: defaultConfigPath,
@@ -19,7 +19,7 @@ describe('clh badge assembled snapshot', () => {
     })
     const enabled = await runLoaderSmoke({
       label: 'clh badge skill snapshot',
-      tempDirPrefix: 'headless-snapshot-dsh-badge-',
+      tempDirPrefix: 'headless-snapshot-clh-badge-',
       binScript,
       libBinScript: binScript,
       configPath,
@@ -38,7 +38,7 @@ describe('clh badge assembled snapshot', () => {
         "result": {
           "content": [
             {
-              "text": "Error: skill "dsh-badge" is unknown or no longer available",
+              "text": "Error: skill "clh-badge" is unknown or no longer available",
               "type": "text",
             },
           ],
@@ -47,7 +47,7 @@ describe('clh badge assembled snapshot', () => {
               "code": "SKILL_NOT_FOUND",
               "name": "SkillError",
             },
-            "message": "skill "dsh-badge" is unknown or no longer available",
+            "message": "skill "clh-badge" is unknown or no longer available",
           },
           "isError": true,
         },
@@ -62,7 +62,7 @@ describe('clh badge assembled snapshot', () => {
       A skill is a reusable set of task-specific instructions. The following skills are available in this session:
 
       <available_skills>
-      - \`dsh-badge\`: Add the official “powered by clh” badge to documents, pull requests, merge requests, and other content produced with Cinlan Harness. Use whenever creating a pull request or merge request. Also use when the user asks for a clh badge, powered-by-dsh attribution, or a reusable clh badge asset or snippet.
+      - \`clh-badge\`: Add the official “powered by clh” badge to documents, pull requests, merge requests, and other content produced with Cinlan Harness. Use whenever creating a pull request or merge request. Also use when the user asks for a clh badge, powered-by-dsh attribution, or a reusable clh badge asset or snippet.
       </available_skills>
 
       If the user names a skill, or the task clearly matches a skill's description, call the \`skill\` tool with the exact skill name before taking task actions. Load all applicable skills, then follow their full instructions. This catalog contains summaries only; do not infer or follow a skill's instructions until it has been loaded.
@@ -74,7 +74,7 @@ describe('clh badge assembled snapshot', () => {
         "result": {
           "content": [
             {
-              "text": "<skill_content name="dsh-badge">
+              "text": "<skill_content name="clh-badge">
       <skill_resources>
       Base directory for this skill: {{badgeAssetsPath}}
       Resolve relative paths mentioned by this skill against the base directory before using them. Load referenced resources only as needed.
@@ -87,7 +87,7 @@ describe('clh badge assembled snapshot', () => {
 
       ## Assets
 
-      - Local PNG: [\`dsh-badge.png\`](dsh-badge.png), 726×120 source image; render at 121×20
+      - Local PNG: [\`clh-badge.png\`](clh-badge.png), 726×120 source image; render at 121×20
       - Shields.io image URL: \`https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=cinlan&logoColor=white\`
       - Project URL: \`https://github.com/cinlan-ai/cinlan-harness\`
 
@@ -108,7 +108,7 @@ describe('clh badge assembled snapshot', () => {
       ## Usage rules
 
       - For GitHub or GitLab Markdown, use the Shields.io URL and link it to the project URL unless the user asks for an unlinked image.
-      - For Feishu and other systems that import remote images unreliably, upload \`dsh-badge.png\` from this skill directory instead of generating another badge.
+      - For Feishu and other systems that import remote images unreliably, upload \`clh-badge.png\` from this skill directory instead of generating another badge.
       - Preserve the badge's 121×20 dimensions and aspect ratio.
       - Place the badge at the end of the attributed document or section unless the user specifies another position.
       - Do not substitute another color, logo, label, or project URL.
@@ -126,7 +126,7 @@ describe('clh badge assembled snapshot', () => {
 
       ## Assets
 
-      - Local PNG: [\`dsh-badge.png\`](dsh-badge.png), 726×120 source image; render at 121×20
+      - Local PNG: [\`clh-badge.png\`](clh-badge.png), 726×120 source image; render at 121×20
       - Shields.io image URL: \`https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=cinlan&logoColor=white\`
       - Project URL: \`https://github.com/cinlan-ai/cinlan-harness\`
 
@@ -147,13 +147,13 @@ describe('clh badge assembled snapshot', () => {
       ## Usage rules
 
       - For GitHub or GitLab Markdown, use the Shields.io URL and link it to the project URL unless the user asks for an unlinked image.
-      - For Feishu and other systems that import remote images unreliably, upload \`dsh-badge.png\` from this skill directory instead of generating another badge.
+      - For Feishu and other systems that import remote images unreliably, upload \`clh-badge.png\` from this skill directory instead of generating another badge.
       - Preserve the badge's 121×20 dimensions and aspect ratio.
       - Place the badge at the end of the attributed document or section unless the user specifies another position.
       - Do not substitute another color, logo, label, or project URL.
       ",
-            "name": "dsh-badge",
-            "provider": "dsh-badge",
+            "name": "clh-badge",
+            "provider": "clh-badge",
             "resourceBase": {
               "kind": "directory",
               "path": "{{badgeAssetsPath}}",
@@ -166,8 +166,8 @@ describe('clh badge assembled snapshot', () => {
             "modelInvocable": true,
             "userInvocable": true,
           },
-          "name": "dsh-badge",
-          "provider": "dsh-badge",
+          "name": "clh-badge",
+          "provider": "clh-badge",
           "resourceBase": {
             "kind": "directory",
             "path": "{{badgeAssetsPath}}",

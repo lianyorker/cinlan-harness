@@ -49,7 +49,7 @@ interface Composition {
 }
 
 /**
- * The Loader of a context, when one composed it. `dsh-im` does not depend on the Loader package, so the service is
+ * The Loader of a context, when one composed it. `clh-im` does not depend on the Loader package, so the service is
  * looked up by name and recognised by the one method it needs.
  * @param ctx - the context the IM host runs in.
  * @returns the Loader, or undefined for a context composed by hand.

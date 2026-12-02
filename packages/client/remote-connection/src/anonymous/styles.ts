@@ -1,6 +1,6 @@
 /** Plugin-owned styles embedded in the anonymous script, with the same lifetime as its element. */
 export const pairingStyles = `
-dsh-device-pairing {
+clh-device-pairing {
   display: block;
   min-width: 0;
 }
@@ -53,21 +53,21 @@ dsh-device-pairing {
 .clh-device-pairing-panel[data-state='expired'] .clh-device-pairing-message {
   grid-column: 1 / -1;
   padding: 12px;
-  border: 0.5px solid color-mix(in srgb, var(--dsh-pairing-banner-color) 40%, transparent);
+  border: 0.5px solid color-mix(in srgb, var(--clh-pairing-banner-color) 40%, transparent);
   border-radius: var(--dsw-radius-lg, 12px);
   color: var(--dsw-alias-label-primary, light-dark(#222, #eee));
   line-height: 20px;
 }
 
 .clh-device-pairing-message[role='alert'] {
-  --dsh-pairing-banner-color: var(--dsw-alias-state-error-primary, light-dark(#ec1313, #f25a5a));
-  background: color-mix(in srgb, var(--dsh-pairing-banner-color) 10%, transparent);
+  --clh-pairing-banner-color: var(--dsw-alias-state-error-primary, light-dark(#ec1313, #f25a5a));
+  background: color-mix(in srgb, var(--clh-pairing-banner-color) 10%, transparent);
 }
 
 .clh-device-pairing-panel[data-state='denied'] .clh-device-pairing-message,
 .clh-device-pairing-panel[data-state='expired'] .clh-device-pairing-message {
-  --dsh-pairing-banner-color: var(--dsw-alias-state-warn-primary, light-dark(#bd720b, #e7a53c));
-  background: var(--dsw-alias-state-warn-tertiary, color-mix(in srgb, var(--dsh-pairing-banner-color) 10%, transparent));
+  --clh-pairing-banner-color: var(--dsw-alias-state-warn-primary, light-dark(#bd720b, #e7a53c));
+  background: var(--dsw-alias-state-warn-tertiary, color-mix(in srgb, var(--clh-pairing-banner-color) 10%, transparent));
 }
 
 .clh-device-pairing-code {

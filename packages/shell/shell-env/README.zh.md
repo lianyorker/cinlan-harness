@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-`dsh-shell-env` 提供每次模型 shell 调用——bash 或 pwsh——所运行的受信 `DSH_*` 环境：内置事实如 `CLH_HOME`、`CLH_SHELL=1`、agent（智能体）的 `CLH_SESSION_ID`，以及所启动 profile 的 `CLH_PROFILE` 与 `CLH_PROFILE_DIR`。插件作者可以注册自己的事实，带声明键、按每次执行收集，并随插件释放；重复所有权或未声明的运行时键会明确报错，而不是静默覆盖。注册表不会改变模型看到的其他任何内容——shell 工具拥有各自的 schema 与提示词。任何挂载了模型 shell 工具的组合都适合选择它；配置只决定 Harness 主目录。
+`clh-shell-env` 提供每次模型 shell 调用——bash 或 pwsh——所运行的受信 `DSH_*` 环境：内置事实如 `CLH_HOME`、`CLH_SHELL=1`、agent（智能体）的 `CLH_SESSION_ID`，以及所启动 profile 的 `CLH_PROFILE` 与 `CLH_PROFILE_DIR`。插件作者可以注册自己的事实，带声明键、按每次执行收集，并随插件释放；重复所有权或未声明的运行时键会明确报错，而不是静默覆盖。注册表不会改变模型看到的其他任何内容——shell 工具拥有各自的 schema 与提示词。任何挂载了模型 shell 工具的组合都适合选择它；配置只决定 Harness 主目录。
 
 ## 目录
 
@@ -25,7 +25,7 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
-在任何挂载模型 shell 工具（`dsh-tool-bash` 或 `dsh-tool-pwsh`）的组合中加载本插件：此后每次前台或后台 shell 调用都会运行在新收集的受管环境中，而不是进程继承来的任意 `DSH_*` 值。
+在任何挂载模型 shell 工具（`clh-tool-bash` 或 `clh-tool-pwsh`）的组合中加载本插件：此后每次前台或后台 shell 调用都会运行在新收集的受管环境中，而不是进程继承来的任意 `DSH_*` 值。
 
 ### 每次 shell 调用都会收到什么
 
@@ -60,7 +60,7 @@ contributor 必须声明它返回的每个键；返回未声明或非字符串�
 |---|---|---|
 | `clhHome` | `$CLH_HOME`，然后 `~/.clh` | 暴露为 `CLH_HOME` 的 Harness 主目录绝对路径 |
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#cinlan-aidsh-shell-env)是每个受支持字段及其 JSDoc 的穷尽式真源。
+生成的[配置目录](../../../docs/config-catalog.zh.md#cinlanclh-shell-env)是每个受支持字段及其 JSDoc 的穷尽式真源。
 
 ### 可能出什么问题
 
@@ -107,14 +107,14 @@ contributor 必须声明它返回的每个键；返回未声明或非字符串�
 - [tool-bash](../tool-bash/README.zh.md)——消费本环境的 bash 工具。
 - [tool-pwsh](../tool-pwsh/README.zh.md)——消费本环境的 pwsh 工具。
 - [home paths 包](../../util/home-paths/README.zh.md)——`CLH_HOME` 如何解析。
-- [生成的配置目录](../../../docs/config-catalog.zh.md#cinlan-aidsh-shell-env)——每个受支持配置字段及其源声明。
+- [生成的配置目录](../../../docs/config-catalog.zh.md#cinlanclh-shell-env)——每个受支持配置字段及其源声明。
 
 -----
 
 <a id="model-experience"></a>
 ## 模型体验
 
-通过 shell 工具（`dsh-tool-bash`、`dsh-tool-pwsh`）间接产生影响；这些工具把本注册表的受管 `DSH_*` 事实暴露在每次 shell 工具调用中。
+通过 shell 工具（`clh-tool-bash`、`clh-tool-pwsh`）间接产生影响；这些工具把本注册表的受管 `DSH_*` 事实暴露在每次 shell 工具调用中。
 
 #### KV Cache 影响
 

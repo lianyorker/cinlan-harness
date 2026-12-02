@@ -16,7 +16,7 @@ import ToolRuntime from '@cinlan/clh-tools'
 import WebRuntime from '@cinlan/clh-web'
 import * as toolWeb from '@cinlan/clh-tool-web'
 
-describe('dsh-tool-web real-load-path guard', () => {
+describe('clh-tool-web real-load-path guard', () => {
   it('has no default export and keeps name/inject/Config through unwrapExports', () => {
     expect('default' in toolWeb).toBe(false)
 

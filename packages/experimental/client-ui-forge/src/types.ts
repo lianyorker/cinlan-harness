@@ -427,7 +427,7 @@ export interface ForgeDiffHunk {
 export type ForgeDiffStatus = 'added' | 'deleted' | 'modified' | 'renamed'
 
 /**
- * Review layer of a changed file: the layer the repository's root `.gitattributes` names with `dsh-review-layer`, else
+ * Review layer of a changed file: the layer the repository's root `.gitattributes` names with `clh-review-layer`, else
  * `test` for a file it marks `linguist-generated`, else the first of `testPaths`, `interfacePaths`, and the built-in
  * test and interface rules that the path matches, else `implementation`.
  */

@@ -64,8 +64,8 @@ it.each([
 })
 
 it.each([
-  { address: 'dsh-resource://sidechat/session/child', title: 'Live title', byId: { child: { displayTitle: 'Live title' } } },
-  { address: 'dsh-resource://sidechat/session/child', title: en.title, byId: {} },
+  { address: 'clh-resource://sidechat/session/child', title: 'Live title', byId: { child: { displayTitle: 'Live title' } } },
+  { address: 'clh-resource://sidechat/session/child', title: en.title, byId: {} },
   { address: 'https://example.test', title: en.title, byId: {} },
 ])('shows the child display title with the localized type title as fallback: $title', ({ address, title, byId }) => {
   const props: Partial<Parameters<typeof SidechatTitle>[0]> = {

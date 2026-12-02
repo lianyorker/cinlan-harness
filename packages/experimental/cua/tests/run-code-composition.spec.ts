@@ -201,7 +201,7 @@ it('presents the object API, retains raw bindings and CUA objects, and preserves
 
   await provider.dispose()
   expect(ctx.tools.getAll(agent).map(tool => tool.name)).toEqual(['outside_cua'])
-  expect((await ctx.systemPrompt.assemble({ scope: agent })).sections.some(section => section.name === 'computer-use:dsh-cua')).toBe(false)
+  expect((await ctx.systemPrompt.assemble({ scope: agent })).sections.some(section => section.name === 'computer-use:clh-cua')).toBe(false)
   expect(native.state).toEqual({ count: 2, openedChannels: 1, closedChannels: 1 })
   expect(() => process.kill(first.pid, 0)).toThrow()
   expect(ctx.ptcRuntime.retainsState).toBe(false)

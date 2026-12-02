@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-`dsh-client-ui-session-panel` 在会话标题栏加一个开关，用来显示或隐藏一块汇总当前会话信息的悬浮面板。面板只出现在 Chat 视图中：它停靠在正文旁，位置是 Chat 视图的末端留白，或者正文移入起始留白后让出的位置；两者都放不下时，按需浮在对话正文上方。用户可以拖动分栏调整顺序。面板只绘制分栏标题，分栏内容交给注册分栏的插件；本包内置「环境」分栏及其工作目录行。
+`clh-client-ui-session-panel` 在会话标题栏加一个开关，用来显示或隐藏一块汇总当前会话信息的悬浮面板。面板只出现在 Chat 视图中：它停靠在正文旁，位置是 Chat 视图的末端留白，或者正文移入起始留白后让出的位置；两者都放不下时，按需浮在对话正文上方。用户可以拖动分栏调整顺序。面板只绘制分栏标题，分栏内容交给注册分栏的插件；本包内置「环境」分栏及其工作目录行。
 
 ## 目录
 
@@ -30,7 +30,7 @@ kind: "package-reference"
 <a id="docking"></a>
 ### 停靠与浮层
 
-正文列到 Chat 外框末端边缘的留白不少于 348px 时，面板停靠：与正文列及其宽度手柄保持 40px 间距，面板最小宽度 300px，外加 8px 边距。停靠时面板宽 300–360px，距末端边缘 8px，位于标题栏下方 12px，止于输入框区域上方，内容在面板内滚动，并为滚动条在距面板末端边缘 2px 处预留一列，因此无论是否滚动，内容宽度都不变。此时按开关会切换所有会话共用的停靠偏好，偏好存放在 `localStorage` 的 `dsh.sessionPanel.pinned` 中；默认停靠。
+正文列到 Chat 外框末端边缘的留白不少于 348px 时，面板停靠：与正文列及其宽度手柄保持 40px 间距，面板最小宽度 300px，外加 8px 边距。停靠时面板宽 300–360px，距末端边缘 8px，位于标题栏下方 12px，止于输入框区域上方，内容在面板内滚动，并为滚动条在距面板末端边缘 2px 处预留一列，因此无论是否滚动，内容宽度都不变。此时按开关会切换所有会话共用的停靠偏好，偏好存放在 `localStorage` 的 `clh.sessionPanel.pinned` 中；默认停靠。
 
 留白窄于 348px 时，Conversation 主体把正文列和输入框向起始边缘移动，两者宽度不变，直到留白达到 348px，面板以 300px 的最小宽度停靠在其中（[末端预留](../ui-conversation/README.zh.md#end-reserve)）。主体只在停靠偏好开启时移动它们，并且移动后正文列之前至少保留 32px：默认正文宽度下，这要求 Chat 外框约 1068px 宽；正文拖得更宽时需要更宽的外框。用开关关闭停靠偏好后，正文恢复居中。嵌入的 Chat 视图（例如侧边对话）始终不移动正文。
 
@@ -45,7 +45,7 @@ kind: "package-reference"
 
 「环境」始终排在第一。用户调整之前，其余分栏按 `order` 升序显示。这些分栏的标题行都可以拖动：指针移到标题行上时变为抓手，行末出现拖动图标，位于各行「更多」按钮所在的那一列。图标只是标记，不是控件，也不占用标题行的空间：标题行末尾的内容（例如计数）一直排到行末。行末只显示两者之一：平时显示末尾的内容；指针位于标题行上以及拖动期间，图标取而代之。拖动标题行时，该分栏变淡，指针下方的分栏在上边缘或下边缘显示一条 2px 的线，取决于指针位于它的上半还是下半；松开后被拖动的分栏移到那里。指针在「环境」上方时，线始终在它的下边缘，因为分栏只能落在它之后。「环境」的标题行不能拖动，也没有拖动图标。除它之外只显示一个分栏时，那个分栏的标题行同样不提供拖动，没有抓手指针，也没有拖动图标，因为它唯一能落的位置就是现在的位置。
 
-顺序是所有会话共用的一个偏好，保存在浏览器的 `localStorage` 中，键为 `dsh.sessionPanel.sectionOrder`，值是全部有效分栏（包括当前没有内容的分栏）的 id 组成的 JSON 数组。它属于页面所在的源：换一个浏览器、换一个浏览器配置，或访问另一个主机或端口上的 Web 服务，都从注册顺序开始；顺序不会发送到 Host。用户调整之后才注册的分栏，排在按注册顺序位于它前面的那个分栏之后。
+顺序是所有会话共用的一个偏好，保存在浏览器的 `localStorage` 中，键为 `clh.sessionPanel.sectionOrder`，值是全部有效分栏（包括当前没有内容的分栏）的 id 组成的 JSON 数组。它属于页面所在的源：换一个浏览器、换一个浏览器配置，或访问另一个主机或端口上的 Web 服务，都从注册顺序开始；顺序不会发送到 Host。用户调整之后才注册的分栏，排在按注册顺序位于它前面的那个分栏之后。
 
 <a id="contribute-a-section"></a>
 ### 贡献分栏
@@ -85,7 +85,7 @@ kind: "package-reference"
 <details>
 <summary>实现内幕——点击展开</summary>
 
-面板是 [`dsh-client-ui-chat`](../ui-chat/README.zh.md#scroll-ownership) 中 `conversation.chat.aside` 的占位组件，因此只渲染在 Chat 视图中。开关与面板是两个独立的 Slot 条目，共享一份插件持有的状态：持久化的停靠偏好、打开了浮层的会话，以及每个已挂载的面板和每个会话是否有停靠空间。停靠空间由样式表决定。侧边层把末端留白发布为 `--dsh-chat-aside-gutter`，Conversation 主体把起始留白最多能让出的末端预留发布为 `--dsh-chat-end-reserve-max`，它只能在主体上读取，因此面板样式表在主体上把它转换为已注册的 0px 或 1px 阶跃值 `--dsh-session-panel-reserve-room`，只有预留开始或不再覆盖这段留白时才变化；停靠宽度和一个零高度的停靠探针都由它们和同一组尺寸（间距 40px、边距 8px、最小宽度 300px）推出。消息流不继承这个阶跃值，因此跨过停靠阈值不会让消息行重算样式。留白放得下最小宽度的面板（从 348px 起），或者最大预留覆盖这段留白时，探针宽 1px，否则宽度为 0。面板始终渲染探针，并通过注入的 `createProbeRef` 挂接它；插件只用 `ResizeObserver` 观察这一个元素，所以只在停靠判断翻转时收到通知，窗口在阈值同一侧缩放、拖动正文宽度或正文增长时都不会。探针宽度达到 1px 即有停靠空间；会话的任一探针有空间时该会话就有停靠空间，没有探针的会话表示没有 Chat 视图在显示它。面板读取自己的探针，开关读取所在会话，两者用同一个纯函数决定呈现方式，因此开关状态始终与面板一致；打开、关闭或停靠面板也不会让 Chat 视图重新渲染。没有 `ResizeObserver` 时任何探针都不会获得空间，面板只以浮层显示。侧边层还从滚动容器继承输入框区域与视口高度。
+面板是 [`clh-client-ui-chat`](../ui-chat/README.zh.md#scroll-ownership) 中 `conversation.chat.aside` 的占位组件，因此只渲染在 Chat 视图中。开关与面板是两个独立的 Slot 条目，共享一份插件持有的状态：持久化的停靠偏好、打开了浮层的会话，以及每个已挂载的面板和每个会话是否有停靠空间。停靠空间由样式表决定。侧边层把末端留白发布为 `--dsh-chat-aside-gutter`，Conversation 主体把起始留白最多能让出的末端预留发布为 `--dsh-chat-end-reserve-max`，它只能在主体上读取，因此面板样式表在主体上把它转换为已注册的 0px 或 1px 阶跃值 `--dsh-session-panel-reserve-room`，只有预留开始或不再覆盖这段留白时才变化；停靠宽度和一个零高度的停靠探针都由它们和同一组尺寸（间距 40px、边距 8px、最小宽度 300px）推出。消息流不继承这个阶跃值，因此跨过停靠阈值不会让消息行重算样式。留白放得下最小宽度的面板（从 348px 起），或者最大预留覆盖这段留白时，探针宽 1px，否则宽度为 0。面板始终渲染探针，并通过注入的 `createProbeRef` 挂接它；插件只用 `ResizeObserver` 观察这一个元素，所以只在停靠判断翻转时收到通知，窗口在阈值同一侧缩放、拖动正文宽度或正文增长时都不会。探针宽度达到 1px 即有停靠空间；会话的任一探针有空间时该会话就有停靠空间，没有探针的会话表示没有 Chat 视图在显示它。面板读取自己的探针，开关读取所在会话，两者用同一个纯函数决定呈现方式，因此开关状态始终与面板一致；打开、关闭或停靠面板也不会让 Chat 视图重新渲染。没有 `ResizeObserver` 时任何探针都不会获得空间，面板只以浮层显示。侧边层还从滚动容器继承输入框区域与视口高度。
 
 停靠偏好开启时，探针带有 `data-session-panel-reserve`，面板样式表中的一条 `:has()` 规则据此在 Conversation 主体上把 `--dsh-chat-end-reserve` 设为 348px，主体随即按所缺的留白给滚动容器的末端加上内边距（[末端预留](../ui-conversation/README.zh.md#end-reserve)）。探针的第二项读取的是最大预留而不是内边距，因此正文移动前后它的结果相同：正文让出的位置不会反过来改变提出让位的那项判断。
 
@@ -114,9 +114,9 @@ kind: "package-reference"
 ## 进一步探索
 
 - [Web Client Slots](../../../docs/subsystems/slots.zh.md)——分栏依赖的 list、keyed 与 owner props 语义。
-- [`dsh-client-ui-chat`](../ui-chat/README.zh.md#scroll-ownership)——`conversation.chat.aside` 图层及其 `--dsh-chat-aside-gutter` 属性。
-- [`dsh-client-ui-conversation`](../ui-conversation/README.zh.md#end-reserve)——会话标题栏工具区与主体的末端预留。
-- [`dsh-client-ui-primitives`](../ui-primitives/README.zh.md#component-catalog)——`Button`、`Tooltip`、图标，以及模态层与输入法组合的判断。
+- [`clh-client-ui-chat`](../ui-chat/README.zh.md#scroll-ownership)——`conversation.chat.aside` 图层及其 `--dsh-chat-aside-gutter` 属性。
+- [`clh-client-ui-conversation`](../ui-conversation/README.zh.md#end-reserve)——会话标题栏工具区与主体的末端预留。
+- [`clh-client-ui-primitives`](../ui-primitives/README.zh.md#component-catalog)——`Button`、`Tooltip`、图标，以及模态层与输入法组合的判断。
 
 -----
 
@@ -141,7 +141,7 @@ kind: "package-reference"
 - **不能隐藏分栏**——所有有内容的分栏都会显示；用户可以调整分栏顺序，但不能隐藏某个分栏。
 - **调整顺序需要鼠标**——拖动使用浏览器的拖放，触摸不会触发拖放，面板也不提供用键盘调整顺序的方式。
 - **分栏顺序只保存在一个浏览器里**——它存放在 `localStorage` 中，不会随用户到另一个浏览器或设备。
-- **不能从其他视图切回 Chat**——`dsh-client-ui-conversation` 没有向插件开放视图选择，因此轨迹视图中的开关无法替用户切换到 Chat 视图。
+- **不能从其他视图切回 Chat**——`clh-client-ui-conversation` 没有向插件开放视图选择，因此轨迹视图中的开关无法替用户切换到 Chat 视图。
 - **浮层会出现在其会话的每个 Chat 视图中**——每个 Chat 视图实例（主正文区或嵌入的）都会渲染侧边层，因此同一会话同时显示在主正文区和嵌入的对话中时，两处都会显示浮层。
 
 <a id="dev-note"></a>

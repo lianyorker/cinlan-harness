@@ -3,32 +3,32 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/cinlan-llm-api-wire-extensions.md
 /official-cinlan-llm-api-wire-extensions:
-  en: 39729b071744e94b
-  zh: f3a1913295e78b5f
+  en: 196a3921b2ae90c1
+  zh: 50fdcf70af1b19b5
 /official-cinlan-llm-api-wire-extensions/wire-namespaces-and-versioning:
-  en: 1da81051addc4b47
-  zh: 3e8d7cd3f8c1cdba
+  en: 9ad97482c141a183
+  zh: cf537e0a1d73e9c3
 /official-cinlan-llm-api-wire-extensions/request-headers:
-  en: a55fbcd176b7a7a7
-  zh: ed8b10f6e840cc44
+  en: 11234b5f3e0da835
+  zh: d7a6063fec8c0d61
 /official-cinlan-llm-api-wire-extensions/body-extension-transaction:
   en: 48001cfd1281a23b
   zh: d410530ae8aa2823
-/official-cinlan-llm-api-wire-extensions/dsh-plugin-packages:
-  en: f89059050613f3e8
-  zh: da5cf2a4eeb81b75
-/official-cinlan-llm-api-wire-extensions/dsh-session-log:
-  en: 0d033f72951e2920
-  zh: 767efca0dc39ac03
-/official-cinlan-llm-api-wire-extensions/dsh-session-log/wire-session-header:
-  en: ccd8fcd773df21c4
-  zh: 7ea020068ad093ae
-/official-cinlan-llm-api-wire-extensions/dsh-session-log/canonical-event-envelopes:
+/official-cinlan-llm-api-wire-extensions/clh-plugin-packages:
+  en: d6e303dcb1f42b89
+  zh: b927cf899fc054f3
+/official-cinlan-llm-api-wire-extensions/clh-session-log:
+  en: 87da07134eff574a
+  zh: 22b99481113dff47
+/official-cinlan-llm-api-wire-extensions/clh-session-log/wire-session-header:
+  en: 4aa6d82a38a229d6
+  zh: adb5aa56d4d979ac
+/official-cinlan-llm-api-wire-extensions/clh-session-log/canonical-event-envelopes:
   en: 008a21df5e314154
   zh: 8855710a37542ec5
-/official-cinlan-llm-api-wire-extensions/dsh-session-log/acceptance-watermark-and-at-least-once-delivery:
+/official-cinlan-llm-api-wire-extensions/clh-session-log/acceptance-watermark-and-at-least-once-delivery:
   en: 4d84cb1e61f9cf58
   zh: 8a63ce3069e2f0b3
 /official-cinlan-llm-api-wire-extensions/exposure-and-receiver-requirements:
-  en: ae93d9a44245b12f
-  zh: 8b95fc66c6e653c2
+  en: 3bf528eec31daf8c
+  zh: 64eb0859ce7e4144

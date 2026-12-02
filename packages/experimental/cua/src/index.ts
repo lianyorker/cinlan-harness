@@ -100,7 +100,7 @@ export const CuaConfig = Schema.object(CuaConfigFields) satisfies Schema<Record<
 
 
 function executionAgent(execution: Readonly<ToolExecution>): Agent {
-  if (!execution.agent) throw new ToolContextUnavailableError('dsh-cua requires an agent-owned execution')
+  if (!execution.agent) throw new ToolContextUnavailableError('clh-cua requires an agent-owned execution')
   return execution.agent
 }
 
@@ -255,7 +255,7 @@ export function installCua(ctx: Context, config: CuaConfig, backend: CuaBackend)
   }>()
   const closedOwners = new WeakSet<Agent>()
   function ownerFor(agent: Agent) {
-    if (closedOwners.has(agent) || ctx.agents.get(agent.id) !== agent) throw new ToolContextUnavailableError('dsh-cua agent has been disposed')
+    if (closedOwners.has(agent) || ctx.agents.get(agent.id) !== agent) throw new ToolContextUnavailableError('clh-cua agent has been disposed')
     const existing = ownerCleanups.get(agent)
     if (existing) return existing
     const controller = new AbortController()
@@ -274,14 +274,14 @@ export function installCua(ctx: Context, config: CuaConfig, backend: CuaBackend)
         }
       })
     }
-    const release = agent.ctx.effect(() => close, 'dsh-cua.agent')
+    const release = agent.ctx.effect(() => close, 'clh-cua.agent')
     const owner = { close, release, signal: controller.signal, coordinates: new CuaCoordinates() }
     ownerCleanups.set(agent, owner)
     return owner
   }
   ctx.effect(function* () {
     if (heldInputs) yield* heldInputs.install()
-    yield ctx.computerUse.register(brandString<ComputerUseProviderName>('dsh-cua'))
+    yield ctx.computerUse.register(brandString<ComputerUseProviderName>('clh-cua'))
     yield async () => {
       lifetime.abort()
       const permissions = Promise.allSettled([access.dispose()])
@@ -292,7 +292,7 @@ export function installCua(ctx: Context, config: CuaConfig, backend: CuaBackend)
       const errors: unknown[] = []
       for (const result of [...await permissions, ...results, ...releases]) if (result.status === 'rejected') errors.push(result.reason)
       try { await backend.disposeNative?.() } catch (error) { errors.push(error) }
-      if (errors.length > 0) ctx.logger.error(new AggregateError(errors, 'dsh-cua helper cleanup failed'))
+      if (errors.length > 0) ctx.logger.error(new AggregateError(errors, 'clh-cua helper cleanup failed'))
     }
     const callNative = async (request: CuaOperation, execution: Readonly<CuaExecution>, useSystemInput?: boolean) => {
       const { method, params: parsedParams } = request
@@ -465,7 +465,7 @@ export function installCua(ctx: Context, config: CuaConfig, backend: CuaBackend)
       },
     }
     yield installCuaTools(ctx, config, tool, guidance, programGuidance, agent => heldInputs?.release(agent) ?? Promise.resolve())
-  }, 'dsh-cua.runtime')
+  }, 'clh-cua.runtime')
 }
 
 /** Host marker for the optional Client contribution; platform providers install native execution separately. */

@@ -40,7 +40,7 @@ async function fixture(
   environment: 'test' | 'production' = 'test',
   channel: 'nightly' | 'stable' = 'nightly',
 ): Promise<Fixture> {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-desktop-upload-'))
+  const root = await mkdtemp(join(tmpdir(), 'clh-desktop-upload-'))
   temporaryDirectories.push(root)
   const repositoryRoot = join(root, 'repository')
   const appRoot = join(repositoryRoot, 'apps', 'desktop')
@@ -60,7 +60,7 @@ async function fixture(
     target,
     version,
     environment,
-    publicUrl: `${origin}/dsh-desk/${environment === 'test' ? `${RELEASE_ID}/` : ''}feeds/${target}/`,
+    publicUrl: `${origin}/clh-desk/${environment === 'test' ? `${RELEASE_ID}/` : ''}feeds/${target}/`,
   })}\n`)
 
   if (os === 'mac') {
@@ -157,7 +157,7 @@ describe('desktop upload plan', () => {
     expect(plan.artifacts).toHaveLength(1)
     expect(plan.artifacts[0]).toMatchObject({
       path: join(paths.artifactsRoot, 'cinlan-harness-1.2.3-alpha.4-win-x64.exe'),
-      key: 'desktop/dsh-latest-windows-x64.exe', channelMetadata: false,
+      key: 'desktop/clh-latest-windows-x64.exe', channelMetadata: false,
       contentDisposition: 'attachment; filename="cinlan-harness-1.2.3-alpha.4-win-x64.exe"',
     })
   })
@@ -211,14 +211,14 @@ describe('desktop upload plan', () => {
     const paths = await fixture('win-x64', '1.2.3', 'production')
     const plan = await createDesktopUploadPlan('win-x64', paths)
     expect(plan.artifacts.map(artifact => artifact.key)).toEqual([
-      'dsh-desk/bin/win-x64/cinlan-harness-1.2.3-win-x64.exe',
-      'dsh-desk/bin/win-x64/cinlan-harness-1.2.3-win-x64.exe.blockmap',
-      'dsh-desk/feeds/win-x64/nightly.yml',
+      'clh-desk/bin/win-x64/cinlan-harness-1.2.3-win-x64.exe',
+      'clh-desk/bin/win-x64/cinlan-harness-1.2.3-win-x64.exe.blockmap',
+      'clh-desk/feeds/win-x64/nightly.yml',
     ])
     expect(load(plan.artifacts[2]!.contents!)).toMatchObject({
       version: '1.2.3',
       files: [{
-        url: 'https://download.cinlan.com/dsh-desk/bin/win-x64/cinlan-harness-1.2.3-win-x64.exe',
+        url: 'https://download.cinlan.com/clh-desk/bin/win-x64/cinlan-harness-1.2.3-win-x64.exe',
         sha512: digest('signed NSIS executable fixture'),
       }],
     })
@@ -231,7 +231,7 @@ describe('desktop upload plan', () => {
     expect(plan).toMatchObject({
       environment: 'test',
       version: '1.2.3',
-      publicUrl: `https://desktop-updates.example.com/dsh-desk/${RELEASE_ID}/feeds/mac-arm64/`,
+      publicUrl: `https://desktop-updates.example.com/clh-desk/${RELEASE_ID}/feeds/mac-arm64/`,
       bucket: TEST_BUCKET,
     })
     expect(plan.artifacts.map(artifact => artifact.filename)).toEqual([
@@ -248,7 +248,7 @@ describe('desktop upload plan', () => {
   it.each(['mac-arm64', 'mac-x64', 'win-x64'] as const)('publishes every %s object and YAML reference inside the test release directory', async (target) => {
     const paths = await fixture(target)
     const plan = await createDesktopUploadPlan(target, paths)
-    const prefix = `dsh-desk/${RELEASE_ID}`
+    const prefix = `clh-desk/${RELEASE_ID}`
     const payload = plan.artifacts.find(artifact => artifact.filename.endsWith(target === 'win-x64' ? '.exe' : '.zip'))!
     for (const artifact of plan.artifacts) {
       expect(artifact.key).toBe(`${prefix}/${artifact.channelMetadata ? 'feeds' : 'bin'}/${target}/${artifact.filename}`)
@@ -293,7 +293,7 @@ describe('desktop upload plan', () => {
       'nightly.yml',
     ])
     expect(plan).toMatchObject({
-      publicUrl: 'https://download.cinlan.com/dsh-desk/feeds/win-x64/',
+      publicUrl: 'https://download.cinlan.com/clh-desk/feeds/win-x64/',
       bucket: PRODUCTION_BUCKET,
     })
   })
@@ -366,15 +366,15 @@ describe('desktop upload plan', () => {
       environment: { ...stablePaths.environment, CLH_DESKTOP_UPDATE_CHANNEL: 'nightly' },
     })
     expect(toNightly.artifacts.map(artifact => artifact.key)).toEqual([
-      'dsh-desk/bin/mac-arm64/cinlan-harness-1.2.3-rc.1-mac-arm64.dmg',
-      'dsh-desk/bin/mac-arm64/cinlan-harness-1.2.3-rc.1-mac-arm64.zip',
-      'dsh-desk/bin/mac-arm64/cinlan-harness-1.2.3-rc.1-mac-arm64.zip.blockmap',
-      'dsh-desk/feeds/mac-arm64/nightly-mac.yml',
+      'clh-desk/bin/mac-arm64/cinlan-harness-1.2.3-rc.1-mac-arm64.dmg',
+      'clh-desk/bin/mac-arm64/cinlan-harness-1.2.3-rc.1-mac-arm64.zip',
+      'clh-desk/bin/mac-arm64/cinlan-harness-1.2.3-rc.1-mac-arm64.zip.blockmap',
+      'clh-desk/feeds/mac-arm64/nightly-mac.yml',
     ])
     expect(load(toNightly.artifacts[3]!.contents!)).toMatchObject({
       version: '1.2.3-rc.1',
       stagingPercentage: 25,
-      files: [{ url: 'https://download.cinlan.com/dsh-desk/bin/mac-arm64/cinlan-harness-1.2.3-rc.1-mac-arm64.zip' }],
+      files: [{ url: 'https://download.cinlan.com/clh-desk/bin/mac-arm64/cinlan-harness-1.2.3-rc.1-mac-arm64.zip' }],
     })
     await expect(createDesktopUploadPlan('mac-arm64', {
       ...stablePaths,

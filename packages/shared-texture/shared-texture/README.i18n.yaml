@@ -5,45 +5,45 @@
 /:
   en: 462a8ef5fbdd56a8
   zh: 3b617d3ee0d7254d
-/cinlan-ai-dsh-shared-texture:
-  en: c7064433eea3a30e
-  zh: 25578d5a50ed1771
-/cinlan-ai-dsh-shared-texture/summary:
-  en: 81938887ffe95cae
-  zh: 30cf5cb6d922c3db
-/cinlan-ai-dsh-shared-texture/table-of-contents:
+/cinlan-clh-shared-texture:
+  en: e67604197ca16df0
+  zh: 5710078fc7179ebc
+/cinlan-clh-shared-texture/summary:
+  en: 39f15e0194122f20
+  zh: 3e999d78408e1e45
+/cinlan-clh-shared-texture/table-of-contents:
   en: d152484eb41ac6b4
   zh: 05f2326e2b256b2e
-/cinlan-ai-dsh-shared-texture/use-this-package:
+/cinlan-clh-shared-texture/use-this-package:
   en: bbff250eba0f1b89
   zh: b20a47f82d8ab6e0
-/cinlan-ai-dsh-shared-texture/use-this-package/host-service-cinlan-ai-dsh-shared-texture:
-  en: 5d61a7959554dcf3
-  zh: 50eb7b56eaae1d44
-/cinlan-ai-dsh-shared-texture/use-this-package/client-plugin-cinlan-ai-dsh-shared-texture-client:
-  en: 4bbc5bbf7e542e56
-  zh: 6248dc219b321843
-/cinlan-ai-dsh-shared-texture/use-this-package/renderer-types-cinlan-ai-dsh-shared-texture-types:
-  en: b030f465ab1d958f
-  zh: 5463046dcae39227
-/cinlan-ai-dsh-shared-texture/use-this-package/configuration:
+/cinlan-clh-shared-texture/use-this-package/host-service-cinlan-clh-shared-texture:
+  en: 6d02a1e983ac23f9
+  zh: a48a03489934e520
+/cinlan-clh-shared-texture/use-this-package/client-plugin-cinlan-clh-shared-texture-client:
+  en: e32aae1bf42e4e59
+  zh: ba6765857f47ec3c
+/cinlan-clh-shared-texture/use-this-package/renderer-types-cinlan-clh-shared-texture-types:
+  en: 697948735a4e6e5c
+  zh: 424b9ca932d55b0c
+/cinlan-clh-shared-texture/use-this-package/configuration:
   en: 784feb641dbe2ba0
   zh: 39187b7407e613cc
-/cinlan-ai-dsh-shared-texture/understand-the-implementation:
-  en: 8c988c895f4e0128
-  zh: dccd7bb2ef08da03
-/cinlan-ai-dsh-shared-texture/further-exploration:
-  en: 5427b23985558b60
-  zh: 80b0084b516ca161
-/cinlan-ai-dsh-shared-texture/model-experience:
+/cinlan-clh-shared-texture/understand-the-implementation:
+  en: 2bd19f68a811797b
+  zh: 7080b907cd3b12de
+/cinlan-clh-shared-texture/further-exploration:
+  en: 66cc4d308a71882b
+  zh: 8d13b471cd5d75ae
+/cinlan-clh-shared-texture/model-experience:
   en: 61c88ed6c1573710
   zh: 35c5689ce560cf49
-/cinlan-ai-dsh-shared-texture/model-experience/kv-cache-effect:
+/cinlan-clh-shared-texture/model-experience/kv-cache-effect:
   en: 4ddf239cb383bcdf
   zh: 617803c558367430
-/cinlan-ai-dsh-shared-texture/known-limitations-and-deferred-work:
+/cinlan-clh-shared-texture/known-limitations-and-deferred-work:
   en: 7e178d1df955e3a8
   zh: 337375b2a85fdf0d
-/cinlan-ai-dsh-shared-texture/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-shared-texture/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

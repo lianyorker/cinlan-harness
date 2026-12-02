@@ -110,7 +110,7 @@ async function waitForStartup(
   }
   stdout.on('data', (chunk: string) => {
     stdoutText += chunk
-    url ??= /dsh web: (http:\/\/[^\s]+)/u.exec(stdoutText)?.[1]
+    url ??= /clh web: (http:\/\/[^\s]+)/u.exec(stdoutText)?.[1]
     finish()
   })
   stderr.on('data', (chunk: string) => {
@@ -166,7 +166,7 @@ describe.skipIf(!builtArtifactsExist)('clh Web profile best-effort startup', () 
       const page = await fetch(new URL('/', startup.url), { headers: { cookie } })
       const html = await page.text()
       expect(html).toContain('<div id="root"></div>')
-      expect(html).toContain('__DSH_BOOT__')
+      expect(html).toContain('__CLH_BOOT__')
       expect(readFileSync(fixture.events, 'utf8')).toBe('good apply\n')
       expect(startup.stderr).toContain('web-probe-import-failure')
       expect(startup.stderr).toContain('@cinlan/clh-tool-todo')

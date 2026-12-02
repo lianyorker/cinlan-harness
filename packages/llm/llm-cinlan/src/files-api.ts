@@ -1,4 +1,4 @@
-/** Cinlan Files API transport. @module dsh-llm-cinlan/files-api */
+/** Cinlan Files API transport. @module clh-llm-cinlan/files-api */
 
 import { attributionHeaders, LlmError } from '@cinlan/clh-llm'
 import type { ImageMediaType } from '@cinlan/clh-attachment'

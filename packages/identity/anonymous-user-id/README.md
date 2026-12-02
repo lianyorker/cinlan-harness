@@ -94,9 +94,9 @@ Read these pages when the package-level contract is not enough. They move from t
 
 - [identity group map](../README.md) — the sibling packages and group scope.
 - [clh-home-paths](../../util/home-paths/README.md) — owns `$CLH_HOME` and `~/.clh` resolution.
-- [dsh-session-telemetry-otel](../../session/session-telemetry-otel/README.md) — reports the id as the OTel Resource `user.id`.
-- [dsh-command-feedback](../../feedback/command-feedback/README.md) — embeds the id in the feedback acknowledgement.
-- [dsh-llm-cinlan](../../llm/llm-cinlan/README.md) — sends `x-cinlan-harness-user-id` on provider requests.
+- [clh-session-telemetry-otel](../../session/session-telemetry-otel/README.md) — reports the id as the OTel Resource `user.id`.
+- [clh-command-feedback](../../feedback/command-feedback/README.md) — embeds the id in the feedback acknowledgement.
+- [clh-llm-cinlan](../../llm/llm-cinlan/README.md) — sends `x-cinlan-harness-user-id` on provider requests.
 - [Session telemetry subsystem](../../../docs/subsystems/session-telemetry.md) — the telemetry seam and its backend contract.
 
 -----
@@ -120,7 +120,7 @@ These limits describe when the id is a poor fit or needs special attention. They
 - **No recovery after deletion** — losing the file mints a new anonymous identity by design; recovery would require stable derivation material that weakens anonymity.
 - **Best-effort concurrency** — a reader landing in the narrow interval between a concurrent process's exclusive create and completed write can use a different in-memory UUID for that run; later launches converge on the persisted value.
 - **No cross-home identity** — different `$CLH_HOME` values cannot be correlated.
-- **Configured Cinlan gateways receive the id** — `dsh-llm-cinlan` sends the stable header to its resolved `baseURL`, including deployment overrides, independently of telemetry sharing mode.
+- **Configured Cinlan gateways receive the id** — `clh-llm-cinlan` sends the stable header to its resolved `baseURL`, including deployment overrides, independently of telemetry sharing mode.
 - **Deleting the file does not reset the current process** — memoization keeps the run's id until the next launch.
 
 <a id="dev-note"></a>

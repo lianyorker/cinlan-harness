@@ -1,4 +1,4 @@
-/** Cinlan Files API identifiers. @module dsh-llm-cinlan/file-id */
+/** Cinlan Files API identifiers. @module clh-llm-cinlan/file-id */
 
 import type { Branded } from '@cinlan/clh-brand'
 

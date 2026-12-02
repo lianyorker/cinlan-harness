@@ -5,30 +5,30 @@
 /:
   en: d11ca88bdc409249
   zh: d11ca88bdc409249
-/dsh-cli-help:
-  en: b7174eab3476579d
-  zh: 5ddab967320e3cff
-/dsh-cli-help/contents:
-  en: 00308bcc6dc90afd
-  zh: 16f7442b76686a02
-/dsh-cli-help/dsh:
-  en: e0695abcf7d8b521
-  zh: 712c23b3c8a115ca
-/dsh-cli-help/dsh-plugin:
-  en: adad99c125d0ac51
-  zh: f11024971184f737
-/dsh-cli-help/dsh-acp:
-  en: bcb0f84577ce5f03
-  zh: 4382e617006849db
-/dsh-cli-help/dsh-headless:
-  en: 878a1dd78017964d
-  zh: bb43d91b4beb9bda
-/dsh-cli-help/dsh-sdk:
-  en: 701f239c5157dedb
-  zh: ee11be2932b05ce4
-/dsh-cli-help/dsh-sdk-minimal:
-  en: 8f0d7548d299ffd3
-  zh: fa2262e70d6819a0
-/dsh-cli-help/dsh-web:
-  en: 5d073104e8954cc8
-  zh: 91cd28f7c6ac96ac
+/clh-cli-help:
+  en: b24450fa9fa36f3a
+  zh: 51e82ccc87e68e02
+/clh-cli-help/contents:
+  en: 231b21244f1ffe17
+  zh: 4bdf7c08bbc16b2e
+/clh-cli-help/clh:
+  en: b187230fbfe4a316
+  zh: 5bbc82b1d766f24b
+/clh-cli-help/clh-plugin:
+  en: ea2f5eaf86ae5ac0
+  zh: 19345d7ef69341fb
+/clh-cli-help/clh-acp:
+  en: 6052d55dd1f7e4bc
+  zh: b1295f5c053bf06e
+/clh-cli-help/clh-headless:
+  en: af2cddcd77a243d9
+  zh: f7fd40aea551c6f1
+/clh-cli-help/clh-sdk:
+  en: 8550c1e5e19bd3bc
+  zh: b65e5bc729df166e
+/clh-cli-help/clh-sdk-minimal:
+  en: 5bb26cb3c8e34e19
+  zh: cf27d7e05719bdb6
+/clh-cli-help/clh-web:
+  en: 1a00f0901ccb76cd
+  zh: bad55fd743ece502

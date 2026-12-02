@@ -38,7 +38,7 @@ def check_interpreters():
             "subprocess.run([sys.executable, '-I', '-B', '-c', 'import ssl, sqlite3, ctypes'], check=True, timeout=30)",
             str(interpreter),
         ], check=True, timeout=60)
-    with tempfile.TemporaryDirectory(prefix="dsh python venv ") as directory:
+    with tempfile.TemporaryDirectory(prefix="clh python venv ") as directory:
         environment = Path(directory) / "environment"
         subprocess.run([str(executable.with_name(names[0])), "-I", "-B", "-m", "venv", str(environment)], check=True, timeout=60)
         python = environment / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")

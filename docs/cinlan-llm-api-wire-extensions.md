@@ -23,7 +23,7 @@ The [`DeepSeekLlmApiExtensionRegistry`](../packages/llm/cinlan-llm-api-extension
 
 | Header | Presence | Value |
 |---|---|---|
-| `user-agent` | Every provider HTTP request, including Files API operations | Application identity in `product/version (+url)` form, followed by `dsh-profile/<profile>` naming the booted profile, percent-encoded outside `tchar` and for `%` (for example `dsh-profile/desktop`, `dsh-profile/web`, `dsh-profile/sdk`); the default product is `cinlan-harness` |
+| `user-agent` | Every provider HTTP request, including Files API operations | Application identity in `product/version (+url)` form, followed by `clh-profile/<profile>` naming the booted profile, percent-encoded outside `tchar` and for `%` (for example `clh-profile/desktop`, `clh-profile/web`, `clh-profile/sdk`); the default product is `cinlan-harness` |
 | `x-cinlan-harness-user-id` | Every authorized model request | The stable anonymous UUID for the resolved Harness home |
 | `x-cinlan-harness-session-id` | Model requests carrying a Session id | The exact request `sessionId` string |
 | `x-cinlan-harness-compact` | Model requests whose purpose is `compaction` | The literal string `1` |

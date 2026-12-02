@@ -1,5 +1,5 @@
 # Keyless filesystem snapshots combine spill settings with replay. The
-# sandboxed filesystem stack already lives in `dsh-base`; the ACP row re-pins
+# sandboxed filesystem stack already lives in `clh-base`; the ACP row re-pins
 # `cinlan-v4-flash` for the recorded corpus.
 - id: llm-cinlan
   name: '@cinlan/clh-llm-cinlan-api-key'

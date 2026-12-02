@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.5/pi-image-resize-defaults/guide.md
 /:
-  en: 8eab7a795974913a
-  zh: 54b06c3fea95487a
+  en: e90df2ecc29ab581
+  zh: 4ba6f719aa89467b
 /request-image-byte-limits:
   en: 6bee071887ac3982
   zh: ec0176e47b3e64a1
 /request-image-byte-limits/change:
-  en: 17fdb9e78254c0f4
-  zh: 9f31b97bede355ae
+  en: b386341b4bc3f680
+  zh: 4d2888cbf1865740
 /request-image-byte-limits/migration:
-  en: f42239aa9df6c95c
-  zh: ef4972f9e4f74ee8
+  en: 7edcd1dba1056ba0
+  zh: 362918c9b7cf1981

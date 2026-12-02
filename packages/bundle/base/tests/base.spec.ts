@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 import { parseEntryYaml } from '@cinlan/cordis-plugin-include'
 import { evaluate } from '@cinlan/cordis-plugin-loader'
 
-describe('dsh-base bundle', () => {
+describe('clh-base bundle', () => {
   it('declares a parseable patch list through the clh.bundle.patch manifest field', () => {
     const root = fileURLToPath(new URL('..', import.meta.url))
     const manifest = JSON.parse(

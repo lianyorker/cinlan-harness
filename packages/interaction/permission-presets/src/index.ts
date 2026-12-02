@@ -11,7 +11,7 @@
  * the `set` Remote, whose Session resource the session controller's resolver
  * names from `request.sessionId`.
  *
- * @module dsh-permission-presets
+ * @module clh-permission-presets
  */
 import type {} from '@cinlan/clh-settings'
 import type {} from '@cinlan/clh-agent'

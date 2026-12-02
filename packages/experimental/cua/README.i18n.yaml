@@ -5,45 +5,45 @@
 /:
   en: ed2539c6d12f814a
   zh: 55a6c9d7f0d21fb7
-/cinlan-ai-dsh-cua:
-  en: ae8d3a79249df141
-  zh: 8882496ab6fd291c
-/cinlan-ai-dsh-cua/summary:
+/cinlan-clh-cua:
+  en: 5cdaf9957c205649
+  zh: 8381197e41fbfa35
+/cinlan-clh-cua/summary:
   en: 7d9662a3f14dddc4
   zh: 526fb51ae76cb44a
-/cinlan-ai-dsh-cua/table-of-contents:
+/cinlan-clh-cua/table-of-contents:
   en: e70ed668708903a9
   zh: 6a2415c2b3c724c8
-/cinlan-ai-dsh-cua/use-this-package:
-  en: f04acee552aa1a44
-  zh: 38600adaf4cf7fa2
-/cinlan-ai-dsh-cua/use-this-package/permission-controls:
-  en: 2061107eb1bb3ea9
-  zh: 14917f8fc4979992
-/cinlan-ai-dsh-cua/understand-the-implementation:
-  en: 9defaaf1e0113f11
-  zh: 752c7e02a8709eab
-/cinlan-ai-dsh-cua/further-exploration:
+/cinlan-clh-cua/use-this-package:
+  en: 4bcc231554e992d2
+  zh: 40dc9bf1778d8c66
+/cinlan-clh-cua/use-this-package/permission-controls:
+  en: 592f2d80093d6a99
+  zh: 714ed5b3661e3248
+/cinlan-clh-cua/understand-the-implementation:
+  en: 33e0eeb97a3125f5
+  zh: 5a7723a3b6b115bb
+/cinlan-clh-cua/further-exploration:
   en: c174fb5a00ea3681
   zh: 039340042676881d
-/cinlan-ai-dsh-cua/model-experience:
+/cinlan-clh-cua/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-cua/model-experience/authorized-application-operations:
+/cinlan-clh-cua/model-experience/authorized-application-operations:
   en: 0faf1e4d409d61aa
   zh: 1866dd0b702f2a26
-/cinlan-ai-dsh-cua/model-experience/authorized-application-operations/what-the-model-sees:
+/cinlan-clh-cua/model-experience/authorized-application-operations/what-the-model-sees:
   en: 57300b585972e509
   zh: 06e49fd1fe867d96
-/cinlan-ai-dsh-cua/model-experience/authorized-application-operations/token-effect:
+/cinlan-clh-cua/model-experience/authorized-application-operations/token-effect:
   en: b9b9827c0baf946d
   zh: 137bf1a711bba968
-/cinlan-ai-dsh-cua/model-experience/authorized-application-operations/kv-cache-effect:
+/cinlan-clh-cua/model-experience/authorized-application-operations/kv-cache-effect:
   en: 2d5df52dafa1d940
   zh: 06e815759b9150c3
-/cinlan-ai-dsh-cua/known-limitations-and-deferred-work:
+/cinlan-clh-cua/known-limitations-and-deferred-work:
   en: 0c0779582e071c71
   zh: 6a775b2279c7f047
-/cinlan-ai-dsh-cua/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-cua/known-limitations-and-deferred-work/dev-note:
   en: 0a1253c6f7b5e8b9
   zh: 9f56528562c7c914

@@ -55,7 +55,7 @@ function parentWithRoute(
   } as Agent
 }
 
-describe('dsh-tool-subagent model selection', () => {
+describe('clh-tool-subagent model selection', () => {
   async function localTool(
     agentOptions?: Agent['options'],
     supportsOverrides = true,

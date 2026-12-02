@@ -5,36 +5,36 @@
 /:
   en: c7a386986f8aa0d7
   zh: a4bace64648d0a89
-/cinlan-ai-dsh-client-ui-context-menu:
-  en: f165f99dfbea7ed2
-  zh: 0f2835e7726dd0f5
-/cinlan-ai-dsh-client-ui-context-menu/summary:
+/cinlan-clh-client-ui-context-menu:
+  en: 638a024673110d20
+  zh: 356ce2eed7210f4a
+/cinlan-clh-client-ui-context-menu/summary:
   en: 7d22e21395a76909
   zh: e9f98068a4c5fde7
-/cinlan-ai-dsh-client-ui-context-menu/table-of-contents:
+/cinlan-clh-client-ui-context-menu/table-of-contents:
   en: d152484eb41ac6b4
   zh: 725b47765ee8f30b
-/cinlan-ai-dsh-client-ui-context-menu/use-this-package:
-  en: 84e2822fd625ea67
-  zh: e570454746a172b9
-/cinlan-ai-dsh-client-ui-context-menu/use-this-package/register-actions:
-  en: 11bea09005de2678
-  zh: d56e25d2d93022aa
-/cinlan-ai-dsh-client-ui-context-menu/understand-the-implementation:
+/cinlan-clh-client-ui-context-menu/use-this-package:
+  en: 98750bcd1e7e941e
+  zh: b27425095081505b
+/cinlan-clh-client-ui-context-menu/use-this-package/register-actions:
+  en: f4c7cc053d3a6794
+  zh: f5261f6d1157818d
+/cinlan-clh-client-ui-context-menu/understand-the-implementation:
   en: 5b7717fad8457145
   zh: 19a06fca8060cf62
-/cinlan-ai-dsh-client-ui-context-menu/further-exploration:
+/cinlan-clh-client-ui-context-menu/further-exploration:
   en: 6d538e70a88f070b
   zh: f90577fe9c8d1799
-/cinlan-ai-dsh-client-ui-context-menu/model-experience:
+/cinlan-clh-client-ui-context-menu/model-experience:
   en: bb3787b3201a6724
   zh: e51cbb66f42a433d
-/cinlan-ai-dsh-client-ui-context-menu/model-experience/kv-cache-effect:
+/cinlan-clh-client-ui-context-menu/model-experience/kv-cache-effect:
   en: e5fe67ca0631f67a
   zh: b26e6107f2638589
-/cinlan-ai-dsh-client-ui-context-menu/known-limitations-and-deferred-work:
+/cinlan-clh-client-ui-context-menu/known-limitations-and-deferred-work:
   en: ac1e5554e7f3109f
   zh: c2df38df3b9ea4f2
-/cinlan-ai-dsh-client-ui-context-menu/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-client-ui-context-menu/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 6c5f9788c6536776

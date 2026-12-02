@@ -97,7 +97,7 @@ describe('typertPlugin', () => {
 
   it('skips outputs that do not identify a Typert contributor', async () => {
     const plugin = typertPlugin()
-    expect(plugin.name).toBe('dsh-typert-generator')
+    expect(plugin.name).toBe('clh-typert-generator')
     plugin.buildStart({ cwd: tmpdir() })
     await plugin.writeBundle({})
 

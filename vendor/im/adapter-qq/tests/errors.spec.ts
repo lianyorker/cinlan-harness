@@ -1,6 +1,6 @@
 /**
  * Error classification of : the platform code table, the `304…` quota family, HTTP-status fallbacks and the
- * `published` verdict that dsh-im receipts depend on.
+ * `published` verdict that clh-im receipts depend on.
  */
 import { describe, expect, it } from 'vitest'
 import { PlatformError } from '@cinlan/cordis-plugin-im-core'

@@ -785,7 +785,7 @@ describe('PluginManagerPage', () => {
       if (navigation === 'after') hidePage()
       expect(document.querySelector('[data-plugin-panel]')).toBeNull()
       expect(screen.getByRole('alert')).toBe(toast)
-      expect(toast.style.getPropertyValue('--dsh-toast-hold')).toBe('3000ms')
+      expect(toast.style.getPropertyValue('--clh-toast-hold')).toBe('3000ms')
       act(() => { vi.advanceTimersByTime(3_999) })
       expect(actions.dismissNotice).not.toHaveBeenCalled()
       act(() => { vi.advanceTimersByTime(1) })
@@ -878,13 +878,13 @@ describe('PluginManagerPage', () => {
           '@cinlan/clh-sdk-minimal',
           '@cinlan/clh-experimental-tool-worktree',
         ].map(name => pkg({ name })),
-        pkg({ name: '@acme/dsh-base', readOnlyReason: 'management-required' }),
+        pkg({ name: '@acme/clh-base', readOnlyReason: 'management-required' }),
         pkg({ name: 'dsh-better-sidebar' }),
         pkg({ name: '@cinlan/clh-experimental-voice-input-bundle', installed: false, optional: true, removable: false }),
       ],
     })
     expect(screen.getAllByRole('listitem').map(card => card.getAttribute('data-plugin-package'))).toEqual([
-      '@cinlan/clh-experimental-voice-input-bundle', '@acme/dsh-base', 'dsh-better-sidebar',
+      '@cinlan/clh-experimental-voice-input-bundle', '@acme/clh-base', 'dsh-better-sidebar',
     ])
     expect(document.querySelector('[data-plugin-count]')).toBeNull()
   })
@@ -1908,7 +1908,7 @@ describe('PluginManagerPage', () => {
     expect(screen.getByText('This plugin only supports freebsd.')).toBeTruthy()
     set({ notice: { kind: 'failed', action: 'enable', error: { code: 'unsupported-platform', platforms: ['darwin', 'win32'] }, reason: '', packageName: 'dsh-better-sidebar', seq: 1 } })
     expect(screen.getByRole('alert').textContent).toContain('This plugin only supports macOS and Windows.')
-    set({ notice: null, install: { ...IDLE_INSTALL, open: true, spec: 'dsh-cua', phase: 'failed', failure: { error: { code: 'unsupported-platform', platforms: ['darwin', 'win32'] }, reason: '' } } })
+    set({ notice: null, install: { ...IDLE_INSTALL, open: true, spec: 'clh-cua', phase: 'failed', failure: { error: { code: 'unsupported-platform', platforms: ['darwin', 'win32'] }, reason: '' } } })
     expect(screen.getByText('This plugin only supports macOS and Windows.')).toBeTruthy()
     set({ install: IDLE_INSTALL })
     // A bundle that leaves the list drops back to the cards.

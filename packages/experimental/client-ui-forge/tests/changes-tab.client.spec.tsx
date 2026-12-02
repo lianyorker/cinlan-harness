@@ -568,9 +568,9 @@ describe('ChangesTab tooltips', () => {
     Object.defineProperty(name, 'scrollWidth', { value: 240, configurable: true })
     Object.defineProperty(name, 'clientWidth', { value: 120, configurable: true })
     fireEvent.pointerEnter(row)
-    expect([name.hasAttribute('data-marquee'), name.style.getPropertyValue('--dsh-marquee-range')]).toEqual([true, '120px'])
+    expect([name.hasAttribute('data-marquee'), name.style.getPropertyValue('--clh-marquee-range')]).toEqual([true, '120px'])
     fireEvent.pointerLeave(row)
-    expect([name.hasAttribute('data-marquee'), name.style.getPropertyValue('--dsh-marquee-range')]).toEqual([false, ''])
+    expect([name.hasAttribute('data-marquee'), name.style.getPropertyValue('--clh-marquee-range')]).toEqual([false, ''])
   })
 
   it('shows toolbar and viewed hints after 500ms of hover and at once on keyboard focus, with no native titles', async () => {
@@ -863,7 +863,7 @@ describe('ChangesTab local reads', () => {
     m.view.unmount()
 
     vi.spyOn(console, 'error').mockImplementation(() => {})
-    expect(() => mount({ contentId: 'dsh-resource://forge-changes/s1/remote' })).toThrow('not a changes address')
+    expect(() => mount({ contentId: 'clh-resource://forge-changes/s1/remote' })).toThrow('not a changes address')
   })
 })
 

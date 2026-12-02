@@ -1,13 +1,13 @@
 /**
  * Enforce the MIT license declaration for repository-owned CLH npm packages.
- * @module scripts/verify-dsh-package-licenses
+ * @module scripts/verify-clh-package-licenses
  */
 
 import { globSync, readFileSync } from 'node:fs'
 import { resolve, sep } from 'node:path'
 
 const ROOT = resolve(import.meta.dirname, '..')
-const CLH_PACKAGE_NAME = /^@cinlan-ai\/dsh(?:-|$)/
+const CLH_PACKAGE_NAME = /^@cinlan\/clh(?:-|$)/
 
 /** Result of checking every CLH package reachable through the root workspace list. */
 export interface ClhPackageLicenseReport {
@@ -20,7 +20,7 @@ export interface ClhPackageLicenseReport {
 function readManifest(root: string, file: string): Record<string, unknown> {
   const parsed: unknown = JSON.parse(readFileSync(resolve(root, file), 'utf8'))
   if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
-    throw new Error(`verify-dsh-package-licenses: ${file} must contain a JSON object.`)
+    throw new Error(`verify-clh-package-licenses: ${file} must contain a JSON object.`)
   }
   return parsed as Record<string, unknown>
 }
@@ -33,7 +33,7 @@ function workspaceManifestPaths(root: string): string[] {
   const rootManifest = readManifest(root, 'package.json')
   const workspaces = rootManifest.workspaces
   if (!isStringArray(workspaces)) {
-    throw new Error('verify-dsh-package-licenses: package.json workspaces must be a string array.')
+    throw new Error('verify-clh-package-licenses: package.json workspaces must be a string array.')
   }
 
   const files = new Set(['package.json'])
@@ -78,12 +78,12 @@ export function inspectClhPackageLicenses(root: string): ClhPackageLicenseReport
 if (process.argv[1] && import.meta.filename === resolve(process.argv[1])) {
   const report = inspectClhPackageLicenses(ROOT)
   if (report.failures.length > 0) {
-    process.stderr.write('verify-dsh-package-licenses: non-MIT CLH package declarations found:\n')
+    process.stderr.write('verify-clh-package-licenses: non-MIT CLH package declarations found:\n')
     for (const failure of report.failures) process.stderr.write(`  ${failure}\n`)
     process.exitCode = 1
   } else {
     process.stdout.write(
-      `verify-dsh-package-licenses: ${String(report.packageCount)} CLH package(s) checked; all declare MIT.\n`,
+      `verify-clh-package-licenses: ${String(report.packageCount)} CLH package(s) checked; all declare MIT.\n`,
     )
   }
 }

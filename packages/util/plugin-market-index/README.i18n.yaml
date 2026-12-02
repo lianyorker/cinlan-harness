@@ -3,32 +3,32 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/util/plugin-market-index/README.md
 /:
-  en: be1a45173d5c1ce7
-  zh: a9a5a976e40e4a8a
-/dsh-plugin-market-index:
-  en: 78d8cc75e40d4e48
-  zh: 9db1a93fb07d4ded
-/dsh-plugin-market-index/summary:
-  en: f68c94d63c1ec0e5
-  zh: 52db4114eef7454d
-/dsh-plugin-market-index/table-of-contents:
+  en: a9d479af1340a840
+  zh: 4dc0bac2e3a76c72
+/clh-plugin-market-index:
+  en: 2319f64b8228f420
+  zh: 8f484387f2b4db47
+/clh-plugin-market-index/summary:
+  en: bffd82f2a0f9cea4
+  zh: 7370ee83eaa99820
+/clh-plugin-market-index/table-of-contents:
   en: cd2a60a905c978d6
   zh: cc71d387d0cbd442
-/dsh-plugin-market-index/use-this-package:
+/clh-plugin-market-index/use-this-package:
   en: 805309629581926d
   zh: 4c76d8e94585e8f0
-/dsh-plugin-market-index/api:
+/clh-plugin-market-index/api:
   en: 2ad54d6b55c9dacf
   zh: 818ce06e52f97e67
-/dsh-plugin-market-index/model-experience:
+/clh-plugin-market-index/model-experience:
   en: c060b1659cf43243
   zh: 4a2313822283291e
-/dsh-plugin-market-index/model-experience/kv-cache-effect:
+/clh-plugin-market-index/model-experience/kv-cache-effect:
   en: a7a5484352ac021c
   zh: fe00da8797e85e06
-/dsh-plugin-market-index/known-limitations-and-deferred-work:
-  en: acfbb04ae4682367
-  zh: 48af36f974976528
-/dsh-plugin-market-index/known-limitations-and-deferred-work/dev-note:
+/clh-plugin-market-index/known-limitations-and-deferred-work:
+  en: 49b6c7a023411e81
+  zh: 166824c3a99682f4
+/clh-plugin-market-index/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

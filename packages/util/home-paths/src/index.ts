@@ -4,7 +4,7 @@
  * Cinlan Harness (`clh`) keeps its own root, environment variables and
  * identifiers, entirely disjoint from the upstream harness it was forked from.
  * Every resolver here lands on `~/.clh` and reads `CLH_*` variables only; no
- * legacy `DSH_*` name is consulted, because the two products would otherwise
+ * legacy `CLH_*` name is consulted, because the two products would otherwise
  * read and clean each other's sessions, credentials and caches.
  *
  * @module @cinlan/clh-home-paths

@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-`dsh-cinlan-auth` 通过 `ctx.deepseekAuth` 为发往 Cinlan API 的请求鉴权。消费方给出其 API 接受的凭据种类（API 密钥、账号登录，或两者）以及其设置选择的计费方式。服务排定种类的顺序，把每一种绑定到其凭据所属的部署，并释放第一个持有凭据的种类的请求头。Cinlan 模型路由、Search 与 Fetch API、Messages 搜索以及实验性的语音识别 Provider 都使用它。它不存储任何东西：密钥来自凭据存储或启动环境，登录凭据来自账号服务。
+`clh-cinlan-auth` 通过 `ctx.deepseekAuth` 为发往 Cinlan API 的请求鉴权。消费方给出其 API 接受的凭据种类（API 密钥、账号登录，或两者）以及其设置选择的计费方式。服务排定种类的顺序，把每一种绑定到其凭据所属的部署，并释放第一个持有凭据的种类的请求头。Cinlan 模型路由、Search 与 Fetch API、Messages 搜索以及实验性的语音识别 Provider 都使用它。它不存储任何东西：密钥来自凭据存储或启动环境，登录凭据来自账号服务。
 
 ## 目录
 
@@ -95,7 +95,7 @@ ctx.effect(() => ctx.deepseekAuth.connect('api-key', 'cinlan-official', () => {
 
 服务对每个请求调用这个函数，所以设置的改动在下一个请求生效。连接存在期间，`auto` 计费按所登记的种类排定该路由上会话的顺序。请求可以在 `connections` 里携带某一种类自己的连接，它取代已登记的或默认的连接：模型路由传入它为一次模型请求捕获的那一代配置，拥有自己端点和密钥的消费方传入这两项。
 
-密钥在凭据服务已挂载时经由它读取，否则经由启动环境读取，规则由 [`dsh-credentials`](../../credentials/credentials/README.zh.md) 为引用定义。
+密钥在凭据服务已挂载时经由它读取，否则经由启动环境读取，规则由 [`clh-credentials`](../../credentials/credentials/README.zh.md) 为引用定义。
 
 ### 可能出错的地方
 

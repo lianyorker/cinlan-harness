@@ -3,23 +3,23 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/account/README.md
 /:
-  en: 65f89da052a7067f
-  zh: e7d32dd098a0005e
+  en: 2d3e1f82af5dda64
+  zh: 78983e6e51af97b6
 /account-cinlan-account:
-  en: 15e52f323c5ffdba
-  zh: e32a4d077fd5ef98
+  en: 601848fc05a9e9fb
+  zh: 695fc61ec765cbe4
 /account-cinlan-account/summary:
-  en: 21dd20608c62012a
-  zh: 2d9954d43ca0e0b7
+  en: d7c2b3ddef7ff69b
+  zh: 50b35bd8550a174c
 /account-cinlan-account/table-of-contents:
   en: 1eb35b015a6c423f
   zh: a8a3dceee2c9e943
 /account-cinlan-account/packages:
-  en: 29fa6562bc33791c
-  zh: 8df0763eba581702
+  en: 948ecc11da9d0fca
+  zh: d1101bd14194a5c2
 /account-cinlan-account/related-documentation:
-  en: 6667d1a41ac182d1
-  zh: 065a196972782a34
+  en: 1cde1ceeda95ba69
+  zh: adf8cc90e883fb1e
 /account-cinlan-account/dev-note:
   en: 5de1d6304e00c58f
   zh: 8d8225361cfa29e5

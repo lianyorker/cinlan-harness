@@ -1,0 +1,8 @@
+version: 1
+scenario: subagent-clh-sdk-diagnostic
+profile: sdk
+composition: sdk-clh-sdk-diagnostic
+recording: live
+header:
+  class: sdk-clh-sdk-diagnostic
+  pin: true

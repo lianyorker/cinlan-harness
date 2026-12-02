@@ -243,7 +243,7 @@ export class PlanModeController extends Service {
       try {
         narration = this.onBoundary(agent.session)
       } catch (error) {
-        ctx.logger.warn('dsh-plan-mode: failed to append selected plan mode at step start: %o', error)
+        ctx.logger.warn('clh-plan-mode: failed to append selected plan mode at step start: %o', error)
         return decision
       }
       this.offerExit(agent)
@@ -251,7 +251,7 @@ export class PlanModeController extends Service {
         ? decision
         : { ...decision, messages: [...decision.messages, narration] }
     })
-    ctx.effect(() => () => { disposed = true }, 'dsh-plan-mode: close service lifetime')
+    ctx.effect(() => () => { disposed = true }, 'clh-plan-mode: close service lifetime')
     ctx.on('agent/created', ({ agent }) => { this.offerExit(agent) })
     // A blank Session's preset change moves its live Agent into this service's scope without a creation event.
     ctx.on('session/event', (session, event) => {
@@ -413,7 +413,7 @@ export class PlanModeController extends Service {
         title: 'Plan review',
         content: result.content,
       }),
-    })), 'dsh-plan-mode: exit tool')
+    })), 'clh-plan-mode: exit tool')
     // Including after registration lets a name conflict fail this service at load.
     ctx.tools.include(this.exitTool)
     // Agents created before this service loaded receive no creation event.

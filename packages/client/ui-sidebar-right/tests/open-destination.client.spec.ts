@@ -10,8 +10,8 @@ import type { PaneId, TabId } from '@cinlan/clh-client-ui-dockkit/client'
 import { dockPaneIds, findTabPane, getPane } from '@cinlan/clh-client-ui-dockkit/client'
 import { controllerHarness, SESSION } from './controller-harness.client.ts'
 
-const A = 'dsh-resource://file/session/s-test/a.txt'
-const B = 'dsh-resource://file/session/s-test/b.txt'
+const A = 'clh-resource://file/session/s-test/a.txt'
+const B = 'clh-resource://file/session/s-test/b.txt'
 
 function harness() {
   const { controller, instance, layout, entries, show } = controllerHarness()
@@ -61,7 +61,7 @@ describe('openResource with a destination — six transitions', () => {
   it('2. opens a new floating panel beside other floating panels and keeps the docked selection and expansion', () => {
     const h = harness()
     h.controller.openResource(B, { destination: 'sidebar' })
-    h.controller.openResource('dsh-resource://file/session/s-test/c.txt', { destination: 'float' })
+    h.controller.openResource('clh-resource://file/session/s-test/c.txt', { destination: 'float' })
     const root = getPane(h.layout(), h.layout().rootId)
     h.controller.openResource(A, { destination: 'float' })
     const floats = h.layout().floats

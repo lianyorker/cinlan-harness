@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.1/account-remote-provider/guide.md
 /:
-  en: 561965d845c4ae75
-  zh: 169f6d5fe2d6d3e4
+  en: dd1e04ca1414b1ff
+  zh: f3ad472a2901776b
 /account-service-and-remote-imports:
   en: ac80b8c714afec7b
   zh: 62e1e73b51c3ea1d
 /account-service-and-remote-imports/change:
-  en: 7839978713aa24da
-  zh: 0225e3baa4425c46
+  en: d8e7c6cff1c4804c
+  zh: 9cb91611b5995d53
 /account-service-and-remote-imports/migration:
-  en: fcaddf93cb778db9
-  zh: 4921e5ef8d75ea9e
+  en: 8b33831a3714c165
+  zh: 36c18e427ce82557

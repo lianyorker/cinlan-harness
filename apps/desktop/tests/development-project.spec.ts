@@ -11,7 +11,7 @@ import type { DesktopRelease } from '../src/release.ts'
 const roots: string[] = []
 
 function temporaryRoot(): string {
-  const root = mkdtempSync(join(tmpdir(), 'dsh-desktop-development-test-'))
+  const root = mkdtempSync(join(tmpdir(), 'clh-desktop-development-test-'))
   roots.push(root)
   return root
 }
@@ -61,11 +61,11 @@ describe('desktop development project', () => {
     mkdirSync(join(cli, 'lib'), { recursive: true })
     mkdirSync(join(host, 'lib'), { recursive: true })
     mkdirSync(join(dependencies, '@scope'), { recursive: true })
-    mkdirSync(join(dependencies, '@cinlan-ai', 'clh'), { recursive: true })
+    mkdirSync(join(dependencies, '@cinlan', 'clh'), { recursive: true })
     writeFileSync(join(cli, 'package.json'), '{"name":"@cinlan/clh","version":"1.2.3"}\n')
     writeFileSync(join(host, 'package.json'), '{"name":"@cinlan/clh-desktop-host","version":"1.2.3"}\n')
     writeFileSync(join(host, 'lib', 'index.js'), '')
-    writeFileSync(join(dependencies, '@cinlan-ai', 'clh', 'package.json'), '{}\n')
+    writeFileSync(join(dependencies, '@cinlan', 'clh', 'package.json'), '{}\n')
     mkdirSync(join(dependencies, 'plain-dependency'))
     writeFileSync(join(dependencies, 'plain-dependency', 'package.json'), '{}\n')
     mkdirSync(join(dependencies, '@scope', 'dependency'))
@@ -79,8 +79,8 @@ describe('desktop development project', () => {
       release: release(),
       target: 'win-x64',
     })
-    expect(realpathSync(join(project, 'node_modules', '@cinlan-ai', 'clh'))).toBe(realpathSync(cli))
-    expect(realpathSync(join(project, 'node_modules', '@cinlan-ai', 'dsh-desktop-host'))).toBe(realpathSync(host))
+    expect(realpathSync(join(project, 'node_modules', '@cinlan', 'clh'))).toBe(realpathSync(cli))
+    expect(realpathSync(join(project, 'node_modules', '@cinlan', 'clh-desktop-host'))).toBe(realpathSync(host))
     expect(realpathSync(join(project, 'node_modules', 'plain-dependency')))
       .toBe(realpathSync(join(dependencies, 'plain-dependency')))
     expect(realpathSync(join(project, 'node_modules', '@scope', 'dependency')))
@@ -120,6 +120,6 @@ describe('desktop development project', () => {
       dependencyDir: dependencies,
       release: release(),
       target: 'mac-x64',
-    })).toThrow(/must be @cinlan-ai\/dsh@1\.2\.3/u)
+    })).toThrow(/must be @cinlan\/clh@1\.2\.3/u)
   })
 })

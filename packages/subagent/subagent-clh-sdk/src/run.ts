@@ -13,8 +13,8 @@
 import { randomUUID } from 'node:crypto'
 import { brandString } from '@cinlan/clh-brand'
 import {
-  DeepSeekHarness,
-  type DeepSeekHarnessOptions,
+  CinlanHarness,
+  type CinlanHarnessOptions,
   JsonRpcResponseError,
   SdkProtocolError,
   TransportClosedError,
@@ -52,7 +52,7 @@ export interface SdkRunSpec {
    * Extra environment variables to ADD for the child (e.g. the child
    * runtime's own `DEEPSEEK_API_KEY`). Merged after
    * the seam's `scrubbedParentEnv()` base, so an explicit credential or
-   * current `DSH_*` fact survives while ambient namesakes never leak.
+   * current `CLH_*` fact survives while ambient namesakes never leak.
    */
   env: Record<string, string>
   /** Bound (ms) on the protocol `shutdown` exchange during dispose. */
@@ -113,8 +113,8 @@ class SdkRunFailure extends Error {
 }
 
 /** Runtime constructor seam replaced only by package-local fake-runtime tests. */
-export const internals: { createHarness(options: DeepSeekHarnessOptions): DeepSeekHarness } = {
-  createHarness: options => new DeepSeekHarness(options),
+export const internals: { createHarness(options: CinlanHarnessOptions): CinlanHarness } = {
+  createHarness: options => new CinlanHarness(options),
 }
 
 /**

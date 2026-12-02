@@ -28,7 +28,7 @@ function fixture() {
   const signal = new AbortController().signal
   const office: PreviewProps['office'] = { views: new RetainedOfficeViews(), connection: {} as PreviewProps['office']['connection'] }
   const partial: Partial<PreviewProps> = {
-    resourceAddress: 'dsh-resource://file/session/fixture/file.docx',
+    resourceAddress: 'clh-resource://file/session/fixture/file.docx',
     content: { kind: 'renderer', revision: 1, loaded: vi.fn(), failed: vi.fn(), reload: vi.fn() },
     onNativeUnavailable: vi.fn(), office,
     t: key => key, actions: createPresentationStore().create().actions,

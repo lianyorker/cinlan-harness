@@ -50,7 +50,7 @@ kind: "package-reference"
 | `killGraceMs` | 2000 | 强制终止 SSH 进程前的宽限时间 |
 | `maxOutputBytes` | 64 KiB | 保留的 helper 输出和 SSH stderr |
 
-[配置目录](../../../docs/config-catalog.zh.md#cinlan-aidsh-environment-ssh)提供完整字段参考。不同注册项可能冲突时，应设置不同的 handle。展示名称不用于选择环境。
+[配置目录](../../../docs/config-catalog.zh.md#cinlanclh-environment-ssh)提供完整字段参考。不同注册项可能冲突时，应设置不同的 handle。展示名称不用于选择环境。
 
 ### 主机密钥
 

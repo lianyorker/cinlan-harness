@@ -64,7 +64,7 @@ Each entry in `sources` is an ordered admission rule. A rule specifies a unique 
 | `tools.readOnly` / `tools.maxReadBytes` / `tools.maxHistoryItems` / `tools.maxMembers` / `tools.maxMemberPages` / `tools.fileDir` | `false` / 64 KiB / 50 / 200 / 10 / `.clh/im` | Whether to register only read tools, maximum tool output bytes, maximum `im_history` page size, maximum members and platform pages one `im_members` call reads, and the session-relative directory `im_read_file` stages a downloaded file in |
 | `defaultDispatch` | absent | Optional [default dispatcher](#the-default-dispatcher): `agentPreset`, `provider`, `model`, and absolute `cwd` (required), plus `output` (`'none'`), `delivery` (`'steer'`), `restrict` (no tool restriction), and `prompt` (`im:dispatcher` at order 81) |
 
-Messages from chats that match no rule are neither stored nor emitted. See the generated [configuration catalog](../../../docs/config-catalog.md#cinlan-aidsh-im) for the complete schema.
+Messages from chats that match no rule are neither stored nor emitted. See the generated [configuration catalog](../../../docs/config-catalog.md#cinlanclh-im) for the complete schema.
 
 ### Durability and the message store
 

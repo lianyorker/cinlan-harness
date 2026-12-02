@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.1-rc.1/agent-instructions-chain-budgets/guide.md
 /:
-  en: a4f7c0355dfc799f
-  zh: 7fba904f2c771d26
-/size-maxbytes-of-cinlan-ai-dsh-agent-instructions-per-instruction-chain:
-  en: 32a1e5663b3ddc28
-  zh: 2f2bdb9dbc72449a
-/size-maxbytes-of-cinlan-ai-dsh-agent-instructions-per-instruction-chain/change:
-  en: 852972af8ae3b10b
-  zh: 984774781a0233bc
-/size-maxbytes-of-cinlan-ai-dsh-agent-instructions-per-instruction-chain/migration:
-  en: 45737c7f5e7534ea
-  zh: 46ac35baa76b850a
+  en: a9f1aa8b9aa144a1
+  zh: 76427fd0a2b6fb67
+/size-maxbytes-of-cinlan-clh-agent-instructions-per-instruction-chain:
+  en: 41716e52cf172a8b
+  zh: 3dde3776c9867982
+/size-maxbytes-of-cinlan-clh-agent-instructions-per-instruction-chain/change:
+  en: adcf336fff646ff5
+  zh: dbeb65ff23fbbccf
+/size-maxbytes-of-cinlan-clh-agent-instructions-per-instruction-chain/migration:
+  en: c36596e5d75536db
+  zh: e17e51fc78d8cece

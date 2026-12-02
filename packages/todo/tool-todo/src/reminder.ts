@@ -1,6 +1,6 @@
 /**
  * Advisory reminders for unfinished session todo lists that remain unchanged across model steps.
- * Activated by `dsh-tool-todo` when `config.reminder.enabled` is true.
+ * Activated by `clh-tool-todo` when `config.reminder.enabled` is true.
  */
 
 import type { Context } from '@cinlan/cordis'

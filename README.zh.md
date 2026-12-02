@@ -1,6 +1,20 @@
-# Cinlan Harness
+# Cinlan Harness (`clh`)
 
 [English](README.md) | 中文
+
+> **这是一个 fork。** Cinlan Harness 构建于上游 Cinlan Harness 源码树
+> （`dsh-v0.2.3-alpha.2`），并以自己的命令名（`clh`）、主目录（`~/.clh`）与
+> 桌面身份分发。动手之前请先读
+> `docs/dev/项目定调.md`：产品方向、官方与 fork 的边界、
+> 三条挂载通道都由它定义。具有约束力的纪律是工作区宪章
+> `.devin/rules/Cinlan Harness 二开宪章.md`。每一处对上游文件的改动都必须登记到
+> [`docs/dev/upstream-touch-allowlist.txt`](docs/dev/upstream-touch-allowlist.txt)，
+> 并由 `node scripts/cinlan/verify-upstream-untouched.mjs` 强制校验。
+>
+> 以下正文是上游 README，逐字保留，以便上游合并时保持可读。
+
+# Cinlan Harness
+
 
 Cinlan Harness（`clh`）是由 [Cinlan AI](https://cinlan.com) 开发的开源 agent harness（智能体框架）。
 

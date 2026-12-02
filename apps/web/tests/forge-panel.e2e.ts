@@ -512,7 +512,7 @@ async function writeReviewFixture(root: string): Promise<void> {
   }))
   const contents = JSON.parse(await readFile(join(root, 'contents.json'), 'utf8')) as Record<string, string>
   for (const commit of ['2'.repeat(40), HEAD7]) {
-    contents[`.gitattributes@${commit}`] = 'docs/schema.json linguist-generated\nlocale/*.json dsh-review-layer=test\n'
+    contents[`.gitattributes@${commit}`] = 'docs/schema.json linguist-generated\nlocale/*.json clh-review-layer=test\n'
   }
   await writeFile(join(root, 'contents.json'), JSON.stringify(contents))
 }

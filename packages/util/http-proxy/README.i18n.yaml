@@ -5,51 +5,51 @@
 /:
   en: 117b4d191f773a9c
   zh: 0b9e150f6cd23b04
-/cinlan-ai-dsh-http-proxy:
-  en: 6c9406455954c0e3
-  zh: 5bcd0337d80a2047
-/cinlan-ai-dsh-http-proxy/summary:
+/cinlan-clh-http-proxy:
+  en: 9ad7ea423a3cb094
+  zh: 94e601dc7762ab86
+/cinlan-clh-http-proxy/summary:
   en: c3b1b32ab36f5f97
   zh: 143b744ab361f0d4
-/cinlan-ai-dsh-http-proxy/table-of-contents:
+/cinlan-clh-http-proxy/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-http-proxy/use-this-package:
-  en: bc67087b571aa603
-  zh: 264ac9bb95c8efe8
-/cinlan-ai-dsh-http-proxy/use-this-package/writing-a-new-outbound-call:
+/cinlan-clh-http-proxy/use-this-package:
+  en: b7425aed44e4602a
+  zh: 80aeacba39963d7d
+/cinlan-clh-http-proxy/use-this-package/writing-a-new-outbound-call:
   en: 240e713b0128cc98
   zh: 9519a53790f5d49a
-/cinlan-ai-dsh-http-proxy/use-this-package/what-the-policy-reads:
-  en: a1f74dd3a34ed97e
-  zh: d9440a0666caccb6
-/cinlan-ai-dsh-http-proxy/use-this-package/failures:
+/cinlan-clh-http-proxy/use-this-package/what-the-policy-reads:
+  en: 980a11b0076116cb
+  zh: d4502be379b3671b
+/cinlan-clh-http-proxy/use-this-package/failures:
   en: 4248bc9a662680ed
   zh: 4150ade9f1aa9287
-/cinlan-ai-dsh-http-proxy/understand-the-implementation:
+/cinlan-clh-http-proxy/understand-the-implementation:
   en: ee4615a04fa6503d
   zh: ee2c5fb2204a43cf
-/cinlan-ai-dsh-http-proxy/understand-the-implementation/design-philosophy:
+/cinlan-clh-http-proxy/understand-the-implementation/design-philosophy:
   en: 088869e5506be864
   zh: e5825c994cd38644
-/cinlan-ai-dsh-http-proxy/understand-the-implementation/source-map:
+/cinlan-clh-http-proxy/understand-the-implementation/source-map:
   en: 5b4db22bf563515b
   zh: 0d5e116b95387654
-/cinlan-ai-dsh-http-proxy/understand-the-implementation/bypass-matching:
+/cinlan-clh-http-proxy/understand-the-implementation/bypass-matching:
   en: e9ad6c2e8ee2fc21
   zh: c10de6995cf594bc
-/cinlan-ai-dsh-http-proxy/further-exploration:
+/cinlan-clh-http-proxy/further-exploration:
   en: 0dd5fcdee64f39f1
   zh: acc3c6b84021f19e
-/cinlan-ai-dsh-http-proxy/model-experience:
+/cinlan-clh-http-proxy/model-experience:
   en: e0af6a1073934d5a
   zh: d8bf9c77b54ed5ae
-/cinlan-ai-dsh-http-proxy/model-experience/kv-cache-effect:
+/cinlan-clh-http-proxy/model-experience/kv-cache-effect:
   en: 7f12ca92e7722f98
   zh: 97fa75de6a3f6a3f
-/cinlan-ai-dsh-http-proxy/known-limitations-and-deferred-work:
-  en: c19acf259afc1b59
-  zh: ae48892bc1a89233
-/cinlan-ai-dsh-http-proxy/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-http-proxy/known-limitations-and-deferred-work:
+  en: 5ef1e04408bc7558
+  zh: e198f4ae55ad58a7
+/cinlan-clh-http-proxy/known-limitations-and-deferred-work/dev-note:
   en: 8f915ac6f4fc1525
   zh: 29b06e0aae5a30ec

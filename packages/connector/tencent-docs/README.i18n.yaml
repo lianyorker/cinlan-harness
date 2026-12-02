@@ -5,69 +5,69 @@
 /:
   en: f2aa025c1a83f5d1
   zh: cd338274e8c0369d
-/cinlan-ai-dsh-tencent-docs:
-  en: ff0576142fce4834
-  zh: d023d707f178caca
-/cinlan-ai-dsh-tencent-docs/summary:
+/cinlan-clh-tencent-docs:
+  en: 2339579df20bc8e1
+  zh: 6b628df0fc5fe881
+/cinlan-clh-tencent-docs/summary:
   en: c047ee71e7afbc74
   zh: 04803010ff621ffc
-/cinlan-ai-dsh-tencent-docs/table-of-contents:
+/cinlan-clh-tencent-docs/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-tencent-docs/use-this-package:
+/cinlan-clh-tencent-docs/use-this-package:
   en: bbff250eba0f1b89
   zh: 0a618f05cc88ee2b
-/cinlan-ai-dsh-tencent-docs/use-this-package/install-into-a-profile:
+/cinlan-clh-tencent-docs/use-this-package/install-into-a-profile:
   en: 7295c38ae39a6fa9
   zh: 916aa4d0957947d5
-/cinlan-ai-dsh-tencent-docs/use-this-package/authorize-and-sign-out:
-  en: 80317ae1536c2be7
-  zh: 7fd6047630341d86
-/cinlan-ai-dsh-tencent-docs/use-this-package/turn-off-and-uninstall:
-  en: cdf842ac6315592d
-  zh: 4da861bf7b4b0103
-/cinlan-ai-dsh-tencent-docs/use-this-package/configure:
-  en: 78ac23e5b8c3b3b8
-  zh: c7647d4d295b09a1
-/cinlan-ai-dsh-tencent-docs/understand-the-implementation:
-  en: 8a265026213ccfb1
-  zh: 5cefdd54f3f54850
-/cinlan-ai-dsh-tencent-docs/further-exploration:
+/cinlan-clh-tencent-docs/use-this-package/authorize-and-sign-out:
+  en: 5cdfa37cc725c2cf
+  zh: ebdcdc38ff5e5b23
+/cinlan-clh-tencent-docs/use-this-package/turn-off-and-uninstall:
+  en: cd628979ca609387
+  zh: 1e8f8111860eb413
+/cinlan-clh-tencent-docs/use-this-package/configure:
+  en: bb14f60836ce16d0
+  zh: fed28f0bc18ff6d4
+/cinlan-clh-tencent-docs/understand-the-implementation:
+  en: c5606b73bd7f37e4
+  zh: 2b8f19a51cee5d85
+/cinlan-clh-tencent-docs/further-exploration:
   en: ed7d1edadf2feef5
   zh: 6746823e51e4f4f3
-/cinlan-ai-dsh-tencent-docs/model-experience:
+/cinlan-clh-tencent-docs/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-tencent-docs/model-experience/naming-and-connection-guidance:
+/cinlan-clh-tencent-docs/model-experience/naming-and-connection-guidance:
   en: 01b6ec6d681e457b
   zh: 7fe0d1c9d1037bd4
-/cinlan-ai-dsh-tencent-docs/model-experience/naming-and-connection-guidance/what-the-model-sees:
+/cinlan-clh-tencent-docs/model-experience/naming-and-connection-guidance/what-the-model-sees:
   en: 88651686be8bfac8
   zh: 565d22517eb75caa
-/cinlan-ai-dsh-tencent-docs/model-experience/naming-and-connection-guidance/what-the-model-sees/guidance-text:
+/cinlan-clh-tencent-docs/model-experience/naming-and-connection-guidance/what-the-model-sees/guidance-text:
   en: 8f57292f6821da96
   zh: b2d3bc7e5c9cbc05
-/cinlan-ai-dsh-tencent-docs/model-experience/naming-and-connection-guidance/token-effect:
+/cinlan-clh-tencent-docs/model-experience/naming-and-connection-guidance/token-effect:
   en: 84d7d1b6d163d9c7
   zh: 67702d3c0af1e71b
-/cinlan-ai-dsh-tencent-docs/model-experience/naming-and-connection-guidance/kv-cache-effect:
+/cinlan-clh-tencent-docs/model-experience/naming-and-connection-guidance/kv-cache-effect:
   en: 9c7a599f4647412c
   zh: 673c0dff65e62cd8
-/cinlan-ai-dsh-tencent-docs/model-experience/tencent-docs-server-tools-and-instructions:
+/cinlan-clh-tencent-docs/model-experience/tencent-docs-server-tools-and-instructions:
   en: 9b36d4220cb15c69
   zh: c4a42cf41e188a96
-/cinlan-ai-dsh-tencent-docs/model-experience/tencent-docs-server-tools-and-instructions/what-the-model-sees:
+/cinlan-clh-tencent-docs/model-experience/tencent-docs-server-tools-and-instructions/what-the-model-sees:
   en: 0d667e69e5ecdc0d
   zh: a27973e262047d22
-/cinlan-ai-dsh-tencent-docs/model-experience/tencent-docs-server-tools-and-instructions/token-effect:
-  en: 111920ef3a87ba01
-  zh: b376cc9090aeac84
-/cinlan-ai-dsh-tencent-docs/model-experience/tencent-docs-server-tools-and-instructions/kv-cache-effect:
+/cinlan-clh-tencent-docs/model-experience/tencent-docs-server-tools-and-instructions/token-effect:
+  en: 7668c5ee5c12bca0
+  zh: 6519a130be884014
+/cinlan-clh-tencent-docs/model-experience/tencent-docs-server-tools-and-instructions/kv-cache-effect:
   en: d75083f436e3d0a4
   zh: 0c822645ff1ca2a4
-/cinlan-ai-dsh-tencent-docs/known-limitations-and-deferred-work:
-  en: 1247abbc5ca63d64
-  zh: e8ab350f9970bfe4
-/cinlan-ai-dsh-tencent-docs/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-tencent-docs/known-limitations-and-deferred-work:
+  en: 6b991d9bfafabfdf
+  zh: 287ceafa6a2d949a
+/cinlan-clh-tencent-docs/known-limitations-and-deferred-work/dev-note:
   en: 4fa2f13da1b0f858
   zh: c66d6c8e3bd8bc34

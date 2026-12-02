@@ -5,66 +5,66 @@
 /:
   en: 65283627208ef4c9
   zh: aa3f833ec24bb65a
-/cinlan-ai-dsh-plugin-manager:
-  en: e6cbfe169f5fb57b
-  zh: be378036d645a242
-/cinlan-ai-dsh-plugin-manager/summary:
+/cinlan-clh-plugin-manager:
+  en: 4546a1d33e8eae67
+  zh: 109395e034fd08a6
+/cinlan-clh-plugin-manager/summary:
   en: d6afcaa1594efcdb
   zh: 459cb6ac0dcb2d46
-/cinlan-ai-dsh-plugin-manager/table-of-contents:
+/cinlan-clh-plugin-manager/table-of-contents:
   en: 87679c51aa3693f5
   zh: 11684a48a5806afb
-/cinlan-ai-dsh-plugin-manager/use-this-package:
-  en: 13bfe44b01d5f21d
-  zh: c17911086e052034
-/cinlan-ai-dsh-plugin-manager/use-this-package/version-compatibility-and-exemptions:
-  en: 483285658e267dd5
-  zh: 846bec2daac59a96
-/cinlan-ai-dsh-plugin-manager/use-this-package/configuration:
-  en: ccec56c785b3ca28
-  zh: b945f933888fc7cb
-/cinlan-ai-dsh-plugin-manager/use-this-package/bundle-detail-documents:
+/cinlan-clh-plugin-manager/use-this-package:
+  en: 0eefd644ac965e89
+  zh: 46571859beb6c25d
+/cinlan-clh-plugin-manager/use-this-package/version-compatibility-and-exemptions:
+  en: 25f7ffa660d51675
+  zh: e3823ea32a516540
+/cinlan-clh-plugin-manager/use-this-package/configuration:
+  en: f33b422244019be8
+  zh: 17127496153095ed
+/cinlan-clh-plugin-manager/use-this-package/bundle-detail-documents:
   en: 99b084ff497011d2
   zh: 6c047796c1991784
-/cinlan-ai-dsh-plugin-manager/understand-the-implementation:
-  en: c224bfcb3eb3dbd2
-  zh: 8b9c96970a90dccc
-/cinlan-ai-dsh-plugin-manager/further-exploration:
+/cinlan-clh-plugin-manager/understand-the-implementation:
+  en: 38e778f1562b2340
+  zh: 8ccf04cdb721d571
+/cinlan-clh-plugin-manager/further-exploration:
   en: b151a14acbf93f00
   zh: f304e2ea5c7c7d0f
-/cinlan-ai-dsh-plugin-manager/model-experience:
+/cinlan-clh-plugin-manager/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-plugin-manager/model-experience/management-tool:
+/cinlan-clh-plugin-manager/model-experience/management-tool:
   en: 1815ec6ce56c80d4
   zh: 2d7ac75d3b25eb6b
-/cinlan-ai-dsh-plugin-manager/model-experience/management-tool/what-the-model-sees:
-  en: 9bb316cf4b47ba60
-  zh: 1c719feedf36e2f3
-/cinlan-ai-dsh-plugin-manager/model-experience/management-tool/token-effect:
+/cinlan-clh-plugin-manager/model-experience/management-tool/what-the-model-sees:
+  en: ea4f1946259d2e75
+  zh: 19322480b4c45673
+/cinlan-clh-plugin-manager/model-experience/management-tool/token-effect:
   en: bc70208bd361dbcd
   zh: bb651d6066066c6c
-/cinlan-ai-dsh-plugin-manager/model-experience/management-tool/kv-cache-effect:
+/cinlan-clh-plugin-manager/model-experience/management-tool/kv-cache-effect:
   en: c29f60be7f3edc1a
   zh: d9b9388b96ef95cc
-/cinlan-ai-dsh-plugin-manager/model-experience/plugin-references:
+/cinlan-clh-plugin-manager/model-experience/plugin-references:
   en: 4df89f1fd74b0103
   zh: 5d44e686e7250bf8
-/cinlan-ai-dsh-plugin-manager/model-experience/plugin-references/what-the-model-sees:
+/cinlan-clh-plugin-manager/model-experience/plugin-references/what-the-model-sees:
   en: d6127a74592911cd
   zh: c70ace1450a90dd9
-/cinlan-ai-dsh-plugin-manager/model-experience/plugin-references/token-effect:
+/cinlan-clh-plugin-manager/model-experience/plugin-references/token-effect:
   en: 545a4c0b0964cbf7
   zh: dd0f53e1e439369a
-/cinlan-ai-dsh-plugin-manager/model-experience/plugin-references/kv-cache-effect:
+/cinlan-clh-plugin-manager/model-experience/plugin-references/kv-cache-effect:
   en: 749f36747c9e0f91
   zh: d8f3920a3da2947d
-/cinlan-ai-dsh-plugin-manager/known-limitations-and-deferred-work:
-  en: 6ac5376855f976b2
-  zh: e8cc45b78ff0c577
-/cinlan-ai-dsh-plugin-manager/known-limitations-and-deferred-work/failure-behavior:
-  en: 3fde425e82bbd0f4
-  zh: 531e2365e7d67480
-/cinlan-ai-dsh-plugin-manager/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-plugin-manager/known-limitations-and-deferred-work:
+  en: 1a052f6a62f5f9a8
+  zh: 28531798002c0a75
+/cinlan-clh-plugin-manager/known-limitations-and-deferred-work/failure-behavior:
+  en: f195cf001e80ec35
+  zh: 9386bf23462aa27a
+/cinlan-clh-plugin-manager/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

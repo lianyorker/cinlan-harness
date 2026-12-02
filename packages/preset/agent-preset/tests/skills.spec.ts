@@ -1,5 +1,5 @@
 /**
- * The shipped dsh-doc skill: it is the package's only skill, renders below the pruner threshold, and
+ * The shipped clh-doc skill: it is the package's only skill, renders below the pruner threshold, and
  * names exactly the files it ships; its templates parse and show their detail documents, and it never
  * bans reading CLH sources. The Web preset e2e measures whole-reference reads.
  */
@@ -41,8 +41,8 @@ function markdownFiles(dir: string): string[] {
     .map(file => join(dir, file))
 }
 
-describe('the shipped dsh-doc skill', () => {
-  const skill = join(skills, 'dsh-doc')
+describe('the shipped clh-doc skill', () => {
+  const skill = join(skills, 'clh-doc')
   const templates = join(skill, 'templates')
   const repositorySkills = fileURLToPath(new URL('../../../../.agents/skills/', import.meta.url))
 
@@ -56,15 +56,15 @@ describe('the shipped dsh-doc skill', () => {
 
   it('is the only skill the package skill root exposes', async (test) => {
     const ctx = await loadRoot(skills, test)
-    expect((await ctx.skills.list()).map(entry => entry.name)).toEqual(['dsh-doc'])
-    expect((await ctx.skills.get('dsh-doc'))?.content).toBe(body('dsh-doc').trim())
+    expect((await ctx.skills.list()).map(entry => entry.name)).toEqual(['clh-doc'])
+    expect((await ctx.skills.get('clh-doc'))?.content).toBe(body('clh-doc').trim())
   })
 
-  it('leaves repository skills without a second dsh-doc and wraps the packaged tool-design reference', async (test) => {
+  it('leaves repository skills without a second clh-doc and wraps the packaged tool-design reference', async (test) => {
     const ctx = await loadRoot(repositorySkills, test)
     const repository = (await ctx.skills.list()).map(entry => entry.name)
-    expect(repository).not.toContain('dsh-doc')
-    expect(repository).toEqual(expect.arrayContaining(['dsh-doc-writing', 'agent-experience']))
+    expect(repository).not.toContain('clh-doc')
+    expect(repository).toEqual(expect.arrayContaining(['clh-doc-writing', 'agent-experience']))
     const wrapper = join(repositorySkills, 'agent-experience', 'SKILL.md')
     expect(lstatSync(wrapper).isFile()).toBe(true)
     const link = /\]\(([^)]+tool-design\.md)\)/u.exec(readFileSync(wrapper, 'utf8'))?.[1]
@@ -73,10 +73,10 @@ describe('the shipped dsh-doc skill', () => {
 
   it('renders below the pruner threshold and lists exactly the files it ships', () => {
     const rendered = renderSkillContent({
-      name: 'dsh-doc', provider: 'filesystem', resourceBase: { kind: 'directory', path: skill }, content: body('dsh-doc'),
+      name: 'clh-doc', provider: 'filesystem', resourceBase: { kind: 'directory', path: skill }, content: body('clh-doc'),
     })
     expect(codePointLength(rendered)).toBeLessThan(PRUNER_THRESHOLD_CHARS)
-    const referenced = new Set([...body('dsh-doc').matchAll(/`((?:references|templates)\/[^`]+)`/g)].map(match => match[1] ?? match[0]))
+    const referenced = new Set([...body('clh-doc').matchAll(/`((?:references|templates)\/[^`]+)`/g)].map(match => match[1] ?? match[0]))
     const shipped = readdirSync(skill, { recursive: true, encoding: 'utf8' })
       .filter(file => file !== 'SKILL.md' && statSync(join(skill, file)).isFile())
       .map(file => file.split(sep).join('/'))
@@ -130,7 +130,7 @@ describe('the shipped dsh-doc skill', () => {
         ...locales, ...details, manifest.clh.bundle.patch])
       for (const resource of resources) {
         const file = resource.replace(/^\.\//u, '')
-        expect(body('dsh-doc'), file).toContain(`\`templates/${name}/${file.startsWith('locale/') ? 'locale' : file}\``)
+        expect(body('clh-doc'), file).toContain(`\`templates/${name}/${file.startsWith('locale/') ? 'locale' : file}\``)
         expect(statSync(join(dir, file)).isFile(), file).toBe(true)
       }
     }
@@ -161,7 +161,7 @@ describe('the shipped dsh-doc skill', () => {
     } finally { window.close() }
   })
 
-  it.for(readdirSync(join(skills, 'dsh-doc', 'templates')))('shows one packaged SVG in the %s template detail document', async (name, test) => {
+  it.for(readdirSync(join(skills, 'clh-doc', 'templates')))('shows one packaged SVG in the %s template detail document', async (name, test) => {
     const dir = join(templates, name)
     const files = localFiles(dir, '1.0.0')
     const locale = JSON.parse(readFileSync(join(dir, 'locale', 'en.json'), 'utf8')) as { meta: { detail: string } }
@@ -210,15 +210,15 @@ describe('the shipped dsh-doc skill', () => {
 
   // The POSIX example runs through bash; the PowerShell form has its own test below.
   it.skipIf(process.platform === 'win32')('documents shell commands that locate a package and list upgrade index sections', (test) => {
-    const install = realpathSync(mkdtempSync(join(tmpdir(), 'dsh-doc-commands-')))
+    const install = realpathSync(mkdtempSync(join(tmpdir(), 'clh-doc-commands-')))
     test.onTestFinished(() => { rmSync(install, { recursive: true, force: true }) })
-    const pkg = join(install, 'node_modules', '@cinlan-ai', 'dsh-tool-bash')
+    const pkg = join(install, 'node_modules', '@cinlan', 'clh-tool-bash')
     mkdirSync(pkg, { recursive: true })
     writeFileSync(join(pkg, 'package.json'), '{"name":"@cinlan/clh-tool-bash"}\n')
     mkdirSync(join(install, 'docs', 'upgrade-guide'), { recursive: true })
     writeFileSync(join(install, 'docs', 'upgrade-guide', 'README.md'), '# Upgrade guides\r\n\r\n## v2.0.0\r\n\r\n| row |\n## v1.0.0\n')
     const cwd = join(install, 'unrelated-workspace')
-    const decoy = join(cwd, 'node_modules', '@cinlan-ai', 'dsh-tool-bash')
+    const decoy = join(cwd, 'node_modules', '@cinlan', 'clh-tool-bash')
     mkdirSync(decoy, { recursive: true })
     writeFileSync(join(decoy, 'package.json'), '{"name":"@cinlan/clh-tool-bash"}\n')
     mkdirSync(join(pkg, 'src'))
@@ -240,9 +240,9 @@ describe('the shipped dsh-doc skill', () => {
 
   // Desktop's real Electron and archive run in apps/desktop/tests/installed-docs-asar.built.e2e.ts.
   it.skipIf(spawnSync('pwsh', ['-NoProfile', '-Command', 'exit 0']).status !== 0)('documents a PowerShell process form that waits for the runtime', (test) => {
-    const install = realpathSync(mkdtempSync(join(tmpdir(), 'dsh-doc-pwsh-')))
+    const install = realpathSync(mkdtempSync(join(tmpdir(), 'clh-doc-pwsh-')))
     test.onTestFinished(() => { rmSync(install, { recursive: true, force: true }) })
-    const pkg = join(install, 'node_modules', '@cinlan-ai', 'dsh-tool-bash')
+    const pkg = join(install, 'node_modules', '@cinlan', 'clh-tool-bash')
     mkdirSync(pkg, { recursive: true })
     writeFileSync(join(pkg, 'package.json'), '{"name":"@cinlan/clh-tool-bash"}\n')
     const command = /```powershell\n([\s\S]+?)\n```/u.exec(readFileSync(join(skill, 'references', 'locate-docs.md'), 'utf8'))?.[1]

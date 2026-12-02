@@ -455,15 +455,15 @@ describe('empty state and footer', () => {
 
 describe('remembered footer choices', () => {
   it('rehydrates the stored choices and writes each change back', () => {
-    localStorage.setItem('dsh.stats.preferences', JSON.stringify({ showTotals: true, contextMode: 'cumulative' }))
+    localStorage.setItem('clh.stats.preferences', JSON.stringify({ showTotals: true, contextMode: 'cumulative' }))
     const stored = createStatsPreferences()
     // Seeded only with the keys the earlier version stored; absent ones keep their shipped default.
     expect(stored.getSnapshot()).toMatchObject({ showTotals: true, contextMode: 'cumulative' })
     stored.set({ ...stored.getSnapshot(), showEvents: true })
-    expect(JSON.parse(localStorage.getItem('dsh.stats.preferences') ?? '{}')).toMatchObject({
+    expect(JSON.parse(localStorage.getItem('clh.stats.preferences') ?? '{}')).toMatchObject({
       showTotals: true, showEvents: true, contextMode: 'cumulative',
     })
-    localStorage.removeItem('dsh.stats.preferences')
+    localStorage.removeItem('clh.stats.preferences')
   })
 
   /** Two turns so the totals row and the fold controls both have content. */

@@ -756,7 +756,7 @@ it('aborts a pending pairing read and decision when the shared plugin unloads', 
   const { ctx, slots, fiber } = await bench(call)
   const pin = new AbortController()
   onTestFinished(() => { pin.abort() })
-  ctx.resources.pin('dsh-resource://device-pairing/requests', pin.signal)
+  ctx.resources.pin('clh-resource://device-pairing/requests', pin.signal)
   const face = approvalFace(slots)
   const decision = face.decide('request-one' as PairingRequestId, 'deny')
   await vi.waitFor(() => { expect(signals).toHaveLength(2) })

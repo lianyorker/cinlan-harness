@@ -3,107 +3,107 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/bundle/web-app/README.md
 /:
-  en: af2e4e5296596e8f
-  zh: 70c0b5ac93209d00
-/cinlan-ai-dsh-web-app:
-  en: a85684740ecd278a
-  zh: 7c54099b9edccf01
-/cinlan-ai-dsh-web-app/summary:
-  en: 0a2a9876194543e5
-  zh: ff472776a44ae260
-/cinlan-ai-dsh-web-app/table-of-contents:
+  en: beaf644a6c91a469
+  zh: f85be03d71da5bd4
+/cinlan-clh-web-app:
+  en: 5c70ba2e29e35b8c
+  zh: 20826030a291e05e
+/cinlan-clh-web-app/summary:
+  en: 56d8489b45bedb10
+  zh: 6740e876e3026c2a
+/cinlan-clh-web-app/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-web-app/use-this-package:
+/cinlan-clh-web-app/use-this-package:
   en: 1f69a4c52a27e7e5
   zh: e4431a252fb86f7c
-/cinlan-ai-dsh-web-app/use-this-package/starting-the-web-gui:
-  en: 532eb3f4c02ae3f0
-  zh: 1ce281f677ec29c7
-/cinlan-ai-dsh-web-app/use-this-package/configuration:
-  en: f566f5aa826e3694
-  zh: 89986eee56fd3408
-/cinlan-ai-dsh-web-app/use-this-package/listening-trust-and-public-deployments:
-  en: d740bac72710544c
-  zh: 40508e8b99bb46bd
-/cinlan-ai-dsh-web-app/use-this-package/running-over-ssh:
-  en: df205a26b6d49168
-  zh: e46ed7cf9e06248a
-/cinlan-ai-dsh-web-app/use-this-package/per-session-agent-setup:
-  en: 99557925a59aee67
-  zh: e2160750bd65505a
-/cinlan-ai-dsh-web-app/understand-the-implementation:
-  en: 305b481f4b8e4588
-  zh: b437f7f39f64210d
-/cinlan-ai-dsh-web-app/understand-the-implementation/patch-semantics:
+/cinlan-clh-web-app/use-this-package/starting-the-web-gui:
+  en: 0b8ea14876aa4a4a
+  zh: 0b709e91a5b2031f
+/cinlan-clh-web-app/use-this-package/configuration:
+  en: 12fb67b6ff8b342f
+  zh: 30b915067f6b2b3c
+/cinlan-clh-web-app/use-this-package/listening-trust-and-public-deployments:
+  en: ac0666c4cb9dcf6a
+  zh: 655ae0dc248371bc
+/cinlan-clh-web-app/use-this-package/running-over-ssh:
+  en: 2a2c011793828ad9
+  zh: 8c772ccaab69aa96
+/cinlan-clh-web-app/use-this-package/per-session-agent-setup:
+  en: fde6adbe69ce31ca
+  zh: 50f90801a177db0b
+/cinlan-clh-web-app/understand-the-implementation:
+  en: c4d456eaced98964
+  zh: 5d6edf41f5be25ca
+/cinlan-clh-web-app/understand-the-implementation/patch-semantics:
   en: 546fd6fbac5ad310
   zh: ef224714fbb1e466
-/cinlan-ai-dsh-web-app/understand-the-implementation/advertised-application-url:
-  en: 0b22e03e28d41420
-  zh: fd45a97dd4336c25
-/cinlan-ai-dsh-web-app/understand-the-implementation/readiness:
+/cinlan-clh-web-app/understand-the-implementation/advertised-application-url:
+  en: 92b0314808e83b56
+  zh: 558fbd40b04a4d6a
+/cinlan-clh-web-app/understand-the-implementation/readiness:
   en: 7877e9da8aaa5151
   zh: 3e96acf88f81baf2
-/cinlan-ai-dsh-web-app/understand-the-implementation/source-map:
-  en: 6d8d71d9a7168bdd
-  zh: c9b3f4dadc3d8367
-/cinlan-ai-dsh-web-app/further-exploration:
-  en: f81694f7424e2988
-  zh: 6643f9227039e228
-/cinlan-ai-dsh-web-app/model-experience:
+/cinlan-clh-web-app/understand-the-implementation/source-map:
+  en: 6d28d0d4936b3bb0
+  zh: e83f134419daaf6b
+/cinlan-clh-web-app/further-exploration:
+  en: 82a9fa2d45bfd75f
+  zh: 591aa2e1d30320ba
+/cinlan-clh-web-app/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-web-app/model-experience/dsh-documentation-skill:
-  en: 276322084b9659d1
-  zh: 759aae367669520a
-/cinlan-ai-dsh-web-app/model-experience/dsh-documentation-skill/what-the-model-sees:
+/cinlan-clh-web-app/model-experience/clh-documentation-skill:
+  en: 3a1c967f1df3b158
+  zh: ae36e9ee9fde0844
+/cinlan-clh-web-app/model-experience/clh-documentation-skill/what-the-model-sees:
   en: 5424de598384be21
   zh: b218ac12f252e6a6
-/cinlan-ai-dsh-web-app/model-experience/dsh-documentation-skill/token-effect:
+/cinlan-clh-web-app/model-experience/clh-documentation-skill/token-effect:
   en: a639f2167f49dd3d
   zh: 7b627d16829f1c75
-/cinlan-ai-dsh-web-app/model-experience/dsh-documentation-skill/kv-cache-effect:
+/cinlan-clh-web-app/model-experience/clh-documentation-skill/kv-cache-effect:
   en: f4c47481baa2ab03
   zh: 31360e2558fca7f5
-/cinlan-ai-dsh-web-app/model-experience/creator-persona:
+/cinlan-clh-web-app/model-experience/creator-persona:
   en: da4ec024b0def1bd
   zh: 79dc1eae53f87aa5
-/cinlan-ai-dsh-web-app/model-experience/creator-persona/what-the-model-sees:
-  en: e0605965a933e81f
-  zh: 75473753ced8658b
-/cinlan-ai-dsh-web-app/model-experience/creator-persona/token-effect:
+/cinlan-clh-web-app/model-experience/creator-persona/what-the-model-sees:
+  en: 92ece20dd9640c8e
+  zh: af258aef0ad5fd55
+/cinlan-clh-web-app/model-experience/creator-persona/token-effect:
   en: ba18342fd9e04f77
   zh: 8d7a8af6f07becb0
-/cinlan-ai-dsh-web-app/model-experience/creator-persona/kv-cache-effect:
+/cinlan-clh-web-app/model-experience/creator-persona/kv-cache-effect:
   en: d0825b48e8703dcd
   zh: 4afb139ba7da5bbe
-/cinlan-ai-dsh-web-app/model-experience/web-runtime-variable:
+/cinlan-clh-web-app/model-experience/web-runtime-variable:
   en: 623bf8a0bf05599d
   zh: 398ded2e7b20c1ea
-/cinlan-ai-dsh-web-app/model-experience/web-runtime-variable/what-the-model-sees:
-  en: ebaddc153ad7a835
-  zh: 21aa60f73d14f26c
-/cinlan-ai-dsh-web-app/model-experience/web-runtime-variable/token-effect:
+/cinlan-clh-web-app/model-experience/web-runtime-variable/what-the-model-sees:
+  en: 459bf2c04b2c3eb6
+  zh: 8847dca3a3b0e5a2
+/cinlan-clh-web-app/model-experience/web-runtime-variable/token-effect:
   en: 449fbfa3986f98f0
   zh: a7d66333594ab2dd
-/cinlan-ai-dsh-web-app/model-experience/web-runtime-variable/kv-cache-effect:
+/cinlan-clh-web-app/model-experience/web-runtime-variable/kv-cache-effect:
   en: 37542a8b81a744f5
   zh: c0048aaadecae296
-/cinlan-ai-dsh-web-app/model-experience/office-skills:
+/cinlan-clh-web-app/model-experience/office-skills:
   en: 8732b94114bef9e0
   zh: ab5f53bf541fae12
-/cinlan-ai-dsh-web-app/model-experience/office-skills/what-the-model-sees:
+/cinlan-clh-web-app/model-experience/office-skills/what-the-model-sees:
   en: 7d7421bc9dca73d1
   zh: 760792575bc35b50
-/cinlan-ai-dsh-web-app/model-experience/office-skills/token-effect:
+/cinlan-clh-web-app/model-experience/office-skills/token-effect:
   en: fca58c25961aa355
   zh: 97ee6c1c728aee4f
-/cinlan-ai-dsh-web-app/model-experience/office-skills/kv-cache-effect:
+/cinlan-clh-web-app/model-experience/office-skills/kv-cache-effect:
   en: b3088a6ede506ed5
   zh: 7366719e0be93b5e
-/cinlan-ai-dsh-web-app/known-limitations-and-deferred-work:
-  en: 635c1336e2f4e821
-  zh: caabdecb02e2df14
-/cinlan-ai-dsh-web-app/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-web-app/known-limitations-and-deferred-work:
+  en: 6b4c77a7c908a955
+  zh: 4e265077b7ffb382
+/cinlan-clh-web-app/known-limitations-and-deferred-work/dev-note:
   en: 3f81b4f3beb74a0d
   zh: 2e377ca40822d093

@@ -2,30 +2,30 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write apps/cli/reference/README.md
-/dsh-cli-behavior-reference:
-  en: abffba1bcc44698c
-  zh: d58c479481cfa5fe
-/dsh-cli-behavior-reference/profile-boot:
-  en: b474a6fc3c98837d
-  zh: da9219f91177b6c8
-/dsh-cli-behavior-reference/profile-boot/app-arguments:
-  en: 60b4e6837299427e
-  zh: 88eac566a2e63881
-/dsh-cli-behavior-reference/profile-boot/config-schema-dump:
-  en: a356f8a68f3b3685
-  zh: c718713b5d709295
-/dsh-cli-behavior-reference/startup-diagnostics:
-  en: d6368bf97a02bd57
-  zh: 2ab7888a108961ce
-/dsh-cli-behavior-reference/plugin-management:
-  en: 8d2cfff9bab7327f
-  zh: 21515ab6e6798504
-/dsh-cli-behavior-reference/web-profile:
-  en: b9bf517793555b80
-  zh: 3dd96ecaaa6faea3
-/dsh-cli-behavior-reference/shared-deployment-behavior:
-  en: f02219118dcec531
-  zh: fe2977628d7340da
-/dsh-cli-behavior-reference/source-execution:
-  en: 0fd6c72ba9a7eb3b
-  zh: 011c0ac4008ee480
+/clh-cli-behavior-reference:
+  en: 8f6067712ada0867
+  zh: ec9419c1ec3126de
+/clh-cli-behavior-reference/profile-boot:
+  en: 3eee6dad312fb40d
+  zh: 99cd4b481ae52fb0
+/clh-cli-behavior-reference/profile-boot/app-arguments:
+  en: fbc56ac2b156e5a6
+  zh: 6474aba8f840d6f5
+/clh-cli-behavior-reference/profile-boot/config-schema-dump:
+  en: 60c82d89a2fd3e0f
+  zh: ee82652cd7672763
+/clh-cli-behavior-reference/startup-diagnostics:
+  en: c69eb893acb6d703
+  zh: 8ab3ea0b5fcae361
+/clh-cli-behavior-reference/plugin-management:
+  en: 327df45da56717cc
+  zh: f5b5cc6fed8f7417
+/clh-cli-behavior-reference/web-profile:
+  en: d6e94189aca456c3
+  zh: 1892b68f10435433
+/clh-cli-behavior-reference/shared-deployment-behavior:
+  en: 099b1e352f03e7af
+  zh: 5d8327ef10864d2c
+/clh-cli-behavior-reference/source-execution:
+  en: 2250fd674c1bc428
+  zh: e90bf57864dc368b

@@ -23,7 +23,7 @@ function files(dir: string): string[] {
   })
 }
 
-describe('dsh-im contracts', () => {
+describe('clh-im contracts', () => {
   it('resolves the configuration defaults', () => {
     const config = parse({ sources: [{ id: 'main', bot: 'qq:1' }] })
     expect(config.sources).toEqual([{ id: 'main', bot: 'qq:1', chats: [], users: [], writable: false, store: 'all' }])

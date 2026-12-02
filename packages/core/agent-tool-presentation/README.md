@@ -11,7 +11,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Existing [agent presets](../../preset/agent-preset-registry/README.md) can keep using `dsh-agent-tool-presentation` to select whether models see every native tool schema or only `run_code` with a generated SDK. Each preset can choose independently, so native and PTC agents can share one process without sharing tool catalogs. Selecting `ptc` requires a compatible PTC runtime. The `mode` field is required when this package is present, while omitting the package keeps the deployment default.
+Existing [agent presets](../../preset/agent-preset-registry/README.md) can keep using `clh-agent-tool-presentation` to select whether models see every native tool schema or only `run_code` with a generated SDK. Each preset can choose independently, so native and PTC agents can share one process without sharing tool catalogs. Selecting `ptc` requires a compatible PTC runtime. The `mode` field is required when this package is present, while omitting the package keeps the deployment default.
 
 ## Table of Contents
 
@@ -41,11 +41,11 @@ Add this row to an agent preset to fix how every agent joined to that preset see
 |---|---|---|
 | `mode` | required | `native` — every schema; `ptc` — `run_code` plus generated SDK |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#cinlan-aidsh-agent-tool-presentation) is the exhaustive source for every accepted field. `mode` is required rather than defaulted because a preset without this row inherits the deployment default.
+The generated [configuration catalog](../../../docs/config-catalog.md#cinlanclh-agent-tool-presentation) is the exhaustive source for every accepted field. `mode` is required rather than defaulted because a preset without this row inherits the deployment default.
 
 ### What PTC mode requires
 
-Selecting `ptc` needs a composed PTC runtime (`ctx.ptcRuntime`) reporting `language: 'typescript'`; [`dsh-ptc-runtime-node`](../../ptc-runtime/ptc-runtime-node/README.md) supplies the shipped provider. Once a runtime is available, the PTC child remains selected and rejects unsupported languages during prompt assembly and execution; it does not fall back to the inherited root. Before the runtime first becomes available, this compatibility selector leaves the inherited root active. Mount `dsh-tool-registry-ptc` directly when preset activation must reject a missing runtime.
+Selecting `ptc` needs a composed PTC runtime (`ctx.ptcRuntime`) reporting `language: 'typescript'`; [`clh-ptc-runtime-node`](../../ptc-runtime/ptc-runtime-node/README.md) supplies the shipped provider. Once a runtime is available, the PTC child remains selected and rejects unsupported languages during prompt assembly and execution; it does not fall back to the inherited root. Before the runtime first becomes available, this compatibility selector leaves the inherited root active. Mount `clh-tool-registry-ptc` directly when preset activation must reject a missing runtime.
 
 ### One presentation per agent
 

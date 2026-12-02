@@ -43,7 +43,7 @@ it('mounts, requests, and cancels pairing from the source-launched classic scrip
   document.documentElement.innerHTML = html.documentElement.innerHTML
   document.head.insertAdjacentHTML('afterbegin', '<base href="https://host.example/tools/dsh/">')
   window.eval(generated.stdout)
-  const element = document.querySelector('dsh-device-pairing')!
+  const element = document.querySelector('clh-device-pairing')!
   expect(element.querySelector('style')?.textContent).toContain('.clh-device-pairing-code')
   expect(document.querySelector('#token-form')).not.toBeNull()
   expect(document.querySelector('script[src]')?.getAttribute('src')).toBe('./pairing/client.js')

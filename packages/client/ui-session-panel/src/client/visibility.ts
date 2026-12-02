@@ -4,7 +4,7 @@ import type { SessionId } from '@cinlan/clh-session/types'
 import type { SessionPanelDockable, SessionPanelPresentation, SessionPanelProbes, SessionPanelVisibility } from './slots.ts'
 
 /** localStorage key of the docking preference. */
-export const PINNED_STORAGE_KEY = 'dsh.sessionPanel.pinned'
+export const PINNED_STORAGE_KEY = 'clh.sessionPanel.pinned'
 
 const NO_SESSIONS: SessionPanelDockable = new Map()
 const NO_PROBES: SessionPanelProbes = new Map()

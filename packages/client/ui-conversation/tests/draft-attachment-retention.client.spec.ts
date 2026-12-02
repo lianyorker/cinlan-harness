@@ -14,7 +14,7 @@ import { ConversationController } from '../src/client/service.ts'
 import { zh } from '../src/client/locales.ts'
 
 const SESSION = 's1'
-const UNLOAD_MARK = `dsh.composer-draft-attachments-unloaded.${SESSION}`
+const UNLOAD_MARK = `clh.composer-draft-attachments-unloaded.${SESSION}`
 
 function sessionId(): SessionId {
   return brandString<SessionId>(SESSION)

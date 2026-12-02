@@ -15,7 +15,7 @@ afterEach(() => {
   vi.restoreAllMocks()
   internals.resolveDistIndex = originalResolve
   if (dist !== undefined) {
-    if (!isAbsolute(dist) || dirname(dist) !== resolve(tmpdir()) || !basename(dist).startsWith('dsh-web-app-')) {
+    if (!isAbsolute(dist) || dirname(dist) !== resolve(tmpdir()) || !basename(dist).startsWith('clh-web-app-')) {
       throw new Error(`refusing unexpected fixture cleanup path: ${dist}`)
     }
     rmSync(dist, { recursive: true, force: true })
@@ -25,7 +25,7 @@ afterEach(() => {
 
 /** Supply a distribution owned by this test without invoking a frontend build. */
 function stageDist(): void {
-  dist = mkdtempSync(join(tmpdir(), 'dsh-web-app-'))
+  dist = mkdtempSync(join(tmpdir(), 'clh-web-app-'))
   mkdirSync(join(dist, 'dist'))
   const index = join(dist, 'dist', 'index.html')
   writeFileSync(index, '<head></head><body>shell</body>')

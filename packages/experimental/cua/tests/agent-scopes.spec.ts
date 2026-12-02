@@ -64,7 +64,7 @@ async function setup(presetIds: readonly string[] | false = ['standard', 'ptc'],
 
 async function cuaPrompts(ctx: Context, agent: Agent): Promise<string[]> {
   return (await ctx.systemPrompt.assemble({ scope: agent })).sections
-    .filter(section => section.name === 'computer-use:dsh-cua').map(section => section.text)
+    .filter(section => section.name === 'computer-use:clh-cua').map(section => section.text)
 }
 
 /** Commit the selected Agent's prepared system messages. */
@@ -216,7 +216,7 @@ it('selects one CUA transport for existing and new Agents and removes both on un
   expect(ctx.tools.get('cua_run_code', existing.agent)).toBeUndefined()
   expect(ctx.get('ptcRuntime')).toBeUndefined()
   const { sections } = await ctx.systemPrompt.assemble({ scope: existing.agent })
-  expect(sections.find(section => section.name === 'computer-use:dsh-cua')?.text).toContain('Fixture CUA guidance')
+  expect(sections.find(section => section.name === 'computer-use:clh-cua')?.text).toContain('Fixture CUA guidance')
   await ctx.agentPresets.select(existing.agent, 'ptc')
   expect(ctx.tools.getAll(existing.agent).filter(tool => tool.name === 'cua')).toHaveLength(1)
   const fresh = await create('fresh', 'ptc')
@@ -225,7 +225,7 @@ it('selects one CUA transport for existing and new Agents and removes both on un
   await expect.poll(() => ctx.tools.get('cua', existing.agent)).toBeUndefined()
   await expect.poll(() => ctx.tools.get('cua_run_code', existing.agent)).toBeDefined()
   const standardSections = (await ctx.systemPrompt.assemble({ scope: existing.agent })).sections
-  expect(standardSections.find(section => section.name === 'computer-use:dsh-cua')?.text).toContain('Fixture CUA program guidance')
+  expect(standardSections.find(section => section.name === 'computer-use:clh-cua')?.text).toContain('Fixture CUA program guidance')
   await ctx.agentPresets.select(existing.agent, 'ptc')
   await expect.poll(() => ctx.tools.get('cua', existing.agent)).toBeDefined()
   await commitPrompt(ctx, existing.agent)
@@ -236,11 +236,11 @@ it('selects one CUA transport for existing and new Agents and removes both on un
   expect(ctx.tools.get('cua', existing.agent)).toBeUndefined()
   const retirement = await commitPrompt(ctx, existing.agent)
   expect(admittedMessages(retirement).flatMap(message => message.source.sections ?? []))
-    .toContainEqual(expect.objectContaining({ name: 'computer-use:dsh-cua', state: 'retired' }))
+    .toContainEqual(expect.objectContaining({ name: 'computer-use:clh-cua', state: 'retired' }))
   expect(admittedMessages(retirement).flatMap(message => message.content))
     .toContainEqual({ type: 'text', text: 'The CUA instructions no longer apply.' })
   expect((await ctx.systemPrompt.assemble({ scope: existing.agent })).sections
-    .some(section => section.name === 'computer-use:dsh-cua')).toBe(false)
+    .some(section => section.name === 'computer-use:clh-cua')).toBe(false)
   const reloaded = await ctx.plugin(provider, {})
   await expect.poll(() => ctx.tools.get('cua', existing.agent)).toBeDefined()
   expect(ctx.tools.get('cua', standard.agent)).toBeUndefined()
@@ -528,7 +528,7 @@ it.each([
   ctx.provide('ptcRuntime', runtime)
   await ctx.plugin(provider, {})
   const owner = await create('cua-runtime-guidance', 'ptc')
-  const prompt = (await ctx.systemPrompt.assemble({ scope: owner.agent })).sections.find(section => section.name === 'computer-use:dsh-cua')?.text
+  const prompt = (await ctx.systemPrompt.assemble({ scope: owner.agent })).sections.find(section => section.name === 'computer-use:clh-cua')?.text
   expect(prompt).toBeDefined()
   expect(prompt?.includes('Persistent PTC initialization:')).toBe(runtime.retainsState)
   expect(prompt?.includes('use the host-provided bridge initialization once and retain the returned objects')).toBe(runtime.retainsState)

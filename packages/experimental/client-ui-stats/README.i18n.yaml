@@ -5,39 +5,39 @@
 /:
   en: db1b5b42664d338d
   zh: 6985139d86d1b08f
-/cinlan-ai-dsh-experimental-client-ui-stats:
-  en: 5f8749a942af8c93
-  zh: 969e2b9f331bd83e
-/cinlan-ai-dsh-experimental-client-ui-stats/summary:
+/cinlan-clh-experimental-client-ui-stats:
+  en: 934e7d769313d9cd
+  zh: 91bb87ec3de0ee40
+/cinlan-clh-experimental-client-ui-stats/summary:
   en: cd8563fb8d8a9a3f
   zh: a5fd771cabccedd7
-/cinlan-ai-dsh-experimental-client-ui-stats/table-of-contents:
+/cinlan-clh-experimental-client-ui-stats/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-experimental-client-ui-stats/use-this-package:
+/cinlan-clh-experimental-client-ui-stats/use-this-package:
   en: 0fde622d41dedcbf
   zh: a5d6e96e732f81ce
-/cinlan-ai-dsh-experimental-client-ui-stats/use-this-package/when-to-choose-it:
-  en: 2fd311c521059d04
-  zh: c9a5373274039878
-/cinlan-ai-dsh-experimental-client-ui-stats/use-this-package/minimal-configuration:
+/cinlan-clh-experimental-client-ui-stats/use-this-package/when-to-choose-it:
+  en: a0b2f3240c9510e0
+  zh: 0ab06fe440a38246
+/cinlan-clh-experimental-client-ui-stats/use-this-package/minimal-configuration:
   en: e001601f2f9779b1
   zh: 077d3703b8c82774
-/cinlan-ai-dsh-experimental-client-ui-stats/understand-the-implementation:
+/cinlan-clh-experimental-client-ui-stats/understand-the-implementation:
   en: f4c6e5523489f7ed
   zh: 321076f7e50bb218
-/cinlan-ai-dsh-experimental-client-ui-stats/further-exploration:
-  en: 285cfe1d7a99af34
-  zh: fbcee76e0c2f20fb
-/cinlan-ai-dsh-experimental-client-ui-stats/model-experience:
+/cinlan-clh-experimental-client-ui-stats/further-exploration:
+  en: 3b81cf23afd6706b
+  zh: 5a37a96ec23c7b2a
+/cinlan-clh-experimental-client-ui-stats/model-experience:
   en: 9cc467886fff1f2d
   zh: 4b10d95f64769bad
-/cinlan-ai-dsh-experimental-client-ui-stats/model-experience/kv-cache-effect:
+/cinlan-clh-experimental-client-ui-stats/model-experience/kv-cache-effect:
   en: 7605bb868f93b4a8
   zh: 184ca10ce6680499
-/cinlan-ai-dsh-experimental-client-ui-stats/known-limitations-and-deferred-work:
-  en: 952b20669aec9c80
-  zh: d44f0a126f111e9a
-/cinlan-ai-dsh-experimental-client-ui-stats/known-limitations-and-deferred-work/dev-note:
-  en: 3518dbaf30fb19a6
-  zh: 73565f0bcc32a364
+/cinlan-clh-experimental-client-ui-stats/known-limitations-and-deferred-work:
+  en: 4fd51bcd1de5581a
+  zh: 6d66bb2cf9b7421d
+/cinlan-clh-experimental-client-ui-stats/known-limitations-and-deferred-work/dev-note:
+  en: 5e59c78755bc824e
+  zh: bc9c0980e581618c

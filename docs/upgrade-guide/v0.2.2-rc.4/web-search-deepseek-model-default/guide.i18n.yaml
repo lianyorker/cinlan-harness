@@ -1,16 +1,16 @@
 # Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
-#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.4/web-search-cinlan-model-default/guide.md
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.4/web-search-deepseek-model-default/guide.md
 /:
-  en: 0770389edf4d335e
-  zh: fdbfa622103fb642
+  en: b34731b817b3af6b
+  zh: 8ac8e6a0d8ee815e
 /search-on-cinlan-models-defaults-to-legacy-messages-search:
-  en: 1b8b03f925f55d40
-  zh: ad09560d0736d4a6
+  en: 02005c4ceafa2219
+  zh: 7b2dfcab541f8241
 /search-on-cinlan-models-defaults-to-legacy-messages-search/change:
-  en: 02ae47ad15769fe8
-  zh: 1f7b1fe3f97656da
+  en: b5c1f35cd96971a3
+  zh: 8cb4411d4d4cc2b0
 /search-on-cinlan-models-defaults-to-legacy-messages-search/migration:
-  en: 5fbf8405a6a2c9dc
-  zh: ae8bb97ee2970f07
+  en: 02d2026958d9600d
+  zh: 924996320b12366f

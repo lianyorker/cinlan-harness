@@ -119,7 +119,7 @@ export async function setProfileVersionExemption(
   }
   const current = getClhRuntimeVersion()
   if (enabled && runtimeVersion !== current) {
-    throw new Error(`Cannot approve CLH ${runtimeVersion}: this application runs CLH ${current}. Use --dsh-version ${current}.`)
+    throw new Error(`Cannot approve CLH ${runtimeVersion}: this application runs CLH ${current}. Use --clh-version ${current}.`)
   }
   await mkdir(profileDir, { recursive: true })
   const filename = join(profileDir, PROFILE_COMPATIBILITY_FILENAME)

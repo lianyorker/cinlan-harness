@@ -3,50 +3,50 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/experimental/liveshare/README.md
 /:
-  en: 01889c844628a948
-  zh: 94366d9239f1c383
-/cinlan-ai-dsh-experimental-liveshare:
-  en: d922aebfcdd341f4
-  zh: 92b631fd849b6d03
-/cinlan-ai-dsh-experimental-liveshare/summary:
-  en: 5079cf4c5eb1d15a
-  zh: 96b21dd402dfae5c
-/cinlan-ai-dsh-experimental-liveshare/table-of-contents:
+  en: 44f14af52dc9c402
+  zh: 89871c7d0646b5a3
+/cinlan-clh-experimental-liveshare:
+  en: 48803830fc859c29
+  zh: f1fef122221ea1b7
+/cinlan-clh-experimental-liveshare/summary:
+  en: 97928f4c3d1889d4
+  zh: c5a85cd618e82963
+/cinlan-clh-experimental-liveshare/table-of-contents:
   en: d152484eb41ac6b4
   zh: 405b30feaf48c087
-/cinlan-ai-dsh-experimental-liveshare/use-this-package:
+/cinlan-clh-experimental-liveshare/use-this-package:
   en: bbff250eba0f1b89
   zh: 0a618f05cc88ee2b
-/cinlan-ai-dsh-experimental-liveshare/use-this-package/profile-and-build-requirements:
-  en: 86aa723d77827dca
-  zh: 3cb8774c8c7b1b8c
-/cinlan-ai-dsh-experimental-liveshare/use-this-package/default-visibility-and-enabling:
-  en: 34cb99a56d9c5c9f
-  zh: 9e06fb1a28fd06c3
-/cinlan-ai-dsh-experimental-liveshare/use-this-package/owner-configuration:
-  en: 42b24e06e416eb1d
-  zh: 45f7e2003eb3ae2f
-/cinlan-ai-dsh-experimental-liveshare/use-this-package/sign-in-and-manage-shares:
+/cinlan-clh-experimental-liveshare/use-this-package/profile-and-build-requirements:
+  en: 05bf2a44137406ee
+  zh: 06a13f447f260610
+/cinlan-clh-experimental-liveshare/use-this-package/default-visibility-and-enabling:
+  en: f46120a4a14dc318
+  zh: 7d1bb710815dd072
+/cinlan-clh-experimental-liveshare/use-this-package/owner-configuration:
+  en: 171b17b725e9c73d
+  zh: 763b417e4b55acde
+/cinlan-clh-experimental-liveshare/use-this-package/sign-in-and-manage-shares:
   en: 1fe6f26bdb202f25
   zh: b25c130e4921ff08
-/cinlan-ai-dsh-experimental-liveshare/use-this-package/session-tiers:
-  en: f522fda7fdc1a764
-  zh: 55b0dd0c6763cc83
-/cinlan-ai-dsh-experimental-liveshare/understand-the-implementation:
-  en: f1cd35127edb2f2d
-  zh: b565ebd91e74fc32
-/cinlan-ai-dsh-experimental-liveshare/further-exploration:
+/cinlan-clh-experimental-liveshare/use-this-package/session-tiers:
+  en: 5f2d2d02e3eb846d
+  zh: 1701a31581e3bbe0
+/cinlan-clh-experimental-liveshare/understand-the-implementation:
+  en: 07ced0c4329b95dd
+  zh: 33ad5ba2386fe012
+/cinlan-clh-experimental-liveshare/further-exploration:
   en: 7bb2e8bd8c074cd6
   zh: 6de36c3b450e61e2
-/cinlan-ai-dsh-experimental-liveshare/model-experience:
+/cinlan-clh-experimental-liveshare/model-experience:
   en: 3b248c02220df02d
   zh: 9d752fb049a04e83
-/cinlan-ai-dsh-experimental-liveshare/model-experience/kv-cache-effect:
+/cinlan-clh-experimental-liveshare/model-experience/kv-cache-effect:
   en: 22a9da7d4b23a015
   zh: 5700901ba5f655c8
-/cinlan-ai-dsh-experimental-liveshare/known-limitations-and-deferred-work:
-  en: 5ac41634ed9426f7
-  zh: 70fdf99c2e34a535
-/cinlan-ai-dsh-experimental-liveshare/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-experimental-liveshare/known-limitations-and-deferred-work:
+  en: 3573f728d21dacf3
+  zh: c52053e11054cb46
+/cinlan-clh-experimental-liveshare/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 8ec3e73528ddb1a6

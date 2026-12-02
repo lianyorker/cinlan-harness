@@ -3,56 +3,56 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/util/home-paths/README.md
 /:
-  en: f9a4cf8ae5a00fa2
-  zh: a7fccbffa7e63ae5
-/cinlan-ai-clh-home-paths:
-  en: 6a18bcb84ce35987
-  zh: f26144b659925421
-/cinlan-ai-clh-home-paths/summary:
-  en: 52245b057c8de494
-  zh: cd18fb40ad09aecc
-/cinlan-ai-clh-home-paths/table-of-contents:
+  en: 7180f58f9cdf9106
+  zh: ad8dd8d03d5be99f
+/cinlan-clh-home-paths:
+  en: b11efc8fcaebae18
+  zh: 3cf9563f559f2f79
+/cinlan-clh-home-paths/summary:
+  en: ac6070e93ea9418b
+  zh: 2526edf2c8a89747
+/cinlan-clh-home-paths/table-of-contents:
   en: 80b31a934611cb4a
   zh: 05f3f7f9cb2fd881
-/cinlan-ai-clh-home-paths/use-this-package:
+/cinlan-clh-home-paths/use-this-package:
   en: 5322022224da2f27
   zh: d5cba67f4ea3e429
-/cinlan-ai-clh-home-paths/use-this-package/resolving-the-home:
-  en: da3b53cf08826d46
-  zh: a0d25c8932307bbd
-/cinlan-ai-clh-home-paths/use-this-package/choosing-a-category-for-a-new-path:
-  en: b067146c36447eee
-  zh: a3c1c4955842ddf4
-/cinlan-ai-clh-home-paths/use-this-package/resolving-the-shared-agents-root:
-  en: 899c53a36b4a77cd
-  zh: 216532c8876d201d
-/cinlan-ai-clh-home-paths/use-this-package/displaying-a-home:
-  en: 5296a54cce9be374
-  zh: e408ce14b8be4698
-/cinlan-ai-clh-home-paths/use-this-package/expanding-user-paths:
+/cinlan-clh-home-paths/use-this-package/resolving-the-home:
+  en: 2892a9673188f893
+  zh: 1791d36d0992d40a
+/cinlan-clh-home-paths/use-this-package/choosing-a-category-for-a-new-path:
+  en: 81df6157543ad86a
+  zh: 218a14f2eac26187
+/cinlan-clh-home-paths/use-this-package/resolving-the-shared-agents-root:
+  en: 054185060d17a551
+  zh: 9d5a06ddbdc011c3
+/cinlan-clh-home-paths/use-this-package/displaying-a-home:
+  en: b72b10756133a08f
+  zh: c7298b4734bfdac3
+/cinlan-clh-home-paths/use-this-package/expanding-user-paths:
   en: 80bf5dead177c1d8
   zh: 6faf257afbb9c246
-/cinlan-ai-clh-home-paths/use-this-package/canonicalizing-watch-paths:
+/cinlan-clh-home-paths/use-this-package/canonicalizing-watch-paths:
   en: 55c5d8179de704c5
   zh: b86395e9605807cd
-/cinlan-ai-clh-home-paths/understand-the-implementation:
+/cinlan-clh-home-paths/understand-the-implementation:
   en: 3f97bd4606e12d4a
   zh: 8f09f108141a478e
-/cinlan-ai-clh-home-paths/understand-the-implementation/source-map:
+/cinlan-clh-home-paths/understand-the-implementation/source-map:
   en: 584610e67c4aa386
   zh: 766f77e35c65193d
-/cinlan-ai-clh-home-paths/understand-the-implementation/resolution-rules:
-  en: f8935bcc43a7749e
-  zh: 863e3f58eb88b342
-/cinlan-ai-clh-home-paths/understand-the-implementation/canonicalization-mechanics:
+/cinlan-clh-home-paths/understand-the-implementation/resolution-rules:
+  en: 0cab61e23c85ecda
+  zh: 3435d52a3ec8dc4a
+/cinlan-clh-home-paths/understand-the-implementation/canonicalization-mechanics:
   en: a79aecd162317dc2
   zh: 342f9bae0231c3de
-/cinlan-ai-clh-home-paths/further-exploration:
-  en: 20c1a7aad2c891e7
-  zh: 66977a9714e6eff8
-/cinlan-ai-clh-home-paths/known-limitations-and-deferred-work:
+/cinlan-clh-home-paths/further-exploration:
+  en: 49cee7a82bcddf7f
+  zh: 2b0dc974f92bfe72
+/cinlan-clh-home-paths/known-limitations-and-deferred-work:
   en: aa4aecf31a596da0
   zh: 22dea997610fae2d
-/cinlan-ai-clh-home-paths/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-home-paths/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

@@ -8,7 +8,7 @@
  * and publish it with `MoveFileExW(..., MOVEFILE_WRITE_THROUGH)` without
  * replacement or cross-volume copy fallback.
  *
- * @module dsh-session-persistence-sqlite/win32
+ * @module clh-session-persistence-sqlite/win32
  */
 // JSONL retains a separate copy so the two backends need no shared helper exports.
 /* jscpd:ignore-start */

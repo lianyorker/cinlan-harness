@@ -5,48 +5,48 @@
 /:
   en: fbd3cf9953271b10
   zh: 6efe4d036544d0d2
-/cinlan-ai-dsh-host-open-in-app:
-  en: 91ff0fbf5f0b95b9
-  zh: 13a18d1a9bc38da0
-/cinlan-ai-dsh-host-open-in-app/summary:
+/cinlan-clh-host-open-in-app:
+  en: c1fa664d87a075ab
+  zh: 3969211b4301b588
+/cinlan-clh-host-open-in-app/summary:
   en: f6922aa70b598d29
   zh: d03dafb50850fafc
-/cinlan-ai-dsh-host-open-in-app/table-of-contents:
+/cinlan-clh-host-open-in-app/table-of-contents:
   en: d152484eb41ac6b4
   zh: 725b47765ee8f30b
-/cinlan-ai-dsh-host-open-in-app/use-this-package:
+/cinlan-clh-host-open-in-app/use-this-package:
   en: b800b5c32358b04f
   zh: b7df359af6cd4c47
-/cinlan-ai-dsh-host-open-in-app/use-this-package/when-to-choose-it:
+/cinlan-clh-host-open-in-app/use-this-package/when-to-choose-it:
   en: fcf8f52b6cf1f0dd
   zh: aed2366ccd0f112a
-/cinlan-ai-dsh-host-open-in-app/use-this-package/minimal-configuration:
-  en: a7dca840472b38d6
-  zh: af47a88ad41cbd57
-/cinlan-ai-dsh-host-open-in-app/use-this-package/the-catalog-and-how-it-resolves:
+/cinlan-clh-host-open-in-app/use-this-package/minimal-configuration:
+  en: b64b7dc31b76c51c
+  zh: 71ba8ae3efc706b4
+/cinlan-clh-host-open-in-app/use-this-package/the-catalog-and-how-it-resolves:
   en: 7a63acc1bc55aa6f
   zh: bbe541dbe88b2ba6
-/cinlan-ai-dsh-host-open-in-app/use-this-package/what-to-expect:
+/cinlan-clh-host-open-in-app/use-this-package/what-to-expect:
   en: c346f6d2dbcd1bed
   zh: d041d55571487a11
-/cinlan-ai-dsh-host-open-in-app/use-this-package/the-shared-subpath:
+/cinlan-clh-host-open-in-app/use-this-package/the-shared-subpath:
   en: 558e741770080c93
   zh: 80482d355dc89cae
-/cinlan-ai-dsh-host-open-in-app/understand-the-implementation:
-  en: 2245b83097ae2e1b
-  zh: 306ec4b3edfa3e47
-/cinlan-ai-dsh-host-open-in-app/further-exploration:
+/cinlan-clh-host-open-in-app/understand-the-implementation:
+  en: 05b13198d81e632c
+  zh: 9a84594c69af957c
+/cinlan-clh-host-open-in-app/further-exploration:
   en: d5b6ee9a195a810b
   zh: 7825d6182be37255
-/cinlan-ai-dsh-host-open-in-app/model-experience:
+/cinlan-clh-host-open-in-app/model-experience:
   en: f4b8dd6b4e986564
   zh: 814a768a38e52c03
-/cinlan-ai-dsh-host-open-in-app/model-experience/kv-cache-effect:
+/cinlan-clh-host-open-in-app/model-experience/kv-cache-effect:
   en: 47f982e326fe77fd
   zh: c2241315dc0c89c9
-/cinlan-ai-dsh-host-open-in-app/known-limitations-and-deferred-work:
+/cinlan-clh-host-open-in-app/known-limitations-and-deferred-work:
   en: 6e1cf559c4ce0d56
   zh: f78c5548bb3d6236
-/cinlan-ai-dsh-host-open-in-app/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-host-open-in-app/known-limitations-and-deferred-work/dev-note:
   en: 1b7b12a6d7d52628
   zh: 57d096d25b40778e

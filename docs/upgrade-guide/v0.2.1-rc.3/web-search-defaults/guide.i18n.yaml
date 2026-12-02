@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.1-rc.3/web-search-defaults/guide.md
 /:
-  en: 0bac687ed0a7a944
-  zh: 0dade41ad394e9ed
+  en: d1a6dcc885c5275a
+  zh: f36eb0107b6a11d9
 /web-search-defaults:
   en: a8cdc03730cb149c
   zh: 9ddab73784ab6241
 /web-search-defaults/change:
-  en: bb2364852099c2f0
-  zh: 2ff6e8911af96569
+  en: 9a64b3be51642fcb
+  zh: c267a9bc73ecff22
 /web-search-defaults/migration:
-  en: dd501144b0f64744
-  zh: 6940e5842fc140db
+  en: 59676bb83d4e22e0
+  zh: dbdbc051c2bb0eda

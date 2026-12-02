@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-`dsh-tool-web` lets models search the web with `web_search` and retrieve pages with `web_fetch`. Choose it when an agent needs current information or full source text, and enable either tool independently through package configuration. Results label provider-controlled text as external and untrusted, while fetched HTML excludes active and hidden content. If a configured provider is missing or unavailable, the tool remains visible and returns a structured error the model can act on; a request is not offered a tool whose operations the selected provider cannot authenticate. Timeout and result-size limits are deployment settings rather than model arguments.
+`clh-tool-web` lets models search the web with `web_search` and retrieve pages with `web_fetch`. Choose it when an agent needs current information or full source text, and enable either tool independently through package configuration. Results label provider-controlled text as external and untrusted, while fetched HTML excludes active and hidden content. If a configured provider is missing or unavailable, the tool remains visible and returns a structured error the model can act on; a request is not offered a tool whose operations the selected provider cannot authenticate. Timeout and result-size limits are deployment settings rather than model arguments.
 
 ## Table of Contents
 
@@ -33,7 +33,7 @@ Choose this package when the model should discover current information or read a
 
 ### Minimal configuration
 
-Load the web service, at least one backend, and this package; both tools register by default. The Cinlan backend below requires [`dsh-cinlan-auth`](../../account/cinlan-auth/README.md) for its credentials.
+Load the web service, at least one backend, and this package; both tools register by default. The Cinlan backend below requires [`clh-cinlan-auth`](../../account/cinlan-auth/README.md) for its credentials.
 
 ```yaml
 - name: '@cinlan/clh-web'
@@ -53,7 +53,7 @@ Load the web service, at least one backend, and this package; both tools registe
 | `searchTimeoutMs` | `30000` | Cooperative tool-call timeout budget (ms) for `web_search` |
 | `fetchMaxOutputChars` | `200000` | Cap on source characters converted synchronously and on one complete `web_fetch` output |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#cinlan-aidsh-tool-web) is the exhaustive source for every accepted field and its JSDoc. `searchMaxQueries` bounds the accepted array before exact-string deduplication and provider fan-out; validation rejects an oversized array before any search starts. The timeout budgets attach to each tool definition and are enforced by [`@cinlan/clh-tool-call-timeout-policy`](../../guard/timeout-policy/README.md); the model-facing schemas expose no timeout argument.
+The generated [configuration catalog](../../../docs/config-catalog.md#cinlanclh-tool-web) is the exhaustive source for every accepted field and its JSDoc. `searchMaxQueries` bounds the accepted array before exact-string deduplication and provider fan-out; validation rejects an oversized array before any search starts. The timeout budgets attach to each tool definition and are enforced by [`@cinlan/clh-tool-call-timeout-policy`](../../guard/timeout-policy/README.md); the model-facing schemas expose no timeout argument.
 
 ### Using web_search
 
@@ -80,7 +80,7 @@ Tool registration follows product enablement, not backend availability: a tool s
 <a id="search-readiness"></a>
 ### Search and fetch readiness
 
-The package asks `ctx.web.searchReady()` and `ctx.web.fetchReady()` about the chat route of the Agent's next step (`agent.model.current()`) and offers `web_search` and `web_fetch` to that Agent only while they answer true; a step declares, describes, and dispatches exactly the tools offered when it starts. The service asks only the provider that `search()` or `fetch()` would select; a provider that does not implement readiness counts as ready, and a selection failure also answers true, so the stable-registration errors above still reach the model. [`dsh-web-search-cinlan`](../web-search-cinlan/README.md#authentication) and [`dsh-web-cinlan-api`](../web-cinlan-api/README.md#authentication) are not ready when the operation has no credential. The shipped HTTP fetch provider needs no credential, so `web_fetch` stays offered while it is selected. The check runs when the Agent is created or resumed, which waits for it; when its Session records a model selection, a request on another route, or a preset change; when a stored credential or the account sign-in changes; when the registered Web providers change; and for Agents that exist when the plugin loads. A step that starts while a check runs uses the previous answer. A check that rejects hides the tool from that Agent and logs one warning per provider, naming the Session and asking to check that provider's Web credentials and settings, until a check for that provider succeeds. A step without a tool also leaves it out of PTC program bindings, and a call to it fails as `UNKNOWN_TOOL`. Under a native root, `ctx.tools.get('web_search', agent)` reflects the newest check for the Agent once it settles, and an older check that settles later is discarded; it is undefined before the first check. The tools' unscoped view lists both tools, so restrictions and `toolOrder` can name them. A call without an Agent has no model route and fails as `TOOL_CONTEXT_UNAVAILABLE` before any provider request.
+The package asks `ctx.web.searchReady()` and `ctx.web.fetchReady()` about the chat route of the Agent's next step (`agent.model.current()`) and offers `web_search` and `web_fetch` to that Agent only while they answer true; a step declares, describes, and dispatches exactly the tools offered when it starts. The service asks only the provider that `search()` or `fetch()` would select; a provider that does not implement readiness counts as ready, and a selection failure also answers true, so the stable-registration errors above still reach the model. [`clh-web-search-cinlan`](../web-search-cinlan/README.md#authentication) and [`clh-web-cinlan-api`](../web-cinlan-api/README.md#authentication) are not ready when the operation has no credential. The shipped HTTP fetch provider needs no credential, so `web_fetch` stays offered while it is selected. The check runs when the Agent is created or resumed, which waits for it; when its Session records a model selection, a request on another route, or a preset change; when a stored credential or the account sign-in changes; when the registered Web providers change; and for Agents that exist when the plugin loads. A step that starts while a check runs uses the previous answer. A check that rejects hides the tool from that Agent and logs one warning per provider, naming the Session and asking to check that provider's Web credentials and settings, until a check for that provider succeeds. A step without a tool also leaves it out of PTC program bindings, and a call to it fails as `UNKNOWN_TOOL`. Under a native root, `ctx.tools.get('web_search', agent)` reflects the newest check for the Agent once it settles, and an older check that settles later is discarded; it is undefined before the first check. The tools' unscoped view lists both tools, so restrictions and `toolOrder` can name them. A call without an Agent has no model route and fails as `TOOL_CONTEXT_UNAVAILABLE` before any provider request.
 
 ### Failures and recovery
 
@@ -139,10 +139,10 @@ Read these pages when the package-level contract is not enough. They move from t
 
 - [Web subsystem](../../../docs/subsystems/web.md) — the exhaustive search/fetch requests and results, provider availability, and error codes.
 - [Web package map](../README.md) — the six-package family and each role.
-- [dsh-web](../web/README.md) — the web service the tools execute through.
-- [Generated tool catalog](../../../docs/tool-catalog.md#cinlan-aidsh-tool-web) — the exact `web_search` and `web_fetch` schemas.
-- [dsh-tool-call-timeout-policy](../../guard/timeout-policy/README.md) — the deployment policy that enforces each tool's timeout budget.
-- [Generated configuration catalog](../../../docs/config-catalog.md#cinlan-aidsh-tool-web) — every accepted config field and its source declaration.
+- [clh-web](../web/README.md) — the web service the tools execute through.
+- [Generated tool catalog](../../../docs/tool-catalog.md#cinlanclh-tool-web) — the exact `web_search` and `web_fetch` schemas.
+- [clh-tool-call-timeout-policy](../../guard/timeout-policy/README.md) — the deployment policy that enforces each tool's timeout budget.
+- [Generated configuration catalog](../../../docs/config-catalog.md#cinlanclh-tool-web) — every accepted config field and its source declaration.
 - [Web capability seam decision](../../../.agents/notes/implemented/architecture/2026-06-24-web-capability-seam.md) — why search and fetch share one provider-selection service.
 - [Search readiness decision](../../../.agents/notes/implemented/architecture/2026-09-27-web-search-offered-by-provider-readiness.md) — why readiness splits across the provider, `ctx.web`, and this package.
 
@@ -187,7 +187,7 @@ Prefix-stable while the offered tools, scope, and guidance text are unchanged. C
 
 #### What the model sees
 
-The model sees the generated [`web_search` and `web_fetch` schemas](../../../docs/tool-catalog.md#cinlan-aidsh-tool-web). Result-count and timeout budgets are deployment settings, not model arguments.
+The model sees the generated [`web_search` and `web_fetch` schemas](../../../docs/tool-catalog.md#cinlanclh-tool-web). Result-count and timeout budgets are deployment settings, not model arguments.
 
 #### Token effect
 
@@ -275,7 +275,7 @@ Append-only; newly visible content follows the reusable request prefix and does 
 These limits define when the tools are incomplete or need deployment cooperation. They are current package constraints.
 
 - **There is no batch-wide native-search counter** — `searchMaxQueries` bounds `ctx.web.search` calls, but a provider may perform several native searches inside each call; for example a model-backed provider configured with `maxUses` can permit up to `searchMaxQueries × maxUses` native searches, and `searchMaxResults` limits only the combined sources returned to the caller. Deployments control cost through these independent consumer and provider settings because the service does not know provider-internal search units.
-- **One failed query fails the whole call** — queries in one call run concurrently, and the first provider failure aborts the rest and discards results that already succeeded. A provider rate limit therefore fails the call; [`dsh-web-cinlan-api`](../web-cinlan-api/README.md#known-limitations-and-deferred-work) paces its own Search requests to the account's 5 QPS limit within one process.
+- **One failed query fails the whole call** — queries in one call run concurrently, and the first provider failure aborts the rest and discards results that already succeeded. A provider rate limit therefore fails the call; [`clh-web-cinlan-api`](../web-cinlan-api/README.md#known-limitations-and-deferred-work) paces its own Search requests to the account's 5 QPS limit within one process.
 - **HTML→markdown conversion omits inputs it cannot safely represent** — [turndown](https://github.com/mixmark-io/turndown) converts at most `fetchMaxOutputChars` source characters through a real DOM. A 512-level nesting guard and conversion exceptions produce a fixed omission marker instead of raw HTML; table `colspan` remains unsupported because GFM has no spanning-cell representation ([archived dependency decision](../../../.agents/notes/archived/simplification/2026-07-26-turndown-for-tool-web-html-markdown.md)).
 - **The model-facing API is minimal by design, with promotions deferred** — `max_results` stays a config bound (not a model argument), and `web_fetch` takes only `url` (no `format`/`prompt`/LLM-summarization mode); both are named later steps in [the seam Agent Note](../../../.agents/notes/implemented/architecture/2026-06-24-web-capability-seam.md).
 - **Readiness follows state changes, not each step** — the plugin checks again when the Agent's route, a stored credential, the account sign-in, or the registered Web providers change. A step that starts while a check runs uses the previous answer, so the first step after a model switch can declare a tool whose calls fail as `WEB_PROVIDER_CREDENTIAL_MISSING`, or omit one that would work. Settings edits that readiness reads without a change event — a Web provider's literal `apiKey` or its `apiKeyEnv` name, the `searchProvider` or `fetchProvider` selection, or a model route's settings — apply at the Agent's next check. A blank Web Session that follows the default model changes route without an event when another Session saves a new default: its first step uses the answer checked for the old route, that step's `request/header` starts a check, and if the new route is not ready the tool is withdrawn while the model answers, so a declared `web_search` call fails as `UNKNOWN_TOOL`, or with `WEB_PROVIDER_CREDENTIAL_MISSING` when it starts before the check settles.

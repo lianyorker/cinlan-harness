@@ -170,7 +170,7 @@ describe('web e2e: Models settings page beside a deployment\'s provider rows', (
     expect(stored).toContain('baseURL: https://my-proxy.example/v2')
     // The write stays inside the dict: the profile patch gains no provider row.
     expect(stored).toContain('providers:')
-    expect(stored).not.toContain('dsh-llm-pi-ai/provider')
+    expect(stored).not.toContain('clh-llm-pi-ai/provider')
     expect(await readFile(homePatchPath(), 'utf8')).toBe(HOME_PATCH)
     expect(await dialog.getByRole('button', { name: '编辑 Team Gateway (team-gateway)', exact: true }).count()).toBe(1)
     expect(tripwire.pageErrors).toEqual([])

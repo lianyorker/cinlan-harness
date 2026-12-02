@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/cookbook/responding-to-pr-review-on-a-stack.md
 /responding-to-review-across-a-stacked-pr-chain:
-  en: f41561de1c6dbfef
-  zh: 83b863e1ac91d913
+  en: 2c78a878f0522be2
+  zh: a65f22d49e6256c2
 /responding-to-review-across-a-stacked-pr-chain/ground-rules:
   en: e5b1b3c2b7db3d92
   zh: 2fb7defc040f453d
 /responding-to-review-across-a-stacked-pr-chain/resolve-comments-through-the-stack:
-  en: 0699f3b7a2791606
-  zh: 6ca53b1dc25bd38d
+  en: 87ac53d7f3e743d8
+  zh: 138ae0e381a80154
 /responding-to-review-across-a-stacked-pr-chain/verify:
   en: 07cfbae7602fc30e
   zh: 19782f06ee3c4a74

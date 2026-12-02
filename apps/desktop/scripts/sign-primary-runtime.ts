@@ -56,7 +56,7 @@ async function main(): Promise<void> {
   const thumbprint = new X509Certificate(await readFile(certificateFile)).fingerprint.replaceAll(':', '')
   const record = (event: object): void => { recordPackagingEvent(runDirectory, event) }
   try {
-    await withWindowsSigningStage({ stage: process.argv.includes('--dsh') ? 'dsh-runtime' : 'primary-runtime', record }, async () => {
+    await withWindowsSigningStage({ stage: process.argv.includes('--dsh') ? 'clh-runtime' : 'primary-runtime', record }, async () => {
       const paths = resolveDesktopTargetBuildPaths()
       const sign = createWindowsTokenSigner({ certificateFile, signTool: process.env.CLH_DESKTOP_WINDOWS_SIGNTOOL,
         keyContainer: process.env.CLH_DESKTOP_WINDOWS_KEY_CONTAINER, tokenPin: process.env.CLH_DESKTOP_WINDOWS_TOKEN_PIN })

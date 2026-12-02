@@ -40,7 +40,7 @@ function filesUnder(root: string): string[] {
 }
 
 function readSession(id: string): ReturnType<typeof scanLog> {
-  const path = `home/sessions/--dsh-workspace--/${id}/${generationLogFilename(SESSION_FORMAT_VERSION, 'none')}`
+  const path = `home/sessions/--clh-workspace--/${id}/${generationLogFilename(SESSION_FORMAT_VERSION, 'none')}`
   const generated = buildVfsExampleFiles().get(path)
   if (generated === undefined) throw new Error(`missing generated VFS example Session ${path}`)
   return scanLog(Buffer.from(generated))
@@ -68,7 +68,7 @@ describe('WebWorker preview VFS example', () => {
   it('keeps current Sessions byte-identical and historical child inputs restorable beside their predecessors', () => {
     const expected = buildVfsExampleFiles()
     const currentName = generationLogFilename(SESSION_FORMAT_VERSION, 'none')
-    const main = `home/sessions/--dsh-workspace--/${VFS_EXAMPLE_SESSION_IDS.main}/`
+    const main = `home/sessions/--clh-workspace--/${VFS_EXAMPLE_SESSION_IDS.main}/`
     // The showcase and the root samples ship their current generation; only the children keep a
     // released v3 predecessor that the packer upgrades at build time.
     const currentOnly = new Set<string>([
@@ -80,7 +80,7 @@ describe('WebWorker preview VFS example', () => {
       : path
     const predecessors = [
       VFS_EXAMPLE_SESSION_IDS.main, VFS_EXAMPLE_SESSION_IDS.oneShot, VFS_EXAMPLE_SESSION_IDS.continuable,
-    ].map(id => `home/sessions/--dsh-workspace--/${id}/session.v2.jsonl`)
+    ].map(id => `home/sessions/--clh-workspace--/${id}/session.v2.jsonl`)
     predecessors.push(`${main}session.v3.jsonl`)
     expect(filesUnder(VFS_EXAMPLE_ROOT)).toEqual([...expected.keys()].map(committedPath).concat(predecessors).sort())
     for (const [path, content] of expected) {
@@ -235,7 +235,7 @@ describe('WebWorker preview VFS example', () => {
     const main = readSession(VFS_EXAMPLE_SESSION_IDS.main)
     const child = readSession(VFS_EXAMPLE_SESSION_IDS.oneShot)
     const historical = restoreSession(readFileSync(join(VFS_EXAMPLE_ROOT,
-      `home/sessions/--dsh-workspace--/${VFS_EXAMPLE_SESSION_IDS.main}/session.v3.jsonl`), 'utf8'), 3)
+      `home/sessions/--clh-workspace--/${VFS_EXAMPLE_SESSION_IDS.main}/session.v3.jsonl`), 'utf8'), 3)
     const prefix = main.events.slice(0, child.inheritedEventCount)
     expect(prefix.filter(event => event.type === 'turn/start')).toHaveLength(28)
     expect(prefix).toEqual(historical.events.slice(0, child.inheritedEventCount))

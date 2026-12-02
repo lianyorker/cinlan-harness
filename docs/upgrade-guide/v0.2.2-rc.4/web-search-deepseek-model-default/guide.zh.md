@@ -9,7 +9,7 @@ description: "交付的组合不再固定搜索提供方，因此使用 Cinlan �
 
 ## 变更
 
-过去，共享的基础组合把 `web.searchProvider` 设为 `cinlan-search-api`，因此每次搜索都是一次 Cinlan Search API 请求。现在基础组合不设置 `searchProvider`，由 `dsh-web` 按模型提供方路由选择。为 `cinlan-official` 或 `cinlan-account` 路由上的模型请求发起的搜索使用 `cinlan-official` 搜索提供方：它向 `web-search-cinlan` 的端点发送一次辅助 Messages 请求，不按次收费，按模型 token 计费，并向会话日志追加一个 `web/cinlan-search-llm-request` 事件。其他路由上的搜索，以及不服务于模型请求的搜索，仍使用 `cinlan-search-api`。
+过去，共享的基础组合把 `web.searchProvider` 设为 `cinlan-search-api`，因此每次搜索都是一次 Cinlan Search API 请求。现在基础组合不设置 `searchProvider`，由 `clh-web` 按模型提供方路由选择。为 `cinlan-official` 或 `cinlan-account` 路由上的模型请求发起的搜索使用 `cinlan-official` 搜索提供方：它向 `web-search-cinlan` 的端点发送一次辅助 Messages 请求，不按次收费，按模型 token 计费，并向会话日志追加一个 `web/cinlan-search-llm-request` 事件。其他路由上的搜索，以及不服务于模型请求的搜索，仍使用 `cinlan-search-api`。
 
 Messages 搜索的端点不跟随模型提供方的基础地址：它是 `web-search-cinlan.baseURL`，其次是 `$DEEPSEEK_SEARCH_BASE_URL`，再次是 `https://api.cinlan.com/anthropic/v1`；在账号会话之外，它收到的是 `web-search-cinlan.apiKeyEnv`（默认 `DEEPSEEK_API_KEY`）下的密钥。因此，Cinlan 模型提供方指向网关的部署会把该密钥发往官方端点，搜索会失败，直到执行第 2 步或第 3 步。
 

@@ -48,7 +48,7 @@ Mount `@cinlan/clh-im-session-commands` alongside `@cinlan/clh-im`. Because it r
 | `locale` | `'zh'` | Reply language (`'zh'` or `'en'`) |
 | `retentionMs` | 7 days | Minimum age before recorded command receipts expire |
 
-See the generated [configuration catalog](../../../docs/config-catalog.md#cinlan-aidsh-im-session-commands) for the complete schema.
+See the generated [configuration catalog](../../../docs/config-catalog.md#cinlanclh-im-session-commands) for the complete schema.
 
 ### Commands
 
@@ -105,7 +105,7 @@ Target sessions are selected from `ctx.im.sessions.forChat(chat)`: if the messag
 <a id="model-experience"></a>
 ## Model Experience
 
-Indirectly, through `ctx.commands` when executing configured `passthrough` commands (by default `/compact`, which delegates to `dsh-compaction` and runs a summarize model request), while built-in commands answer in the chat without calling a model.
+Indirectly, through `ctx.commands` when executing configured `passthrough` commands (by default `/compact`, which delegates to `clh-compaction` and runs a summarize model request), while built-in commands answer in the chat without calling a model.
 
 #### KV Cache effect
 

@@ -72,7 +72,7 @@ function world() {
   roots.push(root)
   const installDir = join(root, 'install')
   const installAnchor = pkg(installDir, '@cinlan/clh', 0, { dependencies: { '@cinlan/clh-base': '*' } })
-  const baseDir = join(installDir, 'node_modules', '@cinlan-ai', 'dsh-base')
+  const baseDir = join(installDir, 'node_modules', '@cinlan', 'clh-base')
   pkg(baseDir, '@cinlan/clh-base', 1, { dependencies: { storage: '*' } })
   const installedStorage = join(installDir, 'node_modules', 'storage')
   pkg(installedStorage, 'storage', 1)

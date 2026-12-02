@@ -420,7 +420,7 @@ describe('workspace browser rows', () => {
       Object.defineProperty(title, 'clientWidth', { value: clientWidth, configurable: true })
     }
     const marquee = (): (string | undefined)[] =>
-      [title.dataset.marquee, title.style.getPropertyValue('--dsh-marquee-range'), title.style.getPropertyValue('--dsh-marquee-duration')]
+      [title.dataset.marquee, title.style.getPropertyValue('--clh-marquee-range'), title.style.getPropertyValue('--clh-marquee-duration')]
 
     geometry(320, 180)
     const touch = new Event('pointerover', { bubbles: true })
@@ -463,7 +463,7 @@ describe('workspace browser rows', () => {
     Object.defineProperty(title, 'scrollWidth', { value: 400, configurable: true })
     Object.defineProperty(title, 'clientWidth', { value: 160, configurable: true })
     fireEvent.pointerEnter(row)
-    expect(title.style.getPropertyValue('--dsh-marquee-range')).toBe('240px')
+    expect(title.style.getPropertyValue('--clh-marquee-range')).toBe('240px')
     fireEvent.contextMenu(row, { clientX: 10, clientY: 10 })
     const opener = openMenu.mock.lastCall?.[2] as string
     view.rerender(<SessionNodeItem {...props} useContextMenuOpener={select => select(opener)} />)
@@ -701,7 +701,7 @@ describe('workspace browser rows', () => {
     const transfer = { effectAllowed: '', setData: vi.fn(), setDragImage: vi.fn() }
     fireEvent.dragStart(screen.getByRole('treeitem'), { dataTransfer: transfer })
     expect(transfer.effectAllowed).toBe('copy')
-    expect(transfer.setData.mock.calls).toEqual([['application/x-dsh-session', 's1']])
+    expect(transfer.setData.mock.calls).toEqual([['application/x-clh-session', 's1']])
     expect(drag.start).not.toHaveBeenCalled()
     dragEnd(screen.getByRole('treeitem'))
     fireEvent.doubleClick(screen.getByText('One'))

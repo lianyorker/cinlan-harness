@@ -23,7 +23,7 @@ class StubEngine extends WorkflowEngine {
 
 const INFO: WorkflowRunInfo = { id: brandString<WorkflowRunId>('run-1'), meta: { name: 'w', description: 'd' } }
 
-describe('dsh-workflow (interface)', () => {
+describe('clh-workflow (interface)', () => {
   it('preserves workflow identity as a string', () => {
     expect(brandString<WorkflowRunId>('abc')).toBe('abc')
   })

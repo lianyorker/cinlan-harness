@@ -373,7 +373,7 @@ describe('ReviewList compact view', () => {
     Object.defineProperty(title, 'clientWidth', { value: 100, configurable: true })
     fireEvent.pointerEnter(item)
     expect(title.dataset.marquee).toBe('')
-    expect(title.style.getPropertyValue('--dsh-marquee-range')).toBe('200px')
+    expect(title.style.getPropertyValue('--clh-marquee-range')).toBe('200px')
     fireEvent.pointerLeave(item)
     expect(title.dataset.marquee).toBeUndefined()
   })

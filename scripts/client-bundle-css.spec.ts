@@ -40,7 +40,7 @@ interface BundlePlugin {
   renderChunk?: (code: string, chunk: unknown, outputOptions: { format: string }) => { toString(): string } | null
 }
 
-type PluginName = 'dsh-css-modules-inline' | 'dsh-css-global-inline' | 'dsh-css-text-inline' | 'dsh-package-asset'
+type PluginName = 'clh-css-modules-inline' | 'clh-css-global-inline' | 'clh-css-text-inline' | 'clh-package-asset'
 
 const PACKAGE_NAME = '@cinlan/clh-client-asset-fixture'
 const ASSET_EXPORTS = { './client': './lib/client.js', './assets/*': './lib/assets/*' }
@@ -136,7 +136,7 @@ function browserPlugins(packageDir: string): (name: PluginName) => BundlePlugin 
   if (client === undefined || typeof client.outputOptions !== 'object') throw new Error('browser output options missing')
   const { banner, footer } = client.outputOptions
   if (typeof banner !== 'function' || typeof footer !== 'string') throw new Error('browser manifest wrapper missing')
-  const styles = configPlugin(client, 'dsh-client-style-factory')
+  const styles = configPlugin(client, 'clh-client-style-factory')
   return name => ({
     ...configPlugin(client, name),
     stylesheetBundle(code, id) {
@@ -204,7 +204,7 @@ describe('client bundle CSS Modules', () => {
     await writeFile(stylesheet, '.root { color: red; }\n')
     const context = recordingContext()
 
-    const output = await loadImport(browserPlugins(root)('dsh-css-modules-inline'), context, './Fixture.module.css', join(root, 'index.ts'))
+    const output = await loadImport(browserPlugins(root)('clh-css-modules-inline'), context, './Fixture.module.css', join(root, 'index.ts'))
 
     expect(context.watched).toEqual([stylesheet])
     expect(output).not.toContain('data-plugin-css')
@@ -227,7 +227,7 @@ describe('client bundle global CSS', () => {
     await writeFile(stylesheet, 'body { color: red; }\n')
     const context = recordingContext()
 
-    const output = await loadImport(browserPlugins(root)('dsh-css-global-inline'), context, './base.css', join(root, 'index.ts'))
+    const output = await loadImport(browserPlugins(root)('clh-css-global-inline'), context, './base.css', join(root, 'index.ts'))
 
     expect(context.watched).toEqual([stylesheet])
     expect(output).not.toContain('data-plugin-css')
@@ -240,7 +240,7 @@ describe('client bundle global CSS', () => {
     await writeFile(stylesheet, 'body { color: red; }\n')
     const context = recordingContext()
 
-    const output = await loadImport(bundlePlugin('dsh-css-text-inline'), context, './base.css?inline', join(root, 'index.ts'))
+    const output = await loadImport(bundlePlugin('clh-css-text-inline'), context, './base.css?inline', join(root, 'index.ts'))
 
     expect(context.watched).toEqual([stylesheet])
     expect(output).toContain('export default "body{color:red}"')
@@ -251,7 +251,7 @@ describe('client bundle global CSS', () => {
 describe('client bundle package asset imports', () => {
   it('emits an imported asset once per build and exports its revisioned URL', async () => {
     const root = await assetPackage({ 'src/client/assets/icons/whale@2x.png': WHALE })
-    const plugin = browserPlugins(root)('dsh-package-asset')
+    const plugin = browserPlugins(root)('clh-package-asset')
     const { resolveId, load } = hooks(plugin)
     const asset = join(root, 'src/client/assets/icons/whale@2x.png')
     const context = recordingContext()
@@ -279,7 +279,7 @@ describe('client bundle package asset imports', () => {
 
   it('renders each resolver call as the module loader require.asset in the CommonJS bundle only', async () => {
     const root = await assetPackage({ 'src/client/assets/whale.png': WHALE })
-    const plugin = browserPlugins(root)('dsh-package-asset')
+    const plugin = browserPlugins(root)('clh-package-asset')
     const { renderChunk } = plugin
     if (renderChunk === undefined) throw new Error('asset plugin has no renderChunk hook')
     const call = resolverCall(await hooks(plugin).load.call(recordingContext(), join(root, 'src/client/assets/whale.png')))
@@ -320,7 +320,7 @@ describe('client bundle package asset imports', () => {
 
   it('ignores imports and modules that are not supported assets', async () => {
     const root = await assetPackage({ 'src/client/index.ts': '', 'src/client/assets/font.eot': 'font' })
-    const { resolveId, load } = hooks(browserPlugins(root)('dsh-package-asset'))
+    const { resolveId, load } = hooks(browserPlugins(root)('clh-package-asset'))
     const importer = join(root, 'src/client/index.ts')
     const context = recordingContext()
 
@@ -339,7 +339,7 @@ describe('client bundle package asset imports', () => {
       'node_modules/dependency/package.json': JSON.stringify({ name: 'dependency' }),
       'node_modules/dependency/whale.png': WHALE,
     })
-    const plugin = browserPlugins(root)('dsh-package-asset')
+    const plugin = browserPlugins(root)('clh-package-asset')
     const { load } = hooks(plugin)
     const importer = join(root, 'src/client/index.ts')
     const context = recordingContext()
@@ -356,7 +356,7 @@ describe('client bundle package asset imports', () => {
     ['targets another directory', { './assets/*': './src/client/assets/*' }],
   ])('rejects an asset while the asset export %s', async (_case, exports) => {
     const root = await assetPackage({ 'src/client/assets/whale.png': WHALE }, exports)
-    const { load } = hooks(browserPlugins(root)('dsh-package-asset'))
+    const { load } = hooks(browserPlugins(root)('clh-package-asset'))
 
     expect(() => load.call(recordingContext(), join(root, 'src/client/assets/whale.png')))
       .toThrow('needs package.json exports {"./assets/*":"./lib/assets/*"} and "lib/assets" in files')
@@ -365,7 +365,7 @@ describe('client bundle package asset imports', () => {
   it('rejects a missing asset file by name', async () => {
     const root = await assetPackage({})
     const asset = join(root, 'src/client/assets/missing.png')
-    const { load } = hooks(browserPlugins(root)('dsh-package-asset'))
+    const { load } = hooks(browserPlugins(root)('clh-package-asset'))
 
     expect(() => load.call(recordingContext(), asset)).toThrow(`${PACKAGE_NAME}: cannot resolve asset ${asset}`)
   })
@@ -374,7 +374,7 @@ describe('client bundle package asset imports', () => {
     'src/client/assets/100%.png', 'src/client/assets/icons#1/whale.png', 'src/client/assets/Node_Modules/whale.png',
   ])('rejects %s, which the asset route cannot serve', async (path) => {
     const root = await assetPackage({ [path]: WHALE })
-    const { load } = hooks(browserPlugins(root)('dsh-package-asset'))
+    const { load } = hooks(browserPlugins(root)('clh-package-asset'))
 
     expect(() => load.call(recordingContext(), join(root, path)))
       .toThrow(`${join(root, path)} has a node_modules path segment or one containing %, #, ?, \\ or NUL, which the asset route cannot serve; rename it`)
@@ -387,7 +387,7 @@ describe('client bundle package asset imports', () => {
       'src/client/theme.css': '.a { background: url(./assets/old.png); background: url(./assets/whale.png); } .b { mask: url(./assets/whale.png); }',
     })
 
-    const output = await loadImport(browserPlugins(root)('dsh-css-global-inline'), recordingContext(), './theme.css', join(root, 'src/client/index.ts'))
+    const output = await loadImport(browserPlugins(root)('clh-css-global-inline'), recordingContext(), './theme.css', join(root, 'src/client/index.ts'))
 
     const css = stylesheetText(output, reference => `resolved:${reference}`)
     expect(css.split(`url(resolved:${WHALE_URL})`)).toHaveLength(3)
@@ -403,7 +403,7 @@ describe('client bundle package asset imports', () => {
     })
     const context = recordingContext()
 
-    const output = await loadImport(browserPlugins(root)('dsh-css-global-inline'), context, './theme.css', join(root, 'src/client/index.ts'))
+    const output = await loadImport(browserPlugins(root)('clh-css-global-inline'), context, './theme.css', join(root, 'src/client/index.ts'))
 
     const css = stylesheetText(output, reference => `resolved:${reference}`)
     expect(css).toContain(`resolved:${WHALE_URL}`)
@@ -421,7 +421,7 @@ describe('client bundle package asset imports', () => {
       ].join('\n'),
     })
 
-    const output = await loadImport(browserPlugins(root)('dsh-css-global-inline'), recordingContext(), './theme.css', join(root, 'src/client/index.ts'))
+    const output = await loadImport(browserPlugins(root)('clh-css-global-inline'), recordingContext(), './theme.css', join(root, 'src/client/index.ts'))
 
     const css = stylesheetText(output, reference => `resolved:${reference}`)
     expect(css).toContain('content:"__clhPackageAsset0__"')
@@ -432,7 +432,7 @@ describe('client bundle package asset imports', () => {
 
   it('rejects an uppercase extension, which the asset import types do not declare', async () => {
     const root = await assetPackage({ 'src/client/assets/whale.PNG': WHALE })
-    const { load } = hooks(browserPlugins(root)('dsh-package-asset'))
+    const { load } = hooks(browserPlugins(root)('clh-package-asset'))
     const asset = join(root, 'src/client/assets/whale.PNG')
 
     expect(() => load.call(recordingContext(), asset)).toThrow(`${asset} has an uppercase extension`)
@@ -444,7 +444,7 @@ describe('client bundle package asset imports', () => {
       'src/client/View.module.css': '.a { mask: url(\'./assets/whale(2x).png\'); }',
       'src/client/Bad.module.css': '.b { mask: url(\'./assets/whale(2x).png#part\'); }',
     })
-    const plugin = browserPlugins(root)('dsh-css-modules-inline')
+    const plugin = browserPlugins(root)('clh-css-modules-inline')
     const importer = join(root, 'src/client/index.ts')
 
     const output = await loadImport(plugin, recordingContext(), './View.module.css', importer)
@@ -460,7 +460,7 @@ describe('client bundle package asset imports', () => {
   it('rejects asset imports in the Node Client face', async () => {
     const root = await assetPackage({})
     const node = clientFaceConfigs(root, true).find(config => config.name === `${PACKAGE_NAME}/client-node`)
-    const { resolveId } = configPlugin(node, 'dsh-package-asset-browser-only')
+    const { resolveId } = configPlugin(node, 'clh-package-asset-browser-only')
     if (resolveId === undefined) throw new Error('browser-only guard has no resolveId hook')
     const importer = join(root, 'lib/types/client/index.js')
 
@@ -484,7 +484,7 @@ describe('client bundle stylesheet url()', () => {
     })
     const context = recordingContext()
 
-    const output = await loadImport(browserPlugins(root)('dsh-css-modules-inline'), context, './View.module.css', join(root, 'src/client/index.ts'))
+    const output = await loadImport(browserPlugins(root)('clh-css-modules-inline'), context, './View.module.css', join(root, 'src/client/index.ts'))
 
     expect(output).toContain(`context.asset(${JSON.stringify(WHALE_URL)})`)
     const css = stylesheetText(output, reference => `resolved:${reference}`)
@@ -501,8 +501,8 @@ describe('client bundle stylesheet url()', () => {
   })
 
   it.each([
-    ['dsh-css-global-inline', './theme.css'],
-    ['dsh-css-text-inline', './theme.css?inline'],
+    ['clh-css-global-inline', './theme.css'],
+    ['clh-css-text-inline', './theme.css?inline'],
   ] as const)('rewrites relative urls through %s', async (name, source) => {
     const root = await assetPackage({
       'src/client/assets/whale.png': WHALE,
@@ -523,7 +523,7 @@ describe('client bundle stylesheet url()', () => {
     const context = recordingContext()
 
     const output = await loadImport(
-      browserPlugins(root)('dsh-css-global-inline'),
+      browserPlugins(root)('clh-css-global-inline'),
       context,
       '../../node_modules/@fortune-sheet/react/dist/index.css',
       join(root, 'src/client/index.ts'),
@@ -544,7 +544,7 @@ describe('client bundle stylesheet url()', () => {
       'src/client/View.module.css': `.x { background: url(${url}); }`,
     })
 
-    await expect(loadImport(browserPlugins(root)('dsh-css-modules-inline'), recordingContext(), './View.module.css', join(root, 'src/client/index.ts')))
+    await expect(loadImport(browserPlugins(root)('clh-css-modules-inline'), recordingContext(), './View.module.css', join(root, 'src/client/index.ts')))
       .rejects.toThrow(message)
   })
 })
@@ -562,8 +562,8 @@ describe('client bundle dependency stylesheets', () => {
   }
 
   it.each([
-    ['dsh-css-global-inline', 'katex/dist/katex.css'],
-    ['dsh-css-text-inline', 'katex/dist/katex.css?inline'],
+    ['clh-css-global-inline', 'katex/dist/katex.css'],
+    ['clh-css-text-inline', 'katex/dist/katex.css?inline'],
   ] as const)('publishes the first url() source of each font face under lib/assets/vendor through %s', async (name, source) => {
     const root = await dependencyPackage({
       'dist/fonts/A.woff2': WOFF2,
@@ -583,7 +583,7 @@ describe('client bundle dependency stylesheets', () => {
     const owner = 'plugins/@cinlan/clh-client-asset-fixture/assets'
     const first = `${owner}/vendor/katex/dist/fonts/A-${packageAssetRevision(WOFF2)}.woff2`
     const ttf = `${owner}/vendor/katex/dist/fonts/B-${packageAssetRevision(TTF)}.ttf`
-    if (name === 'dsh-css-global-inline') expect(output).toContain(`context.asset(${JSON.stringify(first)})`)
+    if (name === 'clh-css-global-inline') expect(output).toContain(`context.asset(${JSON.stringify(first)})`)
     const css = stylesheetText(output, reference => `resolved:${reference}`)
     expect(css).toContain(`src:local(A),url(resolved:${first})format("woff2")}`)
     expect(css).toContain(`src:url(resolved:${ttf})format("truetype")}`)
@@ -613,7 +613,7 @@ describe('client bundle dependency stylesheets', () => {
     const context = recordingContext()
 
     const output = await loadImport(
-      browserPlugins(root)('dsh-css-modules-inline'), context, 'katex/dist/view.module.css', join(root, 'src/client/index.ts'),
+      browserPlugins(root)('clh-css-modules-inline'), context, 'katex/dist/view.module.css', join(root, 'src/client/index.ts'),
     )
 
     const first = `plugins/@cinlan/clh-client-asset-fixture/assets/vendor/katex/dist/fonts/A-${packageAssetRevision(WOFF2)}.woff2`
@@ -636,7 +636,7 @@ describe('client bundle dependency stylesheets', () => {
     })
     const context = recordingContext()
 
-    const output = await loadImport(browserPlugins(root)('dsh-css-text-inline'), context, './fonts.css?inline', join(root, 'src/client/index.ts'))
+    const output = await loadImport(browserPlugins(root)('clh-css-text-inline'), context, './fonts.css?inline', join(root, 'src/client/index.ts'))
 
     const owner = 'plugins/@cinlan/clh-client-asset-fixture/assets'
     expect(stylesheetText(output, reference => `resolved:${reference}`)).toContain(
@@ -658,7 +658,7 @@ describe('client bundle dependency stylesheets', () => {
     const context = recordingContext()
 
     const output = await loadImport(
-      browserPlugins(join(base, 'package'))('dsh-css-text-inline'),
+      browserPlugins(join(base, 'package'))('clh-css-text-inline'),
       context,
       '../../../shared/theme.css?inline',
       join(base, 'package/src/client/index.ts'),
@@ -675,7 +675,7 @@ describe('client bundle dependency stylesheets', () => {
     await writeFiles(root, { 'node_modules/outside.woff2': WOFF2 })
 
     await expect(loadImport(
-      browserPlugins(root)('dsh-css-global-inline'), recordingContext(), 'katex/dist/katex.css', join(root, 'src/client/index.ts'),
+      browserPlugins(root)('clh-css-global-inline'), recordingContext(), 'katex/dist/katex.css', join(root, 'src/client/index.ts'),
     )).rejects.toThrow(`${join(root, 'node_modules/outside.woff2')} is outside dependency katex`)
   })
 })
@@ -689,7 +689,7 @@ describe('client bundle asset output', () => {
       'lib/assets/icons/stale.svg': '<svg/>',
       'lib/assets/old/deep/stale.webp': 'webp',
     })
-    const { writeBundle } = browserPlugins(root)('dsh-package-asset')
+    const { writeBundle } = browserPlugins(root)('clh-package-asset')
     if (writeBundle === undefined) throw new Error('asset plugin has no writeBundle hook')
     const out = join(root, 'lib')
     const build = { meta: { watchMode: false } }
@@ -716,7 +716,7 @@ describe('client bundle asset output', () => {
       'lib/client.js': '',
       'lib/assets/whale-000000000000.png': WHALE,
     })
-    const { writeBundle } = browserPlugins(root)('dsh-package-asset')
+    const { writeBundle } = browserPlugins(root)('clh-package-asset')
     if (writeBundle === undefined) throw new Error('asset plugin has no writeBundle hook')
     const out = join(root, 'lib')
 

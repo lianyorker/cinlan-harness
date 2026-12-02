@@ -6,12 +6,20 @@ import { SessionReferenceError } from './config.ts'
 import type { SessionReferenceInput } from './types.ts'
 
 /** URI scheme reserved for Cinlan Harness session snapshots. */
-export const SESSION_REFERENCE_SCHEME = 'dsh-session:'
+export const SESSION_REFERENCE_SCHEME = 'clh-session:'
+
+/**
+ * Legacy scheme this repository wrote before the brand rename. Session
+ * references are persisted inside user message text, so text written by an
+ * earlier build must keep decoding; {@link SESSION_REFERENCE_SCHEME} is the
+ * only scheme this build emits.
+ */
+const LEGACY_SESSION_REFERENCE_SCHEME = 'clh-session:'
 
 /**
  * Encode any JavaScript session-id string as a canonical lossless URI.
  * @param sessionId - opaque session id to serialize.
- * @returns canonical `dsh-session:` URI.
+ * @returns canonical `clh-session:` URI.
  */
 export function encodeSessionReferenceUri(sessionId: SessionIdType): string {
   const payload = Buffer.from(JSON.stringify(sessionId), 'utf8').toString('base64url')
@@ -20,20 +28,23 @@ export function encodeSessionReferenceUri(sessionId: SessionIdType): string {
 
 /**
  * Decode and canonicalize one session-reference URI.
- * @param uri - complete canonical URI.
+ * @param uri - complete canonical URI, in the current or the legacy scheme.
  * @returns decoded session id.
  */
 export function decodeSessionReferenceUri(uri: string): SessionIdType {
-  if (!uri.startsWith(SESSION_REFERENCE_SCHEME)) {
+  const scheme = uri.startsWith(SESSION_REFERENCE_SCHEME)
+    ? SESSION_REFERENCE_SCHEME
+    : uri.startsWith(LEGACY_SESSION_REFERENCE_SCHEME) ? LEGACY_SESSION_REFERENCE_SCHEME : undefined
+  if (scheme === undefined) {
     throw invalidUri(uri)
   }
-  const payload = uri.slice(SESSION_REFERENCE_SCHEME.length)
+  const payload = uri.slice(scheme.length)
   if (!/^[A-Za-z0-9_-]+$/.test(payload)) throw invalidUri(uri)
   try {
     const parsed: unknown = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'))
     if (typeof parsed !== 'string') throw new TypeError('decoded session id is not a string')
     const sessionId = brandString<SessionIdType>(parsed)
-    if (encodeSessionReferenceUri(sessionId) !== uri) throw new TypeError('URI is not canonical')
+    if (encodeSessionReferenceUri(sessionId) !== `${SESSION_REFERENCE_SCHEME}${payload}`) throw new TypeError('URI is not canonical')
     return sessionId
   } catch (error: unknown) {
     throw invalidUri(uri, error)
@@ -68,7 +79,7 @@ export interface ParsedSessionReferenceText {
  */
 export function parseSessionReferenceText(text: string): ParsedSessionReferenceText {
   const references: SessionReferenceInput[] = []
-  const pattern = /@\[((?:\\.|[^\\\]])*)\]\((dsh-session:[^\s)]*)\)|(dsh-session:[A-Za-z0-9_-]+)/gu
+  const pattern = /@\[((?:\\.|[^\\\]])*)\]\(((?:clh|dsh)-session:[^\s)]*)\)|((?:clh|dsh)-session:[A-Za-z0-9_-]+)/gu
   const rendered = text.replace(pattern, (
     _match,
     rawLabel: string | undefined,

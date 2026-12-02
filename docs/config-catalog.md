@@ -10,7 +10,7 @@ Both language versions of this file are GENERATED from source (`scripts/gen-conf
 Each package entry labels its data with three identifiers: `inject` lists the service keys the plugin injects, so its `cordis.yml` tree must also load providers for those services; `refs` lists the referenced types that are not pasted here; `source` links the file that declares the config. Scope is the harness tier (`packages/`); the vendored cordis plugins a config tree may also load (the console logger, …) are pinned upstream source ([vendoring policy](../vendor/README.md)) and not catalogued here.
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-acp -->
-<a id="cinlan-aidsh-acp"></a>
+<a id="cinlanclh-acp"></a>
 
 ## `@cinlan/clh-acp`
 
@@ -34,7 +34,7 @@ export interface AcpConfig {
 <!-- END GENERATED config-catalog:@cinlan/clh-acp -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-action-cards -->
-<a id="cinlan-aidsh-action-cards"></a>
+<a id="cinlanclh-action-cards"></a>
 
 ## `@cinlan/clh-action-cards`
 
@@ -56,7 +56,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-action-cards -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-agent-default-model -->
-<a id="cinlan-aidsh-agent-default-model"></a>
+<a id="cinlanclh-agent-default-model"></a>
 
 ## `@cinlan/clh-agent-default-model`
 
@@ -77,7 +77,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-agent-default-model -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-agent-instructions -->
-<a id="cinlan-aidsh-agent-instructions"></a>
+<a id="cinlanclh-agent-instructions"></a>
 
 ## `@cinlan/clh-agent-instructions`
 
@@ -112,13 +112,13 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-agent-instructions -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-agent-loop -->
-<a id="cinlan-aidsh-agent-loop"></a>
+<a id="cinlanclh-agent-loop"></a>
 
 ## `@cinlan/clh-agent-loop`
 
 - `inject`: `agents` · `sessions` · `llm` · `tools` · `systemPrompt` · `sessionProjections`
 - `refs`: [`AgentOptions`](subsystems/core.md) · [`SessionId`](subsystems/core.md) · `Volatile` (`@cinlan/cosmokit`)
-- `source`: [`packages/core/agent-loop/src/index.ts:252`](../packages/core/agent-loop/src/index.ts)
+- `source`: [`packages/core/agent-loop/src/index.ts:251`](../packages/core/agent-loop/src/index.ts)
 
 ```ts config-catalog
 /** Agent-loop plugin configuration. */
@@ -144,7 +144,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-agent-loop -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-agent-preset -->
-<a id="cinlan-aidsh-agent-preset"></a>
+<a id="cinlanclh-agent-preset"></a>
 
 ## `@cinlan/clh-agent-preset`
 
@@ -159,7 +159,7 @@ export type Config = PresetDefinition
 <!-- END GENERATED config-catalog:@cinlan/clh-agent-preset -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-agent-preset-registry -->
-<a id="cinlan-aidsh-agent-preset-registry"></a>
+<a id="cinlanclh-agent-preset-registry"></a>
 
 ## `@cinlan/clh-agent-preset-registry`
 
@@ -170,8 +170,8 @@ export type Config = PresetDefinition
 ```ts config-catalog
 /** Registry selection policy. */
 export interface Config {
-  /** Deployment default when the caller omits a preset. */
-  default: string
+  /** Deployment default when the caller omits a preset. Without one, such a caller fails. */
+  default?: string
   /** User-selected default; edited through Settings. */
   selectedDefault: Volatile<string | undefined>
 }
@@ -179,7 +179,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-agent-preset-registry -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-agent-team -->
-<a id="cinlan-aidsh-agent-team"></a>
+<a id="cinlanclh-agent-team"></a>
 
 ## `@cinlan/clh-agent-team`
 
@@ -198,7 +198,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-agent-team -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-agent-tool-presentation -->
-<a id="cinlan-aidsh-agent-tool-presentation"></a>
+<a id="cinlanclh-agent-tool-presentation"></a>
 
 ## `@cinlan/clh-agent-tool-presentation`
 
@@ -208,7 +208,7 @@ export interface Config {
 ```ts config-catalog
 /**
  * Plugin config.
- * @deprecated Select the native or PTC executor plugin directly instead of configuring a mode.
+ * @deprecated Select the native or PTC root registry plugin directly instead of configuring a mode.
  */
 export interface Config {
   /**
@@ -224,7 +224,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-agent-tool-presentation -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-api-gateway -->
-<a id="cinlan-aidsh-api-gateway"></a>
+<a id="cinlanclh-api-gateway"></a>
 
 ## `@cinlan/clh-api-gateway`
 
@@ -250,7 +250,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-api-gateway -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-api-job-controller -->
-<a id="cinlan-aidsh-api-job-controller"></a>
+<a id="cinlanclh-api-job-controller"></a>
 
 ## `@cinlan/clh-api-job-controller`
 
@@ -269,7 +269,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-api-job-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-api-session-controller -->
-<a id="cinlan-aidsh-api-session-controller"></a>
+<a id="cinlanclh-api-session-controller"></a>
 
 ## `@cinlan/clh-api-session-controller`
 
@@ -288,7 +288,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-api-session-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-api-settings-controller -->
-<a id="cinlan-aidsh-api-settings-controller"></a>
+<a id="cinlanclh-api-settings-controller"></a>
 
 ## `@cinlan/clh-api-settings-controller`
 
@@ -304,7 +304,7 @@ export interface SettingsControllerInternals {
 <!-- END GENERATED config-catalog:@cinlan/clh-api-settings-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-api-terminal-controller -->
-<a id="cinlan-aidsh-api-terminal-controller"></a>
+<a id="cinlanclh-api-terminal-controller"></a>
 
 ## `@cinlan/clh-api-terminal-controller`
 
@@ -355,7 +355,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-api-terminal-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-api-workspace-controller -->
-<a id="cinlan-aidsh-api-workspace-controller"></a>
+<a id="cinlanclh-api-workspace-controller"></a>
 
 ## `@cinlan/clh-api-workspace-controller`
 
@@ -374,12 +374,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-api-workspace-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-api-workspace-files -->
-<a id="cinlan-aidsh-api-workspace-files"></a>
+<a id="cinlanclh-api-workspace-files"></a>
 
 ## `@cinlan/clh-api-workspace-files`
 
 - `inject`: `fs` · `sandboxPolicy` · `sessions` · `typert`
-- `source`: [`packages/api/workspace-files/src/index.ts:100`](../packages/api/workspace-files/src/index.ts)
+- `source`: [`packages/api/workspace-files/src/index.ts:104`](../packages/api/workspace-files/src/index.ts)
 
 ```ts config-catalog
 /** Deployment caps on one page, one listing, or one search. */
@@ -419,7 +419,7 @@ export interface SearchLimits {
 <!-- END GENERATED config-catalog:@cinlan/clh-api-workspace-files -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-attachment-local -->
-<a id="cinlan-aidsh-attachment-local"></a>
+<a id="cinlanclh-attachment-local"></a>
 
 ## `@cinlan/clh-attachment-local`
 
@@ -460,7 +460,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-attachment-local -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-bash-local -->
-<a id="cinlan-aidsh-bash-local"></a>
+<a id="cinlanclh-bash-local"></a>
 
 ## `@cinlan/clh-bash-local`
 
@@ -488,12 +488,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-bash-local -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-bash-sandbox -->
-<a id="cinlan-aidsh-bash-sandbox"></a>
+<a id="cinlanclh-bash-sandbox"></a>
 
 ## `@cinlan/clh-bash-sandbox`
 
 - `inject`: `subprocess` · `sandbox` · `sandboxPolicy`
-- `refs`: [`LocalConfig`](#cinlan-aidsh-bash-local)
+- `refs`: [`LocalConfig`](#cinlanclh-bash-local)
 - `source`: [`packages/shell/bash-sandbox/src/index.ts:36`](../packages/shell/bash-sandbox/src/index.ts)
 
 ```ts config-catalog
@@ -508,8 +508,99 @@ export type Config = LocalConfig
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-bash-sandbox -->
 
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-account -->
+<a id="cinlanclh-cinlan-account"></a>
+
+## `@cinlan/clh-cinlan-account`
+
+- `inject`: `credentials` · `authorization`
+- `source`: [`packages/account/cinlan-account/src/index.ts:39`](../packages/account/cinlan-account/src/index.ts)
+
+```ts config-catalog
+/** Deployment-specific platform and request deadlines. */
+export interface Config {
+  /** Platform origin serving auth-api and browser pages. */
+  platformOrigin?: string
+  /** Harness API origin for account notifications. */
+  harnessOrigin?: string
+  /** Native desktop identity for Host API and embedded Platform requests; null identifies the client as web. */
+  desktopPlatform?: 'darwin' | 'win32' | null
+  /** Optional frontend deployment selector for embedded Usage and Top-up pages. */
+  embeddedPageDist?: string
+  /** Exact HTTP(S) origin allowed to receive account tokens for inference and files. */
+  inferenceOrigin?: string
+  /** Allow HTTP only on loopback for the development Mock. */
+  allowLoopbackHttp?: boolean
+  /** Map authorization and completion pages to platformOrigin for private development proxies. */
+  rewriteBrowserOrigin?: boolean
+  /** Host-only headers for Platform and notification APIs; account authorization cannot be overridden. */
+  requestHeaders?: Record<string, string>
+  /** Overrides for profile, balance, notification and embedded Platform requests;
+   * Cookie pairs merge by name. Logout retains requestHeaders.
+   */
+  accountRequestHeaders?: Record<string, string>
+  /** Deadline for each platform HTTP request. */
+  requestTimeoutMs?: number
+  /** Deadline for recharge-wallet queries; timeout returns a failed balance outcome. */
+  balanceTimeoutMs?: number
+  /** Additional logout attempts after the first request fails, at most five. */
+  logoutMaxRetries?: number
+  /** Delay before the first logout retry; each later delay doubles. */
+  logoutRetryDelayMs?: number
+  /** Upper bound for the entire local attempt, even if the server advertises a longer TTL. */
+  attemptTimeoutMs?: number
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-account -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-chat-import -->
+<a id="cinlanclh-cinlan-chat-import"></a>
+
+## `@cinlan/clh-cinlan-chat-import`
+
+- `inject`: `typert` · `connection` · `sessionPersistence` · `workspaceRegistry`
+- `source`: [`packages/experimental/cinlan-chat-import/src/index.ts:36`](../packages/experimental/cinlan-chat-import/src/index.ts)
+
+```ts config-catalog
+/** Deployment limits of the importer. */
+export interface Config {
+  /** Most Sessions one import writes, choosing the conversations the export index lists as most recently updated. */
+  maxSessions: number
+  /** Largest export archive, in bytes, one upload may carry; the whole archive is held in memory while it is imported. */
+  maxUploadBytes: number
+  /** Largest declared uncompressed size, in bytes, of one archive entry; larger entries are not decompressed. */
+  maxEntryBytes: number
+  /** Largest UTF-8 size, in bytes, of an imported title, matching the session-title service's limit of the composition. */
+  maxTitleBytes: number
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-chat-import -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-git-local -->
+<a id="cinlanclh-cinlan-git-local"></a>
+
+## `@cinlan/clh-cinlan-git-local`
+
+- `inject`: `subprocess`
+- `source`: [`packages/cinlan/cinlan-git-local/src/index.ts:9`](../packages/cinlan/cinlan-git-local/src/index.ts)
+
+```ts config-catalog
+/** Deployment-controlled local Git command and observation limits. */
+export interface Config {
+  /** Git executable name or path resolved by the active subprocess provider. */
+  executable: string
+  /** Maximum captured stdout or stderr bytes for one observation. */
+  maxOutputBytes: number
+  /** Maximum commit count accepted from one log request. */
+  maxLogEntries: number
+  /** Milliseconds allowed for graceful subprocess termination. */
+  graceMs: number
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-git-local -->
+
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-cli-account -->
-<a id="cinlan-aidsh-cli-account"></a>
+<a id="cinlanclh-cli-account"></a>
 
 ## `@cinlan/clh-cli-account`
 
@@ -526,7 +617,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-cli-account -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-client-connection -->
-<a id="cinlan-aidsh-client-connection"></a>
+<a id="cinlanclh-client-connection"></a>
 
 ## `@cinlan/clh-client-connection`
 
@@ -569,7 +660,7 @@ export interface ConnectionRecoveryConfig {
 <!-- END GENERATED config-catalog:@cinlan/clh-client-connection -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-client-hmr -->
-<a id="cinlan-aidsh-client-hmr"></a>
+<a id="cinlanclh-client-hmr"></a>
 
 ## `@cinlan/clh-client-hmr`
 
@@ -586,11 +677,11 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-client-hmr -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-client-product-analytics -->
-<a id="cinlan-aidsh-client-product-analytics"></a>
+<a id="cinlanclh-client-product-analytics"></a>
 
 ## `@cinlan/clh-client-product-analytics`
 
-- `inject`: `deepseekAccount` · `productTelemetry`
+- `inject`: `cinlanAccount` · `productTelemetry`
 - `refs`: `Volatile` (`@cinlan/cordis`)
 - `source`: [`packages/client/product-analytics/src/index.ts:15`](../packages/client/product-analytics/src/index.ts)
 
@@ -610,7 +701,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-client-product-analytics -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-client-remote-connection -->
-<a id="cinlan-aidsh-client-remote-connection"></a>
+<a id="cinlanclh-client-remote-connection"></a>
 
 ## `@cinlan/clh-client-remote-connection`
 
@@ -648,7 +739,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-client-remote-connection -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-client-shortcuts -->
-<a id="cinlan-aidsh-client-shortcuts"></a>
+<a id="cinlanclh-client-shortcuts"></a>
 
 ## `@cinlan/clh-client-shortcuts`
 
@@ -668,7 +759,7 @@ export interface ShortcutsConfig {
 <!-- END GENERATED config-catalog:@cinlan/clh-client-shortcuts -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-client-ui-account-notifications -->
-<a id="cinlan-aidsh-client-ui-account-notifications"></a>
+<a id="cinlanclh-client-ui-account-notifications"></a>
 
 ## `@cinlan/clh-client-ui-account-notifications`
 
@@ -688,7 +779,7 @@ export interface AccountNotificationsConfig {
 <!-- END GENERATED config-catalog:@cinlan/clh-client-ui-account-notifications -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-client-ui-context-menu -->
-<a id="cinlan-aidsh-client-ui-context-menu"></a>
+<a id="cinlanclh-client-ui-context-menu"></a>
 
 ## `@cinlan/clh-client-ui-context-menu`
 
@@ -707,8 +798,65 @@ export interface ContextMenuConfig {
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-client-ui-context-menu -->
 
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-client-ui-office-frame-forwarding -->
+<a id="cinlanclh-client-ui-office-frame-forwarding"></a>
+
+## `@cinlan/clh-client-ui-office-frame-forwarding`
+
+- `inject`: `fs` · `sandboxPolicy`
+- `source`: [`packages/experimental/client-ui-office-frame-forwarding/src/config.ts:34`](../packages/experimental/client-ui-office-frame-forwarding/src/config.ts)
+
+```ts config-catalog
+/** Resolved settings passed to the Host service. */
+export interface Config {
+  /** Render-window margin on each side, as a fraction of the visible viewport, from 0 to 1. */
+  overscanViewports: number
+  /** Fraction of the overscan margin reserved before reanchoring, from 0 to 1. */
+  reanchorHysteresis: number
+  /** Milliseconds without a zoom change before requesting a new render window; 0 redraws immediately. */
+  zoomSettleMs: number
+  /** Consecutive texture-credit timeouts before requesting a visibility reset to reclaim idle surfaces. */
+  creditRetryLimit: number
+  /** Maximum RGBA bytes in one page preview and total bytes retained in the document's page-preview cache. */
+  maxPagePreviewBytes: number
+  /**
+   * Native GPU rendering backend: `ganesh` selects Skia Ganesh and `graphite` selects Skia Graphite through WebGPU.
+   * Opening fails when the selected GPU backend is unavailable; the view uses its format-specific fallback.
+   */
+  renderBackend: OfficeRenderBackend
+  /** Native slideshow scheduling target in frames per second; delivery may be slower. */
+  presentationFrameRate: number
+  /** Maximum source document size in bytes. */
+  maxDocumentBytes: number
+  /** Milliseconds an open document can wait for its first or next renderer lease. */
+  orphanRetentionMs: number
+  /** Deadline for the initial open and for each native operation after an editor has started. */
+  operationTimeoutMs: number
+  /**
+   * Deadline for an engine to connect to its frame-forwarding channel; shorter than `operationTimeoutMs`, whose expiry
+   * ends the engine.
+   */
+  channelConnectTimeoutMs: number
+  /** Renderer deadline for a requested frame and for the first slideshow frame of each viewport, in milliseconds. */
+  frameTimeoutMs: number
+  /**
+   * Channels a document may replace without the user asking within `automaticReconnectWindowMs`, after Desktop lost
+   * its frames; 0 leaves every replacement to the user. A frame of the new channel can crash Chromium's GPU process
+   * again, and Chromium stops compositing on the GPU after 3 recent crashes, forgiving one every 5 minutes; one
+   * replacement per 10 minutes keeps the crashes such replacements cause below that limit.
+   */
+  automaticReconnects: number
+  /** Sliding window of `automaticReconnects`, in milliseconds. */
+  automaticReconnectWindowMs: number
+}
+
+/** Native GPU drawing backend: Skia Ganesh or Skia Graphite through WebGPU. */
+export type OfficeRenderBackend = 'ganesh' | 'graphite'
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-client-ui-office-frame-forwarding -->
+
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-client-ui-plugin-manager -->
-<a id="cinlan-aidsh-client-ui-plugin-manager"></a>
+<a id="cinlanclh-client-ui-plugin-manager"></a>
 
 ## `@cinlan/clh-client-ui-plugin-manager`
 
@@ -728,7 +876,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-client-ui-plugin-manager -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-client-ui-settings-account -->
-<a id="cinlan-aidsh-client-ui-settings-account"></a>
+<a id="cinlanclh-client-ui-settings-account"></a>
 
 ## `@cinlan/clh-client-ui-settings-account`
 
@@ -774,7 +922,7 @@ export type OnboardingProcess = 'compact' | 'standard' | 'detailed'
 <!-- END GENERATED config-catalog:@cinlan/clh-client-ui-settings-account -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-client-ui-settings-models -->
-<a id="cinlan-aidsh-client-ui-settings-models"></a>
+<a id="cinlanclh-client-ui-settings-models"></a>
 
 ## `@cinlan/clh-client-ui-settings-models`
 
@@ -794,7 +942,7 @@ export interface ModelsConfig {
 <!-- END GENERATED config-catalog:@cinlan/clh-client-ui-settings-models -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-client-ui-sidebar-documentpreview -->
-<a id="cinlan-aidsh-client-ui-sidebar-documentpreview"></a>
+<a id="cinlanclh-client-ui-sidebar-documentpreview"></a>
 
 ## `@cinlan/clh-client-ui-sidebar-documentpreview`
 
@@ -838,7 +986,7 @@ export interface ExcelLimits {
 <!-- END GENERATED config-catalog:@cinlan/clh-client-ui-sidebar-documentpreview -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-client-ui-theme -->
-<a id="cinlan-aidsh-client-ui-theme"></a>
+<a id="cinlanclh-client-ui-theme"></a>
 
 ## `@cinlan/clh-client-ui-theme`
 
@@ -870,7 +1018,7 @@ export type ThemePreference = typeof THEME_PREFERENCES[number]
 <!-- END GENERATED config-catalog:@cinlan/clh-client-ui-theme -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-client-ui-trajectory -->
-<a id="cinlan-aidsh-client-ui-trajectory"></a>
+<a id="cinlanclh-client-ui-trajectory"></a>
 
 ## `@cinlan/clh-client-ui-trajectory`
 
@@ -887,7 +1035,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-client-ui-trajectory -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-compaction-basic -->
-<a id="cinlan-aidsh-compaction-basic"></a>
+<a id="cinlanclh-compaction-basic"></a>
 
 ## `@cinlan/clh-compaction-basic`
 
@@ -936,7 +1084,7 @@ export interface ModelCompactPolicyConfig extends CompactionPolicyConfig {
 <!-- END GENERATED config-catalog:@cinlan/clh-compaction-basic -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-compaction-tool-result-pruner -->
-<a id="cinlan-aidsh-compaction-tool-result-pruner"></a>
+<a id="cinlanclh-compaction-tool-result-pruner"></a>
 
 ## `@cinlan/clh-compaction-tool-result-pruner`
 
@@ -957,12 +1105,12 @@ export interface ToolResultPruneConfig {
 <!-- END GENERATED config-catalog:@cinlan/clh-compaction-tool-result-pruner -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-cordis-host-runner -->
-<a id="cinlan-aidsh-cordis-host-runner"></a>
+<a id="cinlanclh-cordis-host-runner"></a>
 
 ## `@cinlan/clh-cordis-host-runner`
 
 - `inject`: `tools`
-- `source`: [`packages/extensions/cordis-host-runner/src/index.ts:107`](../packages/extensions/cordis-host-runner/src/index.ts)
+- `source`: [`packages/extensions/cordis-host-runner/src/index.ts:109`](../packages/extensions/cordis-host-runner/src/index.ts)
 
 ```ts config-catalog
 /** Runner configuration. */
@@ -976,7 +1124,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-cordis-host-runner -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-credentials-local -->
-<a id="cinlan-aidsh-credentials-local"></a>
+<a id="cinlanclh-credentials-local"></a>
 
 ## `@cinlan/clh-credentials-local`
 
@@ -998,7 +1146,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-credentials-local -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-cua-macos -->
-<a id="cinlan-aidsh-cua-macos"></a>
+<a id="cinlanclh-cua-macos"></a>
 
 ## `@cinlan/clh-cua-macos`
 
@@ -1032,7 +1180,7 @@ export type SourceSigning = 'ad-hoc' | {
 <!-- END GENERATED config-catalog:@cinlan/clh-cua-macos -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-cua-mcp -->
-<a id="cinlan-aidsh-cua-mcp"></a>
+<a id="cinlanclh-cua-mcp"></a>
 
 ## `@cinlan/clh-cua-mcp`
 
@@ -1061,7 +1209,7 @@ export type ConsentMode = 'allow' | 'elicit'
 <!-- END GENERATED config-catalog:@cinlan/clh-cua-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-cua-windows -->
-<a id="cinlan-aidsh-cua-windows"></a>
+<a id="cinlanclh-cua-windows"></a>
 
 ## `@cinlan/clh-cua-windows`
 
@@ -1076,80 +1224,14 @@ export interface Config extends CuaConfig {
   windowsPowerShellPath: string
   /** Milliseconds between application-readiness and clipboard-release observations. */
   pollIntervalMs: number
+  /** Maximum distinct UIA notifications per diff read. The Windows helper defaults to 50. */
+  maxDiffNotifications?: number
 }
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-cua-windows -->
 
-<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-account -->
-<a id="cinlan-aidsh-cinlan-account"></a>
-
-## `@cinlan/clh-cinlan-account`
-
-- `inject`: `credentials` · `authorization`
-- `source`: [`packages/account/cinlan-account/src/index.ts:39`](../packages/account/cinlan-account/src/index.ts)
-
-```ts config-catalog
-/** Deployment-specific platform and request deadlines. */
-export interface Config {
-  /** Platform origin serving auth-api and browser pages. */
-  platformOrigin?: string
-  /** Harness API origin for account notifications. */
-  harnessOrigin?: string
-  /** Native desktop identity for Host API and embedded Platform requests; null identifies the client as web. */
-  desktopPlatform?: 'darwin' | 'win32' | null
-  /** Optional frontend deployment selector for embedded Usage and Top-up pages. */
-  embeddedPageDist?: string
-  /** Exact HTTP(S) origin allowed to receive account tokens for inference and files. */
-  inferenceOrigin?: string
-  /** Allow HTTP only on loopback for the development Mock. */
-  allowLoopbackHttp?: boolean
-  /** Map authorization and completion pages to platformOrigin for private development proxies. */
-  rewriteBrowserOrigin?: boolean
-  /** Host-only headers for Platform and notification APIs; account authorization cannot be overridden. */
-  requestHeaders?: Record<string, string>
-  /** Overrides for profile, balance, notification and embedded Platform requests;
-   * Cookie pairs merge by name. Logout retains requestHeaders.
-   */
-  accountRequestHeaders?: Record<string, string>
-  /** Deadline for each platform HTTP request. */
-  requestTimeoutMs?: number
-  /** Deadline for recharge-wallet queries; timeout returns a failed balance outcome. */
-  balanceTimeoutMs?: number
-  /** Additional logout attempts after the first request fails, at most five. */
-  logoutMaxRetries?: number
-  /** Delay before the first logout retry; each later delay doubles. */
-  logoutRetryDelayMs?: number
-  /** Upper bound for the entire local attempt, even if the server advertises a longer TTL. */
-  attemptTimeoutMs?: number
-}
-```
-<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-account -->
-
-<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-chat-import -->
-<a id="cinlan-aidsh-cinlan-chat-import"></a>
-
-## `@cinlan/clh-cinlan-chat-import`
-
-- `inject`: `typert` · `connection` · `sessionPersistence` · `workspaceRegistry`
-- `source`: [`packages/experimental/cinlan-chat-import/src/index.ts:36`](../packages/experimental/cinlan-chat-import/src/index.ts)
-
-```ts config-catalog
-/** Deployment limits of the importer. */
-export interface Config {
-  /** Most Sessions one import writes, choosing the conversations the export index lists as most recently updated. */
-  maxSessions: number
-  /** Largest export archive, in bytes, one upload may carry; the whole archive is held in memory while it is imported. */
-  maxUploadBytes: number
-  /** Largest declared uncompressed size, in bytes, of one archive entry; larger entries are not decompressed. */
-  maxEntryBytes: number
-  /** Largest UTF-8 size, in bytes, of an imported title, matching the session-title service's limit of the composition. */
-  maxTitleBytes: number
-}
-```
-<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-chat-import -->
-
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-dingtalk -->
-<a id="cinlan-aidsh-dingtalk"></a>
+<a id="cinlanclh-dingtalk"></a>
 
 ## `@cinlan/clh-dingtalk`
 
@@ -1171,8 +1253,134 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-dingtalk -->
 
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-environment -->
+<a id="cinlanclh-environment"></a>
+
+## `@cinlan/clh-environment`
+
+- `source`: [`packages/experimental/environment/src/index.ts:34`](../packages/experimental/environment/src/index.ts)
+
+```ts config-catalog
+/** Connection and execution bounds shared by registered environments. */
+export interface Config {
+  /** Largest frame in either direction; a larger message travels as several frames. At least 1024 and at most `maxMessageBytes`. */
+  maxFrameBytes: number
+  /**
+   * Largest encoded message in either direction: a run's source, arguments and method names, its result, or one origin
+   * call or result. It also bounds `exec` output. At least 1024.
+   */
+  maxMessageBytes: number
+  /** Largest number of outstanding runs, and of outstanding host calls from the daemon. */
+  maxPending: number
+  /**
+   * Time the daemon has to answer a cancelled run before the connection closes and the next run reconnects. The daemon
+   * terminates the worker thread of a run that has not stopped within half of it.
+   */
+  cancelGraceMs: number
+  /** Time between SIGTERM and SIGKILL for the process groups of a run's remaining `exec` calls. */
+  killGraceMs: number
+  /** Time to open a channel and complete the handshake, excluding time a person spends confirming trust. */
+  connectTimeoutMs: number
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-environment -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-environment-local -->
+<a id="cinlanclh-environment-local"></a>
+
+## `@cinlan/clh-environment-local`
+
+- `inject`: `environments` · `subprocess`
+- `source`: [`packages/experimental/environment-local/src/index.ts:16`](../packages/experimental/environment-local/src/index.ts)
+
+```ts config-catalog
+/** One local execution environment. */
+export interface Config {
+  /** Stable provider-owned registry key. */
+  handle: string
+  /** Name shown to users. */
+  displayName: string
+  /** Absolute working directory of the execution process. */
+  cwd: string
+  /** Node executable used to start the execution process. */
+  node: string
+  /** Daemon entry; omission uses the installed environment package's bundle. */
+  daemon?: string
+  /** Additional daemon termination grace after allowing its exec process groups their negotiated grace. */
+  killGraceMs: number
+  /** Retained bytes of daemon standard error. */
+  maxStderrBytes: number
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-environment-local -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-environment-ssh -->
+<a id="cinlanclh-environment-ssh"></a>
+
+## `@cinlan/clh-environment-ssh`
+
+- `inject`: `environments` · `subprocess`
+- `source`: [`packages/experimental/environment-ssh/src/index.ts:31`](../packages/experimental/environment-ssh/src/index.ts)
+
+```ts config-catalog
+/** One SSH environment; no model argument selects these values. */
+export interface Config {
+  /** Provider-owned registry key; omission derives it from the SSH destination. */
+  handle?: string
+  /** User-facing name; omission uses the SSH destination. */
+  displayName?: string
+  /** OpenSSH configuration file; omission uses the normal OpenSSH search. */
+  configFile?: string
+  /** OpenSSH destination or `ssh_config` alias; user, key and proxy settings come from the user's OpenSSH configuration. */
+  host: string
+  /** Absolute daemon destination; omission uses ~/.cache/dsh/environment/daemon.js on the remote machine. */
+  daemonPath?: string
+  /** Node executable on the destination. */
+  node: string
+  /** `SHA256:` host-key fingerprints trusted without confirmation when the host is not yet in known_hosts. */
+  hostKeys: string[]
+  /** Absolute known_hosts file where trusted keys are recorded; read before the user's own files. Omission uses the CLH state directory. */
+  knownHostsFile?: string
+  /** `ssh` argv prefix; it cannot contain options, so the transport's host-key options always apply. Use ssh_config for options. */
+  ssh: string[]
+  /** `ssh-keygen` argv prefix. */
+  sshKeygen: string[]
+  /** Grace between termination and forced kill of OpenSSH processes. */
+  killGraceMs: number
+  /** Retained bytes of OpenSSH standard error and helper output. */
+  maxOutputBytes: number
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-environment-ssh -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-environment-ssh-config -->
+<a id="cinlanclh-environment-ssh-config"></a>
+
+## `@cinlan/clh-environment-ssh-config`
+
+- `inject`: `environments`
+- `refs`: [`SshEnvironment`](../packages/experimental/environment-ssh/src/index.ts)
+- `source`: [`packages/experimental/environment-ssh-config/src/index.ts:19`](../packages/experimental/environment-ssh-config/src/index.ts)
+
+```ts config-catalog
+/** Discovery source and common SSH-provider configuration. */
+export interface Config {
+  /** User SSH configuration; Include paths follow OpenSSH's user-directory rules. */
+  file: string
+  /** Stable prefix used before each declared Host alias. */
+  handlePrefix?: string
+  /** Optional alias allowlist; an empty list selects all concrete aliases. */
+  hosts: string[]
+  /** Milliseconds without further changes to the watched files and directories before discovery runs again. */
+  debounceMs: number
+  /** Common daemon and transport settings; each alias supplies host, handle, displayName and configFile. */
+  ssh: Omit<Partial<SshEnvironment.Config>, 'host' | 'handle' | 'displayName' | 'configFile'>
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-environment-ssh-config -->
+
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-api-speech-to-text -->
-<a id="cinlan-aidsh-experimental-api-speech-to-text"></a>
+<a id="cinlanclh-experimental-api-speech-to-text"></a>
 
 ## `@cinlan/clh-experimental-api-speech-to-text`
 
@@ -1191,7 +1399,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-api-speech-to-text -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-browser-use-chrome-devtools-mcp -->
-<a id="cinlan-aidsh-experimental-browser-use-chrome-devtools-mcp"></a>
+<a id="cinlanclh-experimental-browser-use-chrome-devtools-mcp"></a>
 
 ## `@cinlan/clh-experimental-browser-use-chrome-devtools-mcp`
 
@@ -1206,7 +1414,7 @@ export type Config = BrowserMcpConfig
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-browser-use-chrome-devtools-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-browser-use-playwright-mcp -->
-<a id="cinlan-aidsh-experimental-browser-use-playwright-mcp"></a>
+<a id="cinlanclh-experimental-browser-use-playwright-mcp"></a>
 
 ## `@cinlan/clh-experimental-browser-use-playwright-mcp`
 
@@ -1221,7 +1429,7 @@ export type Config = BrowserMcpConfig
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-browser-use-playwright-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-browser-use-stagehand-native -->
-<a id="cinlan-aidsh-experimental-browser-use-stagehand-native"></a>
+<a id="cinlanclh-experimental-browser-use-stagehand-native"></a>
 
 ## `@cinlan/clh-experimental-browser-use-stagehand-native`
 
@@ -1261,12 +1469,12 @@ export interface StagehandModelConfig {
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-browser-use-stagehand-native -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-claude-code-mods -->
-<a id="cinlan-aidsh-experimental-claude-code-mods"></a>
+<a id="cinlanclh-experimental-claude-code-mods"></a>
 
 ## `@cinlan/clh-experimental-claude-code-mods`
 
 - `inject`: `workingDirectory` · `agents`
-- `source`: [`packages/experimental/claude-code-mods/src/index.ts:55`](../packages/experimental/claude-code-mods/src/index.ts)
+- `source`: [`packages/experimental/claude-code-mods/src/index.ts:54`](../packages/experimental/claude-code-mods/src/index.ts)
 
 ```ts config-catalog
 /** Plugin config: the limits mod hooks run under. */
@@ -1288,7 +1496,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-claude-code-mods -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-client-ui-cot-translation -->
-<a id="cinlan-aidsh-experimental-client-ui-cot-translation"></a>
+<a id="cinlanclh-experimental-client-ui-cot-translation"></a>
 
 ## `@cinlan/clh-experimental-client-ui-cot-translation`
 
@@ -1316,12 +1524,12 @@ export interface CotTranslationPreferences {
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-client-ui-cot-translation -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-client-ui-forge -->
-<a id="cinlan-aidsh-experimental-client-ui-forge"></a>
+<a id="cinlanclh-experimental-client-ui-forge"></a>
 
 ## `@cinlan/clh-experimental-client-ui-forge`
 
 - `inject`: `forge` · `forgeSession` · `sessionProjections` · `workingDirectory` · `fs` · `subprocess` · `sandbox` · `sandboxPolicy` · `agents`
-- `source`: [`packages/experimental/client-ui-forge/src/types.ts:587`](../packages/experimental/client-ui-forge/src/types.ts)
+- `source`: [`packages/experimental/client-ui-forge/src/types.ts:659`](../packages/experimental/client-ui-forge/src/types.ts)
 
 ```ts config-catalog
 /** Host settings of the forge panel Remote. */
@@ -1389,7 +1597,7 @@ export interface Config {
   reviewListIntervalMs?: number
   /** Milliseconds between two reads of the review page's navigation count while it is shown. */
   reviewCountIntervalMs?: number
-  /** Largest delay in milliseconds between two reads of the review page's lists or count after consecutive failures. */
+  /** Largest delay in milliseconds between two reads of the review page's lists or count on one host after its consecutive failed reads. */
   reviewMaxBackoffMs?: number
   /** Most change requests one review page list shows, capped by each provider's own limit. */
   reviewPageSize?: number
@@ -1398,7 +1606,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-client-ui-forge -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-computer-use-cua-driver-mcp -->
-<a id="cinlan-aidsh-experimental-computer-use-cua-driver-mcp"></a>
+<a id="cinlanclh-experimental-computer-use-cua-driver-mcp"></a>
 
 ## `@cinlan/clh-experimental-computer-use-cua-driver-mcp`
 
@@ -1422,11 +1630,11 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-computer-use-cua-driver-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-forge -->
-<a id="cinlan-aidsh-experimental-forge"></a>
+<a id="cinlanclh-experimental-forge"></a>
 
 ## `@cinlan/clh-experimental-forge`
 
-- `source`: [`packages/experimental/forge/src/types.ts:833`](../packages/experimental/forge/src/types.ts)
+- `source`: [`packages/experimental/forge/src/types.ts:932`](../packages/experimental/forge/src/types.ts)
 
 ```ts config-catalog
 /** Poll cadence and fetch deadline for watched change requests. */
@@ -1444,20 +1652,24 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-forge -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-forge-github -->
-<a id="cinlan-aidsh-experimental-forge-github"></a>
+<a id="cinlanclh-experimental-forge-github"></a>
 
 ## `@cinlan/clh-experimental-forge-github`
 
 - `inject`: `forge`
-- `source`: [`packages/experimental/forge-github/src/index.ts:19`](../packages/experimental/forge-github/src/index.ts)
+- `refs`: `Volatile` (`@cinlan/cordis`)
+- `source`: [`packages/experimental/forge-github/src/index.ts:22`](../packages/experimental/forge-github/src/index.ts)
 
 ```ts config-catalog
 /** GitHub CLI executable, served hosts, and invocation limits. */
 export interface Config {
   /** GitHub CLI executable name or absolute host path. */
   ghCommand?: string
-  /** Host names this provider serves; list GitHub Enterprise hosts explicitly. */
-  hosts?: string[]
+  /**
+   * Host names this provider serves, at least one; list GitHub Enterprise hosts explicitly. Editable live: the
+   * provider registers again with the new list.
+   */
+  hosts: Volatile<string[]>
   /** Deadline in milliseconds for one `gh` invocation. */
   timeoutMs?: number
   /** Maximum captured bytes per `gh` output stream and combined JSON bytes of one complete check read or review read. */
@@ -1485,7 +1697,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-forge-github -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-forge-session -->
-<a id="cinlan-aidsh-experimental-forge-session"></a>
+<a id="cinlanclh-experimental-forge-session"></a>
 
 ## `@cinlan/clh-experimental-forge-session`
 
@@ -1502,7 +1714,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-forge-session -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-inspector -->
-<a id="cinlan-aidsh-experimental-inspector"></a>
+<a id="cinlanclh-experimental-inspector"></a>
 
 ## `@cinlan/clh-experimental-inspector`
 
@@ -1571,18 +1783,20 @@ export interface InspectorOptions {
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-inspector -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-speech-to-text -->
-<a id="cinlan-aidsh-experimental-speech-to-text"></a>
+<a id="cinlanclh-experimental-speech-to-text"></a>
 
 ## `@cinlan/clh-experimental-speech-to-text`
 
 - `refs`: `Volatile` (`@cinlan/cordis`)
-- `source`: [`packages/experimental/speech-to-text/src/index.ts:20`](../packages/experimental/speech-to-text/src/index.ts)
+- `source`: [`packages/experimental/speech-to-text/src/index.ts:31`](../packages/experimental/speech-to-text/src/index.ts)
 
 ```ts config-catalog
 /** Live selection read before a transcription starts; `configure()` writes it through the profile. */
 export interface Config {
-  /** Registered provider selected when the caller omits an id. */
+  /** Registered provider selected when the caller omits an id, or `auto` to follow `autoOrder`. */
   defaultProvider: Volatile<string>
+  /** Provider ids considered by automatic selection, in preference order; required while `defaultProvider` is `auto`. */
+  autoOrder: string[]
   /** Provider language hint selected when the caller omits one. */
   language: Volatile<string>
 }
@@ -1590,7 +1804,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-speech-to-text -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-speech-to-text-sensevoice -->
-<a id="cinlan-aidsh-experimental-speech-to-text-sensevoice"></a>
+<a id="cinlanclh-experimental-speech-to-text-sensevoice"></a>
 
 ## `@cinlan/clh-experimental-speech-to-text-sensevoice`
 
@@ -1651,7 +1865,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-speech-to-text-sensevoice -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-subagent-oar -->
-<a id="cinlan-aidsh-experimental-subagent-oar"></a>
+<a id="cinlanclh-experimental-subagent-oar"></a>
 
 ## `@cinlan/clh-experimental-subagent-oar`
 
@@ -1680,7 +1894,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-subagent-oar -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-tool-subagent-oar -->
-<a id="cinlan-aidsh-experimental-tool-subagent-oar"></a>
+<a id="cinlanclh-experimental-tool-subagent-oar"></a>
 
 ## `@cinlan/clh-experimental-tool-subagent-oar`
 
@@ -1699,7 +1913,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-tool-subagent-oar -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-translator -->
-<a id="cinlan-aidsh-experimental-translator"></a>
+<a id="cinlanclh-experimental-translator"></a>
 
 ## `@cinlan/clh-experimental-translator`
 
@@ -1721,9 +1935,9 @@ export interface Config {
   /** Maximum anonymous JSON-body bytes or paid assembled UTF-8 translation bytes. */
   maxResponseBytes: number
   /** Deadline for native admission and complete translation output, in milliseconds. */
-  deepseekTimeoutMs: number
+  cinlanTimeoutMs: number
   /** Requested output-token cap for independent native Flash translation. */
-  deepseekMaxOutputTokens: number
+  cinlanMaxOutputTokens: number
 }
 
 /** Explicit anonymous endpoint or native paid model route. */
@@ -1738,13 +1952,13 @@ export type PaidTranslationProvider = 'cinlan-account' | 'cinlan-official'
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-translator -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-experimental-worktree -->
-<a id="cinlan-aidsh-experimental-worktree"></a>
+<a id="cinlanclh-experimental-worktree"></a>
 
 ## `@cinlan/clh-experimental-worktree`
 
 - `inject`: `workingDirectory` · `fs` · `subprocess` · `sandbox` · `sandboxPolicy` · `sessionProjections`
 - `refs`: `Volatile` (`@cinlan/cordis`)
-- `source`: [`packages/experimental/worktree/src/index.ts:45`](../packages/experimental/worktree/src/index.ts)
+- `source`: [`packages/experimental/worktree/src/index.ts:46`](../packages/experimental/worktree/src/index.ts)
 
 ```ts config-catalog
 /** Worktree location, generated names, executables, subprocess resource limits, and the archive cleanup switch. */
@@ -1774,29 +1988,32 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-experimental-worktree -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-feishu -->
-<a id="cinlan-aidsh-feishu"></a>
+<a id="cinlanclh-feishu"></a>
 
 ## `@cinlan/clh-feishu`
 
-- `inject`: `cliAccounts` · `skills`
-- `source`: [`packages/connector/feishu/src/index.ts:30`](../packages/connector/feishu/src/index.ts)
+- `inject`: `cliAccounts` · `skills` · `subprocess`
+- `source`: [`packages/connector/feishu/src/index.ts:33`](../packages/connector/feishu/src/index.ts)
 
 ```ts config-catalog
 /** Where lark-cli is. */
 export interface Config {
-  /** Absolute directory holding the `lark-cli` executable; defaults to the installed `@larksuite/cli` package. */
+  /**
+   * Absolute directory holding the `lark-cli` executable, which the plugin then never downloads. Defaults to the
+   * installed `@larksuite/cli` package.
+   */
   binDir?: string
 }
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-feishu -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-file-reference-local -->
-<a id="cinlan-aidsh-file-reference-local"></a>
+<a id="cinlanclh-file-reference-local"></a>
 
 ## `@cinlan/clh-file-reference-local`
 
 - `inject`: `agents` · `workingDirectory`
-- `source`: [`packages/context/file-reference-local/src/index.ts:27`](../packages/context/file-reference-local/src/index.ts)
+- `source`: [`packages/context/file-reference-local/src/index.ts:26`](../packages/context/file-reference-local/src/index.ts)
 
 ```ts config-catalog
 /** Local file-reference discovery configuration. */
@@ -1812,20 +2029,24 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-file-reference-local -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-forge-gitlab -->
-<a id="cinlan-aidsh-forge-gitlab"></a>
+<a id="cinlanclh-forge-gitlab"></a>
 
 ## `@cinlan/clh-forge-gitlab`
 
 - `inject`: `forge`
-- `source`: [`packages/experimental/forge-gitlab/src/index.ts:19`](../packages/experimental/forge-gitlab/src/index.ts)
+- `refs`: `Volatile` (`@cinlan/cordis`)
+- `source`: [`packages/experimental/forge-gitlab/src/index.ts:22`](../packages/experimental/forge-gitlab/src/index.ts)
 
 ```ts config-catalog
 /** GitLab CLI executable, served hosts, and read limits. */
 export interface Config {
   /** GitLab CLI executable name or absolute host path. */
   glabCommand?: string
-  /** Host names this provider serves; list self-managed GitLab hosts explicitly. */
-  hosts?: string[]
+  /**
+   * Host names this provider serves, at least one; list self-managed GitLab hosts explicitly. Editable live: the
+   * provider registers again with the new list.
+   */
+  hosts: Volatile<string[]>
   /** Deadline in milliseconds for one `glab` invocation. */
   timeoutMs?: number
   /** Maximum captured bytes per `glab` output stream and combined JSON bytes of one complete check read or review read. */
@@ -1834,7 +2055,11 @@ export interface Config {
   maxReviewThreads?: number
   /** Most commits one merge request commit listing returns, the oldest ones when there are more. */
   maxCommits?: number
-  /** Most merge requests one status query reads; GitLab refuses a query over its complexity limit, which halves the batch. */
+  /**
+   * Most merge requests one status query reads, 1 by default: in a query that reads several, GitLab 19.5 reports a
+   * mergeable merge request after the first as conflicting. GitLab refuses a query over its complexity limit, which
+   * halves the batch.
+   */
   statusBatchSize?: number
   /** Most `glab` processes one status fetch runs at once. */
   maxConcurrentRequests?: number
@@ -1844,12 +2069,49 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-forge-gitlab -->
 
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-frame-forwarding -->
+<a id="cinlanclh-frame-forwarding"></a>
+
+## `@cinlan/clh-frame-forwarding`
+
+- `source`: [`packages/experimental/frame-forwarding/src/config.ts:13`](../packages/experimental/frame-forwarding/src/config.ts)
+
+```ts config-catalog
+/** Receiver limits passed to the Host service. */
+export interface Config {
+  /** Maximum surfaces per channel. Video needs one displayed surface, one in flight and one for the producer to render into. */
+  maxFrames: number
+  /**
+   * Native surface allocation budget that every channel of the Desktop window shares, including idle pooled surfaces:
+   * `auto` is half of physical memory and at least 256 MiB. The budget never exceeds physical memory; a larger byte
+   * count is reduced to it with a Host warning when the first channel opens. A producer whose allocation does not fit
+   * waits until other channels return surfaces.
+   */
+  maxBytes: 'auto' | number
+  /**
+   * Deadline for adapter detection, native frame delivery including each Desktop shared-texture exchange, producer
+   * handshakes, and producer acknowledgements, in milliseconds. A frame's presentation through Desktop waits at most
+   * 30000 of them, Desktop's limit.
+   */
+  requestTimeoutMs: number
+  /** Maximum control requests per producer connection awaiting acknowledgement. */
+  maxPendingRequests: number
+  /**
+   * Channel events retained for a renderer that has not read them yet. A newer state of a channel replaces its queued
+   * one; beyond the limit the unread events become one snapshot of every channel's state, including unread closures of
+   * channels already torn down, and unread frame errors are dropped.
+   */
+  maxQueuedEvents: number
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-frame-forwarding -->
+
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-fs-local -->
-<a id="cinlan-aidsh-fs-local"></a>
+<a id="cinlanclh-fs-local"></a>
 
 ## `@cinlan/clh-fs-local`
 
-- `source`: [`packages/fs/fs-local/src/index.ts:52`](../packages/fs/fs-local/src/index.ts)
+- `source`: [`packages/fs/fs-local/src/index.ts:53`](../packages/fs/fs-local/src/index.ts)
 
 ```ts config-catalog
 /** Configuration for the local filesystem backend. */
@@ -1866,12 +2128,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-fs-local -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-fs-sandbox -->
-<a id="cinlan-aidsh-fs-sandbox"></a>
+<a id="cinlanclh-fs-sandbox"></a>
 
 ## `@cinlan/clh-fs-sandbox`
 
 - `inject`: `sandboxPolicy`
-- `refs`: [`LocalConfig`](#cinlan-aidsh-fs-local)
+- `refs`: [`LocalConfig`](#cinlanclh-fs-local)
 - `source`: [`packages/fs/fs-sandbox/src/index.ts:45`](../packages/fs/fs-sandbox/src/index.ts)
 
 ```ts config-catalog
@@ -1886,7 +2148,7 @@ export type Config = LocalConfig
 <!-- END GENERATED config-catalog:@cinlan/clh-fs-sandbox -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-goal -->
-<a id="cinlan-aidsh-goal"></a>
+<a id="cinlanclh-goal"></a>
 
 ## `@cinlan/clh-goal`
 
@@ -1903,7 +2165,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-goal -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-headless -->
-<a id="cinlan-aidsh-headless"></a>
+<a id="cinlanclh-headless"></a>
 
 ## `@cinlan/clh-headless`
 
@@ -1929,7 +2191,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-headless -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-hmr -->
-<a id="cinlan-aidsh-hmr"></a>
+<a id="cinlanclh-hmr"></a>
 
 ## `@cinlan/clh-hmr`
 
@@ -1952,7 +2214,7 @@ export interface HmrConfig extends ChokidarOptions {
 <!-- END GENERATED config-catalog:@cinlan/clh-hmr -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-hooks-claude-code -->
-<a id="cinlan-aidsh-hooks-claude-code"></a>
+<a id="cinlanclh-hooks-claude-code"></a>
 
 ## `@cinlan/clh-hooks-claude-code`
 
@@ -1991,7 +2253,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-hooks-claude-code -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-hooks-codex -->
-<a id="cinlan-aidsh-hooks-codex"></a>
+<a id="cinlanclh-hooks-codex"></a>
 
 ## `@cinlan/clh-hooks-codex`
 
@@ -2019,7 +2281,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-hooks-codex -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-host-authentication-desktop -->
-<a id="cinlan-aidsh-host-authentication-desktop"></a>
+<a id="cinlanclh-host-authentication-desktop"></a>
 
 ## `@cinlan/clh-host-authentication-desktop`
 
@@ -2036,7 +2298,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-host-authentication-desktop -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-host-authentication-token -->
-<a id="cinlan-aidsh-host-authentication-token"></a>
+<a id="cinlanclh-host-authentication-token"></a>
 
 ## `@cinlan/clh-host-authentication-token`
 
@@ -2053,7 +2315,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-host-authentication-token -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-host-directory-picker-browse -->
-<a id="cinlan-aidsh-host-directory-picker-browse"></a>
+<a id="cinlanclh-host-directory-picker-browse"></a>
 
 ## `@cinlan/clh-host-directory-picker-browse`
 
@@ -2069,7 +2331,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-host-directory-picker-browse -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-host-frontend-static -->
-<a id="cinlan-aidsh-host-frontend-static"></a>
+<a id="cinlanclh-host-frontend-static"></a>
 
 ## `@cinlan/clh-host-frontend-static`
 
@@ -2086,7 +2348,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-host-frontend-static -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-host-open-in-app -->
-<a id="cinlan-aidsh-host-open-in-app"></a>
+<a id="cinlanclh-host-open-in-app"></a>
 
 ## `@cinlan/clh-host-open-in-app`
 
@@ -2118,7 +2380,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-host-open-in-app -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-host-product-telemetry-otel -->
-<a id="cinlan-aidsh-host-product-telemetry-otel"></a>
+<a id="cinlanclh-host-product-telemetry-otel"></a>
 
 ## `@cinlan/clh-host-product-telemetry-otel`
 
@@ -2155,7 +2417,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-host-product-telemetry-otel -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-host-webserver -->
-<a id="cinlan-aidsh-host-webserver"></a>
+<a id="cinlanclh-host-webserver"></a>
 
 ## `@cinlan/clh-host-webserver`
 
@@ -2207,8 +2469,196 @@ export interface TlsConfig {
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-host-webserver -->
 
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-im -->
+<a id="cinlanclh-im"></a>
+
+## `@cinlan/clh-im`
+
+- `inject`: `satori` · `agents` · `sessions` · `sessionPersistence` · `storageDomain` · `attachments`
+- `source`: [`packages/experimental/im/src/api.ts:314`](../packages/experimental/im/src/api.ts)
+
+```ts config-catalog
+/**
+ * Deployment configuration of the IM host: the admission rules plus the limits the store, the send pipeline and the
+ * `im_*` tools enforce. The schemastery value with the field defaults lives in `config.ts`.
+ */
+export interface ImConfig {
+  /** Ordered admission rules; the first match admits. Chats matched by no source are neither stored nor emitted. */
+  sources: ImSourceConfig[]
+  /** Minimum age before settled records may expire, ms. */
+  retentionMs: number
+  /** Maximum retained message records per chat. */
+  maxRecords: number
+  /** Maximum UTF-8 bytes of one stored inbound record. */
+  maxInputBytes: number
+  /** Interval of the dispatch loop, delivery recovery and retention sweep, ms. */
+  retryIntervalMs: number
+  /** Deadline of one platform request this service makes (a message re-read, the text of a quoted reply), ms. */
+  platformTimeoutMs: number
+  /**
+   * Delay in ms before logging a warning when the Loader composition has not settled and IM intake and delivery
+   * recovery remain held (default 30 s).
+   */
+  compositionWarnMs: number
+  /** Inbound media admission: whether admitted images and files are downloaded for the model, and their bounds. */
+  media: {
+    /** Download admitted images and files so the model can read them; `false` keeps only their labels. */
+    download: boolean
+    /** Maximum bytes of one downloaded resource (default 10 MiB). */
+    maxBytes: number
+    /** Maximum resources downloaded for one message (default 9). */
+    maxItems: number
+    /** Deadline of the address lookup of one inbound fetch, and then of the fetch with its body, ms (default 30 s). */
+    timeoutMs: number
+    /**
+     * Sources a received message may make this host fetch. A message is written by a chat member, not by the session
+     * that reads it, so the two sources that reach past the platform are off by default.
+     */
+    source: {
+      /** Accept a `file:` source, which names a path of this host the chat member chose (default off). */
+      file: boolean
+      /** Accept an http(s) source whose host is, or resolves to, a loopback, private, link-local or multicast
+       * address (default off). */
+      internal: boolean
+    }
+  }
+  /** Outbound publication limits. */
+  send: {
+    /** Maximum bytes inlined for a media file of another execution world (default 10 MiB). */
+    maxMediaBytes: number
+    /** Deadline of one publication operation in milliseconds (default 30 s). */
+    operationTimeoutMs: number
+  }
+  /** `im_*` tools (registered when the `tools` service exists). */
+  tools: {
+    /** Register only the read tools, so the session never publishes or records a task status. */
+    readOnly: boolean
+    /** Maximum UTF-8 bytes of one tool result text (default 64 KiB). */
+    maxReadBytes: number
+    /** Maximum messages of one `im_history` page (default 50). */
+    maxHistoryItems: number
+    /** Maximum members one `im_members` call lists, across platform pages (default 200). */
+    maxMembers: number
+    /** Maximum platform roster pages one `im_members` call reads before stopping (default 10). */
+    maxMemberPages: number
+    /**
+     * Session-relative directory `im_read_file` writes a downloaded file into (default
+     * `.clh/im`); the path a chat file is staged at stays inside the working directory so
+     * the model's own file tools and its subagents can read it.
+     */
+    fileDir: string
+  }
+  /**
+   * Default dispatcher: the innermost `im/message` listener. Absent, a message no listener handled is ignored;
+   * present, every addressed message no listener handled reaches one shared hosted session (`im:dispatcher`).
+   */
+  defaultDispatch?: ImDispatcherConfig | undefined
+}
+
+/**
+ * One ordered admission rule: the first rule matching a chat admits it, and a chat matched by no rule is neither
+ * stored nor emitted. `writable` grants sessions the right to publish into the chat.
+ */
+export interface ImSourceConfig {
+  /** Stable operator id (branded as {@link ImSourceId} on `ImChat.source`). */
+  id: string
+  /** Bot id `lark:cli_xxx` | `qq:102106848` | `*`. */
+  bot: string
+  /** Platform chat ids; absent or empty = any chat of the bot. */
+  chats?: string[]
+  /** Sender allowlist (platform user ids); absent or empty = any. */
+  users?: string[]
+  /** Sessions may publish into these chats. */
+  writable: boolean
+  /** `all` (default; history needs non-addressed messages) or only addressed messages. */
+  store: 'all' | 'addressed'
+}
+
+/**
+ * The default dispatcher of messages no other listener handled: one hosted session (key `im:dispatcher`, owner
+ * `dispatcher`) that accumulates a binding per chat it hears and reads every message with a chat header.
+ */
+export interface ImDispatcherConfig {
+  /** Agent preset of the dispatcher session. */
+  agentPreset: string
+  /** Explicit model-provider route. */
+  provider: string
+  /** Model id on the configured provider route. */
+  model: string
+  /** Absolute working directory of the dispatcher session. */
+  cwd: string
+  /** Output renderer id (default `none`: only the agent's own IM tools publish). */
+  output: string
+  /** How a dispatched message reaches the agent (default `steer`). */
+  delivery: ImDeliveryMode
+  /**
+   * Global tools the dispatcher session keeps visible (the composition's `restrict`). The dispatcher answers chats
+   * that share one history, so an operator can withdraw tools that must not act for every chat at once.
+   */
+  restrict?: {
+    /** Global tool names that stay visible; everything else is removed. */
+    allow?: string[]
+    /** Global tool names removed from visibility. */
+    deny?: string[]
+  } | undefined
+  /** The prompt section rendered for the dispatcher session only. */
+  prompt: {
+    /** Unique section name in the system prompt (default `im:dispatcher`). */
+    name: string
+    /** Position among the sections (default 81, right after `tool:im`). */
+    order: number
+    /** Guidance text of the dispatcher session. */
+    text: string
+  }
+}
+
+/** How a delivery reaches the session's agent: wake or join the running turn, queue a turn, or add context without waking. */
+export type ImDeliveryMode = 'steer' | 'followup' | 'inject'
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-im -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-im-session-commands -->
+<a id="cinlanclh-im-session-commands"></a>
+
+## `@cinlan/clh-im-session-commands`
+
+- `inject`: `im` · `commands` · `agents` · `storageDomain`
+- `source`: [`packages/experimental/im-session-commands/src/config.ts:11`](../packages/experimental/im-session-commands/src/config.ts)
+
+```ts config-catalog
+/** Operator configuration of the slash commands: who may act, which names pass through, reply language, and receipt retention. */
+export interface SessionCommandsConfig {
+  /** `all` lets every sender act; `admins` restricts privileged commands to {@link admins}. */
+  allow: SessionCommandAllow
+  /**
+   * Sender ids allowed to run privileged commands when `allow` is `admins`: a bare platform user id
+   * (`ou_xxx`), or `botId|userId` to pin one platform.
+   */
+  admins: string[]
+  /** Command names forwarded to the clh command registry (`/compact` by default). */
+  passthrough: string[]
+  /** Session owners `/clear` and `/new` may reset (the default dispatch session is owned by `dispatcher`). */
+  resettable: string[]
+  /** Reply language; `zh` by default. */
+  locale: SessionCommandsLocale
+  /** How long recorded command receipts (`done` and `pending`) are kept before pruning (ms). */
+  retentionMs: number
+}
+
+/** Who may run a privileged command (`/stop`, `/clear`, `/new`, passthrough). */
+export type SessionCommandAllow = 'all' | 'admins'
+
+/**
+ * Reply strings of the session-commands plugin: every reply the plugin publishes goes through one table so an operator
+ * can switch language with `config.locale` (`zh` by default).
+ */
+
+export type SessionCommandsLocale = 'zh' | 'en'
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-im-session-commands -->
+
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-jobs-local -->
-<a id="cinlan-aidsh-jobs-local"></a>
+<a id="cinlanclh-jobs-local"></a>
 
 ## `@cinlan/clh-jobs-local`
 
@@ -2237,7 +2687,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-jobs-local -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-linear -->
-<a id="cinlan-aidsh-linear"></a>
+<a id="cinlanclh-linear"></a>
 
 ## `@cinlan/clh-linear`
 
@@ -2256,11 +2706,11 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-linear -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-llm-cinlan-account -->
-<a id="cinlan-aidsh-llm-cinlan-account"></a>
+<a id="cinlanclh-llm-cinlan-account"></a>
 
 ## `@cinlan/clh-llm-cinlan-account`
 
-- `inject`: `llm` · `deepseekAuth`
+- `inject`: `llm` · `cinlanAuth`
 - `refs`: [`ModelListingConfig`](../packages/llm/llm-cinlan/src/index.ts) · [`ModelOverride`](../packages/llm/llm-cinlan/src/index.ts) · [`ProtocolConfig`](../packages/llm/llm-cinlan/src/index.ts) · `Volatile` (`@cinlan/cordis`)
 - `source`: [`packages/llm/llm-cinlan-account/src/config.ts:15`](../packages/llm/llm-cinlan-account/src/config.ts)
 
@@ -2274,11 +2724,11 @@ export interface Config extends Omit<ProtocolConfig, 'models'>, ModelListingConf
 <!-- END GENERATED config-catalog:@cinlan/clh-llm-cinlan-account -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-llm-cinlan-api-key -->
-<a id="cinlan-aidsh-llm-cinlan-api-key"></a>
+<a id="cinlanclh-llm-cinlan-api-key"></a>
 
 ## `@cinlan/clh-llm-cinlan-api-key`
 
-- `inject`: `llm` · `deepseekAuth`
+- `inject`: `llm` · `cinlanAuth`
 - `refs`: [`ModelListingConfig`](../packages/llm/llm-cinlan/src/index.ts) · [`ProtocolConfig`](../packages/llm/llm-cinlan/src/index.ts) · `Volatile` (`@cinlan/cordis`)
 - `source`: [`packages/llm/llm-cinlan-api-key/src/config.ts:18`](../packages/llm/llm-cinlan-api-key/src/config.ts)
 
@@ -2291,14 +2741,31 @@ export interface Config extends ProtocolConfig, ModelListingConfig {
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-llm-cinlan-api-key -->
 
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-llm-mock -->
+<a id="cinlanclh-llm-mock"></a>
+
+## `@cinlan/clh-llm-mock`
+
+- `inject`: `llm`
+- `source`: [`packages/experimental/llm-mock/src/index.ts:17`](../packages/experimental/llm-mock/src/index.ts)
+
+```ts config-catalog
+/** Mock route settings. */
+export interface Config {
+  /** Text every model call returns. */
+  reply: string
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-llm-mock -->
+
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-llm-pi-ai -->
-<a id="cinlan-aidsh-llm-pi-ai"></a>
+<a id="cinlanclh-llm-pi-ai"></a>
 
 ## `@cinlan/clh-llm-pi-ai`
 
 - `inject`: `llm`
 - `refs`: `Api` (`@earendil-works/pi-ai`) · `CacheRetention` (`@earendil-works/pi-ai`) · `Model` (`@earendil-works/pi-ai`) · `ModelThinkingLevel` (`@earendil-works/pi-ai`) · `OpenAICompletionsCompat` (`@earendil-works/pi-ai`) · [`RetryPolicyConfig`](../packages/llm/llm/src/index.ts) · `ThinkingBudgets` (`@earendil-works/pi-ai`) · `Transport` (`@earendil-works/pi-ai`) · `Volatile` (`@cinlan/cordis`)
-- `source`: [`packages/llm/llm-pi-ai/src/config.ts:257`](../packages/llm/llm-pi-ai/src/config.ts)
+- `source`: [`packages/llm/llm-pi-ai/src/config.ts:259`](../packages/llm/llm-pi-ai/src/config.ts)
 
 ```ts config-catalog
 /** Plugin configuration: the provider routes this instance owns. */
@@ -2584,7 +3051,7 @@ export type PiAiThinkingTokenBudgetField = NonNullable<OpenAICompletionsCompat['
 <!-- END GENERATED config-catalog:@cinlan/clh-llm-pi-ai -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-llm-replay -->
-<a id="cinlan-aidsh-llm-replay"></a>
+<a id="cinlanclh-llm-replay"></a>
 
 ## `@cinlan/clh-llm-replay`
 
@@ -2667,7 +3134,7 @@ export interface ReplayModelConfig {
 <!-- END GENERATED config-catalog:@cinlan/clh-llm-replay -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-llm-retry -->
-<a id="cinlan-aidsh-llm-retry"></a>
+<a id="cinlanclh-llm-retry"></a>
 
 ## `@cinlan/clh-llm-retry`
 
@@ -2681,7 +3148,7 @@ export type Config = Readonly<Record<string, never>>
 <!-- END GENERATED config-catalog:@cinlan/clh-llm-retry -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-lsp-stdio -->
-<a id="cinlan-aidsh-lsp-stdio"></a>
+<a id="cinlanclh-lsp-stdio"></a>
 
 ## `@cinlan/clh-lsp-stdio`
 
@@ -2724,7 +3191,7 @@ export interface LspLocalServerConfig {
 <!-- END GENERATED config-catalog:@cinlan/clh-lsp-stdio -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-mcp-client -->
-<a id="cinlan-aidsh-mcp-client"></a>
+<a id="cinlanclh-mcp-client"></a>
 
 ## `@cinlan/clh-mcp-client`
 
@@ -2838,13 +3305,13 @@ export interface McpOAuthConfig {
 <!-- END GENERATED config-catalog:@cinlan/clh-mcp-client -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-mcp-manager -->
-<a id="cinlan-aidsh-mcp-manager"></a>
+<a id="cinlanclh-mcp-manager"></a>
 
 ## `@cinlan/clh-mcp-manager`
 
 - `inject`: `tools`
 - `refs`: [`McpOAuthConfigInput`](../packages/mcp/mcp-client/src/index.ts) · [`ReconnectConfig`](../packages/mcp/mcp-client/src/index.ts) · `Volatile` (`@cinlan/cordis`)
-- `source`: [`packages/mcp/mcp-manager/src/index.ts:77`](../packages/mcp/mcp-manager/src/index.ts)
+- `source`: [`packages/mcp/mcp-manager/src/index.ts:44`](../packages/mcp/mcp-manager/src/index.ts)
 
 ```ts config-catalog
 /** Manager configuration with live server entries. */
@@ -2893,7 +3360,7 @@ export interface McpManagedServerEntry {
 <!-- END GENERATED config-catalog:@cinlan/clh-mcp-manager -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-message-feedback -->
-<a id="cinlan-aidsh-message-feedback"></a>
+<a id="cinlanclh-message-feedback"></a>
 
 ## `@cinlan/clh-message-feedback`
 
@@ -2910,7 +3377,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-message-feedback -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-notion -->
-<a id="cinlan-aidsh-notion"></a>
+<a id="cinlanclh-notion"></a>
 
 ## `@cinlan/clh-notion`
 
@@ -2929,11 +3396,11 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-notion -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-office-kit -->
-<a id="cinlan-aidsh-office-kit"></a>
+<a id="cinlanclh-office-kit"></a>
 
 ## `@cinlan/clh-office-kit`
 
-- `source`: [`packages/document/office-kit/src/index.ts:38`](../packages/document/office-kit/src/index.ts)
+- `source`: [`packages/document/office-kit/src/index.ts:54`](../packages/document/office-kit/src/index.ts)
 
 ```ts config-catalog
 /** Provider concurrency and kit rendering/font configuration. */
@@ -2960,7 +3427,7 @@ export interface Config {
   outputRetentionMs: number
   /** Maximum bytes across retained converted and recalculated files; the oldest leave first. */
   maxOutputStoreBytes: number
-  /** Conversion deadline in milliseconds; excludes the CLH queue. */
+  /** Deadline in milliseconds of one conversion, or of all Poppler processes of one rendering; excludes the CLH queue. */
   timeoutMs: number
   /** Maximum authorized source bytes. */
   maxInputBytes: number
@@ -2982,12 +3449,35 @@ export interface Config {
   maxFontFileBytes: number
   /** Maximum original font bytes loaded for a conversion. */
   maxLoadedFontBytes: number
+  /**
+   * Image rendering backends tried in order for requests without `renderer`, per input type. Each list is nonempty
+   * and duplicate-free.
+   */
+  renderers: {
+    /** Order for every input except PDF; excludes `poppler`, which renders only PDF. */
+    office: DocumentRenderer[]
+    /** Order for PDF input. */
+    pdf: DocumentRenderer[]
+  }
+  /** Poppler executables used by the `poppler` renderer. */
+  poppler: {
+    /** `pdftoppm` executable: a bare name looked up on the subprocess provider's PATH, or an absolute path there. */
+    pdftoppm: string
+    /** `pdfinfo` executable: a bare name looked up on the subprocess provider's PATH, or an absolute path there. */
+    pdfinfo: string
+  }
 }
+
+/**
+ * Image rendering backend: `libreoffice` renders every image input in the provider's LibreOffice Kit converter;
+ * `poppler` renders PDF only, through short-lived `pdfinfo` and `pdftoppm` subprocesses.
+ */
+export type DocumentRenderer = 'libreoffice' | 'poppler'
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-office-kit -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-permission-presets -->
-<a id="cinlan-aidsh-permission-presets"></a>
+<a id="cinlanclh-permission-presets"></a>
 
 ## `@cinlan/clh-permission-presets`
 
@@ -3027,7 +3517,7 @@ export interface PresetSpec {
 <!-- END GENERATED config-catalog:@cinlan/clh-permission-presets -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-persona -->
-<a id="cinlan-aidsh-persona"></a>
+<a id="cinlanclh-persona"></a>
 
 ## `@cinlan/clh-persona`
 
@@ -3057,12 +3547,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-persona -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-plan-mode -->
-<a id="cinlan-aidsh-plan-mode"></a>
+<a id="cinlanclh-plan-mode"></a>
 
 ## `@cinlan/clh-plan-mode`
 
 - `inject`: `tools` · `systemPrompt` · `sessionProjections` · `agents`
-- `source`: [`packages/plan/plan-mode/src/index.ts:69`](../packages/plan/plan-mode/src/index.ts)
+- `source`: [`packages/plan/plan-mode/src/index.ts:73`](../packages/plan/plan-mode/src/index.ts)
 
 ```ts config-catalog
 /** Deployment-owned plan guidance. */
@@ -3074,13 +3564,13 @@ export interface PlanModeConfig {
 <!-- END GENERATED config-catalog:@cinlan/clh-plan-mode -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-plugin-manager -->
-<a id="cinlan-aidsh-plugin-manager"></a>
+<a id="cinlanclh-plugin-manager"></a>
 
 ## `@cinlan/clh-plugin-manager`
 
 - `inject`: `loader` · `profileContext`
 - `refs`: [`NpmFileSource`](subsystems/boot.md)
-- `source`: [`packages/boot/plugin-manager/src/index.ts:56`](../packages/boot/plugin-manager/src/index.ts)
+- `source`: [`packages/boot/plugin-manager/src/index.ts:57`](../packages/boot/plugin-manager/src/index.ts)
 
 ```ts config-catalog
 /** The pnpm executable, registries, and limits for diagnostics, lookups and connection checks. */
@@ -3124,7 +3614,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-plugin-manager -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-plugin-market -->
-<a id="cinlan-aidsh-plugin-market"></a>
+<a id="cinlanclh-plugin-market"></a>
 
 ## `@cinlan/clh-plugin-market`
 
@@ -3164,11 +3654,11 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-plugin-market -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-plugin-package-inventory-cinlan -->
-<a id="cinlan-aidsh-plugin-package-inventory-cinlan"></a>
+<a id="cinlanclh-plugin-package-inventory-cinlan"></a>
 
 ## `@cinlan/clh-plugin-package-inventory-cinlan`
 
-- `inject`: `agents` · `deepseekLlmApiExtensions` · `loader`
+- `inject`: `agents` · `cinlanLlmApiExtensions` · `loader`
 - `source`: [`packages/llm/plugin-package-inventory-cinlan/src/index.ts:32`](../packages/llm/plugin-package-inventory-cinlan/src/index.ts)
 
 ```ts config-catalog
@@ -3181,7 +3671,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-plugin-package-inventory-cinlan -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-ptc-runtime-node -->
-<a id="cinlan-aidsh-ptc-runtime-node"></a>
+<a id="cinlanclh-ptc-runtime-node"></a>
 
 ## `@cinlan/clh-ptc-runtime-node`
 
@@ -3238,7 +3728,7 @@ export type LaunchConfig = {
 <!-- END GENERATED config-catalog:@cinlan/clh-ptc-runtime-node -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-pwsh-local -->
-<a id="cinlan-aidsh-pwsh-local"></a>
+<a id="cinlanclh-pwsh-local"></a>
 
 ## `@cinlan/clh-pwsh-local`
 
@@ -3273,12 +3763,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-pwsh-local -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-pwsh-sandbox -->
-<a id="cinlan-aidsh-pwsh-sandbox"></a>
+<a id="cinlanclh-pwsh-sandbox"></a>
 
 ## `@cinlan/clh-pwsh-sandbox`
 
 - `inject`: `subprocess` · `sandbox` · `sandboxPolicy`
-- `refs`: [`LocalConfig`](#cinlan-aidsh-pwsh-local)
+- `refs`: [`LocalConfig`](#cinlanclh-pwsh-local)
 - `source`: [`packages/shell/pwsh-sandbox/src/index.ts:40`](../packages/shell/pwsh-sandbox/src/index.ts)
 
 ```ts config-catalog
@@ -3294,8 +3784,27 @@ export type Config = LocalConfig
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-pwsh-sandbox -->
 
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-read-aloud -->
+<a id="cinlanclh-read-aloud"></a>
+
+## `@cinlan/clh-read-aloud`
+
+- `inject`: `textToSpeech` · `typert` · `sessions` · `sessionPersistence`
+- `source`: [`packages/experimental/read-aloud/src/index.ts:31`](../packages/experimental/read-aloud/src/index.ts)
+
+```ts config-catalog
+/** Pacing of one reading; both values trade cost after an early stop against the number of requests. */
+export interface Config {
+  /** Estimated spoken length, in seconds, of the text one synthesis request carries. */
+  segmentSeconds: number
+  /** The Client requests the next segment once this many seconds of received audio, or fewer, remain unplayed. */
+  dispatchBelowSeconds: number
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-read-aloud -->
+
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-repeat-tool-reminder -->
-<a id="cinlan-aidsh-repeat-tool-reminder"></a>
+<a id="cinlanclh-repeat-tool-reminder"></a>
 
 ## `@cinlan/clh-repeat-tool-reminder`
 
@@ -3306,7 +3815,7 @@ export type Config = LocalConfig
  * Plugin config, validated by the same-named schemastery schema plus the
  * load-time checks in `apply` (misconfiguration fails loud: an empty
  * `thresholds` list, a non-integer, a value below 2, or a duplicate throws at
- * plugin load, never a silent fall-back). `include`/`exclude` entries are
+ * plugin load, never a silent fall-back). `include`/`exclude`/`restartCountAfter` entries are
  * `*`-wildcard predicates over tool names at call time, not references to
  * registry entries — a pattern matching no currently registered tool is valid
  * (`exclude: [mcp_*]` must stay legal in a deployment that loads no MCP tools).
@@ -3318,6 +3827,13 @@ export interface Config {
   include?: string[]
   /** Tool-name patterns transparent to the chain (neither count nor reset). */
   exclude?: string[]
+  /**
+   * Tool-name patterns whose successful calls end the chain without counting,
+   * such as waits and job reads that observe changing state, so repeating them
+   * or repeating a call between them is not reported. Matched before
+   * `include`/`exclude`; a failed call is counted like any other call.
+   */
+  restartCountAfter?: string[]
   /**
    * Maximum characters of canonical arguments quoted in the DETAILED reminder
    * (default 500). Large payloads (a `write` body, a long command) would
@@ -3331,7 +3847,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-repeat-tool-reminder -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-sandbox-local -->
-<a id="cinlan-aidsh-sandbox-local"></a>
+<a id="cinlanclh-sandbox-local"></a>
 
 ## `@cinlan/clh-sandbox-local`
 
@@ -3365,7 +3881,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-sandbox-local -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-sandbox-policy -->
-<a id="cinlan-aidsh-sandbox-policy"></a>
+<a id="cinlanclh-sandbox-policy"></a>
 
 ## `@cinlan/clh-sandbox-policy`
 
@@ -3404,12 +3920,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-sandbox-policy -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-schedule -->
-<a id="cinlan-aidsh-schedule"></a>
+<a id="cinlanclh-schedule"></a>
 
 ## `@cinlan/clh-schedule`
 
 - `inject`: `agents` · `sessions` · `storageDomain` · `sessionPersistence`
-- `source`: [`packages/schedule/schedule/src/index.ts:81`](../packages/schedule/schedule/src/index.ts)
+- `source`: [`packages/schedule/schedule/src/index.ts:87`](../packages/schedule/schedule/src/index.ts)
 
 ```ts config-catalog
 /** Configuration for the Host Schedule domain. */
@@ -3434,7 +3950,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-schedule -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-sdk-app -->
-<a id="cinlan-aidsh-sdk-app"></a>
+<a id="cinlanclh-sdk-app"></a>
 
 ## `@cinlan/clh-sdk-app`
 
@@ -3451,19 +3967,21 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-sdk-app -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-sdk-jsonrpc-server -->
-<a id="cinlan-aidsh-sdk-jsonrpc-server"></a>
+<a id="cinlanclh-sdk-jsonrpc-server"></a>
 
 ## `@cinlan/clh-sdk-jsonrpc-server`
 
 - `inject`: `agents` · `workingDirectory`
 - `refs`: `Readable` (`node:stream`) · `Writable` (`node:stream`)
-- `source`: [`packages/sdk/server/src/index.ts:25`](../packages/sdk/server/src/index.ts)
+- `source`: [`packages/sdk/server/src/index.ts:26`](../packages/sdk/server/src/index.ts)
 
 ```ts config-catalog
 /** JSON-RPC deployment config plus runtime-only test hooks. */
 export interface JsonRpcConfig {
   /** Report max-token turn/subagent termination as a successful SDK result. */
   maxTokensAsSuccess?: boolean
+  /** Longest `initialize` wait, in milliseconds, for startup work that finishes after Loader settlement; `0` skips it. */
+  startupWaitMs?: number
   /** Transport input override; production uses `process.stdin`. */
   input?: Readable
   /** Transport output override; production uses `process.stdout`. */
@@ -3484,13 +4002,13 @@ export interface RuntimeProcessEvents {
 <!-- END GENERATED config-catalog:@cinlan/clh-sdk-jsonrpc-server -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-session-log-cinlan -->
-<a id="cinlan-aidsh-session-log-cinlan"></a>
+<a id="cinlanclh-session-log-cinlan"></a>
 
 ## `@cinlan/clh-session-log-cinlan`
 
-- `inject`: `deepseekLlmApiExtensions` · `sessions`
+- `inject`: `cinlanLlmApiExtensions` · `sessions`
 - `refs`: `Volatile` (`@cinlan/cordis`)
-- `source`: [`packages/session/session-log-cinlan/src/index.ts:47`](../packages/session/session-log-cinlan/src/index.ts)
+- `source`: [`packages/session/session-log-cinlan/src/index.ts:49`](../packages/session/session-log-cinlan/src/index.ts)
 
 ```ts config-catalog
 /** Session-log request contribution configuration. */
@@ -3508,7 +4026,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-session-log-cinlan -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-session-log-export -->
-<a id="cinlan-aidsh-session-log-export"></a>
+<a id="cinlanclh-session-log-export"></a>
 
 ## `@cinlan/clh-session-log-export`
 
@@ -3528,7 +4046,7 @@ export type SessionLogCompressionLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
 <!-- END GENERATED config-catalog:@cinlan/clh-session-log-export -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-session-persistence-jsonl -->
-<a id="cinlan-aidsh-session-persistence-jsonl"></a>
+<a id="cinlanclh-session-persistence-jsonl"></a>
 
 ## `@cinlan/clh-session-persistence-jsonl`
 
@@ -3561,28 +4079,29 @@ export type JsonlCompression = 'zstd' | 'none'
 <!-- END GENERATED config-catalog:@cinlan/clh-session-persistence-jsonl -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-session-persistence-sqlite -->
-<a id="cinlan-aidsh-session-persistence-sqlite"></a>
+<a id="cinlanclh-session-persistence-sqlite"></a>
 
 ## `@cinlan/clh-session-persistence-sqlite`
 
-- `refs`: [`JsonlConfigOptions`](#cinlan-aidsh-session-persistence-jsonl)
-- `source`: [`packages/session/session-persistence-sqlite/src/index.ts:19`](../packages/session/session-persistence-sqlite/src/index.ts)
+- `refs`: [`JsonlConfigOptions`](#cinlanclh-session-persistence-jsonl)
+- `source`: [`packages/session/session-persistence-sqlite/src/index.ts:13`](../packages/session/session-persistence-sqlite/src/index.ts)
 
 ```ts config-catalog
-/** Storage root, JSONL settings used when importing legacy Sessions, and the frame size for new writes. */
-export interface Config extends JsonlConfigOptions {
-  /**
-   * Maximum events stored per frame. One frame is the unit of compression and
-   * of decoding, so this bounds both the compression ratio and the cost of
-   * reading a slice; stored frames keep the size they were written with.
-   */
-  frameEvents?: number
+/** Storage root, the JSONL settings used when importing legacy Sessions, and the database recovery mode. */
+export type Config = JsonlConfigOptions & {
+  /** What an open does when the database cannot be used; see {@link Recovery}. */
+  recovery?: Recovery
+  /** Days without an open or append before archiving an idle Session, or `0` to disable archiving. Defaults to `30`. */
+  coldAfterDays?: number
 }
+
+/** How an open recovers a database it cannot use; see {@link SqliteStoreOptions.recovery}. */
+export type Recovery = 'replace' | 'report'
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-session-persistence-sqlite -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-session-projection-cache -->
-<a id="cinlan-aidsh-session-projection-cache"></a>
+<a id="cinlanclh-session-projection-cache"></a>
 
 ## `@cinlan/clh-session-projection-cache`
 
@@ -3607,7 +4126,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-session-projection-cache -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-session-query-sqlite -->
-<a id="cinlan-aidsh-session-query-sqlite"></a>
+<a id="cinlanclh-session-query-sqlite"></a>
 
 ## `@cinlan/clh-session-query-sqlite`
 
@@ -3655,7 +4174,7 @@ export type JournalMode = 'wal' | 'delete' | 'truncate' | 'persist'
 <!-- END GENERATED config-catalog:@cinlan/clh-session-query-sqlite -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-session-reference -->
-<a id="cinlan-aidsh-session-reference"></a>
+<a id="cinlanclh-session-reference"></a>
 
 ## `@cinlan/clh-session-reference`
 
@@ -3678,13 +4197,13 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-session-reference -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-session-telemetry-otel -->
-<a id="cinlan-aidsh-session-telemetry-otel"></a>
+<a id="cinlanclh-session-telemetry-otel"></a>
 
 ## `@cinlan/clh-session-telemetry-otel`
 
 - `inject`: `sessions` · `otel`
 - `refs`: [`LogExporterOptions`](../packages/telemetry/otel/src/index.ts) · [`SessionLogProcessorOptions`](../packages/telemetry/otel/src/index.ts)
-- `source`: [`packages/session/session-telemetry-otel/src/index.ts:85`](../packages/session/session-telemetry-otel/src/index.ts)
+- `source`: [`packages/session/session-telemetry-otel/src/index.ts:180`](../packages/session/session-telemetry-otel/src/index.ts)
 
 ```ts config-catalog
 /**
@@ -3714,6 +4233,19 @@ export interface Config {
   shutdownTimeoutMillis?: number
   /** Uncompressed OTLP request byte limit, at most 4,000,000. */
   maxRequestBytes?: number
+  /**
+   * OTLP record granularity. `per-event` (default) reports one record per
+   * canonical Session event, preserving the existing collector format;
+   * `per-batch` reports one record per contiguous Session sequence range with
+   * a `delivery.*` attribute set and an `events` array body.
+   */
+  recordFormat?: SessionLogRecordFormat
+  /** `per-batch` only: maximum events per record. Defaults to 128. */
+  maxBatchEvents?: number
+  /** `per-batch` only: maximum record body JSON bytes; a larger single event still travels as its own batch. Defaults to 1,048,576. */
+  maxBatchBytes?: number
+  /** `per-batch` only: maximum age of the oldest buffered event before a record is emitted. Defaults to 1,000. */
+  batchDelayMillis?: number
 }
 
 /** Session-sharing policy selected by {@link Config.mode}. */
@@ -3721,11 +4253,14 @@ export enum SessionTelemetryMode {
   FEEDBACK_ONLY = 'FEEDBACK_ONLY',
   DISABLED = 'DISABLED',
 }
+
+/** OTLP record granularity selected by the recordFormat Config field. */
+export type SessionLogRecordFormat = 'per-event' | 'per-batch'
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-session-telemetry-otel -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-session-title -->
-<a id="cinlan-aidsh-session-title"></a>
+<a id="cinlanclh-session-title"></a>
 
 ## `@cinlan/clh-session-title`
 
@@ -3746,7 +4281,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-session-title -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-session-title-all-prompts-llm -->
-<a id="cinlan-aidsh-session-title-all-prompts-llm"></a>
+<a id="cinlanclh-session-title-all-prompts-llm"></a>
 
 ## `@cinlan/clh-session-title-all-prompts-llm`
 
@@ -3766,7 +4301,7 @@ export interface Config extends SessionTitleLlmConfig {
 <!-- END GENERATED config-catalog:@cinlan/clh-session-title-all-prompts-llm -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-session-title-first-prompt-llm -->
-<a id="cinlan-aidsh-session-title-first-prompt-llm"></a>
+<a id="cinlanclh-session-title-first-prompt-llm"></a>
 
 ## `@cinlan/clh-session-title-first-prompt-llm`
 
@@ -3786,7 +4321,7 @@ export interface Config extends SessionTitleLlmConfig {
 <!-- END GENERATED config-catalog:@cinlan/clh-session-title-first-prompt-llm -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-shell-env -->
-<a id="cinlan-aidsh-shell-env"></a>
+<a id="cinlanclh-shell-env"></a>
 
 ## `@cinlan/clh-shell-env`
 
@@ -3802,7 +4337,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-shell-env -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-skill -->
-<a id="cinlan-aidsh-skill"></a>
+<a id="cinlanclh-skill"></a>
 
 ## `@cinlan/clh-skill`
 
@@ -3818,7 +4353,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-skill -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-skill-filesystem -->
-<a id="cinlan-aidsh-skill-filesystem"></a>
+<a id="cinlanclh-skill-filesystem"></a>
 
 ## `@cinlan/clh-skill-filesystem`
 
@@ -3857,7 +4392,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-skill-filesystem -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-skill-office -->
-<a id="cinlan-aidsh-skill-office"></a>
+<a id="cinlanclh-skill-office"></a>
 
 ## `@cinlan/clh-skill-office`
 
@@ -3887,8 +4422,33 @@ export type PythonEnvironment = 'workspace-dependencies' | 'user'
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-skill-office -->
 
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-speech-to-text-cinlan -->
+<a id="cinlanclh-speech-to-text-cinlan"></a>
+
+## `@cinlan/clh-speech-to-text-cinlan`
+
+- `inject`: `speechToText` · `cinlanAuth`
+- `source`: [`packages/experimental/speech-to-text-cinlan/src/config.ts:7`](../packages/experimental/speech-to-text-cinlan/src/config.ts)
+
+```ts config-catalog
+/** Registration id and the limits of one recognition request; `ctx.cinlanAuth` supplies the endpoint and credential. */
+export interface Config {
+  /** Unique registration id; `speech-to-text` selects this exact id. */
+  providerId: string
+  /** Deadline for the request, including its response body. */
+  timeoutMs: number
+  /** Largest recording, in bytes, sent to the service; the service rejects files over 8 MiB. */
+  maxRequestBytes: number
+  /** Longest recording, in seconds, sent to the service; the service rejects recordings over 120 seconds. */
+  maxDurationSeconds: number
+  /** Maximum response body bytes read from the service. */
+  maxResponseBytes: number
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-speech-to-text-cinlan -->
+
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-spill-local -->
-<a id="cinlan-aidsh-spill-local"></a>
+<a id="cinlanclh-spill-local"></a>
 
 ## `@cinlan/clh-spill-local`
 
@@ -3919,7 +4479,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-spill-local -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-spill-policy -->
-<a id="cinlan-aidsh-spill-policy"></a>
+<a id="cinlanclh-spill-policy"></a>
 
 ## `@cinlan/clh-spill-policy`
 
@@ -3936,7 +4496,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-spill-policy -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-ssh -->
-<a id="cinlan-aidsh-ssh"></a>
+<a id="cinlanclh-ssh"></a>
 
 ## `@cinlan/clh-ssh`
 
@@ -3983,7 +4543,7 @@ export type HelperLaunch = {
 <!-- END GENERATED config-catalog:@cinlan/clh-ssh -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-storage-domain -->
-<a id="cinlan-aidsh-storage-domain"></a>
+<a id="cinlanclh-storage-domain"></a>
 
 ## `@cinlan/clh-storage-domain`
 
@@ -4007,7 +4567,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-storage-domain -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-storage-json -->
-<a id="cinlan-aidsh-storage-json"></a>
+<a id="cinlanclh-storage-json"></a>
 
 ## `@cinlan/clh-storage-json`
 
@@ -4029,7 +4589,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-storage-json -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-storage-sqlite -->
-<a id="cinlan-aidsh-storage-sqlite"></a>
+<a id="cinlanclh-storage-sqlite"></a>
 
 ## `@cinlan/clh-storage-sqlite`
 
@@ -4070,13 +4630,13 @@ export type JournalMode = 'wal' | 'delete' | 'truncate' | 'persist'
 <!-- END GENERATED config-catalog:@cinlan/clh-storage-sqlite -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-subagent -->
-<a id="cinlan-aidsh-subagent"></a>
+<a id="cinlanclh-subagent"></a>
 
 ## `@cinlan/clh-subagent`
 
 - `inject`: `workingDirectory` · `sessionProjections`
 - `refs`: `Volatile` (`@cinlan/cordis`)
-- `source`: [`packages/subagent/subagent/src/index.ts:188`](../packages/subagent/subagent/src/index.ts)
+- `source`: [`packages/subagent/subagent/src/index.ts:190`](../packages/subagent/subagent/src/index.ts)
 
 ```ts config-catalog
 /** Host configuration for continuable subagent capacity. */
@@ -4090,7 +4650,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-subagent -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-subagent-acp -->
-<a id="cinlan-aidsh-subagent-acp"></a>
+<a id="cinlanclh-subagent-acp"></a>
 
 ## `@cinlan/clh-subagent-acp`
 
@@ -4136,7 +4696,7 @@ export type PermissionPolicy = 'allow' | 'reject'
 <!-- END GENERATED config-catalog:@cinlan/clh-subagent-acp -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-subagent-claude-code -->
-<a id="cinlan-aidsh-subagent-claude-code"></a>
+<a id="cinlanclh-subagent-claude-code"></a>
 
 ## `@cinlan/clh-subagent-claude-code`
 
@@ -4171,42 +4731,8 @@ export type ClaudeCodePermissionMode = typeof CLAUDE_CODE_PERMISSION_MODES[numbe
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-subagent-claude-code -->
 
-<!-- BEGIN GENERATED config-catalog:@cinlan/clh-subagent-codex -->
-<a id="cinlan-aidsh-subagent-codex"></a>
-
-## `@cinlan/clh-subagent-codex`
-
-- `inject`: `subagents` · `subprocess`
-- `source`: [`packages/subagent/subagent-codex/src/index.ts:36`](../packages/subagent/subagent-codex/src/index.ts)
-
-```ts config-catalog
-/** Deployment-owned model, permission, environment, and process-release settings. */
-export interface Config {
-  /** Provider name on `ctx.subagents` (default `codex`). */
-  providerName?: string
-  /** Native Codex model fixed for this instance; omitted to inherit Codex settings. */
-  model?: string
-  /**
-   * Explicit environment entries layered over the subprocess seam's
-   * credential-scrubbed parent environment.
-   */
-  env?: Record<string, string>
-  /** Native non-interactive permission mode fixed for this Provider instance. */
-  permissionMode?: CodexPermissionMode
-  /** Grace in milliseconds between app-server managed-range termination tiers. */
-  disposeGraceMs?: number
-}
-
-/** Profile-selectable non-interactive Codex permission mode. */
-export type CodexPermissionMode =
-  | 'never'
-  | 'approve-for-me'
-  | 'dangerously-bypass-approvals-and-sandbox'
-```
-<!-- END GENERATED config-catalog:@cinlan/clh-subagent-codex -->
-
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-subagent-clh-sdk -->
-<a id="cinlan-aidsh-subagent-clh-sdk"></a>
+<a id="cinlanclh-subagent-clh-sdk"></a>
 
 ## `@cinlan/clh-subagent-clh-sdk`
 
@@ -4253,8 +4779,42 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-subagent-clh-sdk -->
 
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-subagent-codex -->
+<a id="cinlanclh-subagent-codex"></a>
+
+## `@cinlan/clh-subagent-codex`
+
+- `inject`: `subagents` · `subprocess`
+- `source`: [`packages/subagent/subagent-codex/src/index.ts:36`](../packages/subagent/subagent-codex/src/index.ts)
+
+```ts config-catalog
+/** Deployment-owned model, permission, environment, and process-release settings. */
+export interface Config {
+  /** Provider name on `ctx.subagents` (default `codex`). */
+  providerName?: string
+  /** Native Codex model fixed for this instance; omitted to inherit Codex settings. */
+  model?: string
+  /**
+   * Explicit environment entries layered over the subprocess seam's
+   * credential-scrubbed parent environment.
+   */
+  env?: Record<string, string>
+  /** Native non-interactive permission mode fixed for this Provider instance. */
+  permissionMode?: CodexPermissionMode
+  /** Grace in milliseconds between app-server managed-range termination tiers. */
+  disposeGraceMs?: number
+}
+
+/** Profile-selectable non-interactive Codex permission mode. */
+export type CodexPermissionMode =
+  | 'never'
+  | 'approve-for-me'
+  | 'dangerously-bypass-approvals-and-sandbox'
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-subagent-codex -->
+
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-subagent-fork-in-process -->
-<a id="cinlan-aidsh-subagent-fork-in-process"></a>
+<a id="cinlanclh-subagent-fork-in-process"></a>
 
 ## `@cinlan/clh-subagent-fork-in-process`
 
@@ -4271,7 +4831,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-subagent-fork-in-process -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-subagent-spawn-in-process -->
-<a id="cinlan-aidsh-subagent-spawn-in-process"></a>
+<a id="cinlanclh-subagent-spawn-in-process"></a>
 
 ## `@cinlan/clh-subagent-spawn-in-process`
 
@@ -4288,7 +4848,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-subagent-spawn-in-process -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-system-prompt -->
-<a id="cinlan-aidsh-system-prompt"></a>
+<a id="cinlanclh-system-prompt"></a>
 
 ## `@cinlan/clh-system-prompt`
 
@@ -4314,8 +4874,10 @@ export interface Config {
   personaSuffix?: string
   /**
    * Model-facing tool names in order, with {@link TOOL_ORDER_REST} exactly once.
-   * Invalid fields fail at load and unknown names fail at assembly; known names
-   * hidden in one scope may be absent there. Omitted means lexicographic order.
+   * Invalid fields fail at load. At assembly each listed name must be offered
+   * by the scope's own or inherited contributions or declared by its root, and
+   * any other name fails the assembly; a known name the scope does not declare
+   * is absent from its order. Omitted means lexicographic order.
    */
   toolOrder?: string[]
 }
@@ -4323,7 +4885,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-system-prompt -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tencent-docs -->
-<a id="cinlan-aidsh-tencent-docs"></a>
+<a id="cinlanclh-tencent-docs"></a>
 
 ## `@cinlan/clh-tencent-docs`
 
@@ -4342,7 +4904,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tencent-docs -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tencent-meeting -->
-<a id="cinlan-aidsh-tencent-meeting"></a>
+<a id="cinlanclh-tencent-meeting"></a>
 
 ## `@cinlan/clh-tencent-meeting`
 
@@ -4361,7 +4923,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tencent-meeting -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-terminal-bash -->
-<a id="cinlan-aidsh-terminal-bash"></a>
+<a id="cinlanclh-terminal-bash"></a>
 
 ## `@cinlan/clh-terminal-bash`
 
@@ -4421,7 +4983,7 @@ export type ShellDialect = 'bash' | 'pwsh'
 <!-- END GENERATED config-catalog:@cinlan/clh-terminal-bash -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-terminal-panel -->
-<a id="cinlan-aidsh-terminal-panel"></a>
+<a id="cinlanclh-terminal-panel"></a>
 
 ## `@cinlan/clh-terminal-panel`
 
@@ -4461,13 +5023,51 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-terminal-panel -->
 
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-text-to-speech -->
+<a id="cinlanclh-text-to-speech"></a>
+
+## `@cinlan/clh-text-to-speech`
+
+- `refs`: `Volatile` (`@cinlan/cordis`)
+- `source`: [`packages/experimental/text-to-speech/src/index.ts:24`](../packages/experimental/text-to-speech/src/index.ts)
+
+```ts config-catalog
+/** Composition choice and the live voice preference, both read when a synthesis is resolved. */
+export interface Config {
+  /** Id of the registered provider that speaks every request. */
+  defaultProvider: string
+  /** Saved voice id, written by `configure()`; absent, or a voice the provider does not offer, selects the provider's default. */
+  voice: Volatile<string | undefined>
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-text-to-speech -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-text-to-speech-cinlan -->
+<a id="cinlanclh-text-to-speech-cinlan"></a>
+
+## `@cinlan/clh-text-to-speech-cinlan`
+
+- `inject`: `textToSpeech` · `cinlanAuth`
+- `source`: [`packages/experimental/text-to-speech-cinlan/src/config.ts:8`](../packages/experimental/text-to-speech-cinlan/src/config.ts)
+
+```ts config-catalog
+/** Registration id and the wait bound of one synthesis request; `ctx.cinlanAuth` supplies the endpoint and credential. */
+export interface Config {
+  /** Unique registration id; `text-to-speech` selects this exact id. */
+  providerId: string
+  /** Longest wait, in milliseconds, for the next audio bytes while a consumer is asking, the first bytes included. */
+  idleTimeoutMs: number
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-text-to-speech-cinlan -->
+
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-time-context -->
-<a id="cinlan-aidsh-time-context"></a>
+<a id="cinlanclh-time-context"></a>
 
 ## `@cinlan/clh-time-context`
 
 - `inject`: `agents` · `sessionProjections`
-- `source`: [`packages/context/time-context/src/index.ts:52`](../packages/context/time-context/src/index.ts)
+- `source`: [`packages/context/time-context/src/index.ts:50`](../packages/context/time-context/src/index.ts)
 
 ```ts config-catalog
 /** Request-preparation clock formatting and append scheduling. Invalid values fail plugin load. */
@@ -4481,7 +5081,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-time-context -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-timeline -->
-<a id="cinlan-aidsh-timeline"></a>
+<a id="cinlanclh-timeline"></a>
 
 ## `@cinlan/clh-timeline`
 
@@ -4574,7 +5174,7 @@ export type ProgressPrecision = (typeof progressPrecisions)[number]
 <!-- END GENERATED config-catalog:@cinlan/clh-timeline -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tmux-context -->
-<a id="cinlan-aidsh-tmux-context"></a>
+<a id="cinlanclh-tmux-context"></a>
 
 ## `@cinlan/clh-tmux-context`
 
@@ -4591,7 +5191,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tmux-context -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-token-meter -->
-<a id="cinlan-aidsh-token-meter"></a>
+<a id="cinlanclh-token-meter"></a>
 
 ## `@cinlan/clh-token-meter`
 
@@ -4605,12 +5205,12 @@ export type TokenMeterConfig = Record<string, never>
 <!-- END GENERATED config-catalog:@cinlan/clh-token-meter -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-agent-team -->
-<a id="cinlan-aidsh-tool-agent-team"></a>
+<a id="cinlanclh-tool-agent-team"></a>
 
 ## `@cinlan/clh-tool-agent-team`
 
-- `inject`: `agentTeams` · `subagents` · `tools` · `systemPrompt`
-- `source`: [`packages/team/tool-agent-team/src/index.ts:18`](../packages/team/tool-agent-team/src/index.ts)
+- `inject`: `agentTeams` · `subagents` · `tools` · `systemPrompt` · `agents`
+- `source`: [`packages/team/tool-agent-team/src/index.ts:19`](../packages/team/tool-agent-team/src/index.ts)
 
 ```ts config-catalog
 /** The Team tool plugin takes no configuration. */
@@ -4619,7 +5219,7 @@ export type Config = Record<never, never>
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-agent-team -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-ask-user -->
-<a id="cinlan-aidsh-tool-ask-user"></a>
+<a id="cinlanclh-tool-ask-user"></a>
 
 ## `@cinlan/clh-tool-ask-user`
 
@@ -4638,7 +5238,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-ask-user -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-bash -->
-<a id="cinlan-aidsh-tool-bash"></a>
+<a id="cinlanclh-tool-bash"></a>
 
 ## `@cinlan/clh-tool-bash`
 
@@ -4668,7 +5268,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-bash -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-bash-persistent -->
-<a id="cinlan-aidsh-tool-bash-persistent"></a>
+<a id="cinlanclh-tool-bash-persistent"></a>
 
 ## `@cinlan/clh-tool-bash-persistent`
 
@@ -4690,27 +5290,33 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-bash-persistent -->
 
-<!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-executor-ptc -->
-<a id="cinlan-aidsh-tool-executor-ptc"></a>
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-document -->
+<a id="cinlanclh-tool-document"></a>
 
-## `@cinlan/clh-tool-executor-ptc`
+## `@cinlan/clh-tool-document`
 
-- `inject`: `tools` · `systemPrompt` · `ptcRuntime`
-- `source`: [`packages/core/tool-executor-ptc/src/config.ts:5`](../packages/core/tool-executor-ptc/src/config.ts)
+- `inject`: `tools` · `fs` · `workingDirectory` · `agents`
+- `source`: [`packages/document/tool-document/src/index.ts:44`](../packages/document/tool-document/src/index.ts)
 
 ```ts config-catalog
-/** Program execution limits. */
+/** Activation skills and render bounds; lower deployment attachment limits take precedence. */
 export interface Config {
-  /** Nested tool-call attempts per minute of resolved runtime timeout, including failed calls. */
-  maxSubCallsPerMinute: number
-  /** Maximum overlapping concurrency-safe program subcalls. */
-  maxParallelSubCalls: number
+  /** Skill names whose successful loading admits all three tools from the following step. */
+  activationSkills: string[]
+  /** Maximum images one render returns, including worksheet fragments. */
+  maxImages: number
+  /** Maximum pixels of each image. */
+  maxImagePixels: number
+  /** Maximum width and height of each image in pixels. */
+  maxImageDimension: number
+  /** Maximum PNG bytes across all images of one render. */
+  maxImageBytes: number
 }
 ```
-<!-- END GENERATED config-catalog:@cinlan/clh-tool-executor-ptc -->
+<!-- END GENERATED config-catalog:@cinlan/clh-tool-document -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-fs -->
-<a id="cinlan-aidsh-tool-fs"></a>
+<a id="cinlanclh-tool-fs"></a>
 
 ## `@cinlan/clh-tool-fs`
 
@@ -4728,7 +5334,7 @@ export interface Config {
   write?: boolean
   /** Register `edit` and its guidance. Defaults to true. */
   edit?: boolean
-  /** Register `apply_patch` and its guidance beside `edit`. Defaults to false; shipped compositions set it on their `tool-fs` rows. */
+  /** Register `apply_patch` and its guidance. Defaults to the resolved `edit` value. */
   applyPatch?: boolean
   /** Default and maximum number of lines returned by one `read` call. */
   readLimit?: number
@@ -4743,7 +5349,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-fs -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-fs-search -->
-<a id="cinlan-aidsh-tool-fs-search"></a>
+<a id="cinlanclh-tool-fs-search"></a>
 
 ## `@cinlan/clh-tool-fs-search`
 
@@ -4779,7 +5385,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-fs-search -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-goal -->
-<a id="cinlan-aidsh-tool-goal"></a>
+<a id="cinlanclh-tool-goal"></a>
 
 ## `@cinlan/clh-tool-goal`
 
@@ -4796,7 +5402,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-goal -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-jobs -->
-<a id="cinlan-aidsh-tool-jobs"></a>
+<a id="cinlanclh-tool-jobs"></a>
 
 ## `@cinlan/clh-tool-jobs`
 
@@ -4840,7 +5446,7 @@ export type CompletionDelivery = 'quiet' | 'wakeup'
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-jobs -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-lsp -->
-<a id="cinlan-aidsh-tool-lsp"></a>
+<a id="cinlanclh-tool-lsp"></a>
 
 ## `@cinlan/clh-tool-lsp`
 
@@ -4860,33 +5466,8 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-lsp -->
 
-<!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-office -->
-<a id="cinlan-aidsh-tool-office"></a>
-
-## `@cinlan/clh-tool-office`
-
-- `inject`: `tools` · `fs` · `workingDirectory` · `agents`
-- `source`: [`packages/document/tool-office/src/index.ts:43`](../packages/document/tool-office/src/index.ts)
-
-```ts config-catalog
-/** Activation skills and render bounds; lower deployment attachment limits take precedence. */
-export interface Config {
-  /** Skill names whose successful loading admits all three tools from the following step. */
-  activationSkills: string[]
-  /** Maximum images one render returns, including worksheet fragments. */
-  maxImages: number
-  /** Maximum pixels of each image. */
-  maxImagePixels: number
-  /** Maximum width and height of each image in pixels. */
-  maxImageDimension: number
-  /** Maximum PNG bytes across all images of one render. */
-  maxImageBytes: number
-}
-```
-<!-- END GENERATED config-catalog:@cinlan/clh-tool-office -->
-
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-present -->
-<a id="cinlan-aidsh-tool-present"></a>
+<a id="cinlanclh-tool-present"></a>
 
 ## `@cinlan/clh-tool-present`
 
@@ -4903,7 +5484,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-present -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-pwsh -->
-<a id="cinlan-aidsh-tool-pwsh"></a>
+<a id="cinlanclh-tool-pwsh"></a>
 
 ## `@cinlan/clh-tool-pwsh`
 
@@ -4933,7 +5514,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-pwsh -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-pwsh-persistent -->
-<a id="cinlan-aidsh-tool-pwsh-persistent"></a>
+<a id="cinlanclh-tool-pwsh-persistent"></a>
 
 ## `@cinlan/clh-tool-pwsh-persistent`
 
@@ -4956,7 +5537,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-pwsh-persistent -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-ralph -->
-<a id="cinlan-aidsh-tool-ralph"></a>
+<a id="cinlanclh-tool-ralph"></a>
 
 ## `@cinlan/clh-tool-ralph`
 
@@ -4978,8 +5559,27 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-ralph -->
 
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-registry-ptc -->
+<a id="cinlanclh-tool-registry-ptc"></a>
+
+## `@cinlan/clh-tool-registry-ptc`
+
+- `inject`: `tools` · `systemPrompt` · `ptcRuntime`
+- `source`: [`packages/core/tool-registry-ptc/src/config.ts:5`](../packages/core/tool-registry-ptc/src/config.ts)
+
+```ts config-catalog
+/** Program execution limits. */
+export interface Config {
+  /** Nested tool-call attempts per minute of resolved runtime timeout, including failed calls. */
+  maxSubCallsPerMinute: number
+  /** Maximum overlapping concurrency-safe program subcalls. */
+  maxParallelSubCalls: number
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-tool-registry-ptc -->
+
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-session-query -->
-<a id="cinlan-aidsh-tool-session-query"></a>
+<a id="cinlanclh-tool-session-query"></a>
 
 ## `@cinlan/clh-tool-session-query`
 
@@ -4998,7 +5598,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-session-query -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-skill -->
-<a id="cinlan-aidsh-tool-skill"></a>
+<a id="cinlanclh-tool-skill"></a>
 
 ## `@cinlan/clh-tool-skill`
 
@@ -5017,7 +5617,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-skill -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-str-replace-editor -->
-<a id="cinlan-aidsh-tool-str-replace-editor"></a>
+<a id="cinlanclh-tool-str-replace-editor"></a>
 
 ## `@cinlan/clh-tool-str-replace-editor`
 
@@ -5036,13 +5636,13 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-str-replace-editor -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-subagent -->
-<a id="cinlan-aidsh-tool-subagent"></a>
+<a id="cinlanclh-tool-subagent"></a>
 
 ## `@cinlan/clh-tool-subagent`
 
 - `inject`: `tools` · `subagents` · `systemPrompt`
 - `refs`: [`AgentOptions`](subsystems/core.md)
-- `source`: [`packages/subagent/tool-subagent/src/index.ts:46`](../packages/subagent/tool-subagent/src/index.ts)
+- `source`: [`packages/subagent/tool-subagent/src/index.ts:49`](../packages/subagent/tool-subagent/src/index.ts)
 
 ```ts config-catalog
 /** Config: which registered provider this tool delegates to, plus child defaults. */
@@ -5094,7 +5694,7 @@ export interface PresetSelectionConfig {
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-subagent -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-subagent-control -->
-<a id="cinlan-aidsh-tool-subagent-control"></a>
+<a id="cinlanclh-tool-subagent-control"></a>
 
 ## `@cinlan/clh-tool-subagent-control`
 
@@ -5111,7 +5711,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-subagent-control -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-terminal -->
-<a id="cinlan-aidsh-tool-terminal"></a>
+<a id="cinlanclh-tool-terminal"></a>
 
 ## `@cinlan/clh-tool-terminal`
 
@@ -5130,12 +5730,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-terminal -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-todo -->
-<a id="cinlan-aidsh-tool-todo"></a>
+<a id="cinlanclh-tool-todo"></a>
 
 ## `@cinlan/clh-tool-todo`
 
 - `inject`: `tools` · `sessionProjections`
-- `source`: [`packages/todo/tool-todo/src/index.ts:29`](../packages/todo/tool-todo/src/index.ts)
+- `source`: [`packages/todo/tool-todo/src/index.ts:54`](../packages/todo/tool-todo/src/index.ts)
 
 ```ts config-catalog
 /** Model-facing todo tool configuration. */
@@ -5148,17 +5748,29 @@ export interface Config {
    * rejected.
    */
   allowParallelInProgress: boolean
+  /** Optional stale-list update reminder policy; disabled by default until opted in. */
+  reminder?: ReminderConfig
+}
+
+/** Advisory stale-list reminder configuration. */
+export interface ReminderConfig {
+  /** Whether to inject stale-list update reminders on accepted steps; defaults to false. */
+  enabled?: boolean
+  /** Completed model steps (`assistant/message` events) between reminders; defaults to 64. */
+  intervalSteps?: number
+  /** Maximum characters in one complete model-visible reminder; defaults to 16384. */
+  maxReminderChars?: number
 }
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-todo -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-web -->
-<a id="cinlan-aidsh-tool-web"></a>
+<a id="cinlanclh-tool-web"></a>
 
 ## `@cinlan/clh-tool-web`
 
-- `inject`: `tools` · `web` · `systemPrompt`
-- `source`: [`packages/web/tool-web/src/index.ts:39`](../packages/web/tool-web/src/index.ts)
+- `inject`: `tools` · `web` · `systemPrompt` · `agents`
+- `source`: [`packages/web/tool-web/src/index.ts:41`](../packages/web/tool-web/src/index.ts)
 
 ```ts config-catalog
 /** Plugin config: which web tools to register, search bounds, per-tool budgets, and the fetch output cap. */
@@ -5184,7 +5796,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-web -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-workflow -->
-<a id="cinlan-aidsh-tool-workflow"></a>
+<a id="cinlanclh-tool-workflow"></a>
 
 ## `@cinlan/clh-tool-workflow`
 
@@ -5201,7 +5813,7 @@ export interface Config {
   /**
    * Expose `run_in_background` (default true); disabled calls are also
    * rejected. A background run needs a live `ctx.jobs` registry with a
-   * controller serving the caller (`dsh-jobs-local` plus `dsh-tool-jobs` in
+   * controller serving the caller (`clh-jobs-local` plus `clh-tool-jobs` in
    * the shipped composition); without one the call fails with the missing
    * piece named.
    */
@@ -5211,7 +5823,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-workflow -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-tool-workspace-dependencies -->
-<a id="cinlan-aidsh-tool-workspace-dependencies"></a>
+<a id="cinlanclh-tool-workspace-dependencies"></a>
 
 ## `@cinlan/clh-tool-workspace-dependencies`
 
@@ -5234,7 +5846,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-tool-workspace-dependencies -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-typert-loader -->
-<a id="cinlan-aidsh-typert-loader"></a>
+<a id="cinlanclh-typert-loader"></a>
 
 ## `@cinlan/clh-typert-loader`
 
@@ -5251,7 +5863,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-typert-loader -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-upstream-skills -->
-<a id="cinlan-aidsh-upstream-skills"></a>
+<a id="cinlanclh-upstream-skills"></a>
 
 ## `@cinlan/clh-upstream-skills`
 
@@ -5270,7 +5882,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-upstream-skills -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-user-approval -->
-<a id="cinlan-aidsh-user-approval"></a>
+<a id="cinlanclh-user-approval"></a>
 
 ## `@cinlan/clh-user-approval`
 
@@ -5304,7 +5916,7 @@ export type ApprovalPolicy = 'ask' | 'never'
 <!-- END GENERATED config-catalog:@cinlan/clh-user-approval -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-web -->
-<a id="cinlan-aidsh-web"></a>
+<a id="cinlanclh-web"></a>
 
 ## `@cinlan/clh-web`
 
@@ -5333,7 +5945,7 @@ export interface WebRuntimeConfig {
 <!-- END GENERATED config-catalog:@cinlan/clh-web -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-web-app -->
-<a id="cinlan-aidsh-web-app"></a>
+<a id="cinlanclh-web-app"></a>
 
 ## `@cinlan/clh-web-app`
 
@@ -5365,11 +5977,11 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-web-app -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-web-cinlan-api -->
-<a id="cinlan-aidsh-web-cinlan-api"></a>
+<a id="cinlanclh-web-cinlan-api"></a>
 
 ## `@cinlan/clh-web-cinlan-api`
 
-- `inject`: `web` · `deepseekAuth`
+- `inject`: `web` · `cinlanAuth`
 - `refs`: `Volatile` (`@cinlan/cordis`)
 - `source`: [`packages/web/web-cinlan-api/src/index.ts:55`](../packages/web/web-cinlan-api/src/index.ts)
 
@@ -5418,7 +6030,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-web-cinlan-api -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-web-fetch-http -->
-<a id="cinlan-aidsh-web-fetch-http"></a>
+<a id="cinlanclh-web-fetch-http"></a>
 
 ## `@cinlan/clh-web-fetch-http`
 
@@ -5443,11 +6055,11 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-web-fetch-http -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-web-search-cinlan -->
-<a id="cinlan-aidsh-web-search-cinlan"></a>
+<a id="cinlanclh-web-search-cinlan"></a>
 
 ## `@cinlan/clh-web-search-cinlan`
 
-- `inject`: `web` · `deepseekAuth`
+- `inject`: `web` · `cinlanAuth`
 - `refs`: `Volatile` (`@cinlan/cordis`)
 - `source`: [`packages/web/web-search-cinlan/src/index.ts:51`](../packages/web/web-search-cinlan/src/index.ts)
 
@@ -5473,7 +6085,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-web-search-cinlan -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-webhook-github -->
-<a id="cinlan-aidsh-webhook-github"></a>
+<a id="cinlanclh-webhook-github"></a>
 
 ## `@cinlan/clh-webhook-github`
 
@@ -5496,7 +6108,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-webhook-github -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-wecom -->
-<a id="cinlan-aidsh-wecom"></a>
+<a id="cinlanclh-wecom"></a>
 
 ## `@cinlan/clh-wecom`
 
@@ -5515,7 +6127,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-wecom -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-workflow-ptc -->
-<a id="cinlan-aidsh-workflow-ptc"></a>
+<a id="cinlanclh-workflow-ptc"></a>
 
 ## `@cinlan/clh-workflow-ptc`
 
@@ -5540,7 +6152,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-workflow-ptc -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-working-directory -->
-<a id="cinlan-aidsh-working-directory"></a>
+<a id="cinlanclh-working-directory"></a>
 
 ## `@cinlan/clh-working-directory`
 
@@ -5557,7 +6169,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@cinlan/clh-working-directory -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-workspace-changes -->
-<a id="cinlan-aidsh-workspace-changes"></a>
+<a id="cinlanclh-workspace-changes"></a>
 
 ## `@cinlan/clh-workspace-changes`
 
@@ -5597,6 +6209,8 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@cinlan/clh-api-remotes` | `typertGateway` | [`packages/api/remotes/src/index.ts`](../packages/api/remotes/src/index.ts) |
 | `@cinlan/clh-authorization` | `credentials` | [`packages/credentials/authorization/src/index.ts`](../packages/credentials/authorization/src/index.ts) |
 | `@cinlan/clh-browser-use` | — | [`packages/browser-use/browser-use/src/index.ts`](../packages/browser-use/browser-use/src/index.ts) |
+| `@cinlan/clh-cinlan-auth` | — | [`packages/account/cinlan-auth/src/index.ts`](../packages/account/cinlan-auth/src/index.ts) |
+| `@cinlan/clh-cinlan-llm-api-extensions` | — | [`packages/llm/cinlan-llm-api-extensions/src/index.ts`](../packages/llm/cinlan-llm-api-extensions/src/index.ts) |
 | `@cinlan/clh-client-config` | — | [`packages/client/config/src/index.ts`](../packages/client/config/src/index.ts) |
 | `@cinlan/clh-client-file-upload` | `agents` · `attachments` · `commands` · `connection` | [`packages/client/file-upload/src/index.ts`](../packages/client/file-upload/src/index.ts) |
 | `@cinlan/clh-client-locale` | — | [`packages/client/locale/src/index.ts`](../packages/client/locale/src/index.ts) |
@@ -5613,12 +6227,14 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@cinlan/clh-client-ui-chat` | — | [`packages/client/ui-chat/src/index.ts`](../packages/client/ui-chat/src/index.ts) |
 | `@cinlan/clh-client-ui-commands` | — | [`packages/client/ui-commands/src/index.ts`](../packages/client/ui-commands/src/index.ts) |
 | `@cinlan/clh-client-ui-connector-account` | — | [`packages/client/ui-connector-account/src/index.ts`](../packages/client/ui-connector-account/src/index.ts) |
+| `@cinlan/clh-client-ui-connectors` | — | [`packages/experimental/client-ui-connectors/src/index.ts`](../packages/experimental/client-ui-connectors/src/index.ts) |
 | `@cinlan/clh-client-ui-conversation` | — | [`packages/client/ui-conversation/src/index.ts`](../packages/client/ui-conversation/src/index.ts) |
 | `@cinlan/clh-client-ui-cordis` | — | [`packages/extensions/ui-cordis/src/index.ts`](../packages/extensions/ui-cordis/src/index.ts) |
 | `@cinlan/clh-client-ui-creation-recommendations` | — | [`packages/client/ui-creation-recommendations/src/index.ts`](../packages/client/ui-creation-recommendations/src/index.ts) |
 | `@cinlan/clh-client-ui-deliverables` | `connection` · `sessionQuery` · `sessionController` · `workspaceFiles` · `fs` · `sandboxPolicy` · `workspaceChanges` | [`packages/client/ui-deliverables/src/index.ts`](../packages/client/ui-deliverables/src/index.ts) |
 | `@cinlan/clh-client-ui-directory-picker-browse` | — | [`packages/client/ui-directory-picker-browse/src/index.ts`](../packages/client/ui-directory-picker-browse/src/index.ts) |
 | `@cinlan/clh-client-ui-directory-picker-native` | — | [`packages/client/ui-directory-picker-native/src/index.ts`](../packages/client/ui-directory-picker-native/src/index.ts) |
+| `@cinlan/clh-client-ui-dockkit` | — | [`packages/client/ui-dockkit/src/index.js`](../packages/client/ui-dockkit/src/index.js) |
 | `@cinlan/clh-client-ui-entry-customization` | — | [`packages/client/ui-entry-customization/src/index.ts`](../packages/client/ui-entry-customization/src/index.ts) |
 | `@cinlan/clh-client-ui-file-actions` | — | [`packages/client/ui-file-actions/src/index.ts`](../packages/client/ui-file-actions/src/index.ts) |
 | `@cinlan/clh-client-ui-file-drag` | — | [`packages/client/ui-file-drag/src/index.ts`](../packages/client/ui-file-drag/src/index.ts) |
@@ -5633,8 +6249,11 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@cinlan/clh-client-ui-plan` | — | [`packages/client/ui-plan/src/index.ts`](../packages/client/ui-plan/src/index.ts) |
 | `@cinlan/clh-client-ui-plugin-market` | — | [`packages/client/ui-plugin-market/src/index.ts`](../packages/client/ui-plugin-market/src/index.ts) |
 | `@cinlan/clh-client-ui-plugin-recommendations` | — | [`packages/client/ui-plugin-recommendations/src/index.ts`](../packages/client/ui-plugin-recommendations/src/index.ts) |
+| `@cinlan/clh-client-ui-primitives` | — | [`packages/client/ui-primitives/src/index.js`](../packages/client/ui-primitives/src/index.js) |
+| `@cinlan/clh-client-ui-read-aloud` | — | [`packages/experimental/client-ui-read-aloud/src/index.ts`](../packages/experimental/client-ui-read-aloud/src/index.ts) |
 | `@cinlan/clh-client-ui-reference` | — | [`packages/client/ui-reference/src/index.ts`](../packages/client/ui-reference/src/index.ts) |
 | `@cinlan/clh-client-ui-renderer` | — | [`packages/client/ui-renderer/src/index.ts`](../packages/client/ui-renderer/src/index.ts) |
+| `@cinlan/clh-client-ui-responsive` | — | [`packages/client/ui-responsive/src/index.ts`](../packages/client/ui-responsive/src/index.ts) |
 | `@cinlan/clh-client-ui-schedule` | — | [`packages/client/ui-schedule/src/index.ts`](../packages/client/ui-schedule/src/index.ts) |
 | `@cinlan/clh-client-ui-secret-mask` | — | [`packages/client/ui-secret-mask/src/index.ts`](../packages/client/ui-secret-mask/src/index.ts) |
 | `@cinlan/clh-client-ui-session` | — | [`packages/client/ui-session/src/index.ts`](../packages/client/ui-session/src/index.ts) |
@@ -5653,7 +6272,9 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@cinlan/clh-client-ui-sidebar-files` | — | [`packages/client/ui-sidebar-files/src/index.ts`](../packages/client/ui-sidebar-files/src/index.ts) |
 | `@cinlan/clh-client-ui-sidebar-right` | — | [`packages/client/ui-sidebar-right/src/index.ts`](../packages/client/ui-sidebar-right/src/index.ts) |
 | `@cinlan/clh-client-ui-sidebar-terminal` | — | [`packages/client/ui-sidebar-terminal/src/index.ts`](../packages/client/ui-sidebar-terminal/src/index.ts) |
+| `@cinlan/clh-client-ui-sidechat` | — | [`packages/experimental/client-ui-sidechat/src/index.ts`](../packages/experimental/client-ui-sidechat/src/index.ts) |
 | `@cinlan/clh-client-ui-skill` | — | [`packages/client/ui-skill/src/index.ts`](../packages/client/ui-skill/src/index.ts) |
+| `@cinlan/clh-client-ui-slots` | — | [`packages/client/ui-slots/src/index.js`](../packages/client/ui-slots/src/index.js) |
 | `@cinlan/clh-client-ui-subagent` | — | [`packages/client/ui-subagent/src/index.ts`](../packages/client/ui-subagent/src/index.ts) |
 | `@cinlan/clh-client-ui-tool` | — | [`packages/client/ui-tool/src/index.ts`](../packages/client/ui-tool/src/index.ts) |
 | `@cinlan/clh-client-ui-user-questions` | — | [`packages/client/ui-user-questions/src/index.ts`](../packages/client/ui-user-questions/src/index.ts) |
@@ -5669,8 +6290,6 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@cinlan/clh-cordis-client-runner` | — | [`packages/extensions/cordis-client-runner/src/index.ts`](../packages/extensions/cordis-client-runner/src/index.ts) |
 | `@cinlan/clh-creation-recommendations` | `tools` · `pluginManager` · `agents` · `subagents` · `profileContext` · `skills` · `actionCards` | [`packages/extensions/creation-recommendations/src/index.ts`](../packages/extensions/creation-recommendations/src/index.ts) |
 | `@cinlan/clh-cua` | — | [`packages/experimental/cua/src/index.ts`](../packages/experimental/cua/src/index.ts) |
-| `@cinlan/clh-cinlan-auth` | — | [`packages/account/cinlan-auth/src/index.ts`](../packages/account/cinlan-auth/src/index.ts) |
-| `@cinlan/clh-cinlan-llm-api-extensions` | — | [`packages/llm/cinlan-llm-api-extensions/src/index.ts`](../packages/llm/cinlan-llm-api-extensions/src/index.ts) |
 | `@cinlan/clh-deliverable-file-references` | `systemPrompt` | [`packages/deliverables/deliverable-file-references/src/index.ts`](../packages/deliverables/deliverable-file-references/src/index.ts) |
 | `@cinlan/clh-experimental-auto-review` | `approval` · `llm` · `permissionPresets` · `sessions` · `tools` · `workingDirectory` | [`packages/experimental/auto-review/src/index.ts`](../packages/experimental/auto-review/src/index.ts) |
 | `@cinlan/clh-experimental-client-ui-claude-code-mods` | — | [`packages/experimental/client-ui-claude-code-mods/src/index.ts`](../packages/experimental/client-ui-claude-code-mods/src/index.ts) |
@@ -5693,6 +6312,7 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@cinlan/clh-message-quotes` | — | [`packages/session/message-quotes/src/index.ts`](../packages/session/message-quotes/src/index.ts) |
 | `@cinlan/clh-otel` | — | [`packages/telemetry/otel/src/index.ts`](../packages/telemetry/otel/src/index.ts) |
 | `@cinlan/clh-plugin-recommendations` | `pluginManager` · `agents` · `skills` · `actionCards` | [`packages/extensions/plugin-recommendations/src/index.ts`](../packages/extensions/plugin-recommendations/src/index.ts) |
+| `@cinlan/clh-sandbox-policy-git` | `fs` · `sandboxPolicy` · `workingDirectory` | [`packages/experimental/sandbox-policy-git/src/index.ts`](../packages/experimental/sandbox-policy-git/src/index.ts) |
 | `@cinlan/clh-sandbox-ssh` | `ssh` | [`packages/ssh/sandbox-ssh/src/index.ts`](../packages/ssh/sandbox-ssh/src/index.ts) |
 | `@cinlan/clh-session` | — | [`packages/core/session/src/index.ts`](../packages/core/session/src/index.ts) |
 | `@cinlan/clh-session-checkpoint-policy` | `llm` · `sessionPersistence` · `sessions` · `tools` | [`packages/session/session-checkpoint-policy/src/index.ts`](../packages/session/session-checkpoint-policy/src/index.ts) |
@@ -5700,6 +6320,7 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@cinlan/clh-session-stats` | `sessionProjections` | [`packages/session/session-stats/src/index.ts`](../packages/session/session-stats/src/index.ts) |
 | `@cinlan/clh-session-turn-outline` | `sessionProjections` | [`packages/session/session-turn-outline/src/index.ts`](../packages/session/session-turn-outline/src/index.ts) |
 | `@cinlan/clh-settings` | `configEditor` · `profileContext` | [`packages/settings/settings/src/index.ts`](../packages/settings/settings/src/index.ts) |
+| `@cinlan/clh-shared-texture` | — | [`packages/shared-texture/shared-texture/src/index.ts`](../packages/shared-texture/shared-texture/src/index.ts) |
 | `@cinlan/clh-skill-badge` | `skills` | [`packages/experimental/skill-badge/src/index.ts`](../packages/experimental/skill-badge/src/index.ts) |
 | `@cinlan/clh-storage` | — | [`packages/storage/storage/src/index.ts`](../packages/storage/storage/src/index.ts) |
 | `@cinlan/clh-subprocess-local` | — | [`packages/subprocess/subprocess-local/src/index.ts`](../packages/subprocess/subprocess-local/src/index.ts) |
@@ -5707,7 +6328,7 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@cinlan/clh-terminal` | — | [`packages/terminal/terminal/src/index.ts`](../packages/terminal/terminal/src/index.ts) |
 | `@cinlan/clh-tool-call-timeout-policy` | `tools` | [`packages/guard/timeout-policy/src/index.ts`](../packages/guard/timeout-policy/src/index.ts) |
 | `@cinlan/clh-tool-cordis` | `tools` · `cordisInspect` | [`packages/extensions/tool-cordis/src/index.ts`](../packages/extensions/tool-cordis/src/index.ts) |
-| `@cinlan/clh-tool-executor-native` | `tools` | [`packages/core/tool-executor-native/src/index.ts`](../packages/core/tool-executor-native/src/index.ts) |
+| `@cinlan/clh-tool-registry-native` | `tools` | [`packages/core/tool-registry-native/src/index.ts`](../packages/core/tool-registry-native/src/index.ts) |
 | `@cinlan/clh-tool-schedule` | `tools` · `systemPrompt` | [`packages/schedule/tool-schedule/src/index.ts`](../packages/schedule/tool-schedule/src/index.ts) |
 | `@cinlan/clh-tool-session-control` | `tools` · `sessionController` · `workspaceRegistry` | [`packages/session/tool-session-control/src/index.ts`](../packages/session/tool-session-control/src/index.ts) |
 | `@cinlan/clh-tool-session-list` | `tools` · `sessions` · `sessionQuery` · `workspaceRegistry` · `sessionProjections` | [`packages/session-query/tool-session-list/src/index.ts`](../packages/session-query/tool-session-list/src/index.ts) |
@@ -5725,6 +6346,7 @@ Abstract service classes — a deployment loads a concrete implementation packag
 | `package` | `class` | `inject` | `source` |
 | --- | --- | --- | --- |
 | `@cinlan/clh-attachment` | `AttachmentStore` | — | [`packages/attachment/attachment/src/index.ts`](../packages/attachment/attachment/src/index.ts) |
+| `@cinlan/clh-cinlan-git` | `GitRuntime` | — | [`packages/cinlan/cinlan-git/src/index.ts`](../packages/cinlan/cinlan-git/src/index.ts) |
 | `@cinlan/clh-compaction` | `CompactionEngine` | — | [`packages/compaction/compaction/src/index.ts`](../packages/compaction/compaction/src/index.ts) |
 | `@cinlan/clh-credentials` | `CredentialProvider` | — | [`packages/credentials/credentials/src/index.ts`](../packages/credentials/credentials/src/index.ts) |
 | `@cinlan/clh-file-reference` | `FileReferenceService` | — | [`packages/context/file-reference/src/index.ts`](../packages/context/file-reference/src/index.ts) |
@@ -5757,9 +6379,6 @@ Imported as libraries by other packages; a `cordis.yml` cannot load them.
 | `@cinlan/clh-chunked-list` | — | [`packages/util/chunked-list/src/index.ts`](../packages/util/chunked-list/src/index.ts) |
 | `@cinlan/clh-client-store` | — | [`packages/client/store/src/index.ts`](../packages/client/store/src/index.ts) |
 | `@cinlan/clh-client-test-runtime` | — | [`packages/test-support/client-runtime/src/index.ts`](../packages/test-support/client-runtime/src/index.ts) |
-| `@cinlan/clh-client-ui-dockkit` | — | [`packages/client/ui-dockkit/src/index.ts`](../packages/client/ui-dockkit/src/index.ts) |
-| `@cinlan/clh-client-ui-primitives` | — | [`packages/client/ui-primitives/src/index.ts`](../packages/client/ui-primitives/src/index.ts) |
-| `@cinlan/clh-client-ui-slots` | — | [`packages/client/ui-slots/src/index.ts`](../packages/client/ui-slots/src/index.ts) |
 | `@cinlan/clh-client-web` | — | [`packages/client/web/src/index.ts`](../packages/client/web/src/index.ts) |
 | `@cinlan/clh-cmdline` | — | [`packages/boot/cmdline/src/index.ts`](../packages/boot/cmdline/src/index.ts) |
 | `@cinlan/clh-cua-bundle` | — | [`packages/experimental/cua-bundle/src/index.ts`](../packages/experimental/cua-bundle/src/index.ts) |
@@ -5784,17 +6403,20 @@ Imported as libraries by other packages; a `cordis.yml` cannot load them.
 | `@cinlan/clh-home-paths` | — | [`packages/util/home-paths/src/index.ts`](../packages/util/home-paths/src/index.ts) |
 | `@cinlan/clh-hook-protocol` | — | [`packages/experimental/hook-protocol/src/index.ts`](../packages/experimental/hook-protocol/src/index.ts) |
 | `@cinlan/clh-http-proxy` | — | [`packages/util/http-proxy/src/index.ts`](../packages/util/http-proxy/src/index.ts) |
+| `@cinlan/clh-im-bundle` | — | [`packages/experimental/im-bundle/src/index.ts`](../packages/experimental/im-bundle/src/index.ts) |
 | `@cinlan/clh-launch-environment` | — | [`packages/util/launch-environment/src/index.ts`](../packages/util/launch-environment/src/index.ts) |
 | `@cinlan/clh-lazy-require` | — | [`packages/util/lazy-require/src/index.ts`](../packages/util/lazy-require/src/index.ts) |
 | `@cinlan/clh-llm-cinlan` | — | [`packages/llm/llm-cinlan/src/index.ts`](../packages/llm/llm-cinlan/src/index.ts) |
 | `@cinlan/clh-llm-mock-server` | — | [`packages/test-support/llm-mock-server/src/index.ts`](../packages/test-support/llm-mock-server/src/index.ts) |
 | `@cinlan/clh-loader-smoke` | — | [`packages/test-support/loader-smoke/src/index.ts`](../packages/test-support/loader-smoke/src/index.ts) |
 | `@cinlan/clh-native-command` | — | [`packages/util/native-command/src/index.ts`](../packages/util/native-command/src/index.ts) |
+| `@cinlan/clh-office-frame-forwarding-bundle` | — | [`packages/experimental/office-frame-forwarding-bundle/src/index.ts`](../packages/experimental/office-frame-forwarding-bundle/src/index.ts) |
 | `@cinlan/clh-official-bundles` | — | [`packages/util/official-bundles/src/index.ts`](../packages/util/official-bundles/src/index.ts) |
 | `@cinlan/clh-output-retention` | — | [`packages/util/output-retention/src/index.ts`](../packages/util/output-retention/src/index.ts) |
 | `@cinlan/clh-package-manifest` | — | [`packages/util/package-manifest/src/index.ts`](../packages/util/package-manifest/src/index.ts) |
 | `@cinlan/clh-plugin-detail` | — | [`packages/util/plugin-detail/src/index.ts`](../packages/util/plugin-detail/src/index.ts) |
 | `@cinlan/clh-plugin-market-index` | — | [`packages/util/plugin-market-index/src/index.ts`](../packages/util/plugin-market-index/src/index.ts) |
+| `@cinlan/clh-read-aloud-bundle` | — | [`packages/experimental/read-aloud-bundle/src/index.ts`](../packages/experimental/read-aloud-bundle/src/index.ts) |
 | `@cinlan/clh-remote-mock` | — | [`packages/test-support/remote-mock/src/index.ts`](../packages/test-support/remote-mock/src/index.ts) |
 | `@cinlan/clh-sandbox-windows-acl` | — | [`packages/sandbox/sandbox-windows-acl/src/index.ts`](../packages/sandbox/sandbox-windows-acl/src/index.ts) |
 | `@cinlan/clh-scope` | — | [`packages/core/scope/src/index.ts`](../packages/core/scope/src/index.ts) |

@@ -9,7 +9,7 @@ import type { NS } from '../locales.ts'
 import css from './SessionDropZone.module.css'
 
 /** Drag data type the Session list sets to a dragged row's Session id. */
-export const SESSION_DRAG_TYPE: SessionDragType = 'application/x-dsh-session'
+export const SESSION_DRAG_TYPE: SessionDragType = 'application/x-clh-session'
 
 /** Viewport rectangle, in px, where a dragged Session can land. */
 export interface SessionDropTarget {

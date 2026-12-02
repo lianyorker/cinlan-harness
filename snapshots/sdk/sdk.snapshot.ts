@@ -56,7 +56,7 @@ import {
   type WorkspaceSnapshotEntry,
 } from '@cinlan/clh-session-snapshot'
 import {
-  DeepSeekHarness,
+  CinlanHarness,
   type HarnessNotification,
   type NotificationSubscription,
   type RunResult,
@@ -743,8 +743,8 @@ const legacySdkCompositions = new Set([
   'ptc',
   'sdk-account-provider-signout',
   'sdk-default',
-  'sdk-dsh-sdk-diagnostic',
-  'sdk-dsh-sdk-dynamic-route',
+  'sdk-clh-sdk-diagnostic',
+  'sdk-clh-sdk-dynamic-route',
   'sdk-minimal',
   'sdk-serial-created',
   'sdk-team-session-mode',
@@ -887,7 +887,7 @@ async function runScenario(scenario: CorpusScenario): Promise<{
       return { answers: [{ id: question.id, selected: [choice === 'approve' ? 'Approve' : 'Keep planning'],
         ...choice === 'keep' ? { custom: 'Add rollback.' } : {} }] }
     }
-  const createHarness = (model = route.model): DeepSeekHarness => new DeepSeekHarness({
+  const createHarness = (model = route.model): CinlanHarness => new CinlanHarness({
     profile: scenario.manifest.profile,
     ...(assertions.approvalOutcomes === undefined ? {} : { approvalRequests: true }),
     patches,

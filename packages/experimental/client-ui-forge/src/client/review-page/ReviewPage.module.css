@@ -12,7 +12,7 @@
   height: 100%;
   min-height: 0;
   color: var(--dsw-alias-label-primary);
-  font-size: var(--dsh-content-font-size-secondary, 13px);
+  font-size: var(--clh-content-font-size-secondary, 13px);
   line-height: 20px;
 }
 

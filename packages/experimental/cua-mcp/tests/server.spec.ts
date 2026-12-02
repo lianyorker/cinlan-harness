@@ -104,7 +104,7 @@ function fixture(options: SetupOptions = {}) {
     ? undefined
     : { ...registration, parameters: options.parameters ?? registration.parameters })
   const assemble = vi.fn(async () => ({
-    sections: options.reference === false ? [] : [{ name: 'computer-use:dsh-cua', text: 'Fixture guidance' }], contexts: [], variables: {}, tools: [],
+    sections: options.reference === false ? [] : [{ name: 'computer-use:clh-cua', text: 'Fixture guidance' }], contexts: [], variables: {}, tools: [],
   }))
   const release = vi.fn(async () => {})
   ctx.provide('agents', { create, withInitiator } as never)

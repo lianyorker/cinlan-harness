@@ -580,7 +580,7 @@ it('embeds pairing directly in the anonymous Remote page and removes its contrib
   const response = await send('/')
   expect(response.status).toBe(401)
   const html = await response.text()
-  expect(html).toContain('<dsh-device-pairing>')
+  expect(html).toContain('<clh-device-pairing>')
   expect(html).toContain('<script defer src="./pairing/client.js"></script>')
   expect(response.headers.get('content-security-policy')).toContain("script-src 'self'")
   expect(html).not.toContain('name="token"')

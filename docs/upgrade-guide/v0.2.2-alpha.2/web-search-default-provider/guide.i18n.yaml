@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-alpha.2/web-search-default-provider/guide.md
 /:
-  en: 2a8012259f83b47f
-  zh: 913cf3290acedfd0
+  en: e678c425bafc668a
+  zh: 27f90d77727c762c
 /search-defaults-to-the-cinlan-search-api-exa-and-perplexity-are-removed:
-  en: d74d9ae56bde707f
-  zh: 45eafef25e659780
+  en: 9ed44756febfe7e3
+  zh: d12e96cadc407445
 /search-defaults-to-the-cinlan-search-api-exa-and-perplexity-are-removed/change:
-  en: acb404257af50295
-  zh: c22c29e18fc1dbab
+  en: 314efec78d5a8e98
+  zh: 712c14634ac015af
 /search-defaults-to-the-cinlan-search-api-exa-and-perplexity-are-removed/migration:
-  en: 5f69931cdd39ea2f
-  zh: 7e569007c068151c
+  en: 5dc18bbc86f2ec6a
+  zh: 0844d6321c6d3ca3

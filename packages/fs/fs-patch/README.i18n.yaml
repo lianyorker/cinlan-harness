@@ -5,36 +5,36 @@
 /:
   en: 80da396fec6cc3d9
   zh: 35d4d8c713d9450c
-/dsh-fs-patch:
-  en: ad2970c594c3b669
-  zh: fee247cad74b6191
-/dsh-fs-patch/summary:
+/clh-fs-patch:
+  en: 2480abef51b7af35
+  zh: ae892e9704ddb3b3
+/clh-fs-patch/summary:
   en: 614121759671f168
   zh: 7cea460bb8940793
-/dsh-fs-patch/table-of-contents:
+/clh-fs-patch/table-of-contents:
   en: 170f124543e5647a
   zh: c30de483a11a1c09
-/dsh-fs-patch/use-this-package:
+/clh-fs-patch/use-this-package:
   en: 142b3b023512fc72
   zh: bcfa70b710947eaf
-/dsh-fs-patch/compatibility:
-  en: 70da6aede0649b32
-  zh: 2e3ed2964ae0461a
-/dsh-fs-patch/compatibility/parsing:
+/clh-fs-patch/compatibility:
+  en: 53d8dde585a82e14
+  zh: 01aecb97fa94996e
+/clh-fs-patch/compatibility/parsing:
   en: 06644a9c38f7d569
   zh: 91ca563d4e789087
-/dsh-fs-patch/compatibility/matching-and-text-updates:
-  en: fcd630c121472565
-  zh: 35cc062e2f76b195
-/dsh-fs-patch/understand-the-implementation:
+/clh-fs-patch/compatibility/matching-and-text-updates:
+  en: 7d12246fe4579eb7
+  zh: 8be4a8a47bb7955e
+/clh-fs-patch/understand-the-implementation:
   en: 2ded4719a85a20bc
   zh: e04f2614167a6c1c
-/dsh-fs-patch/further-exploration:
+/clh-fs-patch/further-exploration:
   en: d7d750bd71805956
   zh: 8d33c76f5895d286
-/dsh-fs-patch/known-limitations-and-deferred-work:
+/clh-fs-patch/known-limitations-and-deferred-work:
   en: b18ead2791224bc2
   zh: a4a8ab319c072445
-/dsh-fs-patch/known-limitations-and-deferred-work/dev-note:
+/clh-fs-patch/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea

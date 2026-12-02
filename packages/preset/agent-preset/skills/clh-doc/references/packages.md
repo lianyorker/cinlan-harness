@@ -56,10 +56,10 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@cinlan/clh-acp-app` | no | The clh ACP profile bundle: automation-only JSON-RPC stdio and process lifecycle over dsh-base |
-| `@cinlan/clh-headless` | yes | The clh one-shot bundle: a direct core Agent/Session runner over dsh-base with no Host, HTTP, or browser layer |
-| `@cinlan/clh-sdk-app` | yes | The clh SDK profile bundle: stdio JSON-RPC serving and process lifecycle over dsh-base |
-| `@cinlan/clh-web-app` | yes | The clh browser-surface bundle: the web patch layer over dsh-base plus the runtime glue plugin (frontend dist serving, bash runtime variables, URL line) |
+| `@cinlan/clh-acp-app` | no | The clh ACP profile bundle: automation-only JSON-RPC stdio and process lifecycle over clh-base |
+| `@cinlan/clh-headless` | yes | The clh one-shot bundle: a direct core Agent/Session runner over clh-base with no Host, HTTP, or browser layer |
+| `@cinlan/clh-sdk-app` | yes | The clh SDK profile bundle: stdio JSON-RPC serving and process lifecycle over clh-base |
+| `@cinlan/clh-web-app` | yes | The clh browser-surface bundle: the web patch layer over clh-base plus the runtime glue plugin (frontend dist serving, bash runtime variables, URL line) |
 
 ## client
 
@@ -70,7 +70,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@cinlan/clh-client-file-upload` | no | Agent-scoped browser file upload, streaming intake, and staged receipt service |
 | `@cinlan/clh-client-hmr` | yes | Web client graph and rebuilt-bundle delivery over an authenticated Remote stream |
 | `@cinlan/clh-client-locale` | no | Locale plugin: Host-backed preference, extensible language catalog, browser fallback, and typed built-in dictionaries |
-| `@cinlan/clh-client-modules` | no | Client module system, dual-face: node half composes the __DSH_BOOT__ entry graph (incremental clh.client scan, bundle route, index tap, webPlugins service); browser half is the lazy-CJS module table the vendored cordis Loader consumes as its internal seam |
+| `@cinlan/clh-client-modules` | no | Client module system, dual-face: node half composes the __CLH_BOOT__ entry graph (incremental clh.client scan, bundle route, index tap, webPlugins service); browser half is the lazy-CJS module table the vendored cordis Loader consumes as its internal seam |
 | `@cinlan/clh-client-product-analytics` | yes | Desktop product event collection and authenticated Host reporting |
 | `@cinlan/clh-client-remote-connection` | yes | QR login, private login links, and owner-approved browser pairing |
 | `@cinlan/clh-client-resources` | no | Unified client resource model: protocol-registered providers turn URL addresses into live values, consumed through the useResource global standard hook |
@@ -191,7 +191,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@cinlan/clh-agent` | no | Agent interface, registry, initiator scope, and event vocabulary for the Cinlan Harness |
 | `@cinlan/clh-agent-default-model` | yes | Default model selection shared by Agent entry points |
 | `@cinlan/clh-agent-loop` | yes | The concrete agent loop plugin for the Cinlan Harness |
-| `@cinlan/clh-agent-tool-presentation` | yes | Deprecated tool presentation selector; use dsh-tool-registry-native or dsh-tool-registry-ptc directly |
+| `@cinlan/clh-agent-tool-presentation` | yes | Deprecated tool presentation selector; use clh-tool-registry-native or clh-tool-registry-ptc directly |
 | `@cinlan/clh-session` | no | Event-sourced session store for the Cinlan Harness |
 | `@cinlan/clh-system-prompt` | yes | System prompt assembly registry for the Cinlan Harness |
 | `@cinlan/clh-tool-registry-native` | no | Native tool registry plugin |
@@ -267,7 +267,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@cinlan/clh-hooks-claude-code` | yes | Bridge plugin: run a Claude Code hooks.json / settings hook config on the Cinlan Harness interception seams |
 | `@cinlan/clh-hooks-codex` | yes | Bridge plugin: run a Codex hooks.json hook config on the Cinlan Harness interception seams |
 | `@cinlan/clh-im` | yes | Platform-neutral IM host: intake, message store, im/message waterfall, hosted sessions, send funnel and output renderers |
-| `@cinlan/clh-im-session-commands` | yes | Slash-command handling at the head of the dsh-im message waterfall |
+| `@cinlan/clh-im-session-commands` | yes | Slash-command handling at the head of the clh-im message waterfall |
 | `@cinlan/clh-llm-mock` | yes | Keyless mock model route that answers every call with fixed text |
 | `@cinlan/clh-read-aloud` | yes | Experimental paced read-aloud of assistant replies for browser clients |
 | `@cinlan/clh-sandbox-policy-git` | no | Grants a Session that works in a linked Git worktree write access to its repository's Git directory |
@@ -370,7 +370,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@cinlan/clh-llm` | no | Provider-neutral LLM service interface for the Cinlan Harness |
 | `@cinlan/clh-llm-cinlan-account` | yes | Cinlan account provider authentication and discovery |
 | `@cinlan/clh-llm-cinlan-api-key` | yes | Cinlan api-key provider authentication and discovery |
-| `@cinlan/clh-llm-pi-ai` | yes | pi-ai-backed Cinlan adapter for the Cinlan Harness LLM seam (design-verification twin of dsh-llm-cinlan) |
+| `@cinlan/clh-llm-pi-ai` | yes | pi-ai-backed Cinlan adapter for the Cinlan Harness LLM seam (design-verification twin of clh-llm-cinlan) |
 | `@cinlan/clh-llm-retry` | yes | Provider-routed LLM request retry policy for the Cinlan Harness |
 | `@cinlan/clh-plugin-package-inventory-cinlan` | yes | Active Loader-backed plugin package inventory for official Cinlan LLM API requests |
 | `@cinlan/clh-token-meter` | yes | Replay-aware token measurement service (ctx.tokenMeter) for the Cinlan Harness |

@@ -107,18 +107,18 @@ function compiledClientStyle(
  * Everything else under @cinlan/* is either a module-table entry
  * (external) or a leak the purity gate rejects.
  */
-export const INLINE_SAFE = /^(?:@cinlan-ai\/dsh-(?:file-reference|fs-patch|session|llm|tools|brand|error|official-bundles|deque|output-retention|typert-protocol|util-code-language|util-crypto|util-text-search|util-time|util-values|util-workspace-path)(?:\/|$)|@cinlan-ai\/dsh-util-file-drag$|@cinlan-ai\/dsh-token-meter\/client$|@cinlan-ai\/dsh-commands\/builtin$|@cinlan-ai\/dsh-native-command\/types$|@cinlan-ai\/dsh-host-open-in-app\/shared$|@cinlan-ai\/dsh-plugin-manager\/(?:grammar|registry)$|@cinlan-ai\/dsh-plugin-market-index\/source$|@cinlan-ai\/dsh-agent-preset-registry\/display$|@cinlan-ai\/dsh-api-workspace-controller\/default-workspace$|@cinlan-ai\/dsh-api-session-controller\/client\/directories$|@cinlan-ai\/dsh-spill-policy\/notice$)/
+export const INLINE_SAFE = /^(?:@cinlan\/clh-(?:file-reference|fs-patch|session|llm|tools|brand|error|official-bundles|deque|output-retention|typert-protocol|util-code-language|util-crypto|util-text-search|util-time|util-values|util-workspace-path)(?:\/|$)|@cinlan\/clh-util-file-drag$|@cinlan\/clh-token-meter\/client$|@cinlan\/clh-commands\/builtin$|@cinlan\/clh-native-command\/types$|@cinlan\/clh-host-open-in-app\/shared$|@cinlan\/clh-plugin-manager\/(?:grammar|registry)$|@cinlan\/clh-plugin-market-index\/source$|@cinlan\/clh-agent-preset-registry\/display$|@cinlan\/clh-api-workspace-controller\/default-workspace$|@cinlan\/clh-api-session-controller\/client\/directories$|@cinlan\/clh-spill-policy\/notice$)/
 
 /**
- * Vendored framework libraries: rescoped into @cinlan-ai, so the gate below
+ * Vendored framework libraries: rescoped into @cinlan, so the gate below
  * would read them as plugin packages. They carry no cross-plugin runtime
  * identity to share — the framework itself is a requested module-table row
  * (external), while these are ordinary libraries a browser bundle inlines.
  */
-const VENDORED_LIBRARY = /^@cinlan-ai\/(?:(?:cosmokit|schemastery)(?:\/|$)|cordis-plugin-timer$)/
+const VENDORED_LIBRARY = /^@cinlan\/(?:(?:cosmokit|schemastery)(?:\/|$)|cordis-plugin-timer$)/
 
 /** Generated descriptor/codec contribution with no shared runtime identity. */
-const GENERATED_REMOTE = /^@cinlan-ai\/dsh-[a-z0-9]+(?:-[a-z0-9]+)*\/remote$/
+const GENERATED_REMOTE = /^@cinlan\/clh-[a-z0-9]+(?:-[a-z0-9]+)*\/remote$/
 
 /**
  * Workspace mode replaces an empty config array with the root defaults. A
@@ -364,7 +364,7 @@ function staticLinkedConfig(
       },
     }, tscSourceMapPlugin(), isolation.plugin, {
       // Preserve stylesheet imports for the shell's final CSS build.
-      name: 'dsh-css-asset',
+      name: 'clh-css-asset',
       async resolveId(this: AssetEmitter, source: string, importer: string | undefined) {
         if (!source.endsWith('.css') || importer === undefined) return null
         const { file, fileName } = stylesheetAsset(source, importer)
@@ -426,7 +426,7 @@ function staticManifestConfig(id: string, packageDir: string, entry: string): Us
     throw new Error(`tsdown: ${id}: asset ${file} has no package owner`)
   }
   const css: TsdownPlugin = {
-    name: 'dsh-static-css-metadata',
+    name: 'clh-static-css-metadata',
     buildStart() { styles.clear(); imports.clear(); emitted.clear() },
     resolveId: {
       order: 'pre',
@@ -483,7 +483,7 @@ function staticManifestConfig(id: string, packageDir: string, entry: string): Us
     },
   }
   const envelope: TsdownPlugin = {
-    name: 'dsh-static-module-manifest',
+    name: 'clh-static-module-manifest',
     renderChunk(code, chunk) {
       if (!chunk.isEntry) throw new Error(`tsdown: ${id}: static module unexpectedly emitted ${chunk.fileName}`)
       const output = new Rolldown.RolldownMagicString(code)
@@ -541,7 +541,7 @@ function staticManifestConfig(id: string, packageDir: string, entry: string): Us
       return output
     },
   }
-  config.plugins = [css, ...(config.plugins as TsdownPlugin[]).filter(plugin => plugin.name !== 'dsh-css-asset'), envelope]
+  config.plugins = [css, ...(config.plugins as TsdownPlugin[]).filter(plugin => plugin.name !== 'clh-css-asset'), envelope]
   return config
 }
 
@@ -718,7 +718,7 @@ const CHUNK_SOURCEMAP_COMMENT = /\n\/\/# sourceMappingURL=\S+\s*$/u
  */
 function asyncChunkRequirePlugin(entryFileName: string): TsdownPlugin {
   return {
-    name: 'dsh-client-async-chunk-require',
+    name: 'clh-client-async-chunk-require',
     renderChunk(code, chunk, outputOptions, meta) {
       if (outputOptions.format !== 'cjs') return null
       // The loader keys the entry by its package id, so a chunk has no relative specifier that reaches it.
@@ -990,7 +990,7 @@ function packageAssets(manifest: PackageManifest, packageDir: string): PackageAs
 
   return {
     plugin: {
-      name: 'dsh-package-asset',
+      name: 'clh-package-asset',
       buildStart() { references.clear() },
       resolveId(source, importer) {
         if (importer === undefined || packageAssetMediaType(source) === undefined) return null
@@ -1113,7 +1113,7 @@ async function pruneDirectory(directory: string, keep: (file: string) => boolean
  */
 function browserOnlyAssets(id: string): TsdownPlugin {
   return {
-    name: 'dsh-package-asset-browser-only',
+    name: 'clh-package-asset-browser-only',
     resolveId(source) {
       if (packageAssetMediaType(source) === undefined) return null
       throw new Error(`tsdown: ${id}: asset imports are browser-only (${source})`)
@@ -1239,11 +1239,11 @@ function clientConfig(
     plugins: [{
       // Bundle purity gate (build-time mirror of the module-edge rules): the
       // baseline and package-specific requests stay external, inline-safe wire layers
-      // inline, and every other @cinlan-ai value import is a build error — a
+      // inline, and every other @cinlan value import is a build error — a
       // cross-plugin value import either inlines a duplicate runtime instance
       // or requires a specifier the module table cannot answer for this package.
       // Cross-plugin collaboration goes through cordis services instead.
-      name: 'dsh-client-bundle-purity',
+      name: 'clh-client-bundle-purity',
       resolveId(source: string) {
         if (!source.startsWith('@cinlan/')) return null
         if (isRequested(source)) return null // requested module-table row: external wins
@@ -1256,7 +1256,7 @@ function clientConfig(
         )
       },
     }, tscSourceMapPlugin(), asyncChunkRequirePlugin(entryFileName), isolation.plugin, {
-      name: 'dsh-client-style-factory',
+      name: 'clh-client-style-factory',
       renderChunk(code, chunk) {
         const marker = code.indexOf(styleMarker)
         if (marker < 0 || code.indexOf(styleMarker, marker + styleMarker.length) !== -1) {
@@ -1275,7 +1275,7 @@ function clientConfig(
         return output
       },
     }, {
-      name: 'dsh-css-modules-inline',
+      name: 'clh-css-modules-inline',
       resolveId(source: string, importer: string | undefined) {
         if (!source.endsWith('.module.css')) return null
         const abs = resolveStylesheet(source, importer)
@@ -1294,7 +1294,7 @@ function clientConfig(
         return { code: `export default ${JSON.stringify(classMap)};`, moduleSideEffects: 'no-treeshake' }
       },
     }, {
-      name: 'dsh-css-text-inline',
+      name: 'clh-css-text-inline',
       resolveId(source: string, importer: string | undefined) {
         if (!source.endsWith(`.css${INLINE_CSS_QUERY}`)) return null
         const stylesheet = source.slice(0, -INLINE_CSS_QUERY.length)
@@ -1308,7 +1308,7 @@ function clientConfig(
         return `export default ${stylesheetSource(compiled.code, compiled.references)};`
       },
     }, {
-      name: 'dsh-css-global-inline',
+      name: 'clh-css-global-inline',
       resolveId(source: string, importer: string | undefined) {
         if (!source.endsWith('.css') || source.endsWith('.module.css')) return null
         const abs = resolveStylesheet(source, importer)
@@ -1361,7 +1361,7 @@ function clientInputIsolation(id: string): {
   const inputs = new BundleInputIsolation(REPOSITORY_ROOT, `client bundle isolation (${id})`)
   return {
     plugin: {
-      name: 'dsh-client-input-isolation',
+      name: 'clh-client-input-isolation',
       buildStart() { inputs.reset() },
       generateBundle(_options, bundle) {
         if (experimental) return
@@ -1409,7 +1409,7 @@ function clientInputFile(id: string): string {
 /** Chain tsc's emitted maps into any Client bundle that consumes `lib/types`. */
 function tscSourceMapPlugin() {
   return {
-    name: 'dsh-tsc-sourcemap',
+    name: 'clh-tsc-sourcemap',
     async load(id: string) {
       if (!id.includes(TYPES_MARKER) || !id.endsWith('.js') || !existsSync(`${id}.map`)) return null
       const code = await readFile(id, 'utf8')
@@ -1442,7 +1442,7 @@ function tscSourceMapPlugin() {
 const TYPES_MARKER = `${sep}lib${sep}types${sep}`
 
 /** Plugin name carrying contract 1, and the marker that identifies a statically linked config. */
-const STATIC_LINKED_PLUGIN = 'dsh-static-linked-external'
+const STATIC_LINKED_PLUGIN = 'clh-static-linked-external'
 
 /** Path segment a package's sources hang under, and the root emitted assets mirror. */
 const SOURCE_MARKER = `${sep}src${sep}`

@@ -5,36 +5,36 @@
 /:
   en: 7e35122fda72e7e2
   zh: 05931e03848d1820
-/cinlan-ai-dsh-im-bundle:
-  en: 8b1fa56ee67171ce
-  zh: 78596fff9d53aa62
-/cinlan-ai-dsh-im-bundle/summary:
-  en: 5f150f072c819d83
-  zh: 3029177857c77194
-/cinlan-ai-dsh-im-bundle/table-of-contents:
+/cinlan-clh-im-bundle:
+  en: a43f763603e1f741
+  zh: e046e1ec1751f181
+/cinlan-clh-im-bundle/summary:
+  en: 37dedfe42a03049c
+  zh: efb4099c52fe6c65
+/cinlan-clh-im-bundle/table-of-contents:
   en: d152484eb41ac6b4
   zh: 4ebceb2533647b32
-/cinlan-ai-dsh-im-bundle/use-this-package:
-  en: e4180f04565d97ac
-  zh: c304959b01a0a485
-/cinlan-ai-dsh-im-bundle/use-this-package/configure-a-deployment:
-  en: 73438de4f07f4832
-  zh: f5db7ce58f09bfc5
-/cinlan-ai-dsh-im-bundle/understand-the-implementation:
+/cinlan-clh-im-bundle/use-this-package:
+  en: 40f94158707435d0
+  zh: f33051d417d16fc3
+/cinlan-clh-im-bundle/use-this-package/configure-a-deployment:
+  en: 66c1dd3637385797
+  zh: 0a0940033875a352
+/cinlan-clh-im-bundle/understand-the-implementation:
   en: aa4075dbab6df994
   zh: ef20f79ed910f80b
-/cinlan-ai-dsh-im-bundle/further-exploration:
-  en: b5c07796b6482bf8
-  zh: 1450f34445b830b0
-/cinlan-ai-dsh-im-bundle/model-experience:
-  en: 7d1509cc520b7f9d
-  zh: 913616cf19905fb7
-/cinlan-ai-dsh-im-bundle/model-experience/kv-cache-effect:
+/cinlan-clh-im-bundle/further-exploration:
+  en: 00c4788e531c1aaa
+  zh: 5befbae9e4fad271
+/cinlan-clh-im-bundle/model-experience:
+  en: 48aa853d5a5d579d
+  zh: b09ffa488be0d073
+/cinlan-clh-im-bundle/model-experience/kv-cache-effect:
   en: 95ebd504850fc5db
   zh: 6d8c92a0f39722cb
-/cinlan-ai-dsh-im-bundle/known-limitations-and-deferred-work:
-  en: d62b82bedac2c5f5
-  zh: 2060bf549034059e
-/cinlan-ai-dsh-im-bundle/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-im-bundle/known-limitations-and-deferred-work:
+  en: 104547a54c897760
+  zh: cab6f53bd569cf7f
+/cinlan-clh-im-bundle/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 4f9f026b33f03db6

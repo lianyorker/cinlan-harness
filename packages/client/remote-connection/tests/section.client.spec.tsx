@@ -55,7 +55,7 @@ describe('Remote connection section', () => {
   it.each(additionsCases)('keeps pairing approvals visible when QR state is $label', ({ state }) => {
     const { useResource } = panel(state, 'en', {}, true)
     expect(screen.getByRole('region', { name: 'Pairing requests' })).toBeTruthy()
-    expect(useResource).toHaveBeenCalledExactlyOnceWith('dsh-resource://device-pairing/requests?retry=0')
+    expect(useResource).toHaveBeenCalledExactlyOnceWith('clh-resource://device-pairing/requests?retry=0')
   })
 
   it.each(['en', 'zh'] as const)('introduces the access address before QR login and pairing approvals in %s', (language) => {

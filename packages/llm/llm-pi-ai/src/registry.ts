@@ -7,7 +7,7 @@
  * list is in effect, and the dict takes the position of the adapter's row; the other declarations stay
  * registered and take over when that one is withdrawn.
  *
- * @module dsh-llm-pi-ai/registry
+ * @module clh-llm-pi-ai/registry
  */
 import { FiberState, Service } from '@cinlan/cordis'
 import type { Context } from '@cinlan/cordis'

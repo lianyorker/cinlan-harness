@@ -1,4 +1,4 @@
-/** Durable Cinlan attachment-to-file-id index. @module dsh-llm-cinlan/upload-index */
+/** Durable Cinlan attachment-to-file-id index. @module clh-llm-cinlan/upload-index */
 
 import { createHash } from 'node:crypto'
 import { readFile, mkdir } from 'node:fs/promises'

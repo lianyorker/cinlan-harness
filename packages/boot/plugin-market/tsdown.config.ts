@@ -15,7 +15,7 @@ export default defineConfig(({ env }) => env?.CLH_BUILD_FACE === 'client' ? [] :
   {
     entry: ['lib/types/worker.js'],
     // The Worker starts without the parent's profile resolver, so it carries its whole JavaScript closure.
-    deps: { alwaysBundle: [/^@cinlan-ai\//, /^semver(?:\/|$)/] },
+    deps: { alwaysBundle: [/^@cinlan\//, /^semver(?:\/|$)/] },
     outDir: 'lib',
     format: ['cjs'],
     platform: 'node',

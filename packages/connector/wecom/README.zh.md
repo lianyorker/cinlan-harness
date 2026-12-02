@@ -66,7 +66,7 @@ clh plugin --profile web remove @cinlan/clh-wecom
 
 授权检查使用 [`cli-account` 行](../cli-account/README.zh.md#use-this-package)的 `commandTimeoutMs`，默认 30 秒。扫码授权最多等待用户 10 分钟，每条命令最多保留 1 MiB 的 stdout；这两个上限由 CLI 账号 Service 固定。子指南从 [`upstream-skills` 行](../upstream-skills/README.zh.md#use-this-package)的 `skillsUrls` 下载，每个前缀的时限是该行的 `skillsTimeoutMs`。
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#cinlan-aidsh-wecom)是受支持字段的完整来源。
+生成的[配置目录](../../../docs/config-catalog.zh.md#cinlanclh-wecom)是受支持字段的完整来源。
 
 -----
 

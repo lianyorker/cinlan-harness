@@ -51,8 +51,8 @@ describe('LspConnection', () => {
     expect(result).toMatchObject({ capabilities: { hoverProvider: true } })
   })
 
-  it('forwards explicit DSH_* env entries to the child', async () => {
-    // A configured DSH_* fact must reach the child: the seam scrubs only the
+  it('forwards explicit CLH_* env entries to the child', async () => {
+    // A configured CLH_* fact must reach the child: the seam scrubs only the
     // ambient namespace, and the explicit entry merges after that scrub. The
     // fixture echoes the named variable back as hover text.
     const conn = connect({ LSP_FAKE_ECHO_ENV: 'CLH_LSP_TEST_FACT', CLH_LSP_TEST_FACT: 'managed' })

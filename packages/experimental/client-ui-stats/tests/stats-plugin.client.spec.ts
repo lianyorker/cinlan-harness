@@ -475,7 +475,7 @@ describe('browser plugin registration', () => {
       contextMode: 'cumulative',
     })
     // And the choice outlives the process, because the store persists it.
-    expect(JSON.parse(storage.getItem('dsh.stats.preferences') ?? '{}')).toMatchObject({
+    expect(JSON.parse(storage.getItem('clh.stats.preferences') ?? '{}')).toMatchObject({
       showTotals: true,
       contextMode: 'cumulative',
     })

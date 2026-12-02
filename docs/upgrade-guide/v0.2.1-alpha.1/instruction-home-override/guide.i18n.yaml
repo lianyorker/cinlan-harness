@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.1-alpha.1/instruction-home-override/guide.md
 /:
-  en: 7081d888aedd32d2
-  zh: 167263e5e4e514cc
+  en: aa0ac95964f6efc3
+  zh: 2ae7d94b8d843f90
 /instruction-loading-resolves-one-harness-home:
   en: b308584aa55910bd
   zh: 910cc6b2b7f9b3ea
 /instruction-loading-resolves-one-harness-home/change:
-  en: afd003587be927b4
-  zh: 15dcd2ec55a5c968
+  en: 89be67640b90ca02
+  zh: 911ee32894992d6f
 /instruction-loading-resolves-one-harness-home/migration:
-  en: 483d23f92ad84a8c
-  zh: 3c2648ebf2156b34
+  en: f1f69d7cbc7814df
+  zh: 0707cb86e1e29393

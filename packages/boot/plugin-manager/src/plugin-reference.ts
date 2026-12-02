@@ -1,4 +1,4 @@
-/** Bounded model context for canonical `@[label](dsh-plugin:…)` plugin references. */
+/** Bounded model context for canonical `@[label](clh-plugin:…)` plugin references. */
 import { existsSync, realpathSync } from 'node:fs'
 import { isAbsolute, join, relative } from 'node:path'
 import type { Context } from '@cinlan/cordis'

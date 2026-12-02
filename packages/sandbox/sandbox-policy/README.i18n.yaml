@@ -5,81 +5,81 @@
 /:
   en: abf71058974a6f37
   zh: 45c76c1d645a0e67
-/cinlan-ai-dsh-sandbox-policy:
-  en: 2d1bbc7770b371d4
-  zh: 5e0784ae0e0f3a82
-/cinlan-ai-dsh-sandbox-policy/summary:
+/cinlan-clh-sandbox-policy:
+  en: 38a5c1e0b88dca4d
+  zh: d797eecaa85927a7
+/cinlan-clh-sandbox-policy/summary:
   en: 62e1a0a017d6bc07
   zh: 1d9f86eb54f51b8e
-/cinlan-ai-dsh-sandbox-policy/table-of-contents:
+/cinlan-clh-sandbox-policy/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-sandbox-policy/use-this-package:
+/cinlan-clh-sandbox-policy/use-this-package:
   en: a75f214ba848bbd1
   zh: 8ad35e2513b53bd1
-/cinlan-ai-dsh-sandbox-policy/use-this-package/when-to-choose-it:
+/cinlan-clh-sandbox-policy/use-this-package/when-to-choose-it:
   en: 6704447e52ec295b
   zh: 9ed812d9e29d5533
-/cinlan-ai-dsh-sandbox-policy/use-this-package/minimal-configuration:
-  en: 903221535cdd544b
-  zh: 5049d07a69dc2acf
-/cinlan-ai-dsh-sandbox-policy/use-this-package/registering-a-session-s-writable-directory:
+/cinlan-clh-sandbox-policy/use-this-package/minimal-configuration:
+  en: 19cba922d3e64595
+  zh: 45fc91779ee1e9ac
+/cinlan-clh-sandbox-policy/use-this-package/registering-a-session-s-writable-directory:
   en: 841ea47ef1ed7ee6
   zh: cd573e67a67742e2
-/cinlan-ai-dsh-sandbox-policy/use-this-package/switching-a-session-s-mode:
+/cinlan-clh-sandbox-policy/use-this-package/switching-a-session-s-mode:
   en: dabffeed89b56cc8
   zh: 272680e5656e707c
-/cinlan-ai-dsh-sandbox-policy/use-this-package/failures-and-recovery:
+/cinlan-clh-sandbox-policy/use-this-package/failures-and-recovery:
   en: 9cef5f64a050f468
   zh: 5dc42c148b2c902d
-/cinlan-ai-dsh-sandbox-policy/understand-the-implementation:
+/cinlan-clh-sandbox-policy/understand-the-implementation:
   en: 2d560aa6681fcfb8
   zh: e1c6361a6fa40c63
-/cinlan-ai-dsh-sandbox-policy/understand-the-implementation/resolution-precedence:
+/cinlan-clh-sandbox-policy/understand-the-implementation/resolution-precedence:
   en: bc34dd3840f8c143
   zh: c6ffff0926278c93
-/cinlan-ai-dsh-sandbox-policy/understand-the-implementation/the-per-session-store:
+/cinlan-clh-sandbox-policy/understand-the-implementation/the-per-session-store:
   en: 819edb63f3763f20
   zh: 6068d08827596b22
-/cinlan-ai-dsh-sandbox-policy/understand-the-implementation/model-visible-text:
+/cinlan-clh-sandbox-policy/understand-the-implementation/model-visible-text:
   en: af0d19c6de17a272
   zh: d90e538f9ac85b77
-/cinlan-ai-dsh-sandbox-policy/understand-the-implementation/source-map:
+/cinlan-clh-sandbox-policy/understand-the-implementation/source-map:
   en: cc7dd675c9915f7d
   zh: d719c4f9de39873a
-/cinlan-ai-dsh-sandbox-policy/further-exploration:
+/cinlan-clh-sandbox-policy/further-exploration:
   en: 7b110e18967f2754
   zh: 823c261edeae750a
-/cinlan-ai-dsh-sandbox-policy/model-experience:
+/cinlan-clh-sandbox-policy/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-sandbox-policy/model-experience/current-file-sandbox-policy:
+/cinlan-clh-sandbox-policy/model-experience/current-file-sandbox-policy:
   en: 593b59dbbb02bc8c
   zh: 38fa746346e9bc06
-/cinlan-ai-dsh-sandbox-policy/model-experience/current-file-sandbox-policy/what-the-model-sees:
+/cinlan-clh-sandbox-policy/model-experience/current-file-sandbox-policy/what-the-model-sees:
   en: 4cd0e0cf93a02d2c
   zh: 0f8ece0297cf3c0b
-/cinlan-ai-dsh-sandbox-policy/model-experience/current-file-sandbox-policy/what-the-model-sees/read-only:
+/cinlan-clh-sandbox-policy/model-experience/current-file-sandbox-policy/what-the-model-sees/read-only:
   en: 36f15579c9444eb9
   zh: 289f3c4ce040bfe9
-/cinlan-ai-dsh-sandbox-policy/model-experience/current-file-sandbox-policy/what-the-model-sees/workspace-write:
+/cinlan-clh-sandbox-policy/model-experience/current-file-sandbox-policy/what-the-model-sees/workspace-write:
   en: 269d494ad304638d
   zh: a879c1d7cc03e6ac
-/cinlan-ai-dsh-sandbox-policy/model-experience/current-file-sandbox-policy/what-the-model-sees/workspace-write-with-extra-directories:
+/cinlan-clh-sandbox-policy/model-experience/current-file-sandbox-policy/what-the-model-sees/workspace-write-with-extra-directories:
   en: 4305c3caeef38624
   zh: aa1c4d2d16248128
-/cinlan-ai-dsh-sandbox-policy/model-experience/current-file-sandbox-policy/what-the-model-sees/danger-full-access:
+/cinlan-clh-sandbox-policy/model-experience/current-file-sandbox-policy/what-the-model-sees/danger-full-access:
   en: 4e28324a011422a1
   zh: bf31ffce30f06a09
-/cinlan-ai-dsh-sandbox-policy/model-experience/current-file-sandbox-policy/token-effect:
+/cinlan-clh-sandbox-policy/model-experience/current-file-sandbox-policy/token-effect:
   en: fe4724cbdaa928b4
   zh: 5c2d6d3d42e863a1
-/cinlan-ai-dsh-sandbox-policy/model-experience/current-file-sandbox-policy/kv-cache-effect:
+/cinlan-clh-sandbox-policy/model-experience/current-file-sandbox-policy/kv-cache-effect:
   en: a16a657e0e5145fb
   zh: 4b19263a728990dc
-/cinlan-ai-dsh-sandbox-policy/known-limitations-and-deferred-work:
+/cinlan-clh-sandbox-policy/known-limitations-and-deferred-work:
   en: 8582027d60300aaf
   zh: c30cfcebf8a63e99
-/cinlan-ai-dsh-sandbox-policy/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-sandbox-policy/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

@@ -25,7 +25,7 @@ import {
  * default and reads the others as usual. A change that an earlier build would
  * misread takes a new key.
  */
-export const SEARCH_PREFERENCES_KEY = 'dsh.sidebar-files.workspace-search.v1'
+export const SEARCH_PREFERENCES_KEY = 'clh.sidebar-files.workspace-search.v1'
 
 /**
  * The storage key of one workspace root: the root as the Host reports it, with

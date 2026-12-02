@@ -135,7 +135,7 @@ it('authenticates real HTTP requests using its own Peer and withdraws with its o
   const value = secret()
   const desktop = ctx.plugin(DesktopAuthentication, { readSecret: () => value })
   await desktop.await()
-  const admitted = ctx.connection.authentication.authenticate({ headers: { cookie: `dsh-desktop-session=${value}` } })
+  const admitted = ctx.connection.authentication.authenticate({ headers: { cookie: `clh-desktop-session=${value}` } })
   if ('rejection' in admitted) throw new Error('Desktop fixture did not register its provider')
   const desktopPeer = admitted.peer
   expect(desktopPeer).not.toBe(ctx.connection.browserPeer)
@@ -150,12 +150,12 @@ it('authenticates real HTTP requests using its own Peer and withdraws with its o
     return { status: response.status, body: await response.text() }
   }
   expect((await request()).status).toBe(401)
-  expect((await request(`dsh-desktop-session=${secret()}`)).status).toBe(401)
-  expect((await request(`dsh-desktop-session=${value}; dsh-desktop-session=${value}`)).status).toBe(401)
-  expect(await request(`other=1; dsh-desktop-session=${value}`)).toEqual({ status: 200, body: desktopPeer.id })
-  expect(await request(`dsh-desktop-session=${value}`)).toEqual({ status: 200, body: desktopPeer.id })
+  expect((await request(`clh-desktop-session=${secret()}`)).status).toBe(401)
+  expect((await request(`clh-desktop-session=${value}; clh-desktop-session=${value}`)).status).toBe(401)
+  expect(await request(`other=1; clh-desktop-session=${value}`)).toEqual({ status: 200, body: desktopPeer.id })
+  expect(await request(`clh-desktop-session=${value}`)).toEqual({ status: 200, body: desktopPeer.id })
   const socket = new WebSocket(`${origin.replace('http:', 'ws:')}/api/remote.mux`, {
-    headers: { cookie: `dsh-desktop-session=${value}` },
+    headers: { cookie: `clh-desktop-session=${value}` },
   })
   const closed = once(socket, 'close')
   onTestFinished(async () => {
@@ -171,5 +171,5 @@ it('authenticates real HTTP requests using its own Peer and withdraws with its o
   await closed
   await vi.waitFor(() => { expect(ctx.operatorConnectFixture.calls.get('desktop')?.finished).toBe(true) })
   expect(desktopPeer.signal.aborted).toBe(true)
-  expect((await request(`dsh-desktop-session=${value}`)).status).toBe(401)
+  expect((await request(`clh-desktop-session=${value}`)).status).toBe(401)
 })

@@ -5,33 +5,33 @@
 /:
   en: cbb34e66a0b2a790
   zh: 51f560b10b0a10cd
-/cinlan-ai-dsh-client-ui-sidebar-terminal:
-  en: c1cbfa42fe4b3bb4
-  zh: 66e21aaec7680cc7
-/cinlan-ai-dsh-client-ui-sidebar-terminal/summary:
+/cinlan-clh-client-ui-sidebar-terminal:
+  en: 6f02313508c676af
+  zh: a7f4d6d90bcdb87a
+/cinlan-clh-client-ui-sidebar-terminal/summary:
   en: 519485ec46593517
   zh: f07cc7027458713f
-/cinlan-ai-dsh-client-ui-sidebar-terminal/table-of-contents:
+/cinlan-clh-client-ui-sidebar-terminal/table-of-contents:
   en: d152484eb41ac6b4
   zh: 1fa9a72d1ee045cc
-/cinlan-ai-dsh-client-ui-sidebar-terminal/use-this-package:
-  en: 1dfcc29a0848ee45
-  zh: a6d6875c156f0d78
-/cinlan-ai-dsh-client-ui-sidebar-terminal/understand-the-implementation:
+/cinlan-clh-client-ui-sidebar-terminal/use-this-package:
+  en: 1f450b137f2e60c8
+  zh: 58600ab35f2c3e31
+/cinlan-clh-client-ui-sidebar-terminal/understand-the-implementation:
   en: 005b5496578870d3
   zh: 9883a41eef2a18a5
-/cinlan-ai-dsh-client-ui-sidebar-terminal/further-exploration:
+/cinlan-clh-client-ui-sidebar-terminal/further-exploration:
   en: 9a4ba1f433d5fda2
   zh: b2b58d3d144d4eba
-/cinlan-ai-dsh-client-ui-sidebar-terminal/model-experience:
+/cinlan-clh-client-ui-sidebar-terminal/model-experience:
   en: 2c52eec781441d2a
   zh: 35a7c88f180f74a1
-/cinlan-ai-dsh-client-ui-sidebar-terminal/model-experience/kv-cache-effect:
+/cinlan-clh-client-ui-sidebar-terminal/model-experience/kv-cache-effect:
   en: 507d3b3b80596fdc
   zh: 4659007c4671afdc
-/cinlan-ai-dsh-client-ui-sidebar-terminal/known-limitations-and-deferred-work:
+/cinlan-clh-client-ui-sidebar-terminal/known-limitations-and-deferred-work:
   en: 680cf4d409741aeb
   zh: f350b002387436f1
-/cinlan-ai-dsh-client-ui-sidebar-terminal/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-client-ui-sidebar-terminal/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 7aeea62eda52b83b

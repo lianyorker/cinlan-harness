@@ -10,7 +10,7 @@ const SECTION_SLOT = 'conversation.session.panel.section'
 export const ENVIRONMENT_SECTION_ID = 'environment'
 
 /** localStorage key of the section order the reader chose: section ids, first to last. */
-export const SECTION_ORDER_STORAGE_KEY = 'dsh.sessionPanel.sectionOrder'
+export const SECTION_ORDER_STORAGE_KEY = 'clh.sessionPanel.sectionOrder'
 
 /**
  * Project live section registrations in display order. A registration

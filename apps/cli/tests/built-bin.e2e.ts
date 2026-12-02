@@ -73,7 +73,7 @@ interface ProfileLifecycleFixture {
 
 /**
  * A minimal custom profile: one lifecycle-marker plugin bundle listed in
- * clh.profile.bundles, no dsh-base — proving out-of-box composition machinery without
+ * clh.profile.bundles, no clh-base — proving out-of-box composition machinery without
  * booting the entire product tree.
  */
 function createProfileLifecycleFixture(): ProfileLifecycleFixture {
@@ -373,7 +373,7 @@ describe.skipIf(!existsSync(clhBin))('clh BUILT bin (node lib/bin.js, no tsx)', 
   }, SPAWN_TIMEOUT_MS * 3 + 30_000)
 
   it('routes help and usage errors without activating startup-dependent rows', async () => {
-    const home = mkdtempSync(join(tmpdir(), 'dsh-app-help-'))
+    const home = mkdtempSync(join(tmpdir(), 'clh-app-help-'))
     try {
       const web = await runBuiltBin(['--profile', 'web', '--help'], {
         CLH_HOME: home,
@@ -614,7 +614,7 @@ describe.skipIf(!existsSync(clhBin))('clh BUILT bin (node lib/bin.js, no tsx)', 
   }, SPAWN_TIMEOUT_MS + 30_000)
 
   it('runs the headless profile through its app-owned task positional', async () => {
-    const apiKey = 'built-dsh-headless-key'
+    const apiKey = 'built-clh-headless-key'
     const server = await startMockLlmServer({
       sequence: ['reasoning_success'],
       apiKey,
@@ -922,7 +922,7 @@ describe.skipIf(!existsSync(clhBin))('clh BUILT bin (node lib/bin.js, no tsx)', 
     }
   }, SPAWN_TIMEOUT_MS + 30_000)
 
-  it('coordinates source-module replacement and profile patches through dsh-hmr', async () => {
+  it('coordinates source-module replacement and profile patches through clh-hmr', async () => {
     const fixture = createProfileLifecycleFixture()
     const dir = join(fixture.home, 'profiles', 'lifecycle')
     const source = join(fixture.home, 'lifecycle-bundle', 'plugin.mjs')
@@ -1244,12 +1244,12 @@ describe.skipIf(!existsSync(clhBin))('clh BUILT bin (node lib/bin.js, no tsx)', 
       expect(code).toBe(0)
       expect(stderr).toBe('')
       expect(stdout).toContain("name: '@cinlan/clh-headless'")
-      expect(stdout).not.toMatch(/name: '@cinlan-ai\/dsh-host-/)
+      expect(stdout).not.toMatch(/name: '@cinlan\/clh-host-/)
       expect(stdout).not.toContain("name: '@cinlan/clh-web-app'")
-      expect(stdout).not.toMatch(/name: '@cinlan-ai\/dsh-client-/)
+      expect(stdout).not.toMatch(/name: '@cinlan\/clh-client-/)
     }, SPAWN_TIMEOUT_MS + 30_000)
 
-    it('prints the exact standalone sdk-minimal tree without dsh-base', async () => {
+    it('prints the exact standalone sdk-minimal tree without clh-base', async () => {
       const { stdout, code, stderr } = await runBuiltBin(
         ['--profile', 'sdk-minimal', '--dump-default-config'],
         { CLH_HOME: home },

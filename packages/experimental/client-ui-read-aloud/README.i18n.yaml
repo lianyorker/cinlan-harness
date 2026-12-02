@@ -5,33 +5,33 @@
 /:
   en: 53bfbaa76ffa8574
   zh: 634566f846736f61
-/cinlan-ai-dsh-client-ui-read-aloud:
-  en: 70f0c18520d69d35
-  zh: 0bea9122bba92b2a
-/cinlan-ai-dsh-client-ui-read-aloud/summary:
+/cinlan-clh-client-ui-read-aloud:
+  en: 32607049fadbe116
+  zh: dbdf14eff24ce34d
+/cinlan-clh-client-ui-read-aloud/summary:
   en: 94fac534151b3d07
   zh: 1cff5af5dbe1594a
-/cinlan-ai-dsh-client-ui-read-aloud/table-of-contents:
+/cinlan-clh-client-ui-read-aloud/table-of-contents:
   en: d152484eb41ac6b4
   zh: 364c80ee00a374ff
-/cinlan-ai-dsh-client-ui-read-aloud/use-this-package:
-  en: 8ff275bdef5f52d5
-  zh: dd968ec9d78669af
-/cinlan-ai-dsh-client-ui-read-aloud/understand-the-implementation:
+/cinlan-clh-client-ui-read-aloud/use-this-package:
+  en: 9e3b2ad35543faa7
+  zh: 2a822b00e369ceeb
+/cinlan-clh-client-ui-read-aloud/understand-the-implementation:
   en: 834de5b505150da3
   zh: 6efc4e568bab1fb4
-/cinlan-ai-dsh-client-ui-read-aloud/further-exploration:
-  en: 7539dbf48d383ed4
-  zh: c5c0eb80c41ba421
-/cinlan-ai-dsh-client-ui-read-aloud/model-experience:
+/cinlan-clh-client-ui-read-aloud/further-exploration:
+  en: 5a5f10d78bde64ac
+  zh: a077d04d6afd4480
+/cinlan-clh-client-ui-read-aloud/model-experience:
   en: f82854c98d04c406
   zh: 134035463327bf3e
-/cinlan-ai-dsh-client-ui-read-aloud/model-experience/kv-cache-effect:
+/cinlan-clh-client-ui-read-aloud/model-experience/kv-cache-effect:
   en: 66be37e1b3abcae7
   zh: a4b8524ebbb39ca9
-/cinlan-ai-dsh-client-ui-read-aloud/known-limitations-and-deferred-work:
+/cinlan-clh-client-ui-read-aloud/known-limitations-and-deferred-work:
   en: bf469cdcea54044d
   zh: 557122382f43649a
-/cinlan-ai-dsh-client-ui-read-aloud/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-client-ui-read-aloud/known-limitations-and-deferred-work/dev-note:
   en: 17b8fcbe7da13908
   zh: c96b162f809c9bea

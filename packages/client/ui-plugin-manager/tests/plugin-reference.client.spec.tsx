@@ -53,7 +53,7 @@ const request = { query: '', position: 'inline' as const, drilled: false, signal
 
 describe('plugin reference transcript rule', () => {
   it('turns a whole canonical mention into a plugin node', () => {
-    const text = 'see @[Acme](dsh-plugin:@acme/plugin)'
+    const text = 'see @[Acme](clh-plugin:@acme/plugin)'
     expect(pluginReferenceRule.match(text, 0, { read: () => undefined })).toEqual({
       id: 'plugin', start: 4, end: text.length, data: { packageName: '@acme/plugin', label: 'Acme' },
     })
@@ -70,7 +70,7 @@ describe('plugin reference source', () => {
       label: 'Acme',
       description: 'Acme plugin',
       section: 'Plugins',
-      value: '@[Acme](dsh-plugin:@acme/plugin)',
+      value: '@[Acme](clh-plugin:@acme/plugin)',
     })
     const chinese = await source.candidates(session, { ...request, query: '插件' })
     expect(chinese.map(candidate => candidate.name)).toEqual(['@acme/plugin'])
@@ -83,13 +83,13 @@ describe('plugin reference source', () => {
     expect(pick).toEqual({
       insert: {
         source: 'plugin',
-        ref: '@[Acme](dsh-plugin:@acme/plugin)',
+        ref: '@[Acme](clh-plugin:@acme/plugin)',
         label: 'Acme',
-        clipboardText: '@[Acme](dsh-plugin:@acme/plugin)',
+        clipboardText: '@[Acme](clh-plugin:@acme/plugin)',
       },
     })
-    await expect(source.codec?.serialize('@[Acme](dsh-plugin:@acme/plugin)', signal))
-      .resolves.toBe('@[Acme](dsh-plugin:@acme/plugin)')
+    await expect(source.codec?.serialize('@[Acme](clh-plugin:@acme/plugin)', signal))
+      .resolves.toBe('@[Acme](clh-plugin:@acme/plugin)')
     expect(source.codec?.clipboardText('ref')).toBe('ref')
   })
 
@@ -115,7 +115,7 @@ describe('plugin reference source', () => {
 
   it('opens the plugin panel from a reference and rejects unknown spellings', () => {
     const { source, openBundle } = deps()
-    expect(source.openReference?.(session, { ref: '@[Acme](dsh-plugin:@acme/plugin)' })).toBe(true)
+    expect(source.openReference?.(session, { ref: '@[Acme](clh-plugin:@acme/plugin)' })).toBe(true)
     expect(openBundle).toHaveBeenCalledWith('@acme/plugin')
     expect(source.openReference?.(session, { ref: 'not a plugin' })).toBe(false)
   })
@@ -212,11 +212,11 @@ describe('PluginReference', () => {
     type Props = ComponentProps<typeof PluginReference>
     const props = {
       node: { id: 'plugin', start: 0, end: 1, data: { packageName: '@acme/plugin', label: 'Acme' } },
-      raw: '@[Acme](dsh-plugin:@acme/plugin)',
+      raw: '@[Acme](clh-plugin:@acme/plugin)',
       interactive: false,
     } as Props
     const view = render(<PluginReference {...props} />)
-    expect(view.getByText('Acme').closest('[title]')?.getAttribute('title')).toBe('@[Acme](dsh-plugin:@acme/plugin)')
+    expect(view.getByText('Acme').closest('[title]')?.getAttribute('title')).toBe('@[Acme](clh-plugin:@acme/plugin)')
     expect(view.container.querySelector('svg')).not.toBeNull()
   })
 })

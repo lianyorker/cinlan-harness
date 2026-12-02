@@ -48,7 +48,7 @@ kind: "package-reference"
 | `locale` | `'zh'` | 命令回复语言（`'zh'` 或 `'en'`） |
 | `retentionMs` | 7 天 | 已记录命令回执的最短保留时间 |
 
-完整字段定义见生成的[配置目录](../../../docs/config-catalog.zh.md#cinlan-aidsh-im-session-commands)。
+完整字段定义见生成的[配置目录](../../../docs/config-catalog.zh.md#cinlanclh-im-session-commands)。
 
 ### 支持的命令
 
@@ -105,7 +105,7 @@ kind: "package-reference"
 <a id="model-experience"></a>
 ## 模型体验
 
-间接影响，通过 `ctx.commands` 执行配置的 `passthrough` 命令（默认 `/compact` 委托给 `dsh-compaction` 发起摘要模型请求），而内建命令只直接在聊天中回复、不调用模型。
+间接影响，通过 `ctx.commands` 执行配置的 `passthrough` 命令（默认 `/compact` 委托给 `clh-compaction` 发起摘要模型请求），而内建命令只直接在聊天中回复、不调用模型。
 
 #### KV Cache 影响
 

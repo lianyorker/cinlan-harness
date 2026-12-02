@@ -3,13 +3,13 @@ description: "Plugin market index format 1 validation and install arguments for 
 kind: "package-library"
 ---
 
-# dsh-plugin-market-index
+# clh-plugin-market-index
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-Validator without runtime dependencies for format 1 of the plugin market index, the single JSON file that lists installable CLH bundles with their display metadata. [The format Agent Note](../../../.agents/notes/implemented/feature/2026-10-02-plugin-market-index-format.md) defines the document; this package is its executable rule set. CLH's [`dsh-plugin-market`](../../boot/plugin-market/README.md) reads indexes with it, and index generators validate their output with it before publishing.
+Validator without runtime dependencies for format 1 of the plugin market index, the single JSON file that lists installable CLH bundles with their display metadata. [The format Agent Note](../../../.agents/notes/implemented/feature/2026-10-02-plugin-market-index-format.md) defines the document; this package is its executable rule set. CLH's [`clh-plugin-market`](../../boot/plugin-market/README.md) reads indexes with it, and index generators validate their output with it before publishing.
 
 ## Table of Contents
 
@@ -58,7 +58,7 @@ import { gitMarketIndexSource, isGitMarketIndexSourceAddress, parseGitMarketInde
 <a id="model-experience"></a>
 ## Model Experience
 
-Indirectly, through `dsh-plugin-market`, whose `plugin_market` tool returns validated plugins to the model.
+Indirectly, through `clh-plugin-market`, whose `plugin_market` tool returns validated plugins to the model.
 
 #### KV Cache effect
 

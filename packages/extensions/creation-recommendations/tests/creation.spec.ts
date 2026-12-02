@@ -18,10 +18,10 @@ function settled(phase: string, data: object) {
 }
 
 describe('interface creation', () => {
-  it('resolves the Creator guide and location references from the shipped dsh-doc skill', async () => {
-    const skill = new URL('../../../preset/agent-preset/skills/dsh-doc/', import.meta.url)
+  it('resolves the Creator guide and location references from the shipped clh-doc skill', async () => {
+    const skill = new URL('../../../preset/agent-preset/skills/clh-doc/', import.meta.url)
     const content = await readFile(new URL('SKILL.md', skill), 'utf8')
-    expect(content).toContain('name: dsh-doc')
+    expect(content).toContain('name: clh-doc')
     expect(content).toContain('references/plugin-development.md')
     const guides = new URL('../references/', import.meta.url)
     const documents = [await readFile(new URL('references/plugin-development.md', skill), 'utf8')]
@@ -76,7 +76,7 @@ describe('interface creation', () => {
     expect(spec).toMatchObject({ provider: 'spawn', delivery: 'caller', agentPreset: 'cordis' })
     expect(spec.parent).toBe(f.agent)
     const prompt = spec.prompt.find(block => block.type === 'text')!.text
-    expect(prompt).toContain('Load the dsh-doc skill and read references/plugin-development.md from its reported base directory.')
+    expect(prompt).toContain('Load the clh-doc skill and read references/plugin-development.md from its reported base directory.')
     expect(prompt).not.toContain('cordis-plugin-development')
     const guide = fileURLToPath(import.meta.resolve('@cinlan/clh-creation-recommendations/references/session-tab.md'))
     expect(spec.prompt.find(block => block.type === 'text')?.text).toContain(JSON.stringify(guide))
@@ -110,7 +110,7 @@ describe('interface creation', () => {
     const child = await f.ctx.agents.create({ sessionId: brandString<SessionId>('existing-creator-child'),
       meta: { parentSession: f.agent.id, origin: 'subagent' } })
     await f.propose('card-creation-1', proposal, child.agent)
-    const receipt = { cardId, phase: 'interrupted', slot: 'page' as const, bundleName: '@dsh-local/view-existing' }
+    const receipt = { cardId, phase: 'interrupted', slot: 'page' as const, bundleName: '@clh-local/view-existing' }
     recordCard(child.agent.session, receipt)
     f.bundles.push(installedBundle(receipt.bundleName))
     await f.ctx.plugin(CreationRecommendations)
@@ -290,16 +290,16 @@ describe('interface creation', () => {
   })
 
   it('keeps a Session usable when profile recovery fails, and checks again before any retry', async () => {
-    const f = await fixture({ cardId, phase: 'creating', slot: 'page', bundleName: '@dsh-local/recover' })
+    const f = await fixture({ cardId, phase: 'creating', slot: 'page', bundleName: '@clh-local/recover' })
     await f.propose()
-    recordCard(f.agent.session, { cardId: brandString<ActionCardId>('other-kept'), phase: 'kept', slot: 'page', bundleName: '@dsh-local/kept' })
+    recordCard(f.agent.session, { cardId: brandString<ActionCardId>('other-kept'), phase: 'kept', slot: 'page', bundleName: '@clh-local/kept' })
     await f.fiber.dispose()
     f.manager.listBundles.mockRejectedValue(new Error('profile read failed'))
     await f.ctx.plugin(CreationRecommendations)
     expect(f.current()?.phase).toBe('unconfirmed')
     expect(await f.act('create')).toEqual({ status: 'refused', reason: 'unavailable' })
     expect(f.startActivation).not.toHaveBeenCalled()
-    f.manager.listBundles.mockResolvedValue([installedBundle('@dsh-local/recover')])
+    f.manager.listBundles.mockResolvedValue([installedBundle('@clh-local/recover')])
     expect((await f.act('create')).status).toBe('settled')
     expect(f.current()?.phase).toBe('installed')
   })
@@ -322,7 +322,7 @@ describe('interface creation', () => {
     await f.propose()
     recordCard(f.agent.session, { cardId, phase: 'installed', slot: 'page' })
     expect(await f.act('undo')).toEqual({ status: 'refused', reason: 'unavailable' })
-    recordCard(f.agent.session, { cardId, phase: 'installed', slot: 'page', bundleName: '@dsh-local/removed' })
+    recordCard(f.agent.session, { cardId, phase: 'installed', slot: 'page', bundleName: '@clh-local/removed' })
     await f.act('undo')
     expect(f.current()?.phase).toBe('removed')
     expect(f.manager.removeBundle).not.toHaveBeenCalled()
@@ -331,17 +331,17 @@ describe('interface creation', () => {
   it('offers Undo on a page that an earlier build recorded as kept', async () => {
     const f = await fixture()
     await f.propose()
-    recordCard(f.agent.session, { cardId, phase: 'kept', slot: 'page', bundleName: '@dsh-local/view-kept' })
-    f.bundles.push(installedBundle('@dsh-local/view-kept'))
-    expect(await f.act('create')).toEqual(settled('kept', { slot: 'page', bundleName: '@dsh-local/view-kept' }))
-    expect(await f.act('undo')).toEqual(settled('removed', { slot: 'page', bundleName: '@dsh-local/view-kept', application: 'applied' }))
-    expect(f.manager.removeBundle).toHaveBeenCalledExactlyOnceWith('@dsh-local/view-kept')
+    recordCard(f.agent.session, { cardId, phase: 'kept', slot: 'page', bundleName: '@clh-local/view-kept' })
+    f.bundles.push(installedBundle('@clh-local/view-kept'))
+    expect(await f.act('create')).toEqual(settled('kept', { slot: 'page', bundleName: '@clh-local/view-kept' }))
+    expect(await f.act('undo')).toEqual(settled('removed', { slot: 'page', bundleName: '@clh-local/view-kept', application: 'applied' }))
+    expect(f.manager.removeBundle).toHaveBeenCalledExactlyOnceWith('@clh-local/view-kept')
   })
 
   it('ignores page receipts whose data no longer validates and decisions of other kinds', async () => {
     const f = await fixture()
     await f.propose()
-    const other = { cardId: brandString<ActionCardId>('other-card'), action: 'other_action', phase: 'creating', data: { slot: 'page', bundleName: '@dsh-local/other' } }
+    const other = { cardId: brandString<ActionCardId>('other-card'), action: 'other_action', phase: 'creating', data: { slot: 'page', bundleName: '@clh-local/other' } }
     f.agent.session.append('action-cards/decision', other)
     f.ctx.actionCards.record(f.agent, { cardId, action: ACTION, phase: 'installed', data: { slot: 'elsewhere' } })
     expect(await f.act('keep')).toEqual({ status: 'refused', reason: 'unavailable' })
@@ -373,7 +373,7 @@ describe('interface creation', () => {
   })
 
   it('reconciles an unconfirmed card before Not now, so its installed page keeps Undo', async () => {
-    const f = await fixture({ cardId, phase: 'creating', slot: 'page', bundleName: '@dsh-local/view-recover' })
+    const f = await fixture({ cardId, phase: 'creating', slot: 'page', bundleName: '@clh-local/view-recover' })
     await f.propose()
     await f.fiber.dispose()
     f.manager.listBundles.mockRejectedValue(new Error('profile read failed'))
@@ -381,17 +381,17 @@ describe('interface creation', () => {
     expect(f.current()?.phase).toBe('unconfirmed')
     expect(await f.act('dismiss')).toEqual({ status: 'refused', reason: 'unavailable' })
     expect(f.current()?.phase).toBe('unconfirmed')
-    f.manager.listBundles.mockResolvedValue([installedBundle('@dsh-local/view-recover')])
-    expect(await f.act('dismiss')).toEqual(settled('installed', { slot: 'page', bundleName: '@dsh-local/view-recover' }))
-    expect(await f.act('undo')).toEqual(settled('removed', { slot: 'page', bundleName: '@dsh-local/view-recover', application: 'applied' }))
-    expect(f.manager.removeBundle).toHaveBeenCalledWith('@dsh-local/view-recover')
+    f.manager.listBundles.mockResolvedValue([installedBundle('@clh-local/view-recover')])
+    expect(await f.act('dismiss')).toEqual(settled('installed', { slot: 'page', bundleName: '@clh-local/view-recover' }))
+    expect(await f.act('undo')).toEqual(settled('removed', { slot: 'page', bundleName: '@clh-local/view-recover', application: 'applied' }))
+    expect(f.manager.removeBundle).toHaveBeenCalledWith('@clh-local/view-recover')
   })
 
   it('reconciles an interrupted receipt with the installed profile before retrying', async () => {
     const f = await fixture()
     await f.propose()
-    recordCard(f.agent.session, { cardId, phase: 'interrupted', slot: 'page', bundleName: '@dsh-local/recovered' })
-    f.bundles.push(installedBundle('@dsh-local/recovered'))
+    recordCard(f.agent.session, { cardId, phase: 'interrupted', slot: 'page', bundleName: '@clh-local/recovered' })
+    f.bundles.push(installedBundle('@clh-local/recovered'))
     expect((await f.act('create')).status).toBe('settled')
     expect(f.current()?.phase).toBe('installed')
     expect(f.current()?.application).toBeUndefined()
@@ -399,9 +399,9 @@ describe('interface creation', () => {
   })
 
   it('recovers a lost creation as interrupted and retains installation errors', async () => {
-    const f = await fixture({ cardId, phase: 'creating', slot: 'page', bundleName: '@dsh-local/recovered' })
+    const f = await fixture({ cardId, phase: 'creating', slot: 'page', bundleName: '@clh-local/recovered' })
     expect(f.current()?.phase).toBe('interrupted')
-    f.bundles.push({ ...installedBundle('@dsh-local/recovered'), enabled: false })
+    f.bundles.push({ ...installedBundle('@clh-local/recovered'), enabled: false })
     await f.fiber.dispose()
     await f.ctx.plugin(CreationRecommendations)
     expect(f.current()).toMatchObject({ phase: 'installed', application: 'failed' })
@@ -499,7 +499,7 @@ describe('interface creation', () => {
 
   it('does not start after the owner stops or the root disappears during receipt recovery', async () => {
     for (const target of ['plugin', 'agent'] as const) {
-      const f = await fixture({ cardId, phase: 'failed', slot: 'page', bundleName: '@dsh-local/failed' })
+      const f = await fixture({ cardId, phase: 'failed', slot: 'page', bundleName: '@clh-local/failed' })
       await f.propose()
       const entered = Promise.withResolvers<undefined>()
       const gate = Promise.withResolvers<ReturnType<typeof f.manager.listBundles> extends Promise<infer T> ? T : never>()
@@ -659,7 +659,7 @@ describe('interface creation', () => {
     await f.act('create')
     await f.complete()
     const bundleName = f.current()!.bundleName!
-    const directory = join(f.directory, 'created-plugins', bundleName.slice('@dsh-local/view-'.length))
+    const directory = join(f.directory, 'created-plugins', bundleName.slice('@clh-local/view-'.length))
     expect(f.manager.installBundle).toHaveBeenCalledExactlyOnceWith(directory)
     await f.act('undo')
     expect(f.current()).toMatchObject({ phase: 'removed', application: 'applied' })

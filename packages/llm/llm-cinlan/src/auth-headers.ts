@@ -1,4 +1,4 @@
-/** Deterministic serialization of credential headers for credential-scoped caches. @module dsh-llm-cinlan/auth-headers */
+/** Deterministic serialization of credential headers for credential-scoped caches. @module clh-llm-cinlan/auth-headers */
 
 /**
  * Serialize credential headers so caches scoped by credential digest the same

@@ -18,7 +18,7 @@ import { createUserMessage, BlockAssembler } from '@cinlan/clh-llm'
 import type { ContextFormed } from '@cinlan/clh-llm'
 declare module '@cinlan/clh-llm' {
   interface MessageSourceMap {
-    'dsh-session-title-llm': { kind: 'dsh-session-title-llm' } & ContextFormed
+    'clh-session-title-llm': { kind: 'clh-session-title-llm' } & ContextFormed
   }
 }
 
@@ -251,7 +251,7 @@ export async function executeSessionTitleLlm(
   const route = resolveRoute(config, request)
   const messages: Message[] = [createUserMessage({
     content: [{ type: 'text', text: prepared.input }],
-    source: { kind: 'dsh-session-title-llm' },
+    source: { kind: 'clh-session-title-llm' },
   })]
   using callDeadline = deadline(request.signal, config.timeoutMs, SESSION_TITLE_TIMEOUT_CODE)
   const maxTokens = config.maxOutputTokens

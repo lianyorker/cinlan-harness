@@ -107,7 +107,7 @@ function fixture() {
   /** One tab occurrence; `visible` and `pane` change as the sidebar moves it. */
   function tab(name: string, extension: Extension, file = name) {
     const controller = new AbortController()
-    const address = `dsh-resource://file/session/fixture/${file}.${extension}`
+    const address = `clh-resource://file/session/fixture/${file}.${extension}`
     let current: ReturnType<PreviewProps['useTabInfo']> = {
       sidebar: { expanded: true, fullscreen: false }, panel: { id: brandString<PaneId>('pane'), isFloating: false },
       tab: { id: brandString<TabId>(name), title: `${name}.${extension}`, kind: 'file', contentId: address, visible: true,

@@ -5,63 +5,63 @@
 /:
   en: 93b346254eff025a
   zh: 69aa6364ca2ffa7d
-/cinlan-ai-dsh-tool-registry-ptc:
-  en: 4658f251502ba754
-  zh: b2732c26a314a984
-/cinlan-ai-dsh-tool-registry-ptc/summary:
+/cinlan-clh-tool-registry-ptc:
+  en: 2de89dfd7de35651
+  zh: 5e834851a4b32170
+/cinlan-clh-tool-registry-ptc/summary:
   en: e9b9f9044df9dd98
   zh: 79d54cba394bbb67
-/cinlan-ai-dsh-tool-registry-ptc/table-of-contents:
+/cinlan-clh-tool-registry-ptc/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-tool-registry-ptc/use-this-package:
-  en: 058670f8e63560ce
-  zh: 1f8f50959ae8afd9
-/cinlan-ai-dsh-tool-registry-ptc/understand-the-implementation:
+/cinlan-clh-tool-registry-ptc/use-this-package:
+  en: 9da2d5039f09b3b4
+  zh: 3d5dadf7b0a734c8
+/cinlan-clh-tool-registry-ptc/understand-the-implementation:
   en: a15df4189b1f7225
   zh: 90e50cd64c5f15c7
-/cinlan-ai-dsh-tool-registry-ptc/understand-the-implementation/ptc-mode:
+/cinlan-clh-tool-registry-ptc/understand-the-implementation/ptc-mode:
   en: ada6e6c1983eaefb
   zh: 806dd8d156a388e8
-/cinlan-ai-dsh-tool-registry-ptc/further-exploration:
-  en: 4e6282bc80b35d6c
-  zh: f6bda6aa2c884b14
-/cinlan-ai-dsh-tool-registry-ptc/model-experience:
+/cinlan-clh-tool-registry-ptc/further-exploration:
+  en: fd12146fdf96d810
+  zh: 77205611ffe0d08d
+/cinlan-clh-tool-registry-ptc/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-tool-registry-ptc/model-experience/ptc-mode-schema-and-system-prompt:
+/cinlan-clh-tool-registry-ptc/model-experience/ptc-mode-schema-and-system-prompt:
   en: eaefd7303f22977d
   zh: 9c425f9501128224
-/cinlan-ai-dsh-tool-registry-ptc/model-experience/ptc-mode-schema-and-system-prompt/what-the-model-sees:
-  en: 2ec19e07636c8662
-  zh: c55552fe56b75ca8
-/cinlan-ai-dsh-tool-registry-ptc/model-experience/ptc-mode-schema-and-system-prompt/what-the-model-sees/typescript-ptc-mode-sdk-instructions-with-bash:
+/cinlan-clh-tool-registry-ptc/model-experience/ptc-mode-schema-and-system-prompt/what-the-model-sees:
+  en: f0c4886f94d9e310
+  zh: 44503aa1a85dad9a
+/cinlan-clh-tool-registry-ptc/model-experience/ptc-mode-schema-and-system-prompt/what-the-model-sees/typescript-ptc-mode-sdk-instructions-with-bash:
   en: 3a8df15e4ae32f9e
   zh: fc4a800ba363e835
-/cinlan-ai-dsh-tool-registry-ptc/model-experience/ptc-mode-schema-and-system-prompt/what-the-model-sees/tool-call-allowance-exhausted:
+/cinlan-clh-tool-registry-ptc/model-experience/ptc-mode-schema-and-system-prompt/what-the-model-sees/tool-call-allowance-exhausted:
   en: 079e063e47dff7ed
   zh: 271ee8bb3441eb2e
-/cinlan-ai-dsh-tool-registry-ptc/model-experience/ptc-mode-schema-and-system-prompt/token-effect:
+/cinlan-clh-tool-registry-ptc/model-experience/ptc-mode-schema-and-system-prompt/token-effect:
   en: 0ae2c687fcf8f300
   zh: 8a1c5a88a1ca9bbe
-/cinlan-ai-dsh-tool-registry-ptc/model-experience/ptc-mode-schema-and-system-prompt/kv-cache-effect:
+/cinlan-clh-tool-registry-ptc/model-experience/ptc-mode-schema-and-system-prompt/kv-cache-effect:
   en: 9afb9ba68eb2c600
   zh: 447b17b983a58774
-/cinlan-ai-dsh-tool-registry-ptc/model-experience/included-program-tools:
+/cinlan-clh-tool-registry-ptc/model-experience/included-program-tools:
   en: d617b89ef75d0c89
   zh: 84ddb49f15ad5536
-/cinlan-ai-dsh-tool-registry-ptc/model-experience/included-program-tools/what-the-model-sees:
+/cinlan-clh-tool-registry-ptc/model-experience/included-program-tools/what-the-model-sees:
   en: fa2832b7cb10076e
   zh: 749b062623a14f36
-/cinlan-ai-dsh-tool-registry-ptc/model-experience/included-program-tools/token-effect:
+/cinlan-clh-tool-registry-ptc/model-experience/included-program-tools/token-effect:
   en: 753b5a832a1f7e28
   zh: 91f77ec40d6adc94
-/cinlan-ai-dsh-tool-registry-ptc/model-experience/included-program-tools/kv-cache-effect:
+/cinlan-clh-tool-registry-ptc/model-experience/included-program-tools/kv-cache-effect:
   en: f4703836365dc3d4
   zh: a09ff48a6550fd69
-/cinlan-ai-dsh-tool-registry-ptc/known-limitations-and-deferred-work:
+/cinlan-clh-tool-registry-ptc/known-limitations-and-deferred-work:
   en: 2ecfbe831a1c6655
   zh: c1cd7030cd6b9cc2
-/cinlan-ai-dsh-tool-registry-ptc/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-tool-registry-ptc/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.1/web-search-billing/guide.md
 /:
-  en: d5f047c8126e2039
-  zh: 921852a96d5fdaf2
+  en: cdc28681e8577f0d
+  zh: 1c788da66263c86a
 /cinlan-web-search-and-fetch-choose-their-credential-by-billing:
-  en: 5b4ad8a6553f2017
-  zh: 33d0dbee4bbadad8
+  en: 25487bbde2dcb91c
+  zh: 6fe69edcb626c8e1
 /cinlan-web-search-and-fetch-choose-their-credential-by-billing/change:
-  en: c479258a05c03e30
-  zh: 9479ed43eebd03c2
+  en: 43ce3de432e7ec26
+  zh: d3c599e7817db707
 /cinlan-web-search-and-fetch-choose-their-credential-by-billing/migration:
-  en: f02650a1b0730ecf
-  zh: e6ddb011af754005
+  en: 30de6e85d243df0b
+  zh: a374e97d5da9b9c7

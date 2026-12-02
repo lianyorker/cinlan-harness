@@ -6,7 +6,7 @@ import {
   createConversationStore, readConversationDraft, readConversationViewPreference, restoredViewRequest,
 } from '../src/client/stores.ts'
 
-const KEY = 'dsh.conversation'
+const KEY = 'clh.conversation'
 
 beforeEach(() => {
   localStorage.clear()

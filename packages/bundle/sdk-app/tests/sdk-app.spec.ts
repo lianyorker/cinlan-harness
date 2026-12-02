@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { parseEntryYaml } from '@cinlan/cordis-plugin-include'
 
-describe('dsh-sdk-app bundle', () => {
+describe('clh-sdk-app bundle', () => {
   it('enables plugin management while keeping JSON-RPC dependencies stable until restart', () => {
     const root = fileURLToPath(new URL('..', import.meta.url))
     const manifest = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')) as {

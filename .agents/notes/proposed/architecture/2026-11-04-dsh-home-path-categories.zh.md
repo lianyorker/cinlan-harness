@@ -55,7 +55,7 @@ profile 目录内的文件，例如 `node_modules/`、`pnpm-lock.yaml`、`compat
 | `liveshare/` | `data` | [liveshare](../../../../packages/experimental/liveshare/README.zh.md) 的所有者状态和凭据 | 存放管理令牌 |
 | `.anonymous-user-id` | `state` | [anonymous-user-id](../../../../packages/identity/anonymous-user-id/README.zh.md) | 丢失后只会生成新的 id |
 | `logs/` | `state` | CLI 启动失败报告 | 日志 |
-| `llm-deepseek/files-v3.json` | `state` | [llm-deepseek](../../../../packages/llm/llm-deepseek/README.zh.md) 上传索引 | 派生索引 |
+| `llm-deepseek/files-v3.json` | `state` | [llm-deepseek](../../../../packages/llm/llm-cinlan/README.zh.md) 上传索引 | 派生索引 |
 | `office-kit/outputs/` | `state` | [office-kit](../../../../packages/document/office-kit/README.zh.md) | 保留的转换输出，超过保留期后删除 |
 | `speech-to-text/sensevoice/` | `cache` | voice-input-bundle | 可下载的模型 |
 | `cache/attachments/` | `cache` | attachment-local 请求图片 | 已位于 `cache` 中 |

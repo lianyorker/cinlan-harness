@@ -152,10 +152,10 @@ export function prepareDevelopmentProject(options: DevelopmentProjectOptions): s
     ...mirrorDependencyLinks(options.dependencyDir, destinationModules),
     ...mirrorWorkspaceDependencies([options.cliDir, options.hostDir], destinationModules),
   ]
-  const clhLink = join(destinationModules, '@cinlan-ai', 'clh')
+  const clhLink = join(destinationModules, '@cinlan', 'clh')
   removeOwnedPath(clhLink)
   linkDirectory(options.cliDir, clhLink)
-  const hostLink = join(destinationModules, '@cinlan-ai', 'dsh-desktop-host')
+  const hostLink = join(destinationModules, '@cinlan', 'clh-desktop-host')
   removeOwnedPath(hostLink)
   linkDirectory(options.hostDir, hostLink)
   const sharedPackages = [...new Set([...names, '@cinlan/clh', '@cinlan/clh-desktop-host'])].flatMap((name) => {

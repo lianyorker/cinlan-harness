@@ -66,14 +66,14 @@ describe.skipIf(!existsSync(preload('preload-app')))('built sandboxed Desktop pr
         if (id !== 'electron') throw new Error(`sandbox cannot load ${id}`)
         return electron
       },
-      process: { argv: ['electron', '--dsh-welcome-locale=en'], isMainFrame: true },
-      location: new URL('dsh-app://app/'),
+      process: { argv: ['electron', '--clh-welcome-locale=en'], isMainFrame: true },
+      location: new URL('clh-app://app/'),
       navigation: new EventTarget(),
       URL,
       exports: {},
     })
     // Only the product document receives the shared textures behind clhDesktop.textures.
-    expect(on.mock.calls.filter(([channel]) => channel === 'dsh-desktop:shared-texture')).toHaveLength(name === 'preload-app' ? 1 : 0)
+    expect(on.mock.calls.filter(([channel]) => channel === 'clh-desktop:shared-texture')).toHaveLength(name === 'preload-app' ? 1 : 0)
     if (name === 'preload-app') {
       expect(Object.keys((exposed.get('clhDesktop') as { textures: object }).textures)).toEqual(['onFrame'])
       // Frame forwarding offers fullscreen to plugins through the document's Fullscreen API; Desktop exposes no window control.
@@ -81,21 +81,21 @@ describe.skipIf(!existsSync(preload('preload-app')))('built sandboxed Desktop pr
       const product = exposed.get('clhDesktop') as { deviceInfo(): Promise<string> }
       invoke.mockResolvedValueOnce('platform=darwin; memory_gib=32.0')
       await expect(product.deviceInfo()).resolves.toBe('platform=darwin; memory_gib=32.0')
-      expect(invoke).toHaveBeenCalledWith('dsh-desktop:device-info')
+      expect(invoke).toHaveBeenCalledWith('clh-desktop:device-info')
       browser.loadTheme('dark')
-      expect(send).toHaveBeenCalledWith('dsh-desktop:native-theme-set', 'dark')
+      expect(send).toHaveBeenCalledWith('clh-desktop:native-theme-set', 'dark')
       browser.changeTheme('light')
-      expect(send).toHaveBeenCalledWith('dsh-desktop:native-theme-set', 'light')
-      const bridge = exposed.get('__DSH_LOCALE__') as { read(): unknown; onChange(locale: string): void }
+      expect(send).toHaveBeenCalledWith('clh-desktop:native-theme-set', 'light')
+      const bridge = exposed.get('__CLH_LOCALE__') as { read(): unknown; onChange(locale: string): void }
       bridge.read()
-      expect(invoke).toHaveBeenCalledWith('dsh-desktop:locale-bootstrap')
+      expect(invoke).toHaveBeenCalledWith('clh-desktop:locale-bootstrap')
       bridge.onChange('zh')
-      expect(send).toHaveBeenCalledWith('dsh-desktop:locale-changed', 'zh')
+      expect(send).toHaveBeenCalledWith('clh-desktop:locale-changed', 'zh')
     } else {
       expect(exposed.has('clhWelcome')).toBe(true)
       const bridge = exposed.get('clhWelcome') as { takeNotice(): Promise<unknown> }
       void bridge.takeNotice()
-      expect(invoke).toHaveBeenCalledWith('dsh-welcome:take-notice')
+      expect(invoke).toHaveBeenCalledWith('clh-welcome:take-notice')
     }
   })
 })

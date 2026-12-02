@@ -1,4 +1,4 @@
-/** Unified JSON-value schema DSL, inference, compilation, and tool definition helpers. @module dsh-tools/schema */
+/** Unified JSON-value schema DSL, inference, compilation, and tool definition helpers. @module clh-tools/schema */
 
 import { HarnessError } from '@cinlan/clh-llm'
 import type { ContentBlock, ToolSchema } from '@cinlan/clh-llm'

@@ -1,6 +1,6 @@
 {
   "name": "@cinlan/clh-sdk-app",
-  "description": "The clh SDK profile bundle: stdio JSON-RPC serving and process lifecycle over dsh-base",
+  "description": "The clh SDK profile bundle: stdio JSON-RPC serving and process lifecycle over clh-base",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"

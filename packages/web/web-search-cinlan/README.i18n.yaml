@@ -3,98 +3,98 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/web/web-search-cinlan/README.md
 /:
-  en: d3ed4f8639422b9d
-  zh: 35c2ac10b0158bd3
-/cinlan-ai-dsh-web-search-cinlan:
-  en: d2c50aae9d869902
-  zh: ee9f3f0ff575cbf9
-/cinlan-ai-dsh-web-search-cinlan/summary:
-  en: 6b1267e732370877
-  zh: 64460aba0564cb44
-/cinlan-ai-dsh-web-search-cinlan/table-of-contents:
+  en: 800f90753a73fef5
+  zh: e1f7c4ea03c44f53
+/cinlan-clh-web-search-cinlan:
+  en: 9b30649b0675a343
+  zh: 20d32b956266f1ed
+/cinlan-clh-web-search-cinlan/summary:
+  en: 47c3a861e7383457
+  zh: c66fa1d37444d029
+/cinlan-clh-web-search-cinlan/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-web-search-cinlan/use-this-package:
-  en: 9755de68c78e5c18
-  zh: 2b5a6300e981e270
-/cinlan-ai-dsh-web-search-cinlan/use-this-package/when-to-choose-it:
-  en: 60c58e847abc01ab
-  zh: 730e65a38783002a
-/cinlan-ai-dsh-web-search-cinlan/use-this-package/minimal-configuration:
-  en: b336edf5f1a6f43f
-  zh: 215cd616bcd91874
-/cinlan-ai-dsh-web-search-cinlan/use-this-package/authentication:
-  en: f5af5bfdd5d26c66
-  zh: 840c9cff505a08ac
-/cinlan-ai-dsh-web-search-cinlan/use-this-package/what-a-search-returns:
-  en: 8f852321e5c111a7
-  zh: ae43d88540e0ccde
-/cinlan-ai-dsh-web-search-cinlan/use-this-package/request-logging:
-  en: 467b8238cf7e140c
-  zh: 85a519c8811557aa
-/cinlan-ai-dsh-web-search-cinlan/use-this-package/failures-and-recovery:
-  en: 64814d2b8679eb05
-  zh: 0234a8494663fc4e
-/cinlan-ai-dsh-web-search-cinlan/understand-the-implementation:
+/cinlan-clh-web-search-cinlan/use-this-package:
+  en: 44fbb214b98ad165
+  zh: 6c1e41f6e611a5d7
+/cinlan-clh-web-search-cinlan/use-this-package/when-to-choose-it:
+  en: 0537f50f4abe0444
+  zh: 19112258c6520dff
+/cinlan-clh-web-search-cinlan/use-this-package/minimal-configuration:
+  en: 3344c757d9876b4b
+  zh: 7768c488e2bb042b
+/cinlan-clh-web-search-cinlan/use-this-package/authentication:
+  en: a497c7e4d8267262
+  zh: a6a613a8efa99815
+/cinlan-clh-web-search-cinlan/use-this-package/what-a-search-returns:
+  en: 15e5b2f870a80072
+  zh: be024323a7b92ef3
+/cinlan-clh-web-search-cinlan/use-this-package/request-logging:
+  en: 19971e5ab7a61909
+  zh: 2a37da7a02e051a7
+/cinlan-clh-web-search-cinlan/use-this-package/failures-and-recovery:
+  en: 949042d856b8e616
+  zh: be0a442ceffad5d3
+/cinlan-clh-web-search-cinlan/understand-the-implementation:
   en: 9842c69ad3636bb3
   zh: 3cdc3f816cbdd0cb
-/cinlan-ai-dsh-web-search-cinlan/understand-the-implementation/design-philosophy:
-  en: e4ad49ef66f73a8e
-  zh: 13bbf09a8bc9f396
-/cinlan-ai-dsh-web-search-cinlan/understand-the-implementation/source-map:
+/cinlan-clh-web-search-cinlan/understand-the-implementation/design-philosophy:
+  en: b7cf88f378bb760e
+  zh: 4cad7b3abc7906ea
+/cinlan-clh-web-search-cinlan/understand-the-implementation/source-map:
   en: 6488e1c85646339f
   zh: 2b5ca1c6b5939a8c
-/cinlan-ai-dsh-web-search-cinlan/understand-the-implementation/request-flow:
-  en: 897d7b08eeccf800
-  zh: bad9b56c7cd0cbf0
-/cinlan-ai-dsh-web-search-cinlan/further-exploration:
-  en: 3a650478cf33d792
-  zh: ab4247c4c31f4a90
-/cinlan-ai-dsh-web-search-cinlan/model-experience:
+/cinlan-clh-web-search-cinlan/understand-the-implementation/request-flow:
+  en: 25318a0f9e6bb4a8
+  zh: dacabae6392352d8
+/cinlan-clh-web-search-cinlan/further-exploration:
+  en: d8c0978da5f6758f
+  zh: 83ebc36c6a41d043
+/cinlan-clh-web-search-cinlan/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/cinlan-ai-dsh-web-search-cinlan/model-experience/auxiliary-cinlan-search-request:
-  en: 722e4bf02953e236
-  zh: b3432958beb7b60f
-/cinlan-ai-dsh-web-search-cinlan/model-experience/auxiliary-cinlan-search-request/what-the-model-sees:
-  en: 6b2b2909347efee8
-  zh: 664c3e210ec75cfd
-/cinlan-ai-dsh-web-search-cinlan/model-experience/auxiliary-cinlan-search-request/token-effect:
+/cinlan-clh-web-search-cinlan/model-experience/auxiliary-cinlan-search-request:
+  en: f65102457cc5177d
+  zh: 727a75f0d70be43c
+/cinlan-clh-web-search-cinlan/model-experience/auxiliary-cinlan-search-request/what-the-model-sees:
+  en: db0c4069567d97e5
+  zh: 0bb0c054c0b30f76
+/cinlan-clh-web-search-cinlan/model-experience/auxiliary-cinlan-search-request/token-effect:
   en: 9b079b978c305dd8
   zh: af2c3f39976b34de
-/cinlan-ai-dsh-web-search-cinlan/model-experience/auxiliary-cinlan-search-request/kv-cache-effect:
+/cinlan-clh-web-search-cinlan/model-experience/auxiliary-cinlan-search-request/kv-cache-effect:
   en: 2bac9662f1792a79
   zh: 556d9baabd79f9cb
-/cinlan-ai-dsh-web-search-cinlan/model-experience/conversation-tool-result-indirectly:
+/cinlan-clh-web-search-cinlan/model-experience/conversation-tool-result-indirectly:
   en: 666f5753c99783ab
   zh: b44328e99bcc45c9
-/cinlan-ai-dsh-web-search-cinlan/model-experience/conversation-tool-result-indirectly/what-the-model-sees:
-  en: 9d61e4bbaed1e98e
-  zh: a393ba967f16da55
-/cinlan-ai-dsh-web-search-cinlan/model-experience/conversation-tool-result-indirectly/token-effect:
+/cinlan-clh-web-search-cinlan/model-experience/conversation-tool-result-indirectly/what-the-model-sees:
+  en: d65ef1196c20d7b5
+  zh: e8195ddf65f7f2ae
+/cinlan-clh-web-search-cinlan/model-experience/conversation-tool-result-indirectly/token-effect:
   en: 01ec43a9b616139d
   zh: 0a5b7c28fde34bcf
-/cinlan-ai-dsh-web-search-cinlan/model-experience/conversation-tool-result-indirectly/kv-cache-effect:
+/cinlan-clh-web-search-cinlan/model-experience/conversation-tool-result-indirectly/kv-cache-effect:
   en: f5d5f97a153f7c70
   zh: f681f89596f500f5
-/cinlan-ai-dsh-web-search-cinlan/model-experience/conversation-tool-list-indirectly:
+/cinlan-clh-web-search-cinlan/model-experience/conversation-tool-list-indirectly:
   en: ddcce72a4a4e0def
   zh: 338aa339f5708d7d
-/cinlan-ai-dsh-web-search-cinlan/model-experience/conversation-tool-list-indirectly/what-the-model-sees:
+/cinlan-clh-web-search-cinlan/model-experience/conversation-tool-list-indirectly/what-the-model-sees:
   en: f4630a1af1a7ba32
   zh: 98b9699676acc8d3
-/cinlan-ai-dsh-web-search-cinlan/model-experience/conversation-tool-list-indirectly/token-effect:
+/cinlan-clh-web-search-cinlan/model-experience/conversation-tool-list-indirectly/token-effect:
   en: fc3904d8f90cc055
   zh: 60f82b8a3b894e7a
-/cinlan-ai-dsh-web-search-cinlan/model-experience/conversation-tool-list-indirectly/kv-cache-effect:
+/cinlan-clh-web-search-cinlan/model-experience/conversation-tool-list-indirectly/kv-cache-effect:
   en: 1d836a33dfa97fcf
   zh: 2593ccf2a5716b02
-/cinlan-ai-dsh-web-search-cinlan/known-limitations-and-deferred-work:
-  en: 3eb9f8b55ffc5305
-  zh: 4f4bf14e3d695335
-/cinlan-ai-dsh-web-search-cinlan/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-web-search-cinlan/known-limitations-and-deferred-work:
+  en: 6c5486f4cc3558a9
+  zh: d6e1c31bc23e508c
+/cinlan-clh-web-search-cinlan/known-limitations-and-deferred-work/dev-note:
   en: 7f775cc79dbce94b
   zh: 12b8f68f9e7c48ca
-/cinlan-ai-dsh-web-search-cinlan/known-limitations-and-deferred-work/dev-note/dedicated-retrieval-endpoint:
-  en: 33df5365305ef1d7
-  zh: 3dff758d01d9bcd8
+/cinlan-clh-web-search-cinlan/known-limitations-and-deferred-work/dev-note/dedicated-retrieval-endpoint:
+  en: 8e89892e63e968d8
+  zh: c440b5b5a942eac1

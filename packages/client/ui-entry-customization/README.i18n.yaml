@@ -5,30 +5,30 @@
 /:
   en: 57416280d387ea2b
   zh: f9b97e610116bf59
-/cinlan-ai-dsh-client-ui-entry-customization:
-  en: ab35194f4a9dafce
-  zh: 7e9e57fde518c3d7
-/cinlan-ai-dsh-client-ui-entry-customization/summary:
+/cinlan-clh-client-ui-entry-customization:
+  en: e6dcc81f2d9fdd0f
+  zh: a67564d3191c3a1e
+/cinlan-clh-client-ui-entry-customization/summary:
   en: 589199344fe3dd70
   zh: e5e3003c5c4d9479
-/cinlan-ai-dsh-client-ui-entry-customization/table-of-contents:
+/cinlan-clh-client-ui-entry-customization/table-of-contents:
   en: 76368b6b1da79c80
   zh: 52384aee991ac542
-/cinlan-ai-dsh-client-ui-entry-customization/use-this-package:
-  en: 38c78ee0aa7349e6
-  zh: 911a68fd90e71ae4
-/cinlan-ai-dsh-client-ui-entry-customization/understand-the-implementation:
+/cinlan-clh-client-ui-entry-customization/use-this-package:
+  en: 620fe5e5e5532f2d
+  zh: db6bef87a06e0fce
+/cinlan-clh-client-ui-entry-customization/understand-the-implementation:
   en: cbde7d9e17be4db1
   zh: c768e2bdb98727ba
-/cinlan-ai-dsh-client-ui-entry-customization/model-experience:
+/cinlan-clh-client-ui-entry-customization/model-experience:
   en: b891f311c09d536f
   zh: 68c0f41fbfed0d73
-/cinlan-ai-dsh-client-ui-entry-customization/model-experience/kv-cache-effect:
+/cinlan-clh-client-ui-entry-customization/model-experience/kv-cache-effect:
   en: dc50ebf94183efa2
   zh: 617803c558367430
-/cinlan-ai-dsh-client-ui-entry-customization/known-limitations-and-deferred-work:
+/cinlan-clh-client-ui-entry-customization/known-limitations-and-deferred-work:
   en: fe0eadab5528a411
   zh: e5c1192378b4d26d
-/cinlan-ai-dsh-client-ui-entry-customization/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-client-ui-entry-customization/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

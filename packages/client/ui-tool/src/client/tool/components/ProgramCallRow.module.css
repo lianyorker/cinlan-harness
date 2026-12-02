@@ -14,6 +14,6 @@
 .detail {
   flex: none;
   white-space: nowrap;
-  font-size: var(--dsh-content-font-size-secondary, 13px);
-  line-height: calc(24px + var(--dsh-content-font-delta, 0px));
+  font-size: var(--clh-content-font-size-secondary, 13px);
+  line-height: calc(24px + var(--clh-content-font-delta, 0px));
 }

@@ -5,60 +5,60 @@
 /:
   en: 5dea50fae7364d1e
   zh: dc788b9ce6ffd101
-/cinlan-ai-dsh-client-locale:
-  en: 9365090d78467dea
-  zh: 74b6fbb9769d795f
-/cinlan-ai-dsh-client-locale/summary:
-  en: cbbe8f61f5e19f39
-  zh: 2cec7ec41f1a7e84
-/cinlan-ai-dsh-client-locale/table-of-contents:
+/cinlan-clh-client-locale:
+  en: daffd1adc3d04724
+  zh: 7a2d3ae5ab1db5a8
+/cinlan-clh-client-locale/summary:
+  en: 9a5fbba9e7382acb
+  zh: 8116834d05d5ed74
+/cinlan-clh-client-locale/table-of-contents:
   en: d152484eb41ac6b4
   zh: bda879a892f240f0
-/cinlan-ai-dsh-client-locale/use-this-package:
+/cinlan-clh-client-locale/use-this-package:
   en: 7fedfbcbc3ad8cea
   zh: e29ba5230e0b9ecb
-/cinlan-ai-dsh-client-locale/use-this-package/choosing-a-language:
-  en: 2b82458e185ba321
-  zh: e55a7e709a3f0158
-/cinlan-ai-dsh-client-locale/use-this-package/registering-a-dictionary:
+/cinlan-clh-client-locale/use-this-package/choosing-a-language:
+  en: 2962c50fbd4ff447
+  zh: eecd20b7785a54f4
+/cinlan-clh-client-locale/use-this-package/registering-a-dictionary:
   en: f19407c3ce8a94cc
   zh: 3e5300ce7fa02987
-/cinlan-ai-dsh-client-locale/use-this-package/resolving-package-text:
+/cinlan-clh-client-locale/use-this-package/resolving-package-text:
   en: 3b63e84fe0fdf8f4
   zh: e97b5d1b92dff7ec
-/cinlan-ai-dsh-client-locale/use-this-package/registering-a-language-pack:
+/cinlan-clh-client-locale/use-this-package/registering-a-language-pack:
   en: aa4e9c70523339cc
   zh: 3359eddc4e9ef15e
-/cinlan-ai-dsh-client-locale/use-this-package/what-the-host-half-does:
+/cinlan-clh-client-locale/use-this-package/what-the-host-half-does:
   en: 784035ca4b4838b8
   zh: 4a258795f408528f
-/cinlan-ai-dsh-client-locale/understand-the-implementation:
+/cinlan-clh-client-locale/understand-the-implementation:
   en: 288d8db39f9acfc5
   zh: d65cf2ffae8ad35c
-/cinlan-ai-dsh-client-locale/understand-the-implementation/design-concept:
+/cinlan-clh-client-locale/understand-the-implementation/design-concept:
   en: c2e0ab8bb6bcb26a
   zh: 508dec4db2c0fde6
-/cinlan-ai-dsh-client-locale/understand-the-implementation/preference-resolution:
+/cinlan-clh-client-locale/understand-the-implementation/preference-resolution:
   en: d602d957654641c6
   zh: 2db822b746a6471d
-/cinlan-ai-dsh-client-locale/understand-the-implementation/dictionary-lookup:
+/cinlan-clh-client-locale/understand-the-implementation/dictionary-lookup:
   en: 68373e745761494c
   zh: 43a5b8c19d03268a
-/cinlan-ai-dsh-client-locale/understand-the-implementation/source-map:
+/cinlan-clh-client-locale/understand-the-implementation/source-map:
   en: 6f329e4872398634
   zh: 9d8364dc4c03d055
-/cinlan-ai-dsh-client-locale/further-exploration:
+/cinlan-clh-client-locale/further-exploration:
   en: f73d411c9e90dead
   zh: 8dd05f13e081af88
-/cinlan-ai-dsh-client-locale/model-experience:
+/cinlan-clh-client-locale/model-experience:
   en: 209321ba2d2e6710
   zh: 21deb6c973f69b66
-/cinlan-ai-dsh-client-locale/model-experience/kv-cache-effect:
+/cinlan-clh-client-locale/model-experience/kv-cache-effect:
   en: ca75c51c89c2c9b0
   zh: de54f3467ef3b9be
-/cinlan-ai-dsh-client-locale/known-limitations-and-deferred-work:
+/cinlan-clh-client-locale/known-limitations-and-deferred-work:
   en: 500ede048ef44c6a
   zh: f741fae55b29a627
-/cinlan-ai-dsh-client-locale/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-client-locale/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

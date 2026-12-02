@@ -1,6 +1,6 @@
 {
   "name": "@cinlan/clh-acp-app",
-  "description": "The clh ACP profile bundle: automation-only JSON-RPC stdio and process lifecycle over dsh-base",
+  "description": "The clh ACP profile bundle: automation-only JSON-RPC stdio and process lifecycle over clh-base",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"

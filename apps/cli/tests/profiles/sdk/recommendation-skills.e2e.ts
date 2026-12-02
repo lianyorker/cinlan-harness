@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { startMockLlmServer } from '@cinlan/clh-llm-mock-server'
-import { DeepSeekHarness } from '@cinlan/clh-sdk-client'
+import { CinlanHarness } from '@cinlan/clh-sdk-client'
 import type {} from '@cinlan/clh-tool-skill'
 import { expect, it, onTestFinished } from 'vitest'
 import { profileEnvironment } from './fixtures/profile-environment.ts'
@@ -25,7 +25,7 @@ it.each([true, false])('returns card text with recommendation skills enabled=%s'
     await writeFile(patch, '- id: action-cards\n  config:\n    enabled: false\n')
     patches.push(patch)
   }
-  await using harness = new DeepSeekHarness({
+  await using harness = new CinlanHarness({
     clhBin: fileURLToPath(new URL('../../../lib/bin.js', import.meta.url)),
     cwd: root, processCwd: root, clhHome: join(root, 'home'), patches,
     env: profileEnvironment(root, server.baseURL), initializeTimeoutMs: 30_000,

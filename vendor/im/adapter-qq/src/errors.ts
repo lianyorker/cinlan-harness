@@ -4,7 +4,7 @@
  * Every request the REST client makes either succeeds, or raises a {@link QqApiError} carrying the platform's
  * numeric `code` (a non-2xx answer, or a `code` in an otherwise successful body). {@link classify} turns that,
  * a transport failure, or an abort into the `PlatformError` the core retries by, together with `published`, which
- * tells dsh-im whether the platform definitively did not publish anything.
+ * tells clh-im whether the platform definitively did not publish anything.
  *
  * @module @cinlan/cordis-plugin-im-adapter-qq/errors
  */

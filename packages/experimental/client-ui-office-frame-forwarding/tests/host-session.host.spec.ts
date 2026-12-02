@@ -15,11 +15,11 @@ afterEach(() => { vi.restoreAllMocks() })
 const nativeRuntime: RuntimeInfo = { backend: 'native', version: '0.2.4', nativePreview: true, cliPath: '/kit/cli.js', nodeApiPath: '/kit' }
 
 const scope = { sessionId: brandString<SessionId>('fixture'), workspaceRoot: '/workspace' }
-const source: OfficeOpenRequest = { address: 'dsh-resource://file/session/fixture/file.docx', owner: brandString<OfficeOpenRequest['owner']>('tab'), revision: 1, path: 'file.docx' }
+const source: OfficeOpenRequest = { address: 'clh-resource://file/session/fixture/file.docx', owner: brandString<OfficeOpenRequest['owner']>('tab'), revision: 1, path: 'file.docx' }
 const info = { documentType: 'text', renderBackend: 'ganesh', width: 100, height: 100, part: 0,
   rectangles: '0,0,100,100', parts: [{ index: 0, name: 'Page' }] } as const
 const slideInfo = { ...info, documentType: 'presentation', parts: [{ index: 0, name: 'First' }, { index: 1, name: 'Second' }] } as const
-const slides = { ...source, address: 'dsh-resource://file/session/fixture/slides.pptx', path: 'slides.pptx' }
+const slides = { ...source, address: 'clh-resource://file/session/fixture/slides.pptx', path: 'slides.pptx' }
 
 function documentMock(close: () => Promise<void>, initialInfo: EditorDocument['initialInfo'] = info) {
   const listeners = new Set<(event: EditorEvent) => void>()

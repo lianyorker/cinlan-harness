@@ -1,6 +1,6 @@
 {
   "name": "@cinlan/clh-web-app",
-  "description": "The clh browser-surface bundle: the web patch layer over dsh-base plus the runtime glue plugin (frontend dist serving, bash runtime variables, URL line)",
+  "description": "The clh browser-surface bundle: the web patch layer over clh-base plus the runtime glue plugin (frontend dist serving, bash runtime variables, URL line)",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"

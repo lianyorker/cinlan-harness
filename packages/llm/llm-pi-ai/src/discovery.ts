@@ -20,7 +20,7 @@
  * Every other protocol reports that it cannot be interrogated so the surface
  * falls back to hand-entry rather than guessing its response fields.
  *
- * @module dsh-llm-pi-ai/discovery
+ * @module clh-llm-pi-ai/discovery
  */
 
 import { normalizeApiKey } from '@cinlan/clh-credentials'

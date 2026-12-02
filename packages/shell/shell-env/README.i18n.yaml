@@ -5,54 +5,54 @@
 /:
   en: c54342d0151b089c
   zh: 9ad6284f24c5e3f6
-/cinlan-ai-dsh-shell-env:
-  en: d26b77029fa722ab
-  zh: 8e6bed763372b561
-/cinlan-ai-dsh-shell-env/summary:
-  en: 021be213f32988e1
-  zh: f3ce1ef82377b4f4
-/cinlan-ai-dsh-shell-env/table-of-contents:
+/cinlan-clh-shell-env:
+  en: 6f072ceff3ac11ff
+  zh: 54ecbe5f9f9053ed
+/cinlan-clh-shell-env/summary:
+  en: dcf4ade5f4d1d679
+  zh: 6b159c6f45c83f0b
+/cinlan-clh-shell-env/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-shell-env/use-this-package:
+/cinlan-clh-shell-env/use-this-package:
   en: 34d2f05183df200f
   zh: 7753b97c91743901
-/cinlan-ai-dsh-shell-env/use-this-package/what-every-shell-call-receives:
-  en: bab0b75fb967d41a
-  zh: 8f636d9965d01ad1
-/cinlan-ai-dsh-shell-env/use-this-package/adding-your-own-environment-facts:
+/cinlan-clh-shell-env/use-this-package/what-every-shell-call-receives:
+  en: eabd5529d36037a1
+  zh: 9df856fda80194a1
+/cinlan-clh-shell-env/use-this-package/adding-your-own-environment-facts:
   en: 14da34f853d089be
   zh: 5ad3942aa5321893
-/cinlan-ai-dsh-shell-env/use-this-package/choosing-the-harness-home:
-  en: 0041438f2b7f7e4f
-  zh: 93fa165b07adcdf4
-/cinlan-ai-dsh-shell-env/use-this-package/what-can-go-wrong:
-  en: 737e5607cb1229cc
-  zh: 835b3f225d91f6ea
-/cinlan-ai-dsh-shell-env/understand-the-implementation:
+/cinlan-clh-shell-env/use-this-package/choosing-the-harness-home:
+  en: 88fb7ce36ac80cc6
+  zh: 3e85a594fdfa971f
+/cinlan-clh-shell-env/use-this-package/what-can-go-wrong:
+  en: 92080617073f8782
+  zh: 093933cfd9478881
+/cinlan-clh-shell-env/understand-the-implementation:
   en: f782557ca8da3138
   zh: e8f0082b9692cacc
-/cinlan-ai-dsh-shell-env/understand-the-implementation/design-philosophy:
-  en: 5438a951817526d9
-  zh: 66459cdea830a8c8
-/cinlan-ai-dsh-shell-env/understand-the-implementation/source-map:
+/cinlan-clh-shell-env/understand-the-implementation/design-philosophy:
+  en: 9454742c1d8bda0b
+  zh: 4586e86427d03e7e
+/cinlan-clh-shell-env/understand-the-implementation/source-map:
   en: da18240c8c1dc687
   zh: a854ddaca8953832
-/cinlan-ai-dsh-shell-env/understand-the-implementation/collection:
-  en: 0c2d7d5b2131630f
-  zh: b44d4f0ddf89421b
-/cinlan-ai-dsh-shell-env/further-exploration:
-  en: 6a4175df7b7341c7
-  zh: 7885831274008502
-/cinlan-ai-dsh-shell-env/model-experience:
+/cinlan-clh-shell-env/understand-the-implementation/collection:
+  en: 205c0b449666b036
+  zh: 798507c610b38402
+/cinlan-clh-shell-env/further-exploration:
+  en: de5b0e32bae96e1a
+  zh: 77bc7ba523bf5d0a
+/cinlan-clh-shell-env/model-experience:
   en: 8acf3cd9aeef5f55
   zh: 69725e78f73c2f16
-/cinlan-ai-dsh-shell-env/model-experience/kv-cache-effect:
+/cinlan-clh-shell-env/model-experience/kv-cache-effect:
   en: e95e649f0410fa75
   zh: b3d64877420b4c0d
-/cinlan-ai-dsh-shell-env/known-limitations-and-deferred-work:
-  en: e61f29904019b35b
-  zh: bfe2e8363d6c7e58
-/cinlan-ai-dsh-shell-env/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-shell-env/known-limitations-and-deferred-work:
+  en: 446e4ac166d731fe
+  zh: f460be014746e4c0
+/cinlan-clh-shell-env/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

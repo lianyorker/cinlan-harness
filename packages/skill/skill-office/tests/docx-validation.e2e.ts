@@ -15,7 +15,7 @@ const python = runtime && join(runtime, 'dependencies/python', process.platform 
 
 it.skipIf(!process.env.DEEPSEEK_API_KEY || !runtime).each(['native', 'ptc'])('checks a Word content edit without rendering (%s)', async (mode) => {
   await runLoaderSmoke({
-    label: 'Word content validation', tempDirPrefix: 'dsh-docx-validation-',
+    label: 'Word content validation', tempDirPrefix: 'clh-docx-validation-',
     binScript: join(repo, 'apps/cli/src/bin.ts'), sourceImport: 'tsx/esm', tsconfigPath: join(repo, 'tsconfig.base.json'),
     configPath: 'office.patch.json', processTimeoutMs: 110_000,
     binArgs: ['--profile', 'headless', '--patch', 'office.patch.json',

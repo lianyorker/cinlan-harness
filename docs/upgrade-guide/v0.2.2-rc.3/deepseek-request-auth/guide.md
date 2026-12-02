@@ -1,6 +1,6 @@
 ---
 kind: upgrade-guide
-description: "Cinlan model routes and web providers require the new dsh-cinlan-auth plugin; the llm-cinlan credential helpers, the dsh-llm API key check, the route plugins' config exports, and account Agent inspection are removed."
+description: "Cinlan model routes and web providers require the new clh-cinlan-auth plugin; the llm-cinlan credential helpers, the clh-llm API key check, the route plugins' config exports, and account Agent inspection are removed."
 ---
 
 # Cinlan consumers authenticate through ctx.deepseekAuth
@@ -17,7 +17,7 @@ English | [中文](guide.zh.md)
 
 `@cinlan/clh-llm-cinlan-api-key` no longer exports `plainOptions` and `resolveAdapterOptions`; `@cinlan/clh-llm-cinlan-account` no longer exports `plainAccountOptions` and `resolveAccountOptions`. The account route plugin cancels its running Agents after sign-out and registers a running-task report.
 
-`@cinlan/clh-cinlan-account` adds Host-only `resolveRequestCredential(url)` and `registerRunningTaskReport(report)` and makes `resolveToken(url)` and `rejectToken(token)` private; `hasRunningAccountTasks()` answers from registered reports and no longer reads `ctx.agents`. A sign-out aborts released credentials' `revoked` signal, ending in-flight account requests: model requests outside a turn fail with `ACCOUNT_SIGN_IN_REQUIRED`, Search and Fetch with `WEB_PROVIDER_ERROR`. The package drops its `dsh-agent` and `dsh-llm` peer dependencies and moves from `packages/credentials/` to `packages/account/` under its unchanged name.
+`@cinlan/clh-cinlan-account` adds Host-only `resolveRequestCredential(url)` and `registerRunningTaskReport(report)` and makes `resolveToken(url)` and `rejectToken(token)` private; `hasRunningAccountTasks()` answers from registered reports and no longer reads `ctx.agents`. A sign-out aborts released credentials' `revoked` signal, ending in-flight account requests: model requests outside a turn fail with `ACCOUNT_SIGN_IN_REQUIRED`, Search and Fetch with `WEB_PROVIDER_ERROR`. The package drops its `clh-agent` and `clh-llm` peer dependencies and moves from `packages/credentials/` to `packages/account/` under its unchanged name.
 
 Without the account route, the Search and Fetch APIs send the account credential to the origin `DEEPSEEK_BASE_URL` names and reject a value that is not an HTTP(S) URL without embedded credentials. With `auto` billing, a `cinlan-account` or `cinlan-official` conversation whose route plugin is not mounted tries the API key, then the account credential. `DeepSeekSearchProviderOptions` replaces `resolveAccountToken`, `rejectAccountToken`, and `resolveApiKey` with `authorize(endpoint, signal)`.
 

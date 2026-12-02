@@ -5,60 +5,60 @@
 /:
   en: ab82ac4bcc012854
   zh: 3e2a2326e66f4bc3
-/cinlan-ai-dsh-skill:
-  en: 083f1e1c7ffedaad
-  zh: e52812b66ea22539
-/cinlan-ai-dsh-skill/summary:
+/cinlan-clh-skill:
+  en: dc920f3be7c97ffa
+  zh: 61c39a9aea887962
+/cinlan-clh-skill/summary:
   en: dac8069f518e183c
   zh: 2e4f2983030f9270
-/cinlan-ai-dsh-skill/table-of-contents:
+/cinlan-clh-skill/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-skill/use-this-package:
+/cinlan-clh-skill/use-this-package:
   en: cb13ae81a3e0ae68
   zh: e709d66f4b6b4dd5
-/cinlan-ai-dsh-skill/use-this-package/when-to-choose-it:
+/cinlan-clh-skill/use-this-package/when-to-choose-it:
   en: ce05cda6706f18b7
   zh: 3262ebdaf645cb9a
-/cinlan-ai-dsh-skill/use-this-package/mount-and-configure:
-  en: b8f130e081d14307
-  zh: d227ad3298b20238
-/cinlan-ai-dsh-skill/use-this-package/what-the-registry-gives-you:
+/cinlan-clh-skill/use-this-package/mount-and-configure:
+  en: b86e4d7a655d4bee
+  zh: fef2f263b74ba75c
+/cinlan-clh-skill/use-this-package/what-the-registry-gives-you:
   en: 0cb7936c76a84e45
   zh: a1fb8572481af54c
-/cinlan-ai-dsh-skill/use-this-package/observable-success-and-failures:
+/cinlan-clh-skill/use-this-package/observable-success-and-failures:
   en: 46f81f14f5ccfcc1
   zh: a74a1f8511a8de1e
-/cinlan-ai-dsh-skill/understand-the-implementation:
+/cinlan-clh-skill/understand-the-implementation:
   en: 89be1dad151abb04
   zh: 9a1915c4d55bb9d2
-/cinlan-ai-dsh-skill/understand-the-implementation/design-concept:
+/cinlan-clh-skill/understand-the-implementation/design-concept:
   en: c0fb1850f00f24b1
   zh: 226883ab5635435d
-/cinlan-ai-dsh-skill/understand-the-implementation/source-map:
+/cinlan-clh-skill/understand-the-implementation/source-map:
   en: c7f6f2ecb227c68b
   zh: b2e924975aec9692
-/cinlan-ai-dsh-skill/understand-the-implementation/catalog-collection:
+/cinlan-clh-skill/understand-the-implementation/catalog-collection:
   en: 58a9b57dc504b69f
   zh: 8fe8011247bc3f2b
-/cinlan-ai-dsh-skill/understand-the-implementation/loading-and-staleness:
+/cinlan-clh-skill/understand-the-implementation/loading-and-staleness:
   en: e855d39692737103
   zh: 396aa887a78989ec
-/cinlan-ai-dsh-skill/understand-the-implementation/invalidation:
+/cinlan-clh-skill/understand-the-implementation/invalidation:
   en: d73258316127f5b5
   zh: ddc6690f88922782
-/cinlan-ai-dsh-skill/further-exploration:
-  en: 6aeabc2349d39438
-  zh: 91855eb502e5f12f
-/cinlan-ai-dsh-skill/model-experience:
+/cinlan-clh-skill/further-exploration:
+  en: 78822f90a64fc5e5
+  zh: efd3a842b17ce5e7
+/cinlan-clh-skill/model-experience:
   en: 84f7d6e986f88425
   zh: 0fdc2326d8efb13e
-/cinlan-ai-dsh-skill/model-experience/kv-cache-effect:
+/cinlan-clh-skill/model-experience/kv-cache-effect:
   en: 628a45ff9f6b0e74
   zh: fda70b0eed2df1d7
-/cinlan-ai-dsh-skill/known-limitations-and-deferred-work:
+/cinlan-clh-skill/known-limitations-and-deferred-work:
   en: c5456e001203fd7a
   zh: 3cc6fa50700eec13
-/cinlan-ai-dsh-skill/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-skill/known-limitations-and-deferred-work/dev-note:
   en: 259ce6914314397d
   zh: d500b1f988a83999

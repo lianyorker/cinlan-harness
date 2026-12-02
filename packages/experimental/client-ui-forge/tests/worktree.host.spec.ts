@@ -27,7 +27,7 @@ afterEach(async () => {
 const signal = new AbortController().signal
 
 const WORKTREE: ForgeSessionWorktree = {
-  path: '/work/repo/.agents/worktrees/dsh/0a1b2c3d', branch: 'dsh/0a1b2c3d', from: null, baseCommit: 'c'.repeat(40), repositoryRoot: '/work/repo',
+  path: '/work/repo/.agents/worktrees/clh/0a1b2c3d', branch: 'clh/0a1b2c3d', from: null, baseCommit: 'c'.repeat(40), repositoryRoot: '/work/repo',
 }
 
 /** The state before any worktree record, turn, step, or directory change of a Session without a recorded directory. */
@@ -159,7 +159,7 @@ describe('forgeWorktree projection', () => {
 
     appendPluginRecord(session, WORKTREE_RECORD, { action: 'created', worktree: { ...WORKTREE, from: 'main' } })
     const created = state()
-    appendPluginRecord(session, WORKTREE_RECORD, { action: 'created', worktree: { ...WORKTREE, branch: 'dsh/ffffffff' } })
+    appendPluginRecord(session, WORKTREE_RECORD, { action: 'created', worktree: { ...WORKTREE, branch: 'clh/ffffffff' } })
     appendPluginRecord(session, WORKTREE_RECORD, { action: 'request', from: null })
     appendPluginRecord(session, WORKTREE_RECORD, { action: 'cancel' })
 

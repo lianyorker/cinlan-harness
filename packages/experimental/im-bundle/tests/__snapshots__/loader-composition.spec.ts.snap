@@ -4,8 +4,8 @@ exports[`IM bundle rows > renders every configurable row through its own schema 
 [
   {
     "config": {
-      "appId": "process.env.DSH_FEISHU_APP_ID",
-      "appSecret": "process.env.DSH_FEISHU_APP_SECRET",
+      "appId": "process.env.CLH_FEISHU_APP_ID",
+      "appSecret": "process.env.CLH_FEISHU_APP_SECRET",
       "callbackAnswerMs": 1500,
       "callbacks": true,
       "cardStreaming": true,
@@ -25,7 +25,7 @@ exports[`IM bundle rows > renders every configurable row through its own schema 
   },
   {
     "config": {
-      "appId": "process.env.DSH_QQ_APP_ID",
+      "appId": "process.env.CLH_QQ_APP_ID",
       "baseUrl": "https://api.sgroup.qq.com/",
       "intents": 100663296,
       "keyboard": false,
@@ -39,7 +39,7 @@ exports[`IM bundle rows > renders every configurable row through its own schema 
         "seqBase": 2,
       },
       "sandbox": false,
-      "secret": "process.env.DSH_QQ_APP_SECRET",
+      "secret": "process.env.CLH_QQ_APP_SECRET",
       "stream": false,
       "tokenUrl": "https://bots.qq.com/app/getAppAccessToken",
       "transport": "ws",
@@ -75,7 +75,7 @@ exports[`IM bundle rows > renders every configurable row through its own schema 
       },
       "sources": [],
       "tools": {
-        "fileDir": ".dsh/im",
+        "fileDir": ".clh/im",
         "maxHistoryItems": 50,
         "maxMemberPages": 10,
         "maxMembers": 200,

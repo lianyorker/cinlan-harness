@@ -149,7 +149,7 @@ describe('SessionHoverForge', () => {
 
   it('names the worktree branch and what it started from, the requested base or else the short base commit', () => {
     const from = renderHover({ forgeWorktree: created() })
-    screen.getByText('dsh/0a1b2c3d')
+    screen.getByText('clh/0a1b2c3d')
     screen.getByText('Worktree · from main')
     from.unmount()
 

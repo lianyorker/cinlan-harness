@@ -1,4 +1,4 @@
-/** Shared top-level-call post-policy selection for search result spill. @module dsh-tool-fs-search/direct-call */
+/** Shared top-level-call post-policy selection for search result spill. @module clh-tool-fs-search/direct-call */
 
 import type { PostToolDecision, ToolDefinition, ToolExecution, ToolExecutionResult } from '@cinlan/clh-tools'
 import type { JsonValue } from '@cinlan/clh-util-values'

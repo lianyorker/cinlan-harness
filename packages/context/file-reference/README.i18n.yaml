@@ -5,51 +5,51 @@
 /:
   en: 21c486a1839068f4
   zh: 0333ad7c4f984794
-/cinlan-ai-dsh-file-reference:
-  en: 304654061fc0503d
-  zh: dab669557b3c261f
-/cinlan-ai-dsh-file-reference/summary:
-  en: a6ce5c696182da3b
-  zh: 274f9c9613f9df0b
-/cinlan-ai-dsh-file-reference/table-of-contents:
+/cinlan-clh-file-reference:
+  en: 0fb912f2572d58db
+  zh: d103065e06b0b100
+/cinlan-clh-file-reference/summary:
+  en: 4be0da43e3f3f82b
+  zh: 7c0a3d0a7b3ac0de
+/cinlan-clh-file-reference/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-file-reference/use-this-package:
+/cinlan-clh-file-reference/use-this-package:
   en: e37b5d4bf0020063
   zh: 2eb37494ea43228f
-/cinlan-ai-dsh-file-reference/use-this-package/mention-grammar:
+/cinlan-clh-file-reference/use-this-package/mention-grammar:
   en: efbe0e9233f402a4
   zh: e3ec7c6ae2335a41
-/cinlan-ai-dsh-file-reference/use-this-package/getting-candidates:
+/cinlan-clh-file-reference/use-this-package/getting-candidates:
   en: 4dc2d6289f532225
   zh: af06ce75299f23e5
-/cinlan-ai-dsh-file-reference/use-this-package/pairing-with-a-provider:
-  en: 2d443c98aca75438
-  zh: 2299ced5c4e315c1
-/cinlan-ai-dsh-file-reference/understand-the-implementation:
+/cinlan-clh-file-reference/use-this-package/pairing-with-a-provider:
+  en: 7f8d3aeb27de9391
+  zh: 5d1cb01ea68e2dc8
+/cinlan-clh-file-reference/understand-the-implementation:
   en: 92049fb7a6c345c3
   zh: 86efc4d17127f97f
-/cinlan-ai-dsh-file-reference/understand-the-implementation/design-concept:
+/cinlan-clh-file-reference/understand-the-implementation/design-concept:
   en: 191332951f81b136
   zh: 8336659a9ffa20f1
-/cinlan-ai-dsh-file-reference/understand-the-implementation/source-map:
+/cinlan-clh-file-reference/understand-the-implementation/source-map:
   en: ca79028d30496fde
   zh: 58db2bd6a66db1f8
-/cinlan-ai-dsh-file-reference/understand-the-implementation/main-flow:
+/cinlan-clh-file-reference/understand-the-implementation/main-flow:
   en: fd65f309c940de96
   zh: c1517e592d646d6c
-/cinlan-ai-dsh-file-reference/further-exploration:
-  en: 90447bd5ebd2c47f
-  zh: dae6d0005ab9779d
-/cinlan-ai-dsh-file-reference/model-experience:
+/cinlan-clh-file-reference/further-exploration:
+  en: 80475e3c17b12e30
+  zh: f569b0ea74f0c263
+/cinlan-clh-file-reference/model-experience:
   en: ab69d93c10a1572c
   zh: b63720b1e6182805
-/cinlan-ai-dsh-file-reference/model-experience/kv-cache-effect:
+/cinlan-clh-file-reference/model-experience/kv-cache-effect:
   en: 0aba47b2a2828b78
   zh: 83a1af441dac3074
-/cinlan-ai-dsh-file-reference/known-limitations-and-deferred-work:
+/cinlan-clh-file-reference/known-limitations-and-deferred-work:
   en: cc83a00bd7d4ccc9
   zh: 130ba16bb567db5a
-/cinlan-ai-dsh-file-reference/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-file-reference/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

@@ -5,42 +5,42 @@
 /:
   en: 414cbe20f39f7a82
   zh: f56ebf03129a29b8
-/cinlan-ai-dsh-client-ui-attachment:
-  en: 61096ced1318bcee
-  zh: 0682d3d7453659fd
-/cinlan-ai-dsh-client-ui-attachment/summary:
-  en: f36aa7a85597dd66
-  zh: f7e87849791fe89a
-/cinlan-ai-dsh-client-ui-attachment/table-of-contents:
+/cinlan-clh-client-ui-attachment:
+  en: e8e637aa78f996d5
+  zh: 8ed5029465e37412
+/cinlan-clh-client-ui-attachment/summary:
+  en: 99135c067e16c54e
+  zh: 88443c179c2b6d91
+/cinlan-clh-client-ui-attachment/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/cinlan-ai-dsh-client-ui-attachment/use-this-package:
-  en: 02870b565a595b51
-  zh: c31d02d76d78094b
-/cinlan-ai-dsh-client-ui-attachment/use-this-package/draft-attachments:
-  en: 8246cb3c470e3fc5
-  zh: 7028cf466a832b99
-/cinlan-ai-dsh-client-ui-attachment/use-this-package/message-images-and-the-lightbox:
+/cinlan-clh-client-ui-attachment/use-this-package:
+  en: ed527e17cffc935c
+  zh: e7d698b75d8f03b2
+/cinlan-clh-client-ui-attachment/use-this-package/draft-attachments:
+  en: 08bc54ca1e99fa8d
+  zh: 3c4c30738a1dc671
+/cinlan-clh-client-ui-attachment/use-this-package/message-images-and-the-lightbox:
   en: 38717dbf90a2520d
   zh: b81915d2b06e18f8
-/cinlan-ai-dsh-client-ui-attachment/use-this-package/drop-overlay:
+/cinlan-clh-client-ui-attachment/use-this-package/drop-overlay:
   en: bf1a8ebd1a550396
   zh: a4d736010ab6602e
-/cinlan-ai-dsh-client-ui-attachment/understand-the-implementation:
+/cinlan-clh-client-ui-attachment/understand-the-implementation:
   en: ef2b61569746833b
   zh: 7c7a40dc61b6c263
-/cinlan-ai-dsh-client-ui-attachment/further-exploration:
+/cinlan-clh-client-ui-attachment/further-exploration:
   en: 661e8285abb71b5d
   zh: 0c421325537cdcda
-/cinlan-ai-dsh-client-ui-attachment/model-experience:
+/cinlan-clh-client-ui-attachment/model-experience:
   en: 25566605d7b38667
   zh: 927d3ea272893296
-/cinlan-ai-dsh-client-ui-attachment/model-experience/kv-cache-effect:
+/cinlan-clh-client-ui-attachment/model-experience/kv-cache-effect:
   en: ca75c51c89c2c9b0
   zh: de54f3467ef3b9be
-/cinlan-ai-dsh-client-ui-attachment/known-limitations-and-deferred-work:
+/cinlan-clh-client-ui-attachment/known-limitations-and-deferred-work:
   en: 9a16cb4f174464cf
   zh: 3de4b8288a74c594
-/cinlan-ai-dsh-client-ui-attachment/known-limitations-and-deferred-work/dev-note:
+/cinlan-clh-client-ui-attachment/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

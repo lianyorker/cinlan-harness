@@ -1,6 +1,6 @@
 {
   "name": "@cinlan/clh-sdk-client",
-  "description": "TypeScript client SDK for driving a Cinlan Harness runtime subprocess over stdio JSON-RPC: the DeepSeekHarness high-level turns API and the lower-level HarnessClient",
+  "description": "TypeScript client SDK for driving a Cinlan Harness runtime subprocess over stdio JSON-RPC: the CinlanHarness high-level turns API and the lower-level HarnessClient",
   "version": "0.2.3-alpha.3",
   "publishConfig": {
     "access": "public"

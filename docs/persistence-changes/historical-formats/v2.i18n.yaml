@@ -27,8 +27,8 @@
   en: c6428f1d590e1bc0
   zh: b71bdac7e0ae546a
 /session-v2-persistence-format/complete-schemas/persistence-type-fingerprints:
-  en: 46354bbe7ea8ec68
-  zh: 57e9ebe2cd16d6a8
+  en: 8de7fe64e9b5810b
+  zh: 478bd7032ad38de1
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types:
   en: b8f551dec51d8dc7
   zh: a004c2a176e44d37
@@ -477,11 +477,11 @@
   en: 616eb4ccc6035bda
   zh: 9f8ac1aff9ecd528
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/event-session-log-cinlan-delivery-accepted:
-  en: d7c30efc4463452e
-  zh: 27d3894734a824b6
+  en: ecf35308b4e0f742
+  zh: ae212c1c85ec4bcc
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/event-session-log-cinlan-delivery-accepted-0-data:
-  en: 206f43f7378d6e42
-  zh: 47f8df792e271630
+  en: 026087b54ac8580f
+  zh: f288d40df6309c42
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/event-session-end-seed:
   en: f65f98447aa84be8
   zh: f94a47a40535a6f7
@@ -654,29 +654,29 @@
   en: 5cee91d44709032b
   zh: 6279d8bbc1462a94
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/event-web-cinlan-search-llm-request:
-  en: f150a2327ae39e66
-  zh: eae62fdd99a8b3b5
+  en: c265ca12d820cacd
+  zh: 0eb0fac93bed6f6b
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/event-web-cinlan-search-llm-request-0-data-body:
-  en: d296bfa494aa39f4
-  zh: f6755293353eec9e
+  en: 4933d06d9c850d77
+  zh: 390fae13591af08d
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/event-web-cinlan-search-llm-request-0-data-body-messages:
-  en: 7bc6ebf7746c32f6
-  zh: ce03410c4a2af043
+  en: 09503089bcbd9cb1
+  zh: 0dfe1730d6f74f70
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/event-web-cinlan-search-llm-request-0-data-body-messages-0:
-  en: b46fbb94b4140ac6
-  zh: 7c5768ea21a44b5d
+  en: 61d584a1944ee148
+  zh: e2f739b5c14ca516
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/event-web-cinlan-search-llm-request-0-data-body-messages-0-content:
-  en: 85e64f0ed8c70c63
-  zh: fdbbaa6bf695750c
+  en: 8ae7536b8e1800ae
+  zh: d02415712a0aa5c7
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/event-web-cinlan-search-llm-request-0-data-body-messages-0-content-0:
-  en: 559bd65279d98e0d
-  zh: 48cf8c0d1c68725e
+  en: 08530c0a4f64e61e
+  zh: e2c5623d47396fe5
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/event-web-cinlan-search-llm-request-0-data-body-tools:
-  en: b93841ceb27c424a
-  zh: 326d03c92626ebee
+  en: c7e31e435ed67e53
+  zh: 7c589f64dd472132
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/event-web-cinlan-search-llm-request-0-data-body-tools-0:
-  en: c4dc73d6e1e1f735
-  zh: a1fcd41a46736b2d
+  en: 4f4e72a5d60a4529
+  zh: 89eb0dbfaa574d06
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/every:
   en: 51fd5017d7ffde2a
   zh: 51fd5017d7ffde2a
@@ -948,8 +948,8 @@
   en: 2ad4bd62743b295a
   zh: 7403f40a87aca6e9
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/packages-llm-llm-src-types-ts-contentblock:
-  en: c6bb4cb52d66e5c5
-  zh: af0afa04973a6e35
+  en: fddfa30583c272de
+  zh: 87a67b6fdc1c74e0
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/packages-llm-llm-src-types-ts-contentblocktype:
   en: 9f474d2ff8113206
   zh: 6a2fe8f00d3155a6
@@ -1056,8 +1056,8 @@
   en: 0e69a3e398b4614b
   zh: dda89947907528ac
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/packages-web-web-search-cinlan-src-provider-ts-deepseeksearchllmrequest:
-  en: 46739f64ad77c2bd
-  zh: 448b3d91be7b7381
+  en: 73477d3670e68dea
+  zh: 17a2ae4063d09a80
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/packages-workflow-tool-workflow-src-types-ts-toolworkflowagentenddata:
   en: 59304dd3c0940627
   zh: e1643dbec00a0cc9
@@ -1155,8 +1155,8 @@
   en: 048cb1117c9013a5
   zh: 048cb1117c9013a5
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/session-log-cinlan-delivery-accepted:
-  en: ffc8a093c3f86b77
-  zh: ffc8a093c3f86b77
+  en: 99566dc3e5cc5a8a
+  zh: 99566dc3e5cc5a8a
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/session-reference:
   en: 27ac5fc556d28db4
   zh: 27ac5fc556d28db4
@@ -1329,8 +1329,8 @@
   en: d7bdd7805e7f8acc
   zh: d7bdd7805e7f8acc
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/web-cinlan-search-llm-request:
-  en: c2ac7c44723d7c64
-  zh: c2ac7c44723d7c64
+  en: ae68f2acd6d2cba0
+  zh: ae68f2acd6d2cba0
 /session-v2-persistence-format/complete-schemas/resolved-persistence-types/webhook:
   en: 95280ea5e6be4eee
   zh: 95280ea5e6be4eee

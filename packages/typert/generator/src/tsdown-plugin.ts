@@ -112,7 +112,7 @@ export function typertPlugin(pluginOptions: TypertPluginOptions = {}): TypertPlu
   }
   return {
     ...decoratorPlugin(),
-    name: 'dsh-typert-generator',
+    name: 'clh-typert-generator',
     buildStart(inputOptions) {
       // tsdown builds every workspace package concurrently through this one
       // plugin instance; the first package build to start launches generation.

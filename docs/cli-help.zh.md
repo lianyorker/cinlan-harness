@@ -13,11 +13,11 @@
 
 - [`clh`](#clh)
 - [`clh plugin`](#dsh-plugin)
-- [`clh acp`](#dsh-acp)
-- [`clh headless`](#dsh-headless)
+- [`clh acp`](#clh-acp)
+- [`clh headless`](#clh-headless)
 - [`clh sdk`](#dsh-sdk)
-- [`clh sdk-minimal`](#dsh-sdk-minimal)
-- [`clh web`](#dsh-web)
+- [`clh sdk-minimal`](#clh-sdk-minimal)
+- [`clh web`](#clh-web)
 
 <a id="clh"></a>
 ## `clh`
@@ -81,7 +81,7 @@ Options:
   -h, --help        show this help
 ```
 
-<a id="dsh-acp"></a>
+<a id="clh-acp"></a>
 ## `clh acp`
 
 调用方式: `clh acp --help`, `clh --profile acp --help`
@@ -99,7 +99,7 @@ Example:
 
 ```
 
-<a id="dsh-headless"></a>
+<a id="clh-headless"></a>
 ## `clh headless`
 
 调用方式: `clh headless --help`, `clh --profile headless --help`
@@ -154,7 +154,7 @@ Example:
 
 ```
 
-<a id="dsh-sdk-minimal"></a>
+<a id="clh-sdk-minimal"></a>
 ## `clh sdk-minimal`
 
 调用方式: `clh sdk-minimal --help`, `clh --profile sdk-minimal --help`
@@ -172,7 +172,7 @@ Example:
 
 ```
 
-<a id="dsh-web"></a>
+<a id="clh-web"></a>
 ## `clh web`
 
 调用方式: `clh web --help`, `clh --profile web --help`

@@ -42,15 +42,15 @@ describe('userAgent', () => {
   })
 
   it('appends the identity suffix after the comment', () => {
-    expect(userAgent({ ...forkIdentity, suffix: 'dsh-profile/web' })).toBe('fork-agent/9.9.9 (+https://example.com/fork-agent) dsh-profile/web')
+    expect(userAgent({ ...forkIdentity, suffix: 'clh-profile/web' })).toBe('fork-agent/9.9.9 (+https://example.com/fork-agent) clh-profile/web')
   })
 })
 
 describe('CLH_USER_AGENT_SUFFIX', () => {
   it('appends the launch suffix to the default User-Agent when read', () => {
-    vi.stubEnv('CLH_USER_AGENT_SUFFIX', 'dsh-profile/my%20web')
-    expect(APP_IDENTITY.suffix).toBe('dsh-profile/my%20web')
-    expect(userAgent()).toBe(`cinlan-harness/${manifest.version} (+https://github.com/cinlan-ai/cinlan-harness) dsh-profile/my%20web`)
+    vi.stubEnv('CLH_USER_AGENT_SUFFIX', 'clh-profile/my%20web')
+    expect(APP_IDENTITY.suffix).toBe('clh-profile/my%20web')
+    expect(userAgent()).toBe(`cinlan-harness/${manifest.version} (+https://github.com/cinlan-ai/cinlan-harness) clh-profile/my%20web`)
   })
 
   it.each(['', undefined])('omits the suffix when it is %j', (value) => {
@@ -59,7 +59,7 @@ describe('CLH_USER_AGENT_SUFFIX', () => {
     expect(userAgent()).toBe(`cinlan-harness/${manifest.version} (+https://github.com/cinlan-ai/cinlan-harness)`)
   })
 
-  it.each(['dsh-profile/my web', 'dsh-profile/web\r\nx-injected: 1', 'dsh-profile/(web)', 'dsh-profile/a/b'])('rejects %j', (value) => {
+  it.each(['clh-profile/my web', 'clh-profile/web\r\nx-injected: 1', 'clh-profile/(web)', 'clh-profile/a/b'])('rejects %j', (value) => {
     vi.stubEnv('CLH_USER_AGENT_SUFFIX', value)
     expect(() => userAgent()).toThrow('CLH_USER_AGENT_SUFFIX must be an RFC 9110 product token')
   })

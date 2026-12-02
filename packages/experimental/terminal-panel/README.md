@@ -134,7 +134,7 @@ Prefix-stable while the plugin stays loaded; loading or unloading it changes the
 
 #### What the model sees
 
-The two schemas are listed in the [`dsh-terminal-panel` catalog section](../../../docs/tool-catalog.md#cinlan-aidsh-terminal-panel). The six terminal tools keep the schemas of [`dsh-tool-terminal`](../../../docs/tool-catalog.md#cinlan-aidsh-tool-terminal).
+The two schemas are listed in the [`clh-terminal-panel` catalog section](../../../docs/tool-catalog.md#cinlanclh-terminal-panel). The six terminal tools keep the schemas of [`clh-tool-terminal`](../../../docs/tool-catalog.md#cinlanclh-tool-terminal).
 
 #### Token effect
 

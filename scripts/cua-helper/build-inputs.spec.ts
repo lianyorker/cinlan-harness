@@ -112,7 +112,7 @@ it('resolves the configured signing file without installing desktop dependencies
   const f = fixture()
   const config = join(f.root, 'config')
   mkdirSync(join(config, 'secrets'), { recursive: true })
-  writeFileSync(join(config, 'secrets/macos-signing.env'), 'CSC_LINK=./signing.p12\nDSH_DESKTOP_MACOS_TEAM_ID=ABCDEFGHIJ\n')
+  writeFileSync(join(config, 'secrets/macos-signing.env'), 'CSC_LINK=./signing.p12\nCLH_DESKTOP_MACOS_TEAM_ID=ABCDEFGHIJ\n')
   const environment = { CLH_PACKAGING_CONFIG_DIR: config, CLH_PACKAGING_PRESET: 'production' }
   expect(readCuaSigningSettings(environment)).toMatchObject({ CSC_LINK: join(config, 'secrets/signing.p12'), CLH_PACKAGING_PRESET: 'production' })
   expect(() => readCuaSigningSettings({ ...environment, CLH_PACKAGING_PRESET: 'invalid' })).toThrow('preset')

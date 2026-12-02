@@ -1,16 +1,16 @@
 # Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
-#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.3/cinlan-refusal-code/guide.md
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.3/deepseek-refusal-code/guide.md
 /:
-  en: ea05c828e180ff14
-  zh: 76d2429bea249a88
+  en: 22dfc7aff52a3a48
+  zh: c107f2b5be8277a2
 /cinlan-content-refusal-error-code:
-  en: 71d03f718bffbd33
-  zh: dff0e61a7a9b879d
+  en: 6231a31678f8c4cd
+  zh: 8751663d0feaa962
 /cinlan-content-refusal-error-code/change:
-  en: 30e71dd3987129f3
-  zh: d6825a5a23b3563f
+  en: b5a4a4539ffe7eb6
+  zh: b4d762160d2e9299
 /cinlan-content-refusal-error-code/migration:
   en: 3ff56b094c294f34
   zh: e8ce9baca41700bf

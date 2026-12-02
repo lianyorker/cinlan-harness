@@ -7,7 +7,7 @@ const shared = {
   fixedExtension: false,
   dts: false,
   deps: {
-    neverBundle: [/^@cinlan-ai\//],
+    neverBundle: [/^@cinlan\//],
     onlyBundle: false as const,
   },
 }
