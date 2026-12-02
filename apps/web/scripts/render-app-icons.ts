@@ -67,8 +67,12 @@ const SOURCE_DEFINITIONS = /<defs(?:\s[^>]*)?>/u
 /** The tile group's drop shadow; stripped because a launcher icon has no window around it. */
 const TILE_SHADOW_GROUP = '<g filter="url(#filter0_d_1637_371)">'
 
-/** The whale group inside the tile; the only element a maskable icon scales. */
-const TILE_ARTWORK_GROUP = '<g filter="url(#filter1_ddi_1637_371)">'
+/**
+ * The artwork group inside the tile; the only element a maskable icon scales.
+ * Matched by its filter reference so the group may carry presentational
+ * attributes (the traced mark sets `stroke-width` to seal cell seams).
+ */
+const TILE_ARTWORK_GROUP = /<g filter="url\(#filter1_ddi_1637_371\)"[^>]*>/u
 
 /** One committed install icon: the manifest or link member it serves and its edge in pixels. */
 export interface AppIconVariant {
@@ -111,7 +115,7 @@ function reparent(source: string, tileGroup = '<g>'): string {
   const root = SOURCE_ROOT.exec(trimmed)
   if (root === null) throw new Error('app icons: the tile source has no root element')
   if (!trimmed.includes(TILE_SHADOW_GROUP)) throw new Error('app icons: the tile source has no shadowed tile group')
-  if (!trimmed.includes(TILE_ARTWORK_GROUP)) throw new Error('app icons: the tile source has no artwork group')
+  if (!TILE_ARTWORK_GROUP.test(trimmed)) throw new Error('app icons: the tile source has no artwork group')
   if (!SOURCE_DEFINITIONS.test(trimmed)) throw new Error('app icons: the tile source has no definitions element')
   return `${croppedRoot()}${trimmed.slice(root[0].length).replace(TILE_SHADOW_GROUP, tileGroup)}`
 }
@@ -147,10 +151,7 @@ export function roundedDocument(source: string): string {
  */
 export function maskableDocument(source: string): string {
   const relocated = reparent(source)
-  return relocated.replace(
-    TILE_ARTWORK_GROUP,
-    `${TILE_ARTWORK_GROUP.slice(0, -1)} transform="${aboutCenter(MASKABLE_ARTWORK_SCALE)}">`,
-  )
+  return relocated.replace(TILE_ARTWORK_GROUP, match => `${match.slice(0, -1)} transform="${aboutCenter(MASKABLE_ARTWORK_SCALE)}">`)
 }
 
 /**
