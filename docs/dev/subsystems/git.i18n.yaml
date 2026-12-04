@@ -1,0 +1,13 @@
+# Bilingual-pair consistency record for git.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/dev/subsystems/git.md
+/git:
+  en: c243b6db3bb99957
+  zh: 66ce6166305cbea8
+/git/contract:
+  en: 6e9e92a11c361a02
+  zh: 9694d1b8e8fadf3a
+/git/providers:
+  en: 922e9ac6b8a993af
+  zh: 004a44459b0a0a41
