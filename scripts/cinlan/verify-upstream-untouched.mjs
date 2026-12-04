@@ -3,9 +3,11 @@
  * Whitelist circuit-breaker for upstream file edits.
  *
  * Compares the working tree (committed + unstaged + untracked) against the
- * pinned upstream baseline. Every upstream file that differs must be
- * registered in `docs/dev/upstream-touch-allowlist.txt`; deletions always
- * fail. New files are free only under Cinlan-owned prefixes.
+ * pinned fork anchor `clh-forkbase` — the last reviewed and accepted tree
+ * state, re-pointed deliberately after every upstream sync. Anything that
+ * differs from the anchor outside Cinlan-owned prefixes must be registered
+ * in `docs/dev/upstream-touch-allowlist.txt`; deletions need a `D <path>`
+ * entry. Files under Cinlan-owned prefixes are always free.
  *
  * Exit 1 on any violation. `!`-prefixed allowlist entries pass but warn.
  */
@@ -17,8 +19,8 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url))
 const ALLOWLIST = join(ROOT, 'docs/dev/upstream-touch-allowlist.txt')
-const BASELINE_TAG = 'dsh-v0.2.3-alpha.3'
-const BASELINE_COMMIT = '785359be234ff07a506c3f745308570ea67e3495'
+const BASELINE_TAG = 'clh-forkbase'
+const BASELINE_COMMIT = 'a91c191bfa0c653c9b6332350fd4fd0c716dd164'
 
 /** Prefixes Cinlan-owned additions may live under without registration. */
 const OWNED_PREFIXES = [
@@ -50,15 +52,20 @@ function parseAllowlist() {
     if (line === '' || line.startsWith('#')) continue
     const [pathPart] = line.split(/\s+#/)
     const flagged = pathPart.startsWith('!')
-    const path = (flagged ? pathPart.slice(1) : pathPart).trim()
+    const bare = (flagged ? pathPart.slice(1) : pathPart).trim()
+    // `D <path>` registers an intentional upstream-file deletion; plain
+    // entries cover modifications and out-of-prefix additions.
+    const deletion = bare.startsWith('D ')
+    const path = (deletion ? bare.slice(2) : bare).trim()
     if (path === '') continue
-    entries.push({ path, flagged, directory: path.endsWith('/') })
+    entries.push({ path, flagged, deletion, directory: !deletion && path.endsWith('/') })
   }
   return entries
 }
 
-function match(entries, path) {
-  return entries.find(entry => entry.directory ? path.startsWith(entry.path) : path === entry.path)
+function match(entries, path, deletion = false) {
+  return entries.find(entry => entry.deletion === deletion
+    && (entry.directory ? path.startsWith(entry.path) : path === entry.path))
 }
 
 const base = baseline()
@@ -75,7 +82,9 @@ for (const line of changed) {
   const [status, ...rest] = line.split('\t')
   const path = rest[rest.length - 1]
   if (status.startsWith('D')) {
-    violations.push(`deleted upstream file: ${path}`)
+    const entry = match(entries, path, true)
+    if (entry === undefined) violations.push(`deleted upstream file: ${path}`)
+    else if (entry.flagged) flagged.push(path)
     continue
   }
   // An addition is not an upstream edit. It only has to respect the owned
@@ -88,6 +97,9 @@ for (const line of changed) {
     violations.push(`new file outside Cinlan-owned paths: ${path}`)
     continue
   }
+  // Modifications inside Cinlan-owned prefixes are as free as additions
+  // there — the anchor guards upstream files, not our own packages.
+  if (OWNED_PREFIXES.some(prefix => path.startsWith(prefix))) continue
   const entry = match(entries, path)
   if (entry === undefined) violations.push(`modified upstream file not in allowlist: ${path}`)
   else if (entry.flagged) flagged.push(path)
