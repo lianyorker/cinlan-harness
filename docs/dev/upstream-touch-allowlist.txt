@@ -14,3 +14,5 @@
 # brand value-only edits <= 40, paired tests/docs uncapped but same-commit.
 
 .gitignore  # Cinlan: ignore .clh-build/ output dir alongside legacy .dsh-build/
+apps/cli/package.json  # Cinlan: workspace dep on @cinlan/cinlan-account so installations carry the bundle
+pnpm-lock.yaml  # Cinlan: lockfile follows workspace dep additions (recurring, inherent to fork deps)

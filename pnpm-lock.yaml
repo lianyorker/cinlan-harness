@@ -345,6 +345,9 @@ importers:
 
   apps/cli:
     dependencies:
+      '@cinlan/cinlan-account':
+        specifier: workspace:*
+        version: link:../../packages/cinlan/cinlan-account
       '@cinlan/clh-acp-app':
         specifier: workspace:*
         version: link:../../packages/bundle/acp-app
@@ -3777,6 +3780,8 @@ importers:
       '@deepseek-ai/libreoffice-kit':
         specifier: 0.2.4
         version: 0.2.4
+
+  packages/cinlan/cinlan-account: {}
 
   packages/cinlan/cinlan-git:
     devDependencies:

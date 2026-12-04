@@ -1,6 +1,6 @@
 # cinlan-account 产品化方案：真实网关 + 推理等级 + cinlan-official
 
-> 状态：**待 LY 审阅**（分析/计划文档，未实施）
+> 状态：**已实施**（2026-12-04；按 LY 定稿修正为单一中转 `cinlan-api`，桌面端 UI 验收待做）
 > 日期：2026-12-04 ｜ 需求来源：LY 指示「换成真实网关 api.cinlan.online，默认模型留空，
 > 推理等级要有，Cinlan API cinlan-official 也要有；用量可见先不做」
 

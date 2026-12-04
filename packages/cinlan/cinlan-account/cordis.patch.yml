@@ -1,50 +1,79 @@
-# Cinlan account & model gateway — composition layer
+# Cinlan account & relay gateway — composition layer (bundle patch).
 #
-# Mounts the Cinlan model routes on top of the base `llm-pi-ai` row. That row
-# ships dormant (zero routes, no extra models in the picker); every route here
-# is supplied as configuration, so this file adds no code and no new adapter.
-#
-# Apply as an overlay:
-#   clh web --patch packages/cinlan/cinlan-account/cordis.patch.yml
-# or copy the block into `$CLH_HOME/cordis.patch.yml` (applies to every
-# profile) — that home layer is also where the Models settings page persists
-# its own writes, so a hand edit here and a form edit there are the same
-# document. Edit only while the app is stopped: a running app serializes its
-# in-memory row list back to the file on exit.
+# What this layer ships:
+#   1. One relay route `cinlan-api` through https://api.cinlan.online/v1,
+#      added as a `@cinlan/clh-llm-pi-ai/provider` entry so it MERGES into the
+#      pi-ai routing table instead of replacing the user's `providers` dict.
+#      The relay is OpenAI-Responses-compatible; the model list below is the
+#      GPT family the key currently serves. The catalog is deliberately NOT
+#      fixed: when the key later fronts Claude or other upstreams, adopt the
+#      endpoint-discovered candidates on the Models settings page — discovery
+#      asks `GET {baseURL}/models` live, this list stays the fallback truth.
+#   2. `reasoningEffort: high` default for the official Cinlan route
+#      (`cinlan-official`, row id `llm-cinlan`, already mounted by the base
+#      bundle with key reference DEEPSEEK_API_KEY).
 #
 # Credentials never live in this file. `apiKeyEnv` is a credential reference
-# resolved per request through the harness credential seam; a reference that
+# resolved per request through the harness credential seam; store the key once
+# under `CINLAN_API_KEY` (or export it in the environment). A reference that
 # resolves to nothing fails the call with MISSING_CREDENTIAL instead of
 # silently falling back to another provider.
 #
-# Precedence (highest first): CLI `--patch` overlay > `$CLH_HOME/cordis.patch.yml`
-# > profile `cordis.patch.yml` > bundle layers. `providers` is merged as a whole
-# value, so an override replaces the route list rather than extending it.
+# Models carry no contextWindow/maxTokens on purpose: the sizes were never
+# verified against the relay, and unverified numbers are worse than the
+# route-level fallback. Fill them in once measured.
 
-- id: llm-pi-ai
+- insert:
+  - id: cinlan-api-gateway
+    name: '@cinlan/clh-llm-pi-ai/provider'
+    config:
+      provider: cinlan-api
+      displayName: Cinlan Gateway
+      apiKeyEnv: CINLAN_API_KEY
+      api: openai-responses
+      baseURL: https://api.cinlan.online/v1
+      models:
+        - id: gpt-6-astra
+          name: GPT-6 Astra
+          input:
+            - text
+            - image
+          reasoningEfforts:
+            off: null
+            low: low
+            medium: medium
+            high: high
+        - id: gpt-6.1-sol
+          name: GPT-6.1 Sol
+          input:
+            - text
+            - image
+          reasoningEfforts:
+            off: null
+            low: low
+            medium: medium
+            high: high
+        - id: gpt-6.2-sol
+          name: GPT-6.2 Sol
+          input:
+            - text
+            - image
+          reasoningEfforts:
+            off: null
+            low: low
+            medium: medium
+            high: high
+        - id: gpt-6.2-astra
+          name: GPT-6.2 Astra
+          input:
+            - text
+            - image
+          reasoningEfforts:
+            off: null
+            low: low
+            medium: medium
+            high: high
+
+- id: llm-cinlan
   config:
-    providers:
-      # The Cinlan gateway (sub2api / 星澜中转). An OpenAI-compatible endpoint:
-      # `api` and `models` are declared because pi-ai's installed catalog does
-      # not describe this route.
-      cinlan-sub2api:
-        displayName: Cinlan Gateway
-        apiKeyEnv: CINLAN_SUB2API_KEY
-        api: openai-completions
-        baseURL: https://sub2api.example.invalid/v1
-        compat:
-          # The gateway forwards Cinlan's own thinking field.
-          thinkingFormat: cinlan
-        models:
-          - id: cinlan-v4
-            name: Cinlan V4 (gateway)
-            contextWindow: 262144
-            maxTokens: 32768
-            reasoningEfforts:
-              off:
-              high: high
-          - id: cinlan-v4-fast
-            name: Cinlan V4 Fast (gateway)
-            contextWindow: 131072
-            maxTokens: 16384
-            reasoningEfforts: false
+    reasoningEffort: high

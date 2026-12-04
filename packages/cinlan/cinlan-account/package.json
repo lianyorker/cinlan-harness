@@ -1,0 +1,25 @@
+{
+  "name": "@cinlan/cinlan-account",
+  "description": "Cinlan account & relay gateway composition layer: one cinlan-api route through api.cinlan.online plus cinlan-official defaults, shipped as a patch-only profile bundle",
+  "version": "0.2.3-alpha.3",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lianyorker/cinlan-harness.git",
+    "directory": "packages/cinlan/cinlan-account"
+  },
+  "type": "module",
+  "exports": {
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml"
+  ],
+  "license": "MIT",
+  "clh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
