@@ -25,3 +25,27 @@ index a637bab2668ef88e7382dd4aa5db62b74fdde898..ebcafac58971bdd7c69b78ceddcd401a
            ],
            "type": "string"
          },
+diff --git a/out/targets/nsis/NsisTarget.js b/out/targets/nsis/NsisTarget.js
+index 2eea3d627af1937d09aad77503b4bddf4b65b708..7a8adf788dc8fc223ec569ef6be325b5dc452a65 100644
+--- a/out/targets/nsis/NsisTarget.js
++++ b/out/targets/nsis/NsisTarget.js
+@@ -388,7 +388,18 @@ class NsisTarget extends core_1.Target {
+         }
+         else {
+             const wineVm = new WineVm_1.WineVmManager((_a = packager.config.toolsets) === null || _a === void 0 ? void 0 : _a.wine);
+-            await wineVm.exec(installerPath, [], { env: { __COMPAT_LAYER: "RunAsInvoker" } });
++            // /S keeps the BUILD_UNINSTALLER extraction silent: an assisted installer left interactive opens its wizard GUI and never exits on headless build hosts.
++            // The extracted stub also self-unpacks through TEMP before reaching WriteUninstaller; hosts whose user TEMP is
++            // unwritable for it (NSIS "Error writing temporary file") abort with exit 2, so point TEMP at a scratch
++            // directory next to the artifact and keep the exec sandboxed to that variable only.
++            const uninstallerScratch = path.join(this.outDir, "nsis-uninstaller-scratch");
++            await (0, fs_extra_1.mkdir)(uninstallerScratch, { recursive: true });
++            try {
++                await wineVm.exec(installerPath, ["/S"], { env: { __COMPAT_LAYER: "RunAsInvoker", TEMP: uninstallerScratch, TMP: uninstallerScratch } });
++            }
++            catch (e) {
++                await (0, builder_util_1.exists)(uninstallerPath).then(ok => { if (!ok) throw e });
++            }
+         }
+         await packager.signIf(uninstallerPath);
+         delete defines.BUILD_UNINSTALLER;

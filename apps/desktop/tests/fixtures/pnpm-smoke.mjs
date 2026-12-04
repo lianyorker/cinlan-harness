@@ -20,7 +20,7 @@ export async function checkPnpm(resourcesRuntime) {
   const versions = JSON.parse(readFileSync(join(resourcesRuntime, 'versions.json'), 'utf8'))
   const manifest = JSON.parse(readFileSync(join(primary, 'runtime.json'), 'utf8'))
   assert.equal(versions.pnpm, manifest.pnpm)
-  const scratch = mkdtempSync(join(tmpdir(), 'desktop-pnpm-smoke-'))
+  const scratch = mkdtempSync(join(process.env.CLH_DESKTOP_SMOKE_TMP ?? tmpdir(), 'desktop-pnpm-smoke-'))
   try {
     mkdirSync(join(scratch, 'dependency'))
     writeFileSync(join(scratch, 'dependency', 'package.json'), JSON.stringify({

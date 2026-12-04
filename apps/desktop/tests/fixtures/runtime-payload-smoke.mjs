@@ -19,7 +19,7 @@ assert.equal(process.platform, descriptor.platform)
 assert.equal(process.arch, descriptor.arch)
 const resourcesRuntime = process.argv[3] ?? join(dirname(root), 'runtime')
 const requireRuntime = createRequire(join(root, 'package.json'))
-const scratch = mkdtempSync(join(tmpdir(), 'dsh-runtime-payload-'))
+const scratch = mkdtempSync(join(process.env.CLH_DESKTOP_SMOKE_TMP ?? tmpdir(), 'dsh-runtime-payload-'))
 
 /** Spawn only a fixed Node program and await the terminal's drained exit event. */
 async function checkPty() {

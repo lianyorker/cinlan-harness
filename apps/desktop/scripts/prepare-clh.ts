@@ -39,6 +39,14 @@ import { selectOfficeEngine } from '../../../scripts/libreoffice-packages.mjs'
 
 const APP_ROOT = resolve(import.meta.dirname, '..')
 const BUILD_PATHS = resolveDesktopTargetBuildPaths()
+// Scratch root for every packaging-time smoke run: Windows runs the bundled Electron's Node mode
+// at Low integrity, which cannot write the Medium-labeled system temp, so keep scratch inside the
+// build tree whose directory labels already admit Low-integrity writers.
+const SMOKE_TMP_ROOT = join(BUILD_PATHS.root ?? APP_ROOT, 'tmp')
+mkdirSync(SMOKE_TMP_ROOT, { recursive: true })
+// Visible to every smoke child in this process tree; per-spawn filters keep CLH_DESKTOP_* out of
+// the packaged runtime's own child environments, and this value only guides build-time scratch.
+process.env.CLH_DESKTOP_SMOKE_TMP = SMOKE_TMP_ROOT
 const CLH_OUTPUT_ROOT = BUILD_PATHS.clh
 const BUILD_ROOT = mkdtempSync(join(tmpdir(), 'clh-desktop-runtime-'))
 const STORE_ROOT = BUILD_PATHS.pnpmStore
@@ -79,7 +87,10 @@ function runPnpm(args: readonly string[]): Promise<void> {
     const userConfig = join(config, 'npmrc')
     mkdirSync(config, { recursive: true })
     writeFileSync(userConfig, '')
-    const child = spawn(NODE, [
+    // Packaging-time pnpm runs under the repository's real Node: Electron's Node mode cannot create
+    // junctions or symlinks without elevation on Windows, which breaks pnpm's store project registration.
+    // The installed application keeps launching pnpm through Electron (apps/desktop-host/src/cli.ts).
+    const child = spawn(process.execPath, [
       '--expose-internals',
       PNPM,
       `--config.registry=${registry}`,
@@ -100,6 +111,8 @@ function runPnpm(args: readonly string[]): Promise<void> {
         NPM_CONFIG_STORE_DIR: STORE_ROOT,
         NPM_CONFIG_USERCONFIG: userConfig,
         ...desktopNodeEnvironment(NODE, join(RUNTIME_ROOT, 'bin'), {}),
+        // Real Node does not read Electron's Node-mode selector; keep it for the bin/ shell launchers only.
+        ELECTRON_RUN_AS_NODE: undefined,
         PATH: `${join(RUNTIME_ROOT, 'bin')}${delimiter}${process.env.PATH ?? ''}`,
         XDG_CACHE_HOME: join(PNPM_BUILD_STATE, 'cache'),
         XDG_CONFIG_HOME: config,
@@ -202,3 +215,6 @@ async function main(): Promise<void> {
 }
 
 await main()
+// Office smoke loads native engines (LibreOffice, node-pty, koffi) whose open handles keep the
+// event loop alive after the run completes; exit explicitly so callers do not wait forever.
+process.exit(0)

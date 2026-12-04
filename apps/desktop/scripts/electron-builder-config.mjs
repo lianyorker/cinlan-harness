@@ -111,8 +111,9 @@ export function createElectronBuilderConfig(
   const packaged = resolveDesktopBuildCommit(env)
   return {
     appId,
-    // electron-builder derives this from productName, whose space makes an unsafe NSIS macro value.
-    updaterCacheDirName: 'cinlan-harness-updater',
+    // electron-builder 26 removed the top-level updaterCacheDirName schema option; the updater
+    // cache directory name now derives from productName, and the afterPack hook still reads
+    // context.packager.appInfo.updaterCacheDirName where the macOS update config needs it.
     protocols: [{ name: 'Cinlan Harness', schemes: ['clh'] }],
     extraMetadata: {
       clhDesktopAppId: appId,
