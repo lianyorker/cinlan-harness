@@ -28,7 +28,7 @@
     name: '@cinlan/clh-llm-pi-ai/provider'
     config:
       provider: cinlan-api
-      displayName: Cinlan Gateway
+      displayName: Cinlan API
       apiKeyEnv: CINLAN_API_KEY
       api: openai-responses
       baseURL: https://api.cinlan.online/v1
@@ -74,6 +74,10 @@
             medium: medium
             high: high
 
+# The upstream-official direct route (cinlan-official, row llm-cinlan) stays
+# disabled: its endpoint https://api.cinlan.com/anthropic fails TLS today, its
+# bundled catalog is phantom upstream models, and its hardcoded displayName
+# "Cinlan API" would collide with the relay above — which IS the real Cinlan
+# API service. Re-enable when the official service actually launches.
 - id: llm-cinlan
-  config:
-    reasoningEffort: high
+  disabled: true
