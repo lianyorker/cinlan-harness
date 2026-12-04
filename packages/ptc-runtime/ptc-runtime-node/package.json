@@ -54,7 +54,7 @@
   "dependencies": {
     "@cinlan/clh-util-values": "workspace:*",
     "@cinlan/schemastery": "workspace:~",
-    "acorn": "^8.18.0",
+    "acorn": "^8.19.0",
     "acorn-walk": "^8.3.5",
     "birpc": "4.2.0"
   },
