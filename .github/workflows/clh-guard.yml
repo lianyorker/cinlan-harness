@@ -34,7 +34,7 @@ jobs:
           || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7
         with:
           # The guard diffs the working tree against the pinned baseline tag, so
           # it needs the tag and the history behind it.
