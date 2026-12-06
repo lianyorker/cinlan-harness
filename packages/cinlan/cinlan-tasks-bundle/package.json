@@ -1,0 +1,29 @@
+{
+  "name": "@cinlan/cinlan-tasks-bundle",
+  "description": "Cinlan task-source composition layer: mounts the cinlanTasks host service and the Tasks sidebar panel as a patch-only profile bundle",
+  "version": "0.2.3-alpha.2",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lianyorker/cinlan-harness.git",
+    "directory": "packages/cinlan/cinlan-tasks-bundle"
+  },
+  "type": "module",
+  "exports": {
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@cinlan/clh-cinlan-tasks": "workspace:*",
+    "@cinlan/clh-client-ui-tasks": "workspace:*"
+  },
+  "clh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

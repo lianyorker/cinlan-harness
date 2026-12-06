@@ -1,0 +1,19 @@
+# Cinlan task-source composition layer (bundle patch).
+#
+# What this layer ships:
+#   1. `cinlan-tasks` — the Host service behind the cinlanTasks Remote
+#      namespace. It reads the gh CLI's authentication facts, detects every
+#      registered workspace's GitHub remote locally, and pages repository
+#      issues through `gh api`. Read-only; no mutations cross this seam.
+#   2. `client-ui-tasks` — the browser half: the Tasks sidebar entry and the
+#      main-panel issue browser it opens.
+#
+# Nothing here replaces base rows; both entries are additive inserts. The
+# panel renders guidance instead of failing when gh is missing or
+# unauthenticated, so mounting this bundle never breaks a profile.
+
+- insert:
+  - id: cinlan-tasks
+    name: '@cinlan/clh-cinlan-tasks'
+  - id: client-ui-tasks
+    name: '@cinlan/clh-client-ui-tasks'

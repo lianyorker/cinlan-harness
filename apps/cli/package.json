@@ -39,6 +39,7 @@
     "@cinlan/clh-app-boot": "workspace:*",
     "@cinlan/clh-base": "workspace:*",
     "@cinlan/cinlan-account": "workspace:*",
+    "@cinlan/cinlan-tasks-bundle": "workspace:*",
     "@cinlan/clh-client-ui-agent-preset": "workspace:*",
     "@cinlan/clh-client-ui-cordis": "workspace:*",
     "@cinlan/clh-cmdline": "workspace:*",
