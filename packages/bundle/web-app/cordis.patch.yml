@@ -433,6 +433,8 @@
     # snapshots; the changed-files card above renders its events.
     - id: workspace-changes
       name: '@cinlan/clh-workspace-changes'
+    - id: workspace-git
+      name: '@cinlan/clh-api-workspace-git'
 
     # Personalized recommendations: one optional card below an answer that
     # offers a new personalized page or an official plugin. The two kinds

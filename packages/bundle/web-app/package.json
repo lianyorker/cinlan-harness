@@ -208,6 +208,7 @@
     "@cinlan/clh-workflow-ptc": "workspace:*",
     "@cinlan/clh-workspace": "workspace:*",
     "@cinlan/clh-workspace-changes": "workspace:*",
+    "@cinlan/clh-api-workspace-git": "workspace:*",
     "@cinlan/schemastery": "workspace:~",
     "commander": "^15.0.0",
     "open": "^11.0.2",

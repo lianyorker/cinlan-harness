@@ -1,0 +1,22 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib/types",
+    "tsBuildInfoFile": "lib/tsconfig.host.tsbuildinfo"
+  },
+  "files": [
+    "src/index.ts",
+    "src/types.ts",
+    "src/parse.ts"
+  ],
+  "references": [
+    { "path": "../../../vendor/cordis" },
+    { "path": "../../../vendor/schemastery" },
+    { "path": "../../subprocess/subprocess" },
+    { "path": "../../workspace/workspace" },
+    { "path": "../../core/session" },
+    { "path": "../../deliverables/workspace-changes" },
+    { "path": "../../typert/protocol" }
+  ]
+}
