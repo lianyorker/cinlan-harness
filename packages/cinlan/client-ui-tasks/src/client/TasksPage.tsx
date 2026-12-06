@@ -11,7 +11,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
 import type {
-  TasksActivityEntry, TasksAuthStatus, TasksGiteeStatus, TasksGitlabStatus, TasksIssue, TasksIssueChoices, TasksMergeRequestPage,
+  TasksActivityEntry, TasksAuthStatus, TasksGiteeStatus, TasksGitlabStatus, TasksIssue,
+  TasksIssueChoices, TasksIssueLink, TasksIssueLinkRequest, TasksMergeRequestPage,
   TasksIssueComment, TasksIssueDetail, TasksIssuePage, TasksIssueUpdateRequest, TasksSource,
 } from '@cinlan/clh-cinlan-tasks/types'
 import {
@@ -31,6 +32,7 @@ import type { ObservableSnapshot } from '@cinlan/clh-client-store'
 import type { InjectFace, PropsLocale } from '@cinlan/clh-client-ui-slots/client'
 import { TasksIssueDetail as TasksIssueDetailPage } from './TasksIssueDetail.tsx'
 import type { TasksPanelSettings } from './tasks-settings.ts'
+import type { IssueOpenMode, IssueOpenOutcome, IssueTarget } from './issue-session.ts'
 import { NS } from './locales.ts'
 import {
   clearSelection,
@@ -84,13 +86,15 @@ export interface TasksInjected {
   readonly loadIssue: (provider: TasksProvider, repo: string, number: string) => Promise<TasksIssueDetail>
   /** Create one issue on one repository; the created issue returns as the list reports it. */
   readonly createIssue: (provider: TasksProvider, repo: string, title: string, body: string) => Promise<TasksIssue>
-  /** Open a workspace Session whose composer already carries the issue context. */
-  readonly startSession: (workspaceId: string, prompt: string) => void
   /**
-   * Open a Session for an issue in its repository's mapped directory, carrying the issue context;
-   * 'unmapped' when no directory is mapped.
+   * Open an issue's work: the linked Session when it still exists, else a new one in the
+   * repository's directory that becomes the link.
    */
-  readonly startIssueSession: (issue: TasksIssue, repo: string) => Promise<'started' | 'unmapped'>
+  readonly openIssueSession: (
+    issue: TasksIssue, target: IssueTarget, mode: IssueOpenMode,
+  ) => Promise<IssueOpenOutcome>
+  /** Read the issue-to-session links of the listed issues. */
+  readonly listIssueLinks: (issues: readonly TasksIssueLinkRequest[]) => Promise<readonly TasksIssueLink[]>
   /** Read the repository's selectable assignees and labels. */
   readonly loadChoices: (provider: TasksProvider, repo: string) => Promise<TasksIssueChoices>
   /** Read the issue's timeline. */
@@ -191,12 +195,14 @@ function StateBadge({ state, t }: { readonly state: string; readonly t: Translat
 }
 
 /** One issue row of the table: cells match the sticky header's columns; the whole row opens the issue's detail. */
-function IssueRow({ issue, repo, t, onOpen, onStart }: {
+function IssueRow({ issue, repo, linked, t, onOpen, onStart }: {
   readonly issue: TasksIssue
   readonly repo: string
+  /** Whether a Session is linked to the issue; the row then offers to continue it. */
+  readonly linked: boolean
   readonly t: Translate
   readonly onOpen: () => void
-  readonly onStart: () => void
+  readonly onStart: (mode: IssueOpenMode) => void
 }): ReactNode {
   return (
     <div
@@ -228,15 +234,38 @@ function IssueRow({ issue, repo, t, onOpen, onStart }: {
       </span>
       <span className={css.cellUpdated} role="cell">{relativeTime(issue.updatedAt, t)}</span>
       <span className={css.cellActions} role="cell">
-        <Tooltip label={t('issue.startHint' as never)}>
-          <button
-            type="button"
-            className={css.startButton}
-            onClick={(event) => { event.stopPropagation(); onStart() }}
-          >
-            {t('issue.start' as never)}
-          </button>
-        </Tooltip>
+        {linked ? (
+          <>
+            <Tooltip label={t('issue.resumeHint' as never)}>
+              <button
+                type="button"
+                className={css.startButton}
+                onClick={(event) => { event.stopPropagation(); onStart('linked') }}
+              >
+                {t('issue.resume' as never)}
+              </button>
+            </Tooltip>
+            <Tooltip label={t('issue.startNewHint' as never)}>
+              <button
+                type="button"
+                className={css.startButton}
+                onClick={(event) => { event.stopPropagation(); onStart('new') }}
+              >
+                {t('issue.startNew' as never)}
+              </button>
+            </Tooltip>
+          </>
+        ) : (
+          <Tooltip label={t('issue.startHint' as never)}>
+            <button
+              type="button"
+              className={css.startButton}
+              onClick={(event) => { event.stopPropagation(); onStart('linked') }}
+            >
+              {t('issue.start' as never)}
+            </button>
+          </Tooltip>
+        )}
         <a
           className={css.openLink}
           href={issue.url}
@@ -345,8 +374,8 @@ export function TasksPage({
   loadIssues,
   loadIssue,
   createIssue,
-  startSession,
-  startIssueSession,
+  openIssueSession,
+  listIssueLinks,
   listMergeRequests,
   listAssigned,
   loadChoices, loadActivity, updateIssue, setAssignees, setLabels, addComment, t,
@@ -386,6 +415,10 @@ export function TasksPage({
   const [mergeRequests, setMergeRequests] = useState<{ phase: 'loading' | 'ready' | 'error'; page?: TasksMergeRequestPage; error?: string }>({ phase: 'loading' })
   // The repository whose issue could not open a Session because no local directory is mapped to it.
   const [unmappedRepo, setUnmappedRepo] = useState<string | undefined>(undefined)
+  // The issue-to-session links of the listed issues, keyed by forge, repository, and number.
+  const [links, setLinks] = useState<ReadonlyMap<string, TasksIssueLink>>(() => new Map())
+  // The text of a failed Session open.
+  const [openError, setOpenError] = useState<string | undefined>(undefined)
 
   const refresh = useCallback((): void => {
     setRefreshTick(tick => tick + 1)
@@ -601,30 +634,49 @@ export function TasksPage({
     applyQuery(next)
   }
 
+  /** The link of one listed issue; undefined when none is recorded or its repository is not known. */
+  const linkOf = (issue: TasksIssue): TasksIssueLink | undefined => {
+    const repo = issue.repo ?? (selectedRepos.length === 1 ? selectedRepos[0] ?? undefined : undefined)
+    return repo === undefined ? undefined : links.get(provider + ':' + repo + '#' + issue.number)
+  }
+
+  // The links follow the listed issues; a failed read leaves every row offering a new Session.
+  useEffect(() => {
+    const targets = (issuesState.page?.issues ?? []).flatMap((issue) => {
+      const repo = issue.repo ?? (selectedRepos.length === 1 ? selectedRepos[0] ?? undefined : undefined)
+      return repo === undefined ? [] : [{ provider, repo, number: issue.number }]
+    })
+    let cancelled = false
+    if (targets.length === 0) {
+      setLinks(new Map())
+      return
+    }
+    listIssueLinks(targets).then(
+      (found) => { if (!cancelled) setLinks(new Map(found.map(link => [provider + ':' + link.repo + '#' + link.number, link]))) },
+      (error: unknown) => {
+        if (cancelled) return
+        // The links could not be read; the rows fall back to starting new Sessions.
+        setOpenError(error instanceof Error ? error.message : String(error))
+        setLinks(new Map())
+      },
+    )
+    return () => { cancelled = true }
+  }, [listIssueLinks, provider, selectedRepos, issuesState.page])
+
   /**
-   * Open a Session for one issue: a detected workspace starts directly, a mapped repository in its
-   * directory, and neither leaves a notice.
+   * Open an issue's work: a detected workspace hosts the Session directly, a mapped
+   * repository in its directory, and a linked Session again unless a new one is asked for.
    */
-  const startIssue = (issue: TasksIssue): void => {
+  const startIssue = (issue: TasksIssue, mode: IssueOpenMode): void => {
     const repo = issue.repo ?? (selectedRepos.length === 1 ? selectedRepos[0] ?? undefined : undefined)
     if (repo === undefined) return
     const source = sourcesState.sources.find(entry => entry.repo === repo && entry.provider === provider)
-    if (source === undefined) {
-      setUnmappedRepo(undefined)
-      void startIssueSession(issue, repo).then(
-        (outcome) => { if (outcome === 'unmapped') setUnmappedRepo(repo) },
-        () => { setUnmappedRepo(repo) },
-      )
-      return
-    }
-    const prompt = t('issue.startPrompt' as never, {
-      title: issue.title,
-      repo,
-      url: issue.url,
-      number: issue.number,
-      state: issue.state,
-    })
-    startSession(source.workspaceId, prompt)
+    setUnmappedRepo(undefined)
+    setOpenError(undefined)
+    void openIssueSession(issue, { provider, repo, ...(source === undefined ? {} : { workspaceId: source.workspaceId }) }, mode).then(
+      (outcome) => { if (outcome === 'unmapped') setUnmappedRepo(repo) },
+      (error: unknown) => { setOpenError(error instanceof Error ? error.message : String(error)) },
+    )
   }
 
   /** Show one issue's detail page; the page owns its own loading. */
@@ -737,6 +789,15 @@ export function TasksPage({
               <div>
                 <div className={css.noticeTitle}>{t('issue.unmappedTitle' as never)}</div>
                 <div className={css.noticeBody}>{t('issue.unmappedBody' as never, { repo: unmappedRepo })}</div>
+              </div>
+            </div>
+          )}
+          {openError !== undefined && (
+            <div className={css.notice}>
+              <IconWarningTriangleOutlineRegular size={16} />
+              <div>
+                <div className={css.noticeTitle}>{t('issue.openFailed' as never)}</div>
+                <div className={css.noticeBody}>{openError}</div>
               </div>
             </div>
           )}
@@ -1033,7 +1094,7 @@ export function TasksPage({
             number={viewedIssue.number}
             workspaceTitle={viewedWorkspaceTitle}
             onBack={closeDetail}
-            onStart={startIssue}
+            onStart={(issue: TasksIssue) => { startIssue(issue, 'linked') }}
             loadDetail={loadIssue}
             loadChoices={loadChoices}
             loadActivity={loadActivity}
@@ -1128,7 +1189,8 @@ export function TasksPage({
                 repo={issue.repo ?? (selectedRepos.length === 1 ? selectedRepos[0] ?? '' : '')}
                 t={t}
                 onOpen={() => { openDetail(issue) }}
-                onStart={() => { startIssue(issue) }}
+                linked={linkOf(issue) !== undefined}
+                onStart={(mode) => { startIssue(issue, mode) }}
               />
             ))}
           </div>

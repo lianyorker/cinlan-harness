@@ -5,7 +5,7 @@
  * commits the staged changes with the typed message, and the sync menu runs
  * fetch, pull, and push and reports git's own output or failure.
  */
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { bindSnapshotSelector, makeTranslate } from '@cinlan/clh-client-test-runtime'
 import { createSnapshotStore } from '@cinlan/clh-client-store'
@@ -77,6 +77,8 @@ function gitCalls() {
     stage: vi.fn<WorkspaceGitInjected['stage']>(async () => current),
     unstage: vi.fn<WorkspaceGitInjected['unstage']>(async () => current),
     discard: vi.fn<WorkspaceGitInjected['discard']>(async () => current),
+    stageHunks: vi.fn<WorkspaceGitInjected['stageHunks']>(async () => current),
+    discardHunks: vi.fn<WorkspaceGitInjected['discardHunks']>(async () => current),
     commit: vi.fn<WorkspaceGitInjected['commit']>(async () => ({ commit: 'fedcba9876543210fedcba9876543210fedcba98', branch: 'main', summary: 'feat: shipped' })),
     sync: vi.fn<WorkspaceGitInjected['sync']>(async (): Promise<WorkspaceGitSyncOutcome> => ({ snapshot: current, output: '' })),
   }
@@ -108,6 +110,8 @@ function mount(snapshot: WorkspaceGitSnapshot, pushHint = true): { readonly call
     loadTurnPaths: vi.fn<WorkspaceGitInjected['loadTurnPaths']>(async () => ({ paths: [], cwd: '/repo' })),
     sync: calls.sync,
     discard: calls.discard,
+    stageHunks: calls.stageHunks,
+    discardHunks: calls.discardHunks,
     commit: calls.commit,
     workspaceOf: () => ({ workspaceId: 'ws', path: '/repo' }),
     sessionId: 'session-1' as WorkspaceGitTabProps['sessionId'],
@@ -217,6 +221,50 @@ describe('staging', () => {
     expect(await screen.findByText('two')).toBeTruthy()
     expect(calls.loadDiff).toHaveBeenCalledWith('ws', 'a.txt', undefined)
     expect(screen.getByText('three')).toBeTruthy()
+  })
+
+  it('stages one hunk and reverses another after confirmation', async () => {
+    const { calls } = mount(snapshotOf([entry('a.txt', { unstaged: 'modified' })]))
+    calls.loadDiff.mockResolvedValue({
+      kind: 'text', path: 'a.txt', patch: '',
+      hunks: [
+        { oldStart: 1, oldLines: 1, newStart: 1, newLines: 2, lines: [' one', '+two', '-three'] },
+        { oldStart: 9, oldLines: 1, newStart: 10, newLines: 2, lines: [' nine', '+ten', '-eleven'] },
+      ],
+    })
+    fireEvent.click(await screen.findByTitle('a.txt'))
+    await screen.findByText('two')
+
+    fireEvent.click(screen.getAllByRole('button', { name: text('gitTab.stageHunk') })[0] as HTMLElement)
+    expect(calls.stageHunks).toHaveBeenCalledWith('ws', 'a.txt', [0])
+    // The hunk buttons stay disabled until the write settles.
+    await waitFor(() => { expect(screen.getAllByRole('button', { name: text('gitTab.revertHunk') })[1]?.hasAttribute('disabled')).toBe(false) })
+
+    fireEvent.click(screen.getAllByRole('button', { name: text('gitTab.revertHunk') })[1] as HTMLElement)
+    const dialog = await screen.findByRole('alertdialog', { name: text('gitTab.revertHunkConfirmTitle') })
+    fireEvent.click(within(dialog).getByRole('button', { name: text('gitTab.cancel') }))
+    expect(calls.discardHunks).not.toHaveBeenCalled()
+    fireEvent.click(screen.getAllByRole('button', { name: text('gitTab.revertHunk') })[1] as HTMLElement)
+    fireEvent.click(await screen.findByRole('button', { name: text('gitTab.revertHunkConfirmYes') }))
+
+    expect(calls.discardHunks).toHaveBeenCalledWith('ws', 'a.txt', [1])
+  })
+
+  it('offers no hunk actions for an untracked file and names a refused selection', async () => {
+    const { calls } = mount(snapshotOf([entry('a.txt', { unstaged: 'modified' }), entry('new.txt', { status: 'untracked', unstaged: 'added' })]))
+    calls.loadDiff.mockResolvedValue({
+      kind: 'text', path: 'new.txt', patch: '',
+      hunks: [{ oldStart: 1, oldLines: 0, newStart: 1, newLines: 1, lines: ['+new'] }],
+    })
+    calls.stageHunks.mockRejectedValueOnce(new Error('workspace-git/hunk-conflict: the hunks of "a.txt" cannot be selected: conflict'))
+    fireEvent.click(await screen.findByTitle('new.txt'))
+    await screen.findByText('new')
+    expect(screen.queryByRole('button', { name: text('gitTab.stageHunk') })).toBeNull()
+
+    fireEvent.click(screen.getByTitle('a.txt'))
+    await screen.findByText('new')
+    fireEvent.click(screen.getAllByRole('button', { name: text('gitTab.stageHunk') })[0] as HTMLElement)
+    expect((await screen.findByText(en['gitTab.hunkConflict'])).textContent).toBe(en['gitTab.hunkConflict'])
   })
 })
 

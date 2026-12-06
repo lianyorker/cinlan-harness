@@ -24,6 +24,7 @@ import type {} from '@cinlan/clh-client-ui-sidebar/client'
 // Type-only: the `ctx.uiWorkspace` Context merge and its startSession face.
 import type {} from '@cinlan/clh-client-ui-workspace/client'
 import { PANEL_ID } from './definition.ts'
+import { openIssueSession, type IssueSessionDeps } from './issue-session.ts'
 import { TasksPage, type TasksInjected } from './TasksPage.tsx'
 import { TasksPanelIcon } from './TasksPanelIcon.tsx'
 import { TasksSettingsCard } from './TasksSettingsCard.tsx'
@@ -47,12 +48,6 @@ export type { TasksInjected, TasksPageProps } from './TasksPage.tsx'
 export type { TasksSettingsCardProps } from './TasksSettingsCard.tsx'
 export type { TasksSettingsInjected } from './tasks-settings.ts'
 export type { CinlanTasksKey } from './locales.ts'
-
-/** Whether two Host paths name the same directory: separators and a trailing slash aside, compared case-insensitively as Windows does. */
-function sameDirectory(left: string, right: string): boolean {
-  const normalize = (path: string): string => path.replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase()
-  return normalize(left) === normalize(right)
-}
 
 /** Unwrap one Remote result into its value, throwing a readable failure otherwise. */
 async function unwrap<Value>(call: Promise<RemoteResult<Value>>, operation: string): Promise<Value> {
@@ -127,19 +122,24 @@ export function apply(ctx: ClientContext): void {
     inject: (): TasksSettingsInjected => tasksSettingsFace,
   }, TasksSettingsCard))), 'cinlan-client-ui-tasks: tasks settings section')
 
-  // Issue-to-session: the repository's mapped directory hosts the new Session, whose composer carries the issue.
-  const startIssueSession = async (issue: TasksIssue, repo: string): Promise<'started' | 'unmapped'> => {
-    const mapping = tasksSettings.panelSource.getSnapshot().repoPaths.find(row => row.repo === repo)
-    if (mapping === undefined) return 'unmapped'
-    const workspaces = ctx.get('workspaces')
-    if (workspaces === undefined) return 'unmapped'
-    const existing = workspaces.list.getSnapshot().items.find(entry => sameDirectory(entry.path, mapping.path))
-    const workspaceId = existing !== undefined
-      ? String(existing.workspaceId)
-      : String((await workspaces.create({ path: mapping.path })).workspaceId)
-    const prompt = t('issue.startPrompt' as never, { title: issue.title, repo, url: issue.url, number: issue.number, state: issue.state })
-    ctx.uiWorkspace.startSession(workspaceId as never, { prompt, whenDraftExists: 'append' })
-    return 'started'
+  // Issue-to-session: a linked Session opens again; a new one starts in the repository's directory and becomes the link.
+  const workspaces = ctx.get('workspaces')
+  const issueSession: IssueSessionDeps = {
+    repoPaths: () => tasksSettings.panelSource.getSnapshot().repoPaths,
+    listLinks: issues => unwrap(ctx.remote.cinlanTasks.listIssueLinks({ issues }), 'cinlanTasks.listIssueLinks'),
+    forgetLink: issue => unwrap(ctx.remote.cinlanTasks.forgetIssueLink(issue), 'cinlanTasks.forgetIssueLink'),
+    link: write => unwrap(ctx.remote.cinlanTasks.linkIssue(write), 'cinlanTasks.linkIssue'),
+    sessionExists: sessionId => ctx.get('sessions')?.list.getSnapshot().byId[sessionId as never] !== undefined,
+    openSession: (sessionId) => { ctx.uiWorkspace.openSession(sessionId as never) },
+    workspaces: workspaces === undefined ? undefined : {
+      list: () => workspaces.list.getSnapshot().items.map(row => ({
+        workspaceId: String(row.workspaceId), path: row.path, sessionIds: row.sessionIds.map(sessionId => String(sessionId)),
+      })),
+      create: async path => String((await workspaces.create({ path })).workspaceId),
+    },
+    startSession: (workspaceId, prompt) => { ctx.uiWorkspace.startSession(workspaceId as never, { prompt, whenDraftExists: 'append' }) },
+    mounted: ctx.sidebarRight.mounted,
+    prompt: (issue, repo) => t('issue.startPrompt' as never, { title: issue.title, repo, url: issue.url, number: issue.number, state: issue.state }),
   }
 
   ctx.slots.inject('main', () => ctx.slots.register({
@@ -150,8 +150,8 @@ export function apply(ctx: ClientContext): void {
       hooks: { panel: tasksSettings.panelSource },
       loadAuthStatus, loadGitlabStatus, loadGiteeStatus, loadSources, loadIssues, loadIssue, createIssue,
       loadChoices, loadActivity, updateIssue, setAssignees, setLabels, addComment,
-      startSession: (workspaceId, prompt) => { ctx.uiWorkspace.startSession(workspaceId as never, { prompt, whenDraftExists: 'append' }) },
-      startIssueSession,
+      openIssueSession: (issue, target, mode) => openIssueSession(issueSession, issue, target, mode),
+      listIssueLinks: issues => unwrap(ctx.remote.cinlanTasks.listIssueLinks({ issues }), 'cinlanTasks.listIssueLinks'),
       listMergeRequests: (repos, state, page) =>
         unwrap(ctx.remote.cinlanTasks.listMergeRequests({ repos, state, page }), 'cinlanTasks.listMergeRequests'),
       listAssigned: (provider, page) =>
@@ -229,6 +229,10 @@ export function apply(ctx: ClientContext): void {
           unwrap(ctx.remote.workspaceGit[action]({ workspaceId }), 'workspaceGit.' + action),
         discard: (workspaceId, paths) =>
           unwrap(ctx.remote.workspaceGit.discard({ workspaceId, paths }), 'workspaceGit.discard'),
+        stageHunks: (workspaceId, path, hunks) =>
+          unwrap(ctx.remote.workspaceGit.stageHunks({ workspaceId, path, hunks }), 'workspaceGit.stageHunks'),
+        discardHunks: (workspaceId, path, hunks) =>
+          unwrap(ctx.remote.workspaceGit.discardHunks({ workspaceId, path, hunks }), 'workspaceGit.discardHunks'),
         commit: (workspaceId, message) =>
           unwrap(ctx.remote.workspaceGit.commit({ workspaceId, message }), 'workspaceGit.commit'),
         workspaceOf,

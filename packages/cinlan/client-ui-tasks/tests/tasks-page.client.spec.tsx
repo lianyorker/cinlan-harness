@@ -55,6 +55,8 @@ function taskCalls(issues: readonly TasksIssue[]) {
     loadIssues: vi.fn<TasksPageProps['loadIssues']>(async () => page),
     listMergeRequests: vi.fn<TasksPageProps['listMergeRequests']>(async () => mergePage([])),
     listAssigned: vi.fn<TasksPageProps['listAssigned']>(async () => pageOf([])),
+    listIssueLinks: vi.fn<TasksPageProps['listIssueLinks']>(async () => []),
+    openIssueSession: vi.fn<TasksPageProps['openIssueSession']>(async () => 'started'),
   }
 }
 
@@ -78,8 +80,9 @@ function mount(
     loadIssues: calls.loadIssues,
     listMergeRequests: calls.listMergeRequests,
     listAssigned: calls.listAssigned,
-    loadIssue: vi.fn<TasksPageProps['loadIssue']>(), createIssue: vi.fn<TasksPageProps['createIssue']>(), startSession: vi.fn<TasksPageProps['startSession']>(),
-    startIssueSession: vi.fn<TasksPageProps['startIssueSession']>(async () => 'started'),
+    listIssueLinks: calls.listIssueLinks,
+    loadIssue: vi.fn<TasksPageProps['loadIssue']>(), createIssue: vi.fn<TasksPageProps['createIssue']>(),
+    openIssueSession: calls.openIssueSession,
     loadChoices: vi.fn<TasksPageProps['loadChoices']>(), loadActivity: vi.fn<TasksPageProps['loadActivity']>(), updateIssue: vi.fn<TasksPageProps['updateIssue']>(),
     setAssignees: vi.fn<TasksPageProps['setAssignees']>(), setLabels: vi.fn<TasksPageProps['setLabels']>(), addComment: vi.fn<TasksPageProps['addComment']>(),
     t: makeTranslate(en),
@@ -201,5 +204,46 @@ describe('assigned to me', () => {
     expect(screen.getByRole('tab', { name: text('list.issues') }).getAttribute('aria-selected')).toBe('true')
     fireEvent.click(screen.getByRole('tab', { name: 'Gitee' }))
     await waitFor(() => { expect(screen.queryByTitle(text('assigned.hint'))).toBeNull() })
+  })
+})
+
+describe('issue sessions', () => {
+  const github = [source('github', 'me/one')]
+  const linked = { provider: 'github' as const, repo: 'me/one', number: '3', sessionId: 'session-a', title: 'Setup CI', linkedAt: '2026-12-07T00:00:00.000Z' }
+
+  it('starts a new Session from an unlinked issue in its detected workspace', async () => {
+    const { calls } = mount({ defaultProvider: 'github' }, github, [issue('3', 'Setup CI', undefined)])
+    fireEvent.click(await screen.findByRole('button', { name: en['issue.start'] }))
+    expect(calls.listIssueLinks).toHaveBeenCalledWith([{ provider: 'github', repo: 'me/one', number: '3' }])
+    expect(calls.openIssueSession).toHaveBeenCalledWith(
+      expect.objectContaining({ number: '3' }), { provider: 'github', repo: 'me/one', workspaceId: 'github-me/one' }, 'linked')
+    expect(screen.queryByText(en['issue.unmappedTitle'])).toBeNull()
+  })
+
+  it('offers to continue the linked Session or to start a new one', async () => {
+    const { calls } = mount({ defaultProvider: 'github' }, github, [issue('3', 'Setup CI', undefined)])
+    calls.listIssueLinks.mockResolvedValueOnce([linked])
+    const resume = await screen.findByRole('button', { name: en['issue.resume'] })
+    expect(screen.queryByRole('button', { name: en['issue.start'] })).toBeNull()
+
+    fireEvent.click(resume)
+    expect(calls.openIssueSession).toHaveBeenLastCalledWith(
+      expect.objectContaining({ number: '3' }), { provider: 'github', repo: 'me/one', workspaceId: 'github-me/one' }, 'linked')
+
+    fireEvent.click(screen.getByRole('button', { name: en['issue.startNew'] }))
+    expect(calls.openIssueSession).toHaveBeenLastCalledWith(
+      expect.objectContaining({ number: '3' }), { provider: 'github', repo: 'me/one', workspaceId: 'github-me/one' }, 'new')
+  })
+
+  it('names the repository without a directory and a failed open', async () => {
+    const { calls } = mount({ defaultProvider: 'github' }, github, [issue('3', 'Setup CI', undefined)])
+    calls.openIssueSession.mockResolvedValueOnce('unmapped')
+    fireEvent.click(await screen.findByRole('button', { name: en['issue.start'] }))
+    expect((await screen.findByText(en['issue.unmappedTitle'])).textContent).toBe(en['issue.unmappedTitle'])
+
+    calls.openIssueSession.mockRejectedValueOnce(new Error('cinlan-tasks/command-failed: gh is down'))
+    fireEvent.click(screen.getByRole('button', { name: en['issue.start'] }))
+    expect(await screen.findByText(en['issue.openFailed'])).toBeTruthy()
+    expect((await screen.findByText(/gh is down/)).textContent).toContain('cinlan-tasks/command-failed')
   })
 })

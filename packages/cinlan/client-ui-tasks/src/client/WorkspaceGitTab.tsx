@@ -69,6 +69,10 @@ export interface WorkspaceGitInjected {
   readonly sync: (workspaceId: string, action: 'fetch' | 'pull' | 'push') => Promise<WorkspaceGitSyncOutcome>
   /** Discard the listed paths' working-tree changes; resolves to the refreshed HEAD snapshot. */
   readonly discard: (workspaceId: string, paths: readonly string[]) => Promise<WorkspaceGitSnapshot>
+  /** Stage exactly the listed hunks of one tracked file's change against HEAD; resolves to the refreshed HEAD snapshot. */
+  readonly stageHunks: (workspaceId: string, path: string, hunks: readonly number[]) => Promise<WorkspaceGitSnapshot>
+  /** Reverse exactly the listed hunks in the working tree; resolves to the refreshed HEAD snapshot. */
+  readonly discardHunks: (workspaceId: string, path: string, hunks: readonly number[]) => Promise<WorkspaceGitSnapshot>
   /** Commit the staged changes with the message. */
   readonly commit: (workspaceId: string, message: string) => Promise<WorkspaceGitCommit>
   /** The workspace the viewed Session belongs to; undefined when unresolvable. */
@@ -320,15 +324,18 @@ function DiffLineView({ line, wrap, highlighter, side }: { readonly line: DiffLi
 }
 
 /** One hunk's body in the selected view. */
-function HunkView({ hunk, wrap, highlighter, split }: {
+function HunkView({ hunk, wrap, highlighter, split, actions }: {
   readonly hunk: WorkspaceGitHunk
   readonly wrap: boolean
   readonly highlighter: (code: string) => HighlightSpan[][] | undefined
   readonly split: boolean
+  /** Per-hunk actions above the body; absent when the file cannot be changed hunk by hunk. */
+  readonly actions?: ReactNode
 }): ReactNode {
   const pairs = useMemo(() => pairHunk(hunk), [hunk])
   return (
     <div className={css.gitHunk}>
+      {actions !== undefined && <div className={css.gitHunkHead}>{actions}</div>}
       {split ? (
         <div className={css.gitSplit}>
           <div className={css.gitSplitCol}>{pairs.map((pair, index) => pair.left === undefined ? <span key={index} className={css.gitSplitGap} /> : <DiffLineView key={index} line={pair.left} wrap={wrap} highlighter={highlighter} side="left" />)}</div>
@@ -356,11 +363,13 @@ function ToolButton({ label, onClick, children }: {
 }
 
 /** One file's hunks under the shared view settings; unchanged stretches between hunks show as one thin count bar. */
-function GitFileDiff({ diff, path, wrap, mode, t }: {
+function GitFileDiff({ diff, path, wrap, mode, renderHunkActions, t }: {
   readonly diff: WorkspaceGitFileDiff
   readonly path: string
   readonly wrap: boolean
   readonly mode: ViewMode
+  /** The actions above one hunk, by its position in the diff; absent when the file cannot be changed hunk by hunk. */
+  readonly renderHunkActions?: ((hunk: number) => ReactNode) | undefined
   readonly t: Translate
 }): ReactNode {
   const highlighter = useCodeHighlighter(languageForPath(path))
@@ -378,7 +387,7 @@ function GitFileDiff({ diff, path, wrap, mode, t }: {
           return (
             <Fragment key={index}>
               {unchanged > 0 && <div className={css.gitGap}>{t('gitTab.unchangedLines' as never, { count: unchanged })}</div>}
-              <HunkView hunk={hunk} wrap={wrap} highlighter={highlighter} split={split} />
+              <HunkView hunk={hunk} wrap={wrap} highlighter={highlighter} split={split} actions={renderHunkActions?.(index)} />
             </Fragment>
           )
         })}
@@ -392,7 +401,7 @@ function GitFileDiff({ diff, path, wrap, mode, t }: {
  * and in a stacked list the path itself folds the body.
  */
 function FileDiffSection({
-  entry, active, foldable, wrap, mode, load, onLoaded, onSelect, scrollRoot, t,
+  entry, active, foldable, wrap, mode, load, onLoaded, onSelect, renderHunkActions, scrollRoot, t,
 }: {
   readonly entry: WorkspaceGitEntry
   readonly active: boolean
@@ -404,6 +413,8 @@ function FileDiffSection({
   readonly load: (path: string) => Promise<WorkspaceGitFileDiff>
   /** Publish a loaded diff for the focused file's actions. */
   readonly onLoaded: (path: string, diff: WorkspaceGitFileDiff) => void
+  /** The actions above one hunk, by its position in the diff; absent when the file cannot be changed hunk by hunk. */
+  readonly renderHunkActions?: ((path: string, hunk: number) => ReactNode) | undefined
   /** Make this file the focused one. */
   readonly onSelect: (path: string) => void
   /** The scrolling ancestor the near-viewport probe watches; undefined falls back to the viewport. */
@@ -441,7 +452,12 @@ function FileDiffSection({
       </button>
       {!folded && error !== undefined && <div className={css.gitDiffNote}>{error}</div>}
       {!folded && diff === undefined && error === undefined && <div className={css.gitDiffNote}>{t('gitTab.loading' as never)}</div>}
-      {!folded && diff !== undefined && <GitFileDiff diff={diff} path={entry.path} wrap={wrap} mode={mode} t={t} />}
+      {!folded && diff !== undefined && (
+        <GitFileDiff
+          diff={diff} path={entry.path} wrap={wrap} mode={mode} t={t}
+          renderHunkActions={renderHunkActions === undefined ? undefined : hunk => renderHunkActions(entry.path, hunk)}
+        />
+      )}
     </div>
   )
 }
@@ -541,7 +557,7 @@ function FileTree({ nodes, selected, viewed, onSelect, onMarkViewed, staged, ent
  */
 export function WorkspaceGitTab({
   sessionId, useTabInfo, useHideGenerated, useTreeWidth, useDefaultView, useDefaultWrap, usePushHint, loadStatus, loadDiff,
-  setTreeWidth, loadBranches, loadLog, loadTurnPaths, sync, stage, unstage, discard, commit, workspaceOf, t,
+  setTreeWidth, loadBranches, loadLog, loadTurnPaths, sync, stage, unstage, discard, stageHunks, discardHunks, commit, workspaceOf, t,
 }: WorkspaceGitTabProps): ReactNode {
   const { tab } = useTabInfo()
   const { actions } = tab
@@ -601,6 +617,8 @@ export function WorkspaceGitTab({
   const [commitError, setCommitError] = useState<string | undefined>(undefined)
   // The paths whose discard waits for confirmation, and the file row whose actions menu is open.
   const [discardAsk, setDiscardAsk] = useState<readonly string[] | undefined>(undefined)
+  // The one hunk whose reversal waits for confirmation.
+  const [hunkAsk, setHunkAsk] = useState<{ readonly path: string; readonly hunks: readonly number[] } | undefined>(undefined)
   const [moreOpen, setMoreOpen] = useState<string | undefined>(undefined)
   // The file tree's width while a drag is in progress; committed to the preference when the drag ends.
   const [dragWidth, setDragWidth] = useState<number | undefined>(undefined)
@@ -708,8 +726,10 @@ export function WorkspaceGitTab({
   /** One write's failure as a line the commit box shows. */
   const describeFailure = (reason: unknown): string => {
     const text = reason instanceof Error ? reason.message : String(reason)
-    return text.includes('workspace-git/nothing-staged') ? t('gitTab.nothingStaged' as never)
-      : text.includes('workspace-git/busy') ? t('gitTab.busy' as never) : text
+    if (text.includes('workspace-git/nothing-staged')) return t('gitTab.nothingStaged' as never)
+    if (text.includes('workspace-git/busy')) return t('gitTab.busy' as never)
+    if (text.includes('workspace-git/hunk-conflict')) return t('gitTab.hunkConflict' as never)
+    return text
   }
 
   const toggleStage = (paths: readonly string[], next: boolean): void => {
@@ -742,6 +762,32 @@ export function WorkspaceGitTab({
       (reason: unknown) => { setWriting(undefined); setCommitError(describeFailure(reason)) },
     )
   }
+
+  // Hunk actions read the diff on screen, which compares with HEAD; untracked files and fully staged ones offer none.
+  const hunksSelectable = (path: string): boolean => base === undefined && (snapshot?.entries ?? []).some(entry =>
+    entry.path === path && entry.status !== 'untracked' && entry.conflicted !== true && entry.unstaged !== undefined)
+
+  const writeHunks = (write: typeof stageHunks, path: string, hunks: readonly number[]): void => {
+    if (workspaceId === undefined || writing !== undefined || hunks.length === 0) return
+    setWriting('stage')
+    setCommitError(undefined)
+    write(workspaceId, path, hunks).then(
+      (result) => { setWriting(undefined); setSnapshot(result) },
+      (reason: unknown) => { setWriting(undefined); setCommitError(describeFailure(reason)) },
+    )
+  }
+
+  /** The two actions above one hunk; a reversal asks first, as a whole-file discard does. */
+  const renderHunkActions = (path: string, hunk: number): ReactNode => (
+    <>
+      <button type="button" className={css.gitLinkButton} disabled={writing !== undefined} onClick={() => { writeHunks(stageHunks, path, [hunk]) }}>
+        {t('gitTab.stageHunk' as never)}
+      </button>
+      <button type="button" className={css.gitLinkButton} disabled={writing !== undefined} onClick={() => { setHunkAsk({ path, hunks: [hunk] }) }}>
+        {t('gitTab.revertHunk' as never)}
+      </button>
+    </>
+  )
 
   const submitCommit = (): void => {
     if (workspaceId === undefined || writing !== undefined || stagedPaths.size === 0 || message.trim() === '') return
@@ -942,10 +988,10 @@ export function WorkspaceGitTab({
             {snapshot !== undefined && filtered.length === 0 && <div className={css.gitEmpty}>{t('gitTab.empty' as never)}</div>}
             {stacked
               ? filtered.map(entry => (
-                <FileDiffSection key={entry.path + '@' + (base ?? '') + '#' + tick} entry={entry} active={entry.path === selected} foldable wrap={wrap} mode={mode} load={readDiff} onLoaded={publishDiff} onSelect={(path) => { setSelected(path) }} scrollRoot={scrollRef} t={t} />
+                <FileDiffSection key={entry.path + '@' + (base ?? '') + '#' + tick} entry={entry} active={entry.path === selected} foldable wrap={wrap} mode={mode} load={readDiff} onLoaded={publishDiff} onSelect={(path) => { setSelected(path) }} scrollRoot={scrollRef} t={t} renderHunkActions={hunksSelectable(entry.path) ? renderHunkActions : undefined} />
               ))
               : selectedEntry !== undefined && selected !== undefined
-                ? <FileDiffSection key={selected + '@' + (base ?? '') + '#' + tick} entry={selectedEntry} active foldable={false} wrap={wrap} mode={mode} load={readDiff} onLoaded={publishDiff} onSelect={() => {}} scrollRoot={scrollRef} t={t} />
+                ? <FileDiffSection key={selected + '@' + (base ?? '') + '#' + tick} entry={selectedEntry} active foldable={false} wrap={wrap} mode={mode} load={readDiff} onLoaded={publishDiff} onSelect={() => {}} scrollRoot={scrollRef} t={t} renderHunkActions={hunksSelectable(selected) ? renderHunkActions : undefined} />
                 : <div className={css.gitEmpty}>{t('gitTab.selectHint' as never)}</div>}
           </div>
         </div>
@@ -983,6 +1029,13 @@ export function WorkspaceGitTab({
                   <span className={css.gitConfirmText}>{t('gitTab.discardConfirmBody' as never)}</span>
                   <button type="button" className={css.gitCommitButton} disabled={writing !== undefined} onClick={() => { const paths = discardAsk; setDiscardAsk(undefined); confirmDiscard(paths) }}>{t('gitTab.discardConfirmYes' as never)}</button>
                   <button type="button" className={css.gitLinkButton} onClick={() => { setDiscardAsk(undefined) }}>{t('gitTab.cancel' as never)}</button>
+                </div>
+              )}
+              {hunkAsk !== undefined && (
+                <div className={css.gitConfirm} role="alertdialog" aria-label={t('gitTab.revertHunkConfirmTitle' as never)}>
+                  <span className={css.gitConfirmText}>{t('gitTab.revertHunkConfirmBody' as never)}</span>
+                  <button type="button" className={css.gitCommitButton} disabled={writing !== undefined} onClick={() => { const ask = hunkAsk; setHunkAsk(undefined); writeHunks(discardHunks, ask.path, ask.hunks) }}>{t('gitTab.revertHunkConfirmYes' as never)}</button>
+                  <button type="button" className={css.gitLinkButton} onClick={() => { setHunkAsk(undefined) }}>{t('gitTab.cancel' as never)}</button>
                 </div>
               )}
               {commitOutcome !== undefined && <div className={css.gitCommitDone}>{t('gitTab.committed' as never, { commit: commitOutcome.commit.slice(0, 7), summary: commitOutcome.summary })}</div>}

@@ -169,6 +169,8 @@
 .gitHunk { display: flex; flex-direction: column; margin-top: 6px; }
 .gitHunk:first-child { margin-top: 0; }
 
+.gitHunkHead { display: flex; justify-content: flex-end; gap: 4px; padding: 2px 8px 2px 10px; border-bottom: 0.5px solid var(--dsw-alias-border-l1); }
+
 button.gitHunkHeader {
   display: flex;
   align-items: center;
