@@ -11,7 +11,7 @@ import { promisify } from 'node:util'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { Context } from '@cinlan/cordis'
 import { SubprocessRuntime, type SubprocessHandle, type SubprocessSpawnSpec, type SubprocessTerminalHandle, type SubprocessTerminalSpawnSpec } from '@cinlan/clh-subprocess'
-import { parsePorcelain } from '../src/parse.ts'
+import { parsePorcelain, selectHunks } from '../src/parse.ts'
 import { WorkspaceGit, type Config } from '../src/index.ts'
 
 const run = promisify(execFile)
@@ -271,4 +271,74 @@ describe('stage, unstage, and commit', () => {
     expect(entry(staged, 'first.txt')).toMatchObject({ status: 'added', staged: 'added' })
     expect(entry(await service.unstage({ ...request, paths: ['first.txt'] }, signal()), 'first.txt')).toMatchObject({ status: 'untracked', unstaged: 'added' })
   }, 120000)
+
+  it('stages and reverses one hunk of a file and leaves its other hunks alone', async () => {
+    const body = (first: string, second: string): string =>
+      'head\n' + first + '\n' + ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].join('\n') + '\n' + second + '\ntail\n'
+    await writeFile(join(repo, 'a.txt'), body('one', 'five'))
+    await git(repo, 'add', '-A')
+    await git(repo, 'commit', '-q', '-m', 'base')
+    await writeFile(join(repo, 'a.txt'), body('ONE', 'FIVE'))
+    const diff = await service.diff({ ...request, path: 'a.txt' }, signal())
+    expect(diff.kind === 'text' ? diff.hunks.length : 0).toBe(2)
+
+    // The first hunk alone goes to the index; the second stays in the working tree only.
+    const staged = await service.stageHunks({ ...request, path: 'a.txt', hunks: [0] }, signal())
+    expect(await git(repo, 'show', ':a.txt')).toBe(body('ONE', 'five').trimEnd())
+    expect(await readFile(join(repo, 'a.txt'), 'utf8')).toBe(body('ONE', 'FIVE'))
+    expect(entry(staged, 'a.txt')).toMatchObject({ status: 'modified', staged: 'modified', unstaged: 'modified' })
+
+    // The second hunk joins the first in the index; the working tree is then fully staged.
+    const complete = await service.stageHunks({ ...request, path: 'a.txt', hunks: [1] }, signal())
+    expect(await git(repo, 'show', ':a.txt')).toBe(body('ONE', 'FIVE').trimEnd())
+    expect(entry(complete, 'a.txt')).toMatchObject({ status: 'modified', staged: 'modified' })
+    expect(entry(complete, 'a.txt')?.unstaged).toBeUndefined()
+    await service.unstage({ ...request, paths: ['a.txt'] }, signal())
+
+    // Reversing the second hunk on disk leaves the first in place and nothing staged.
+    const reversed = await service.discardHunks({ ...request, path: 'a.txt', hunks: [1] }, signal())
+    expect(await readFile(join(repo, 'a.txt'), 'utf8')).toBe(body('ONE', 'five'))
+    expect(entry(reversed, 'a.txt')).toMatchObject({ status: 'modified', unstaged: 'modified' })
+    expect(entry(reversed, 'a.txt')?.staged).toBeUndefined()
+  }, 120000)
+
+  it('refuses a hunk selection it cannot map to the diff', async () => {
+    await writeFile(join(repo, 'a.txt'), 'one\ntwo\n')
+    await git(repo, 'add', '-A')
+    await git(repo, 'commit', '-q', '-m', 'base')
+    await writeFile(join(repo, 'a.txt'), 'one\nTWO\n')
+    await writeFile(join(repo, 'new.txt'), 'new\n')
+
+    await expect(service.stageHunks({ ...request, path: 'new.txt', hunks: [0] }, signal())).rejects.toMatchObject({
+      code: 'workspace-git/hunk-conflict', details: { reason: 'untracked' },
+    })
+    await expect(service.stageHunks({ ...request, path: 'a.txt', hunks: [0, 7] }, signal())).rejects.toMatchObject({
+      code: 'workspace-git/hunk-conflict', details: { reason: 'unknown-hunk' },
+    })
+    await expect(service.stageHunks({ ...request, path: 'a.txt', hunks: [] }, signal())).rejects.toMatchObject({
+      code: 'workspace-git/hunk-conflict', details: { reason: 'unknown-hunk' },
+    })
+    await expect(service.stageHunks({ ...request, path: 'missing.txt', hunks: [0] }, signal())).rejects.toMatchObject({ code: 'workspace-git/unknown-file' })
+    expect(await git(repo, 'diff', '--cached', '--name-only')).toBe('')
+  }, 120000)
+})
+
+describe('selectHunks', () => {
+  const header = 'diff --git a/a.txt b/a.txt\nindex 1111111..2222222 100644\n--- a/a.txt\n+++ b/a.txt\n'
+  const first = '@@ -1,2 +1,2 @@\n one\n-two\n+TWO\n'
+  const second = '@@ -9,2 +9,2 @@\n nine\n-ten\n+TEN\n'
+
+  it('keeps the file header and exactly the listed hunks in patch order', () => {
+    expect(selectHunks(header + first + second, [1])).toBe(header + second)
+    expect(selectHunks(header + first + second, [1, 0])).toBe(header + first + second)
+    expect(selectHunks(header + first + second, [0, 0])).toBe(header + first)
+  })
+
+  it('answers undefined for a diff without hunks, an empty selection, or a position out of range', () => {
+    expect(selectHunks('diff --git a/a.txt b/a.txt\n', [0])).toBeUndefined()
+    expect(selectHunks(header + first, [])).toBeUndefined()
+    expect(selectHunks(header + first, [1])).toBeUndefined()
+    expect(selectHunks(header + first, [-1])).toBeUndefined()
+    expect(selectHunks(header + first, [0.5])).toBeUndefined()
+  })
 })

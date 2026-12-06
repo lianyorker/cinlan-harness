@@ -34,6 +34,8 @@ Web 出厂 bundle 已挂载本插件。在任何具备 `subprocess` 能力且 Ho
 | `pull({ workspaceId })` | `WorkspaceGitSyncOutcome` | `git pull --ff-only`，分叉时报错而不合并 |
 | `push({ workspaceId })` | `WorkspaceGitSyncOutcome` | `git push` 到上游，不强制 |
 | `commit({ workspaceId, message })` | `WorkspaceGitCommit` | 用 `git commit --file=-` 提交已暂存的更改；钩子按配置执行，拒绝的钩子以 git 自身输出失败；不推送 | 单个条目对 HEAD 的 unified hunks；未跟踪文件整体作为新增提供；二进制与超限文件返回类型标记 |
+| `stageHunks({ workspaceId, path, hunks })` | `WorkspaceGitSnapshot` | 用 `git apply --cached` 只暂存该已跟踪文件相对 HEAD 的改动中列出的块（从 0 开始的位置），可以逐块暂存；未跟踪或冲突的路径、或超出 diff 范围的位置报 `workspace-git/hunk-conflict` |
+| `discardHunks({ workspaceId, path, hunks })` | `WorkspaceGitSnapshot` | 用 `git apply --reverse` 只在工作区还原列出的块；索引和该文件的其余块保持不变 |
 <a id="实现要点"></a>
 ## 实现要点
 `src/parse.ts` 解析 `git status --porcelain=v1 -z` 与 `git diff --numstat -z`；重命名以一个 `old -> new` 字段到达并拆为 `path` 与 `oldPath`。未跟踪文件不进入 numstat，行数由在字节上限内读取文件本身得出。`diff` 先复核请求路径当前在列，再提供 `git diff HEAD --unified=3` 的 hunks；无文本 hunk 的已跟踪条目判为二进制。

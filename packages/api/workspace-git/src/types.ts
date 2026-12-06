@@ -26,6 +26,8 @@ declare module '@cinlan/clh-typert-protocol' {
     'workspace-git/unknown-session': { readonly sessionId: string }
     /** A fetch, pull, or push was asked for while another one runs for the same workspace. */
     'workspace-git/busy': { readonly workspaceId: string }
+    /** A hunk-level stage or reversal was asked for a path whose hunks cannot be selected one by one. */
+    'workspace-git/hunk-conflict': { readonly path: string; readonly reason: 'untracked' | 'conflict' | 'unknown-hunk' }
   }
 }
 
@@ -188,3 +190,13 @@ export type WorkspaceGitFileDiff =
   | { kind: 'binary'; readonly path: string }
   /** The file is untracked and larger than the read cap; no lines are served. */
   | { kind: 'oversized'; readonly path: string }
+
+/** A hunk-level stage or reversal: the workspace, one listed tracked path, and the zero-based positions of the hunks in its diff. */
+export interface WorkspaceGitHunksRequest {
+  /** The workspace whose repository is written. */
+  readonly workspaceId: string
+  /** The listed file whose diff the hunks belong to. */
+  readonly path: string
+  /** Zero-based positions of the hunks in the file's diff, in any order. */
+  readonly hunks: readonly number[]
+}

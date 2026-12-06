@@ -21,6 +21,7 @@ import type {
   WorkspaceGitCommitRequest,
   WorkspaceGitEntry,
   WorkspaceGitFileDiff,
+  WorkspaceGitHunksRequest,
   WorkspaceGitLog,
   WorkspaceGitPathsRequest,
   WorkspaceGitSnapshot,
@@ -29,7 +30,7 @@ import type {
   WorkspaceGitTurnPaths,
   WorkspaceGitTurnPathsRequest,
 } from './types.ts'
-import { parseNameStatus, parseNumstat, parsePorcelain, parseUnifiedDiff, type PorcelainEntry } from './parse.ts'
+import { parseNameStatus, parseNumstat, parsePorcelain, parseUnifiedDiff, selectHunks, type PorcelainEntry } from './parse.ts'
 
 export type * from './types.ts'
 
@@ -499,6 +500,69 @@ export class WorkspaceGit extends TypertRemoteService {
     if (hunks.length === 0) return { kind: 'binary', path: request.path }
     return { kind: 'text', path: request.path, hunks, patch: body.stdout }
   }
+
+  /**
+   * Stage exactly the listed hunks of one tracked file's change against HEAD, so a
+   * file can be staged hunk by hunk; hunks that touch lines the index already
+   * changed are refused by git apply with its own message.
+   * @param request - the workspace, a listed tracked path, and the zero-based positions of the hunks in its diff against HEAD.
+   * @param signal - cancels the git invocations.
+   * @returns the workspace's snapshot after the stage.
+   */
+  @Remote
+  async stageHunks(request: WorkspaceGitHunksRequest, signal: AbortSignal): Promise<WorkspaceGitSnapshot> {
+    const patch = await this.hunkPatch(request, signal)
+    const cwd = this.workspacePath(request.workspaceId)
+    const applied = await this.run(cwd, ['apply', '--cached', '--recount', '--whitespace=nowarn', '-'], signal, patch)
+    if (applied.exitCode !== 0) throw this.failure('apply --cached', applied)
+    return this.status({ workspaceId: request.workspaceId }, signal)
+  }
+
+  /**
+   * Reverse exactly the listed hunks of one tracked file's change against HEAD in the
+   * working tree; the index and the file's other hunks stay as they are.
+   * @param request - the workspace, a listed tracked path, and the zero-based positions of the hunks in its diff against HEAD.
+   * @param signal - cancels the git invocations.
+   * @returns the workspace's snapshot after the reversal.
+   */
+  @Remote
+  async discardHunks(request: WorkspaceGitHunksRequest, signal: AbortSignal): Promise<WorkspaceGitSnapshot> {
+    const patch = await this.hunkPatch(request, signal)
+    const cwd = this.workspacePath(request.workspaceId)
+    const reversed = await this.run(cwd, ['apply', '--reverse', '--recount', '--whitespace=nowarn', '-'], signal, patch)
+    if (reversed.exitCode !== 0) throw this.failure('apply --reverse', reversed)
+    return this.status({ workspaceId: request.workspaceId }, signal)
+  }
+
+  /**
+   * The patch of the listed hunks of one tracked file's change against HEAD, the diff the page shows.
+   * @param request - the workspace, the listed path, and the hunks to select.
+   * @param signal - cancels the git invocations.
+   * @returns a patch holding the file header and exactly the listed hunks.
+   */
+  private async hunkPatch(request: WorkspaceGitHunksRequest, signal: AbortSignal): Promise<string> {
+    const cwd = this.workspacePath(request.workspaceId)
+    this.assertRepository(request.workspaceId, await this.run(cwd, ['rev-parse', '--is-inside-work-tree'], signal))
+    const listed = await this.run(cwd, ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--', '--', request.path], signal)
+    if (listed.exitCode !== 0) throw this.failure('status', listed)
+    const record = parsePorcelain(listed.stdout).find(entry => entry.path === request.path)
+    if (record === undefined) throw this.unknownFile(request.path)
+    if (record.conflicted === true) throw this.hunkConflict(request.path, 'conflict')
+    if (record.status === 'untracked') throw this.hunkConflict(request.path, 'untracked')
+    const body = await this.run(cwd, ['--literal-pathspecs', 'diff', 'HEAD', '--unified=3', '--', request.path], signal)
+    if (body.exitCode !== 0) throw this.failure('diff', body)
+    const patch = selectHunks(body.stdout, request.hunks)
+    if (patch === undefined) throw this.hunkConflict(request.path, 'unknown-hunk')
+    return patch
+  }
+
+  /** Fail with the dedicated code when a path or hunk list cannot be staged or reversed hunk by hunk. */
+  private hunkConflict(path: string, reason: 'untracked' | 'conflict' | 'unknown-hunk'): RemoteError {
+    return new RemoteError('workspace-git/hunk-conflict', 'the hunks of ' + JSON.stringify(path) + ' cannot be selected: ' + reason, {
+      path, reason,
+    })
+  }
+
 
   /** Fail with the dedicated code for a path the status does not list. */
   private unknownFile(path: string): RemoteError {

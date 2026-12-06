@@ -183,3 +183,27 @@ export function parseUnifiedDiff(stdout: string): readonly RawHunk[] {
   }
   return hunks
 }
+/**
+ * Select hunks from one file's unified diff: the file header plus exactly the
+ * listed hunks, in patch order.
+ * @param patch - the raw `git diff` output of one file.
+ * @param hunks - zero-based positions of the hunks to keep.
+ * @returns the partial patch for `git apply`, or undefined when the diff has no hunks or a position is out of range.
+ */
+export function selectHunks(patch: string, hunks: readonly number[]): string | undefined {
+  const lines = patch.split('\n')
+  const starts: number[] = []
+  for (let index = 0; index < lines.length; index += 1) {
+    if ((lines[index] ?? '').startsWith('@@ ')) starts.push(index)
+  }
+  if (starts.length === 0 || hunks.length === 0) return undefined
+  if (hunks.some(hunk => !Number.isInteger(hunk) || hunk < 0 || hunk >= starts.length)) return undefined
+  const out = lines.slice(0, starts[0])
+  for (const hunk of [...new Set(hunks)].sort((left, right) => left - right)) {
+    const start = starts[hunk] ?? 0
+    const end = starts[hunk + 1] ?? lines.length
+    out.push(...lines.slice(start, end))
+  }
+  // git apply reads a patch through its last newline; the split leaves one empty tail at most.
+  return out.join('\n').replace(/\n+$/, '') + '\n'
+}
