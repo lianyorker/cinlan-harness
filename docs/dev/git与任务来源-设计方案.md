@@ -200,3 +200,17 @@ issue 选取器里该 issue 显示"已关联会话"，点击可续（模型 C �
 2. 切片 3：仓库↔本地路径映射存哪——settings 还是 workspace registry？（倾向 settings，实施时定）
 3. 切片 4：issue 注入会话的形式——首条 user message 还是 system context 注入？（影响模型注意力，切片 4 实验定）
 4. `新建工作树`菜单在当前桌面版可见但全仓无挂载来源——疑似上游构建残留或打包版本差异，切片 5 时复查
+
+
+<a id="实施状态"></a>
+## 8. 实施状态（2026-12-07）
+
+**已落地**：
+- 变更页（`packages/api/workspace-git` + `@cinlan/clh-client-ui-tasks` 的 `WorkspaceGitTab`）：逐文件 diff（单文件 / 堆叠）、范围菜单（未提交 / 未暂存 / 已暂存 / 上一轮 / 提交历史）、暂存、取消暂存、放弃（带确认）、按块暂存与还原（`stageHunks` / `discardHunks`）、提交、获取 / 拉取 / 推送、上游领先落后数。
+- 设置页 Git、集成、任务三个分区。
+- 任务页（`packages/cinlan/cinlan-tasks` + `TasksPage`）：GitHub、GitLab、Gitee 议题，GitLab 合并请求，分配给我，从 issue 开会话。模型 C 已实现：issue 与会话的关联记录在 Host 的存储域（`cinlan_tasks.issue_links`）里，已有关联会话时行内提供「继续会话」和「新开会话」，关联的会话不存在时先清除再新开，新开的会话成为新的关联。
+- 组合：`@cinlan/cinlan-tasks-bundle` 由 profile 显式叠加；`workspace-git` 的 Host 行由 web bundle 挂载。
+
+**与设计的差异**：AI 生成提交信息（切片 2）未做；新建会话菜单里的「从 issue 开始」入口未做，由任务面板的开工按钮承担；GitLab 与 Gitee 比设计（只写 GitHub）多接入了两家；切片 5（worktree）未做。
+
+**仍未解决**：「上一轮」只能看到本次运行期间完成的轮次。`workspace/changes` 会话事件只记录轮次号，改动文件列表留在 Host 内存里；要支持本次运行之前的轮次，需要给会话事件增加字段，走持久化变更流程。
