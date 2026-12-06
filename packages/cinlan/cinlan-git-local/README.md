@@ -31,3 +31,10 @@
 - 依赖的 `@cinlan/clh-subprocess` 在 v2 存在，无需改动。
 - **未接入任何 bundle**；尚无真实 `git status` 调用收据。接入后第一个验收动作见
   `docs/dev/里程碑.md` 的 Stage 3。
+## Model Experience
+
+None, as the git service implementation answers Host calls and registers no prompt, tool, or session event.
+
+#### KV Cache effect
+
+None; the implementation never assembles or sends provider requests.

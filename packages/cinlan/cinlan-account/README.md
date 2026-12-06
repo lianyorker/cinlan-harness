@@ -48,4 +48,11 @@ profile 的 `package.json` 里 `clh.profile.bundles` 追加 `@cinlan/cinlan-acco
 | 2 | 路由可见 | Models 页出现 Cinlan Gateway（cinlan-api）与 Cinlan API（cinlan-official） | ⬜ 待桌面端 UI 验收 |
 | 3 | 真实对话 | 一轮对话走通，`usage` 有值 | ⬜ 待桌面端验收（网关侧已证：`GET /v1/models` HTTP 200，该 key 在服 11 个模型，声明的 4 个 GPT-6 全部在列） |
 | 4 | 推理档可选 | 模型详情里四档可选 | ⬜ 待桌面端 UI 验收 |
-| 5 | 可拆卸 | bundles 摘掉本包后 app 正常启动，cinlan-api 消失、cinlan-official 仍在（官方自带） | ⬜ 待验 |
+| 5 | 可拆卸 | bundles 摘掉本包后 app 正常启动、cinlan-api 消失、cinlan-official 仍在（官方自带） | ⬜ 待验 |
+## Model Experience
+
+None, as the bundle changes provider composition only and contributes nothing to a model request.
+
+#### KV Cache effect
+
+No effect beyond the provider route the deployment selects; the bundle itself changes no request prefix.

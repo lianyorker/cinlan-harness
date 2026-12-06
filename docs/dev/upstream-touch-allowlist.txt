@@ -24,3 +24,4 @@ scripts/verify-package-readme-model-experience.ts  # Cinlan: sentence Model Expe
 tsconfig.base.json  # Cinlan: path aliases of the new packages, required by verify-tsconfig-paths
 tsconfig.client.json  # Cinlan: client project references for cinlan-tasks and client-ui-tasks
 tsconfig.host.json  # Cinlan: host project references for workspace-git, cinlan-tasks, and cinlan-tasks-bundle
+scripts/product-package-policy.ts  # Cinlan: optional roles for the profile-stacked cinlan-account and task-source packages

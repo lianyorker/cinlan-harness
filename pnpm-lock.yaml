@@ -3847,6 +3847,9 @@ importers:
 
   packages/cinlan/cinlan-tasks:
     dependencies:
+      '@cinlan/clh-storage-domain':
+        specifier: workspace:*
+        version: link:../../storage/storage-domain
       '@cinlan/clh-typert-protocol':
         specifier: workspace:*
         version: link:../../typert/protocol
@@ -3860,6 +3863,12 @@ importers:
       '@cinlan/clh-api-gateway':
         specifier: workspace:*
         version: link:../../api/gateway
+      '@cinlan/clh-storage':
+        specifier: workspace:*
+        version: link:../../storage/storage
+      '@cinlan/clh-storage-json':
+        specifier: workspace:*
+        version: link:../../storage/storage-json
       '@cinlan/clh-subprocess':
         specifier: workspace:*
         version: link:../../subprocess/subprocess

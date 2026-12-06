@@ -48,3 +48,10 @@ abstract class GitRuntime extends Service {
 - 源码已落地并进入 `tsconfig.host.json` 的 references，别名由
   `pnpm run gen-tsconfig-paths` 生成。
 - **尚未**接入任何 bundle/profile；`status` 的真实调用收据待补。
+## Model Experience
+
+None, as the git service seam answers Host calls and registers no prompt, tool, or session event.
+
+#### KV Cache effect
+
+None; the seam never assembles or sends provider requests.
