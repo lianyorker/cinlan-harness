@@ -291,3 +291,36 @@ export interface TasksIssuePage {
   /** Whether another page is worth requesting. */
   readonly hasMore: boolean
 }
+/** The request coordinates of one issue's Session link. */
+export interface TasksIssueLinkRequest {
+  /** The forge that hosts the issue. */
+  readonly provider: 'github' | 'gitlab' | 'gitee'
+  /** Repository coordinate: `owner/name`, a GitLab project path, or a Gitee `owner/repo`. */
+  readonly repo: string
+  /** The issue's display identifier as the list reported it. */
+  readonly number: string
+}
+
+/** A link to record: the issue and the Session that works on it. */
+export interface TasksIssueLinkWrite extends TasksIssueLinkRequest {
+  /** The Session the issue's work continues in. */
+  readonly sessionId: string
+  /** The issue's title at link time, for display without another forge request. */
+  readonly title: string
+}
+
+/** One recorded issue-to-session link. */
+export interface TasksIssueLink extends TasksIssueLinkRequest {
+  /** The Session the issue's work continues in. */
+  readonly sessionId: string
+  /** The issue's title at link time. */
+  readonly title: string
+  /** ISO-8601 instant of the last link. */
+  readonly linkedAt: string
+}
+
+/** A bounded read of the links of the listed issues. */
+export interface TasksIssueLinksRequest {
+  /** Issues to look up; at least one, at most 500. */
+  readonly issues: readonly TasksIssueLinkRequest[]
+}

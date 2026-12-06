@@ -9,6 +9,7 @@ Use this package to manage task issues for the projects a Session workspace cont
 - [Use this package](#use-this-package)
 - [Detect sources](#detect-sources)
 - [Read issues](#read-issues)
+- [Issue-to-session links](#issue-session-links)
 - [Model Experience](#model-experience)
 - [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
 - [Dev Note](#dev-note)
@@ -49,6 +50,11 @@ A source is `ready` when its remote parses, `no-remote` when the directory carri
 <a id="read-issues"></a>
 ## Read issues
 Every search is pinned to its requested repositories: the service sends one `repo:<owner/name>` qualifier per repository with the caller's query and strips any `repo:` qualifier inside that query, so one request can never read outside the selection. An empty query reads open issues, and each returned issue carries the `owner/name` repository it belongs to. A `@me` participant token resolves to the authenticated account login, which the service probes once per lifetime. The search API's own `total_count` becomes `totalCount`, capped at the API's thousand-hit ceiling, and `hasMore` reports whether another page is worth requesting.
+<a id="issue-session-links"></a>
+
+## Issue-to-session links
+
+Which Session continues an issue is durable Host state: the service keeps one link per forge, repository, and issue number, and a later `linkIssue` for the same issue replaces it. The web client's Tasks panel reads the links of the listed issues, continues a linked Session that still exists, forgets a link to a gone one, and records the Session a new start opens. `linkIssue` records or replaces the link of one issue, `listIssueLinks` reads up to 500 issues in one call, and `forgetIssueLink` removes one. The service injects `storageDomain`: the first link call opens the domain `cinlan_tasks` (table `issue_links`) through the storage hub and the plugin's disposal closes it, so the composition needs the storage rows the workspace registry already requires. A link names its Session by id as a plain string; whether that Session still exists is the caller's question.
 ## Dev Note
 - The browser half and the Host half are one package so the generated Remote contribution and the service that answers it stay in step; a package-level build emits both `lib/index.js` and `lib/client.js`.
 ## Model Experience
@@ -59,6 +65,6 @@ None, as this package answers browser calls over the `cinlanTasks` Remote namesp
 
 None; the package never assembles or sends provider requests.
 ## Known Limitations and Deferred Work
-- The namespace covers GitHub only; GitLab and Gitee task sources are separate provider work.
 - Nested detection reads two directory levels below a workspace root, so a deeper monorepo layout needs a wider scan.
-- The service reads issues only. Creating, editing, and commenting on issues are not implemented.
+- A link keeps one Session per issue: starting the issue from another directory replaces the earlier link, and no history of earlier Sessions is kept.
+- Issue edits, comments, and creation go through each forge's own channel; GitHub pull requests are not listed and merge requests list for GitLab only.

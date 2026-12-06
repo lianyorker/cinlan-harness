@@ -13,6 +13,8 @@ import z from '@cinlan/schemastery'
 import { Remote, RemoteError, TypertRemoteService } from '@cinlan/clh-typert-protocol'
 import type { SubprocessHandle, SubprocessOutputReader } from '@cinlan/clh-subprocess'
 import type {} from '@cinlan/clh-workspace'
+import type { KvTable } from '@cinlan/clh-storage-domain'
+import { issueLinkKey, tasksDomainSpec, type StoredIssueLink } from './links.ts'
 import type {
   TasksActivityEntry,
   TasksAuthStatus,
@@ -27,6 +29,10 @@ import type {
   TasksIssueCreateRequest,
   TasksIssueDetail,
   TasksIssueFieldsRequest,
+  TasksIssueLink,
+  TasksIssueLinkRequest,
+  TasksIssueLinkWrite,
+  TasksIssueLinksRequest,
   TasksIssuePage,
   TasksIssueRequest,
   TasksIssueUpdateRequest,
@@ -608,7 +614,7 @@ const MAX_SCAN_DIRS = 200
  * panel's first paint never waits on the network.
  */
 export class CinlanTasks extends TypertRemoteService {
-  static inject = ['subprocess', 'workspaceRegistry']
+  static inject = ['subprocess', 'workspaceRegistry', 'storageDomain']
 
   /** Schema for {@link Config}; Settings exposes the volatile fields. */
   static Config = z.object({
@@ -637,6 +643,8 @@ export class CinlanTasks extends TypertRemoteService {
   constructor(ctx: Context, private readonly config: Config) {
     super(ctx, 'cinlanTasks')
   }
+  /** The issue-link table once opened; the first link read or write opens the domain. */
+  private links: Promise<KvTable<string, StoredIssueLink>> | undefined
 
   /**
    * Report the gh CLI's installation and github.com authentication facts.
@@ -1043,6 +1051,77 @@ export class CinlanTasks extends TypertRemoteService {
     const totalCount = Math.min(typeof payload.total_count === 'number' ? payload.total_count : issues.length, 1000)
     return { issues, page, perPage, totalCount, hasMore: page * perPage < totalCount }
   }
+  /**
+   * Record which Session an issue's work continues in, replacing any earlier link.
+   * @param request - the issue, the Session, and the issue's title at link time.
+   * @returns the recorded link.
+   */
+  @Remote
+  async linkIssue(request: TasksIssueLinkWrite): Promise<TasksIssueLink> {
+    this.assertIssueLink(request)
+    if (request.sessionId.length === 0) {
+      throw new RemoteError('cinlan-tasks/invalid-request', 'an issue link needs the Session it continues', { detail: 'no session' })
+    }
+    const stored: StoredIssueLink = { sessionId: request.sessionId, title: request.title, linkedAt: new Date().toISOString() }
+    await (await this.issueLinks()).put(issueLinkKey(request.provider, request.repo, request.number), stored)
+    return { provider: request.provider, repo: request.repo, number: request.number, ...stored }
+  }
+
+  /**
+   * Read the links of the listed issues; an issue without one is left out.
+   * @param request - the issues to look up, at most 500.
+   * @returns the recorded links, in request order.
+   */
+  @Remote
+  async listIssueLinks(request: TasksIssueLinksRequest): Promise<readonly TasksIssueLink[]> {
+    if (request.issues.length === 0 || request.issues.length > 500) {
+      throw new RemoteError('cinlan-tasks/invalid-request', 'a link read lists one to 500 issues', { detail: 'issue count' })
+    }
+    const table = await this.issueLinks()
+    const links: TasksIssueLink[] = []
+    for (const issue of request.issues) {
+      this.assertIssueLink(issue)
+      const stored = table.get(issueLinkKey(issue.provider, issue.repo, issue.number))
+      if (stored !== undefined) links.push({ ...issue, ...stored })
+    }
+    return links
+  }
+
+  /**
+   * Remove one issue's link, as when its Session is gone.
+   * @param request - the issue whose link goes.
+   * @returns whether a link existed.
+   */
+  @Remote
+  async forgetIssueLink(request: TasksIssueLinkRequest): Promise<boolean> {
+    this.assertIssueLink(request)
+    return (await this.issueLinks()).delete(issueLinkKey(request.provider, request.repo, request.number))
+  }
+
+  /** The issue-link table, opened on first use and closed with the plugin. */
+  private issueLinks(): Promise<KvTable<string, StoredIssueLink>> {
+    this.links ??= this.openLinks()
+    return this.links
+  }
+
+  /** Open the issue-link table; a composition without the storage domain form fails loud on the first link call. */
+  private async openLinks(): Promise<KvTable<string, StoredIssueLink>> {
+    const facility = this.ctx.get('storageDomain')
+    if (facility === undefined) throw new RemoteError('cinlan-tasks/invalid-request', 'the storage domain form is not mounted', { detail: 'storage domain' })
+    const domain = await facility.open(tasksDomainSpec)
+    this.ctx.effect(() => () => domain.close(), 'cinlan-tasks: issue-link domain')
+    return domain.table('issue_links')
+  }
+
+  /** Fail with the shared invalid-request code unless the issue names a forge, one repository path, and a number. */
+  private assertIssueLink(issue: TasksIssueLinkRequest): void {
+    if (!TASK_PROVIDER_IDS.includes(issue.provider) || !/^[^/\s]+\/[^/\s]+$/.test(issue.repo) || issue.number.length === 0) {
+      throw new RemoteError('cinlan-tasks/invalid-request', 'an issue link needs a forge, one owner/name repository, and an issue number', {
+        detail: 'issue coordinates',
+      })
+    }
+  }
+
 
   /** Fail with the shared invalid-request code unless the repository list is one to twenty-five slash-separated project paths. */
   private assertRepos(repos: readonly string[]): void {

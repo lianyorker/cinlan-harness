@@ -58,6 +58,7 @@
     "watch": "tsdown --watch"
   },
   "dependencies": {
+    "@cinlan/clh-storage-domain": "workspace:*",
     "@cinlan/clh-typert-protocol": "workspace:*",
     "@cinlan/schemastery": "workspace:~",
     "zod": "4.6.6"
@@ -67,6 +68,8 @@
   },
   "devDependencies": {
     "@cinlan/clh-api-gateway": "workspace:*",
+    "@cinlan/clh-storage": "workspace:*",
+    "@cinlan/clh-storage-json": "workspace:*",
     "@cinlan/clh-subprocess": "workspace:*",
     "@cinlan/clh-workspace": "workspace:*",
     "@cinlan/cordis": "workspace:~"

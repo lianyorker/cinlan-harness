@@ -4,7 +4,8 @@
 #   1. `cinlan-tasks` — the Host service behind the cinlanTasks Remote
 #      namespace. It reads the gh CLI's authentication facts, detects every
 #      registered workspace's GitHub remote locally, and pages repository
-#      issues through `gh api`. Read-only; no mutations cross this seam.
+#      issues, merge requests, and the assigned view, and edits issues through each
+#      forge's own channel. Issue-to-session links live in its storage domain.
 #   2. `client-ui-tasks` — the browser half: the Tasks sidebar entry and the
 #      main-panel issue browser it opens.
 #
