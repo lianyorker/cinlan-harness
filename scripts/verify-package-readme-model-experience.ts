@@ -50,6 +50,10 @@ const NO_MODEL_EXPERIENCE_SECTION: Readonly<Record<string, string>> = {
  * blocks. A package moves on or off this list with its context behavior.
  */
 const SENTENCE_MODEL_EXPERIENCE: Readonly<Record<string, SentenceContract>> = {
+  'packages/api/workspace-git': { kind: 'none', reason: 'The service answers browser calls over the workspaceGit Remote namespace and sends no model request.' },
+  'packages/cinlan/cinlan-tasks': { kind: 'none', reason: 'The service answers browser calls over the cinlanTasks Remote namespace and sends no model request.' },
+  'packages/cinlan/client-ui-tasks': { kind: 'none', reason: 'Browser-side issue browsing; registers nothing model-facing.' },
+  'packages/cinlan/cinlan-tasks-bundle': { kind: 'none', reason: 'The bundle patch inserts plugin rows and constructs no model request.' },
   'packages/experimental/im-bundle': { kind: 'indirect', reason: 'The application bundle delegates message context and tools to the IM packages.' },
   'packages/experimental/llm-mock': { kind: 'none', reason: 'The mock route answers every call with fixed text and sends no model request.' },
   'packages/shared-texture/shared-texture': { kind: 'none', reason: 'Shared-texture service definitions and renderer bridge types add no model input.' },

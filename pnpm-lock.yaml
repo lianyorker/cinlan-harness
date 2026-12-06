@@ -348,6 +348,9 @@ importers:
       '@cinlan/cinlan-account':
         specifier: workspace:*
         version: link:../../packages/cinlan/cinlan-account
+      '@cinlan/cinlan-tasks-bundle':
+        specifier: workspace:*
+        version: link:../../packages/cinlan/cinlan-tasks-bundle
       '@cinlan/clh-acp-app':
         specifier: workspace:*
         version: link:../../packages/bundle/acp-app
@@ -2215,6 +2218,37 @@ importers:
         specifier: workspace:~
         version: link:../../../vendor/cordis
 
+  packages/api/workspace-git:
+    dependencies:
+      '@cinlan/clh-typert-protocol':
+        specifier: workspace:*
+        version: link:../../typert/protocol
+      '@cinlan/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+      zod:
+        specifier: 4.6.6
+        version: 4.6.6
+    devDependencies:
+      '@cinlan/clh-api-gateway':
+        specifier: workspace:*
+        version: link:../gateway
+      '@cinlan/clh-session':
+        specifier: workspace:*
+        version: link:../../core/session
+      '@cinlan/clh-subprocess':
+        specifier: workspace:*
+        version: link:../../subprocess/subprocess
+      '@cinlan/clh-workspace':
+        specifier: workspace:*
+        version: link:../../workspace/workspace
+      '@cinlan/clh-workspace-changes':
+        specifier: workspace:*
+        version: link:../../deliverables/workspace-changes
+      '@cinlan/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+
   packages/attachment/attachment:
     devDependencies:
       '@cinlan/clh-brand':
@@ -3260,6 +3294,9 @@ importers:
       '@cinlan/clh-api-workspace-files':
         specifier: workspace:*
         version: link:../../api/workspace-files
+      '@cinlan/clh-api-workspace-git':
+        specifier: workspace:*
+        version: link:../../api/workspace-git
       '@cinlan/clh-app-boot':
         specifier: workspace:*
         version: link:../../boot/app-boot
@@ -3807,6 +3844,109 @@ importers:
       '@cinlan/cordis':
         specifier: workspace:^
         version: link:../../../vendor/cordis
+
+  packages/cinlan/cinlan-tasks:
+    dependencies:
+      '@cinlan/clh-typert-protocol':
+        specifier: workspace:*
+        version: link:../../typert/protocol
+      '@cinlan/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+      zod:
+        specifier: 4.6.6
+        version: 4.6.6
+    devDependencies:
+      '@cinlan/clh-api-gateway':
+        specifier: workspace:*
+        version: link:../../api/gateway
+      '@cinlan/clh-subprocess':
+        specifier: workspace:*
+        version: link:../../subprocess/subprocess
+      '@cinlan/clh-workspace':
+        specifier: workspace:*
+        version: link:../../workspace/workspace
+      '@cinlan/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+
+  packages/cinlan/cinlan-tasks-bundle:
+    dependencies:
+      '@cinlan/clh-cinlan-tasks':
+        specifier: workspace:*
+        version: link:../cinlan-tasks
+      '@cinlan/clh-client-ui-tasks':
+        specifier: workspace:*
+        version: link:../client-ui-tasks
+
+  packages/cinlan/client-ui-tasks:
+    devDependencies:
+      '@cinlan/clh-api-gateway':
+        specifier: workspace:*
+        version: link:../../api/gateway
+      '@cinlan/clh-api-remotes':
+        specifier: workspace:*
+        version: link:../../api/remotes
+      '@cinlan/clh-api-workspace-controller':
+        specifier: workspace:*
+        version: link:../../api/workspace-controller
+      '@cinlan/clh-api-workspace-git':
+        specifier: workspace:*
+        version: link:../../api/workspace-git
+      '@cinlan/clh-cinlan-tasks':
+        specifier: workspace:*
+        version: link:../cinlan-tasks
+      '@cinlan/clh-client-locale':
+        specifier: workspace:*
+        version: link:../../client/locale
+      '@cinlan/clh-client-store':
+        specifier: workspace:*
+        version: link:../../client/store
+      '@cinlan/clh-client-test-runtime':
+        specifier: workspace:*
+        version: link:../../test-support/client-runtime
+      '@cinlan/clh-client-ui-layout':
+        specifier: workspace:*
+        version: link:../../client/ui-layout
+      '@cinlan/clh-client-ui-primitives':
+        specifier: workspace:*
+        version: link:../../client/ui-primitives
+      '@cinlan/clh-client-ui-renderer':
+        specifier: workspace:*
+        version: link:../../client/ui-renderer
+      '@cinlan/clh-client-ui-settings':
+        specifier: workspace:*
+        version: link:../../client/ui-settings
+      '@cinlan/clh-client-ui-sidebar':
+        specifier: workspace:*
+        version: link:../../client/ui-sidebar
+      '@cinlan/clh-client-ui-sidebar-right':
+        specifier: workspace:*
+        version: link:../../client/ui-sidebar-right
+      '@cinlan/clh-client-ui-slots':
+        specifier: workspace:*
+        version: link:../../client/ui-slots
+      '@cinlan/clh-client-ui-workspace':
+        specifier: workspace:*
+        version: link:../../client/ui-workspace
+      '@cinlan/clh-typert-protocol':
+        specifier: workspace:*
+        version: link:../../typert/protocol
+      '@cinlan/clh-util-text-search':
+        specifier: workspace:*
+        version: link:../../util/text-search
+      '@cinlan/clh-util-workspace-path':
+        specifier: workspace:*
+        version: link:../../util/workspace-path
+      '@cinlan/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
 
   packages/client/config:
     devDependencies:

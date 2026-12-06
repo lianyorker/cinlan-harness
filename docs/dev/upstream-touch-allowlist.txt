@@ -16,3 +16,11 @@
 .gitignore  # Cinlan: ignore .clh-build/ output dir alongside legacy .dsh-build/
 apps/cli/package.json  # Cinlan: workspace dep on @cinlan/cinlan-account so installations carry the bundle
 pnpm-lock.yaml  # Cinlan: lockfile follows workspace dep additions (recurring, inherent to fork deps)
+# Git sidebar and task sources (docs/dev/git与任务来源-设计方案.md)
+packages/api/workspace-git/  # Cinlan: Host of the workspaceGit Remote namespace, placed beside the upstream api/workspace-files package
+packages/bundle/web-app/cordis.patch.yml  # Cinlan: mounts the workspace-git Host row in the web bundle
+packages/bundle/web-app/package.json  # Cinlan: workspace dependency of the workspace-git row above
+scripts/verify-package-readme-model-experience.ts  # Cinlan: sentence Model Experience entries for the four non-model git and tasks packages
+tsconfig.base.json  # Cinlan: path aliases of the new packages, required by verify-tsconfig-paths
+tsconfig.client.json  # Cinlan: client project references for cinlan-tasks and client-ui-tasks
+tsconfig.host.json  # Cinlan: host project references for workspace-git, cinlan-tasks, and cinlan-tasks-bundle
