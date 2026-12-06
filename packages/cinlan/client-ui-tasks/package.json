@@ -1,0 +1,72 @@
+{
+  "name": "@cinlan/clh-client-ui-tasks",
+  "description": "Tasks main panel: GitHub issue browsing across the registered workspaces, over the cinlanTasks Remote namespace",
+  "version": "0.2.3-alpha.2",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@cinlan/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@cinlan/clh-api-gateway": "workspace:*",
+    "@cinlan/clh-api-remotes": "workspace:*",
+    "@cinlan/clh-api-workspace-controller": "workspace:*",
+    "@cinlan/clh-api-workspace-git": "workspace:*",
+    "@cinlan/clh-cinlan-tasks": "workspace:*",
+    "@cinlan/clh-client-locale": "workspace:*",
+    "@cinlan/clh-client-store": "workspace:*",
+    "@cinlan/clh-client-test-runtime": "workspace:*",
+    "@cinlan/clh-client-ui-layout": "workspace:*",
+    "@cinlan/clh-client-ui-primitives": "workspace:*",
+    "@cinlan/clh-client-ui-renderer": "workspace:*",
+    "@cinlan/clh-client-ui-settings": "workspace:*",
+    "@cinlan/clh-client-ui-sidebar": "workspace:*",
+    "@cinlan/clh-client-ui-sidebar-right": "workspace:*",
+    "@cinlan/clh-client-ui-slots": "workspace:*",
+    "@cinlan/clh-client-ui-workspace": "workspace:*",
+    "@cinlan/clh-typert-protocol": "workspace:*",
+    "@cinlan/clh-util-text-search": "workspace:*",
+    "@cinlan/clh-util-workspace-path": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "clh": {
+    "client": {
+      "inject": [
+        "@cinlan/clh-cinlan-tasks",
+        "@cinlan/clh-client-ui-primitives"
+      ],
+      "platform": "web"
+    }
+  }
+}

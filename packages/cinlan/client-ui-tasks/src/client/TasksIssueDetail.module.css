@@ -1,0 +1,422 @@
+/* The issue detail page: breadcrumb, header, field row, description card,
+   activity timeline, comment cards, and the comment composer. Surfaces use
+   the shared card and border aliases so the page matches the rest of the
+   settings and panel chrome. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-bg-base);
+}
+
+/* Breadcrumb strip: muted fill, hairline below, actions pinned right. */
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 8px 18px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l1);
+  background: var(--dsw-alias-interactive-bg-hover);
+  font-size: 13px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.crumbBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  margin-left: -8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .crumbBack:hover { background: var(--dsw-alias-interactive-bg-active); }
+}
+
+.crumbDivider { opacity: 0.45; }
+.crumbRepo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crumbNumber { font-variant-numeric: tabular-nums; }
+
+.crumbActions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .iconButton:hover { background: var(--dsw-alias-interactive-bg-active); color: var(--dsw-alias-label-primary); }
+}
+
+/* Title block: page-scale heading beside the start action. */
+.header {
+  flex-shrink: 0;
+  padding: 16px 18px 12px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l1);
+  background: var(--dsw-alias-card-fill);
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.titleNumber {
+  margin-left: 8px;
+  font-weight: 300;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.statePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 11px;
+  font-size: 12px;
+  color: var(--dsw-alias-state-business-primary);
+  background: var(--dsw-alias-state-business-tertiary);
+}
+
+.stateDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: currentColor;
+}
+
+/* Field row: four columns with uppercase labels, each value a menu anchor. */
+.fields {
+  display: grid;
+  /* Labels and workspace carry the longest values; status and assignees stay narrow. */
+  grid-template-columns: minmax(90px, 0.8fr) minmax(120px, 1fr) minmax(200px, 2fr) minmax(120px, 1.2fr);
+  gap: 8px 24px;
+  flex-shrink: 0;
+  padding: 14px 18px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l1);
+}
+
+.field { min-width: 0; }
+
+.fieldLabel {
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.fieldValue { min-width: 0; max-width: 100%; overflow: hidden; }
+
+/* The shared Menu anchors in an inline span; a block wrapper stops the
+   button's width:100% from resolving against the span's shrink-to-fit size
+   (which is the label text's full max-content width). */
+.menuAnchor {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fieldButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  height: 26px;
+  padding: 0 8px;
+  border: 0.5px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .fieldButton:hover { border-color: var(--dsw-alias-border-l2); background: var(--dsw-alias-interactive-bg-hover); }
+}
+
+.fieldButtonText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.fieldButton > svg {
+  flex-shrink: 0;
+}
+
+.fieldStatic {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  font-size: 12px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+/* Scroll body: description, activity, comments, composer. */
+.scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-xl);
+  background: var(--dsw-alias-card-fill);
+  overflow: hidden;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l1);
+  font-size: 12px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.cardAuthor { font-weight: 600; color: var(--dsw-alias-label-primary); }
+.cardMeta { opacity: 0.8; }
+.cardHeadActions { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; }
+
+.cardBody { padding: 12px 14px; }
+
+.avatar {
+  border-radius: 50%;
+  corner-shape: round;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.avatarInitial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--dsw-alias-interactive-bg-active);
+  font-size: 10px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.bodyEditor,
+.commentEditor {
+  width: 100%;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  padding: 8px 10px;
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.bodyEditor:focus,
+.commentEditor:focus { border-color: var(--dsw-alias-state-business-primary); }
+
+.linkButton,
+.linkButtonPrimary {
+  height: 24px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.linkButton { color: var(--dsw-alias-label-secondary); }
+.linkButtonPrimary { color: var(--dsw-alias-state-business-primary); font-weight: 600; }
+.linkButton:disabled, .linkButtonPrimary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@media (hover: hover) {
+  .linkButton:hover, .linkButtonPrimary:hover { background: var(--dsw-alias-interactive-bg-hover); }
+}
+
+.sectionTitle {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.activity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.activityRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  font-size: 13px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.activityText { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.activityTime { font-size: 12px; opacity: 0.7; white-space: nowrap; }
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-xl);
+  background: var(--dsw-alias-card-fill);
+}
+
+.composerActions { display: flex; justify-content: flex-end; }
+
+.primaryButton {
+  height: 28px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 6px;
+  background: var(--dsw-alias-state-business-primary);
+  color: var(--dsw-alias-label-on-color);
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.primaryButton:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.secondaryButton {
+  height: 26px;
+  padding: 0 12px;
+  border: 0.5px solid var(--dsw-alias-border-l1);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.muted { font-size: 13px; color: var(--dsw-alias-label-secondary); opacity: 0.8; }
+
+.inlineError {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-state-error-primary);
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+
+.rateNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 16px 18px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--dsw-alias-state-warn-tertiary);
+  color: var(--dsw-alias-state-warn-primary);
+}
+
+.rateNoticeBody { flex: 1; min-width: 0; }
+.rateNoticeTitle { font-size: 13px; font-weight: 600; line-height: 18px; }
+.rateNoticeText { font-size: 12px; line-height: 18px; user-select: text; }
+
+.errorBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 16px 18px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--dsw-alias-interactive-bg-hover-danger);
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.errorBannerBody { flex: 1; min-width: 0; }
+.errorBannerTitle { font-size: 13px; font-weight: 600; line-height: 18px; }
+.errorBannerText { font-size: 12px; line-height: 18px; user-select: text; overflow-wrap: anywhere; }
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 18px;
+  font-size: 13px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+/* Narrow viewports: the field row collapses to two columns and the title
+   action moves below the heading. */
+@media (max-width: 720px) {
+  .titleRow { flex-direction: column; align-items: stretch; gap: 10px; }
+  .title { font-size: 20px; line-height: 28px; }
+  .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scroll { padding: 12px 12px 20px; }
+  .crumb { padding: 8px 12px; }
+  .header { padding: 12px 12px 10px; }
+}

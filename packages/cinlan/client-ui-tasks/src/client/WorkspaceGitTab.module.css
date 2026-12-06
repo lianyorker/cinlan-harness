@@ -1,0 +1,635 @@
+/* The workspace-git page: a Codex-style changes view — diff on the left, file tree on the right. */
+
+.gitPage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding: 10px 10px 8px;
+  color: var(--dsw-alias-label-primary);
+  font-size: 12px;
+}
+
+/* ---- header ---- */
+
+.gitHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 2px 10px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.gitHeadSpacer { flex: 1; min-width: 0; }
+
+.gitPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+  height: 26px;
+  padding: 0 10px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: 13px;
+  background: var(--dsw-alias-card-fill);
+  color: var(--dsw-alias-label-primary);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.gitPillButton {
+  cursor: pointer;
+  color: var(--dsw-alias-label-secondary);
+}
+
+@media (hover: hover) {
+  .gitPillButton:hover { background: var(--dsw-alias-interactive-bg-hover); }
+}
+
+.gitPillBranch { font-weight: 600; overflow: hidden; text-overflow: ellipsis; color: var(--dsw-alias-label-primary); }
+.gitPillMuted { color: var(--dsw-alias-label-tertiary); }
+.gitPillLabel { overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+.gitAheadBehind { flex-shrink: 0; font-size: 11px; color: var(--dsw-alias-label-secondary); }
+
+.menuAnchor { display: block; min-width: 0; max-width: 100%; }
+
+.gitIconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .gitIconButton:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+}
+
+/* ---- two-column body ---- */
+
+.gitBody {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.gitDiffColumn {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0.5px solid var(--dsw-alias-border-l1);
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-base);
+}
+
+.gitTreeColumn.gitTreeHidden { display: none; }
+
+.gitStep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-right: 2px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+}
+
+.gitStep:disabled { opacity: 0.3; cursor: default; }
+
+@media (hover: hover) {
+  .gitStep:not(:disabled):hover { background: var(--dsw-alias-interactive-bg-hover); }
+}
+
+.gitNotice {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l1);
+  background: var(--dsw-alias-card-fill);
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11.5px;
+}
+
+.gitTreeColumn {
+  flex: 0 0 40%;
+  min-width: 170px;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-left: 10px;
+}
+
+/* ---- diff pane ---- */
+
+.gitFileBar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 0 10px 0 12px;
+  flex-shrink: 0;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l1);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.gitFileDir { color: var(--dsw-alias-label-tertiary); overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; min-width: 0; }
+.gitFileName { font-weight: 600; color: var(--dsw-alias-label-primary); }
+.gitFileBar .gitCounts { margin-left: auto; padding-left: 8px; }
+
+.gitDiffPane { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; container-type: inline-size; }
+
+.gitDiffActions {
+  display: flex;
+  gap: 2px;
+  padding: 3px 6px;
+  flex-shrink: 0;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l1);
+  background: var(--dsw-alias-card-fill);
+}
+
+.gitDiffPane > .gitDiff { flex: 1 1 0; min-height: 0; overflow-y: auto; padding-bottom: 6px; }
+
+.gitHunk { display: flex; flex-direction: column; margin-top: 6px; }
+.gitHunk:first-child { margin-top: 0; }
+
+button.gitHunkHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 22px;
+  padding: 0 10px 0 6px;
+  border: none;
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-secondary);
+  font-family: var(--dsw-alias-font-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  cursor: pointer;
+  text-align: left;
+}
+
+@media (hover: hover) {
+  button.gitHunkHeader:hover { color: var(--dsw-alias-label-primary); }
+}
+
+.gitHunkArrow { display: inline-flex; width: 11px; }
+.gitHunkRangeOld { color: var(--dsw-alias-code-diff-deleted); }
+.gitHunkRangeNew { color: var(--dsw-alias-code-diff-added); }
+
+.gitSplit { display: flex; }
+.gitSplitCol { flex: 1 1 0; min-width: 0; overflow: hidden; }
+.gitSplitCol + .gitSplitCol { border-left: 0.5px solid var(--dsw-alias-border-l1); }
+.gitSplitGap { display: block; height: 16px; background: var(--dsw-alias-interactive-bg-hover); }
+
+@container (max-width: 520px) {
+  .gitSplit { flex-direction: column; }
+  .gitSplitCol { flex: none; }
+  .gitSplitCol + .gitSplitCol { border-left: none; border-top: 0.5px solid var(--dsw-alias-border-l1); }
+}
+
+.gitLineAdded, .gitLineDeleted, .gitLineContext {
+  display: flex;
+  align-items: baseline;
+  height: 16px;
+  padding-right: 8px;
+  font-family: var(--dsw-alias-font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: pre;
+  border-left: 3px solid transparent;
+}
+
+.gitWrap.gitLineAdded, .gitWrap.gitLineDeleted, .gitWrap.gitLineContext { height: auto; padding-top: 1px; padding-bottom: 1px; }
+.gitWrap .gitLineText { white-space: pre-wrap; word-break: break-all; }
+
+.gitLineAdded { background: var(--dsw-alias-file-diff-added-bg); border-left-color: var(--dsw-alias-file-diff-added-marker); }
+.gitLineDeleted { background: var(--dsw-alias-file-diff-deleted-bg); border-left-color: var(--dsw-alias-file-diff-deleted-marker); }
+.gitLineContext { color: var(--dsw-alias-label-secondary); }
+
+.gitGutter {
+  flex-shrink: 0;
+  width: 44px;
+  padding-right: 10px;
+  text-align: right;
+  color: var(--dsw-alias-label-tertiary);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.gitLineAdded .gitGutter { color: var(--dsw-alias-file-diff-added-gutter); }
+.gitLineDeleted .gitGutter { color: var(--dsw-alias-file-diff-deleted-gutter); }
+
+.gitLineMark { flex-shrink: 0; width: 12px; color: var(--dsw-alias-label-tertiary); user-select: none; }
+.gitLineAdded .gitLineMark { color: var(--dsw-alias-code-diff-added); }
+.gitLineDeleted .gitLineMark { color: var(--dsw-alias-code-diff-deleted); }
+
+.gitLineText { flex: 1; min-width: 0; overflow: hidden; }
+
+.gitTokenChanged { font-weight: 600; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 2px; }
+.gitLineAdded .gitTokenChanged { background: var(--dsw-alias-state-success-tertiary); }
+.gitLineDeleted .gitTokenChanged { background: var(--dsw-alias-state-error-secondary); }
+
+.gitDiffNote { padding: 18px 10px; font-size: 12px; color: var(--dsw-alias-label-secondary); text-align: center; }
+
+/* ---- file tree ---- */
+
+.gitSearchWrap {
+  position: relative;
+  flex-shrink: 0;
+  margin-bottom: 6px;
+}
+
+.gitSearch {
+  box-sizing: border-box;
+  width: 100%;
+  height: 28px;
+  padding: 0 32px 0 10px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-base);
+  color: var(--dsw-alias-label-primary);
+  font-size: 12px;
+}
+
+.gitSearch::placeholder { color: var(--dsw-alias-label-tertiary); }
+.gitSearch:focus { outline: none; border-color: var(--dsw-alias-state-business-primary); }
+
+.gitSearchCount {
+  position: absolute;
+  right: 10px;
+  top: 7px;
+  font-size: 11px;
+  color: var(--dsw-alias-label-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.gitListMeta { flex-shrink: 0; padding: 0 4px 4px; font-size: 11px; color: var(--dsw-alias-label-tertiary); }
+
+.gitTreeScroll { flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+
+.gitTreeLevel { display: flex; flex-direction: column; gap: 1px; }
+
+.gitTreeLevel[data-depth]:not([data-depth='0']) {
+  margin-left: 13px;
+  padding-left: 6px;
+  border-left: 0.5px solid var(--dsw-alias-border-l1);
+}
+
+.gitTreeDir { display: flex; flex-direction: column; }
+
+.gitTreeDirRow, .gitTreeRow, .gitTreeRowSelected {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px 0 4px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.gitTreeDirRow { color: var(--dsw-alias-label-secondary); font-weight: 500; }
+
+@media (hover: hover) {
+  .gitTreeDirRow:hover, .gitTreeRow:hover { background: var(--dsw-alias-interactive-bg-hover); }
+}
+
+.gitTreeRowSelected { background: var(--dsw-alias-interactive-bg-active); }
+
+.gitTreeArrow, .gitTreeIndent { display: inline-flex; width: 12px; justify-content: center; flex-shrink: 0; }
+
+.gitTreeName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gitTreeCount { flex-shrink: 0; min-width: 18px; font-size: 11px; color: var(--dsw-alias-label-tertiary); font-variant-numeric: tabular-nums; text-align: right; }
+
+.gitViewedMark, .gitViewedButton { display: inline-flex; width: 14px; flex-shrink: 0; color: var(--dsw-alias-state-success-primary); }
+.gitViewedButton { opacity: 0; color: var(--dsw-alias-label-tertiary); cursor: pointer; }
+.gitTreeRow:hover .gitViewedButton, .gitTreeRowSelected .gitViewedButton { opacity: 1; }
+
+.gitDotModified, .gitDotAdded, .gitDotDeleted, .gitDotRenamed, .gitDotConflicted {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.gitDotModified { background: var(--dsw-alias-state-warn-primary); }
+.gitDotAdded { background: var(--dsw-alias-state-success-primary); }
+.gitDotDeleted { background: var(--dsw-alias-state-error-primary); }
+.gitDotRenamed { background: var(--dsw-alias-state-business-primary); }
+.gitDotConflicted { background: var(--dsw-alias-state-error-primary); }
+
+.gitGroupHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-secondary);
+}
+
+
+/* ---- shared counts and states ---- */
+
+.gitCounts { display: inline-flex; gap: 5px; flex-shrink: 0; font-variant-numeric: tabular-nums; font-size: 11px; }
+.gitAdded { color: var(--dsw-alias-state-success-primary); }
+.gitDeleted { color: var(--dsw-alias-state-error-primary); }
+.gitCountMuted { color: var(--dsw-alias-label-tertiary); font-size: 11px; }
+
+.gitEmpty {
+  padding: 24px 12px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-tertiary);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.gitDiffColumn > .gitEmpty { margin: auto; }
+
+/* ---- staging and commit ---- */
+
+.gitStageCell,
+.gitStageCellChecked {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 4px;
+  background: var(--dsw-alias-card-fill);
+  color: var(--dsw-alias-label-primary);
+  cursor: pointer;
+}
+
+.gitStageCellChecked {
+  border-color: transparent;
+  background: var(--dsw-alias-interactive-bg-active);
+}
+
+.gitCommitBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 8px 4px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2);
+}
+
+.gitCommitInput {
+  width: 100%;
+  min-height: 54px;
+  resize: vertical;
+  padding: 6px 8px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: 8px;
+  background: var(--dsw-alias-card-fill);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  line-height: 18px;
+}
+
+.gitCommitInput:focus {
+  outline: none;
+  border-color: var(--dsw-alias-border-l1);
+}
+
+.gitCommitBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.gitCommitCount,
+.gitCommitDone,
+.gitCommitError {
+  font-size: 11px;
+  color: var(--dsw-alias-label-secondary);
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+
+.gitLinkButton {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.gitLinkButton:disabled { cursor: default; opacity: 0.6; }
+
+@media (hover: hover) {
+  .gitLinkButton:not(:disabled):hover { color: var(--dsw-alias-label-primary); }
+}
+
+.gitCommitButton {
+  height: 24px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 12px;
+  background: var(--dsw-alias-label-primary);
+  color: var(--dsw-alias-card-fill);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gitCommitButton:disabled { cursor: default; opacity: 0.5; }
+
+.gitCommitDone { color: var(--dsw-alias-state-success-primary); }
+
+.gitCommitError { color: var(--dsw-alias-state-warn-primary); }
+
+.gitStageButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-right: 2px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: 4px;
+  background: var(--dsw-alias-card-fill);
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .gitStageButton:hover { color: var(--dsw-alias-label-primary); background: var(--dsw-alias-interactive-bg-hover); }
+}
+
+.gitMinusGlyph {
+  display: block;
+  width: 8px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+/* ---- stacked per-file diffs ---- */
+
+.gitDiffScroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.gitFileSection {
+  border-bottom: 0.5px solid var(--dsw-alias-border-l1);
+}
+
+.gitFileHead,
+.gitFileHeadActive {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  background: var(--dsw-alias-card-fill);
+  color: var(--dsw-alias-label-primary);
+  font-size: 12px;
+  white-space: nowrap;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gitFileHeadActive { background: var(--dsw-alias-interactive-bg-active); }
+
+/* The file name and its counts keep their width; the directory path yields first. */
+.gitFileHead .gitFileName,
+.gitFileHeadActive .gitFileName,
+.gitFileHead .gitCounts,
+.gitFileHeadActive .gitCounts { flex-shrink: 0; }
+.gitFileHead .gitCounts,
+.gitFileHeadActive .gitCounts { padding-left: 8px; }
+
+@media (hover: hover) {
+  .gitFileHead:hover { background: var(--dsw-alias-interactive-bg-hover); }
+}
+
+.gitGap {
+  padding: 2px 10px;
+  margin-top: 6px;
+  border-radius: 4px;
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 11px;
+}
+
+.gitConfirm {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 0.5px solid var(--dsw-alias-state-warn-primary);
+  border-radius: 8px;
+}
+
+.gitConfirmText {
+  flex: 1 1 200px;
+  min-width: 0;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+}
+
+/* A narrow file tree gives the file name the room the counts and the row indent would take. */
+.gitTreeColumn { container-type: inline-size; }
+
+@container (max-width: 320px) {
+  .gitTreeRow .gitCounts,
+  .gitTreeRowSelected .gitCounts,
+  .gitTreeRow .gitTreeIndent,
+  .gitTreeRowSelected .gitTreeIndent { display: none; }
+}
+
+/* In the stacked list a section is as tall as its diff; the single-pane scroll rules do not apply. */
+.gitFileSection .gitDiffPane,
+.gitFileSection .gitDiffPane > .gitDiff { flex: none; overflow: visible; }
+
+.gitModeNotice {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l1);
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11.5px;
+}
+
+/* A narrow diff column truncates the focused path instead of letting it run under the file tree. */
+.gitFileBar { min-width: 0; overflow: hidden; }
+.gitFileBar .gitFileName { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* The unchanged-lines bar is the one separator between hunks: thin, quiet, not a control. */
+.gitFileSection .gitGap { padding: 1px 8px; margin-top: 0; background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-tertiary); font-size: 10.5px; line-height: 16px; border-radius: 0; }
+.gitFileSection .gitHunk { margin-top: 0; }
+
+/* The splitter between the diff and the file tree: drag it to resize the tree. */
+.gitSplitter {
+  flex-shrink: 0;
+  width: 6px;
+  margin-left: -3px;
+  cursor: col-resize;
+  border-radius: 3px;
+}
+
+.gitSplitter:hover, .gitSplitter:active { background: var(--dsw-alias-interactive-bg-hover); }
+
+/* A file marked viewed reads as done: its name steps back and the mark stays. */
+.gitRowViewed .gitTreeName { color: var(--dsw-alias-label-secondary); }
+
+/* The last fetch, pull, or push outcome, as git reported it. */
+.gitSyncNote,
+.gitSyncNoteError {
+  flex-shrink: 0;
+  max-height: 72px;
+  overflow: auto;
+  margin: 0 2px 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--dsw-alias-card-fill);
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+.gitSyncNoteError { color: var(--dsw-alias-state-warn-primary); }
