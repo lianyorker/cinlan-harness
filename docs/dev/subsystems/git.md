@@ -2,7 +2,9 @@
 
 English | [中文](git.zh.md)
 
-The [`clh-git`](../../packages/cinlan/cinlan-git/README.md) package is the read-only Git capability seam. It is a Service Definition: an abstract `GitRuntime` that provides `ctx.git` and owns no implementation. Providers supply repository resolution and the read paths a coding surface needs; consumers such as a sidebar or an AI commit flow read through the same contract instead of shelling out.
+> 状态（2026-12-07）：`clh-git` 与 `clh-git-local` 已删除——从未挂载，工作区 Git 由 `packages/api/workspace-git` 实现；当前文档见 [docs/subsystems/git.md](../../subsystems/git.md)。下文保留为历史记录。
+
+The `clh-git` package was the read-only Git capability seam. It is a Service Definition: an abstract `GitRuntime` that provides `ctx.git` and owns no implementation. Providers supply repository resolution and the read paths a coding surface needs; consumers such as a sidebar or an AI commit flow read through the same contract instead of shelling out.
 
 ## Contract
 

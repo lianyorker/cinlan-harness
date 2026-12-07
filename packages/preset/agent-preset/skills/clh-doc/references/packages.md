@@ -9,7 +9,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | Package | Config | Description |
 |---|---|---|
 | `@cinlan/clh-cinlan-account` | yes | Sign in to Cinlan and manage account credentials and notifications |
-| `@cinlan/clh-cinlan-auth` | no | Cinlan request authentication (ctx.deepseekAuth): choose between the API key and the account sign-in for one Cinlan API request and release its headers |
+| `@cinlan/clh-cinlan-auth` | no | Cinlan request authentication (ctx.cinlanAuth): choose between the API key and the account sign-in for one Cinlan API request and release its headers |
 
 ## acp
 
@@ -30,6 +30,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@cinlan/clh-api-terminal-controller` | yes | Session-owned interactive terminals with shell discovery, screen recovery and typed Remote control |
 | `@cinlan/clh-api-workspace-controller` | yes | Workspace Remote commands and reconnect-safe state transport |
 | `@cinlan/clh-api-workspace-files` | yes | Workspace file service and Client resource provider: bounded reads, directory listing, and live metadata over the workspaceFiles Remote namespace |
+| `@cinlan/clh-api-workspace-git` | yes | Workspace uncommitted-change Remote namespace: live git status with per-file unified diffs for the web GUI |
 
 ## attachment
 
@@ -60,6 +61,15 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@cinlan/clh-headless` | yes | The clh one-shot bundle: a direct core Agent/Session runner over clh-base with no Host, HTTP, or browser layer |
 | `@cinlan/clh-sdk-app` | yes | The clh SDK profile bundle: stdio JSON-RPC serving and process lifecycle over clh-base |
 | `@cinlan/clh-web-app` | yes | The clh browser-surface bundle: the web patch layer over clh-base plus the runtime glue plugin (frontend dist serving, bash runtime variables, URL line) |
+
+## cinlan
+
+| Package | Config | Description |
+|---|---|---|
+| `@cinlan/cinlan-account` | no | Cinlan account & relay gateway composition layer: one cinlan-api route through api.cinlan.online plus cinlan-official defaults, shipped as a patch-only profile bundle |
+| `@cinlan/cinlan-tasks-bundle` | no | Cinlan task-source composition layer: mounts the cinlanTasks host service and the Tasks sidebar panel as a patch-only profile bundle |
+| `@cinlan/clh-cinlan-tasks` | yes | Task-source service (ctx.cinlanTasks): GitHub issue browsing through the gh CLI over the cinlanTasks Remote namespace |
+| `@cinlan/clh-client-ui-tasks` | no | Tasks main panel: GitHub issue browsing across the registered workspaces, over the cinlanTasks Remote namespace |
 
 ## client
 
@@ -224,6 +234,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
+| `@cinlan/clh-cinlan-chat-import` | yes | Import Cinlan chat exports as stored Sessions in a chosen Workspace |
 | `@cinlan/clh-client-ui-connectors` | no | Plugins page tab that lists, installs, and opens the official connectors and manages custom MCP servers |
 | `@cinlan/clh-client-ui-office-frame-forwarding` | yes | Experimental Desktop Office native read-only preview |
 | `@cinlan/clh-client-ui-read-aloud` | no | Read assistant replies aloud from the message action row |
@@ -232,7 +243,6 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@cinlan/clh-cua-macos` | yes | macOS native provider for shared Computer Use application and window objects |
 | `@cinlan/clh-cua-mcp` | yes | Computer Use as an MCP stdio server: a clh profile bundle that exposes cua_run_code to external agent harnesses |
 | `@cinlan/clh-cua-windows` | yes | Windows C# computer use through shared application and window objects |
-| `@cinlan/clh-cinlan-chat-import` | yes | Import Cinlan chat exports as stored Sessions in a chosen Workspace |
 | `@cinlan/clh-environment` | yes | Runs tool-owned functions in provider-managed execution processes, with calls back to host handlers |
 | `@cinlan/clh-environment-local` | yes | Local execution environment provider using a managed Node process |
 | `@cinlan/clh-environment-ssh` | yes | OpenSSH transport for the execution environment, with strict host-key checking |
@@ -479,7 +489,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@cinlan/clh-bash-sandbox` | yes | Sandbox-consuming implementation of the Cinlan Harness bash executor seam (confines every command via ctx.sandbox, reports denial/enforcement result facts) |
 | `@cinlan/clh-pwsh-local` | yes | Local PowerShell implementation of the Cinlan Harness bash executor seam |
 | `@cinlan/clh-pwsh-sandbox` | yes | Sandbox-consuming implementation of the Cinlan Harness PowerShell executor seam (confines every command via ctx.sandbox, reports denial/enforcement result facts) |
-| `@cinlan/clh-shell-env` | yes | Tool-independent managed DSH_* shell environment registry |
+| `@cinlan/clh-shell-env` | yes | Tool-independent managed CLH_* shell environment registry |
 | `@cinlan/clh-tool-bash` | yes | Model-facing bash tool with optional generic background-job and sandbox-escalation support |
 | `@cinlan/clh-tool-bash-persistent` | yes | Model-facing owner-scoped persistent Bash tool backed by the Harness PTY service |
 | `@cinlan/clh-tool-pwsh` | yes | Model-facing pwsh tool over the bash executor seam |
@@ -527,8 +537,8 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@cinlan/clh-subagent` | yes | Abstract subagent seam (ctx.subagents): named-provider registry for delegating to child agents |
 | `@cinlan/clh-subagent-acp` | yes | Out-of-process ACP subagent backend: drives a child agent in a spawned subprocess over the Agent Client Protocol |
 | `@cinlan/clh-subagent-claude-code` | yes | One-shot Claude Code subagent provider over the official Agent SDK |
-| `@cinlan/clh-subagent-codex` | yes | One-shot Codex subagent provider over the official app-server protocol |
 | `@cinlan/clh-subagent-clh-sdk` | yes | Out-of-process SDK subagent backend: drives a child Cinlan Harness runtime subprocess over stdio JSON-RPC through the TypeScript SDK client |
+| `@cinlan/clh-subagent-codex` | yes | One-shot Codex subagent provider over the official app-server protocol |
 | `@cinlan/clh-subagent-fork-in-process` | yes | In-process fork subagent backend: runs a child agent seeded with a prefix of the parent's log |
 | `@cinlan/clh-subagent-spawn-in-process` | yes | In-process spawn subagent backend: runs a fresh child agent on ctx.agents |
 | `@cinlan/clh-tool-subagent` | yes | Model-facing subagent delegation tool over the ctx.subagents seam |

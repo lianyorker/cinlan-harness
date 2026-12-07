@@ -179,9 +179,10 @@ flowchart LR
   pkg_cinlan_account["cinlan-account"]
   svc_cinlanAccount["ctx.cinlanAccount<br/>Cinlan account"]
   pkg_llm_cinlan_account["llm-cinlan-account"]
-  pkg_cinlan_git["cinlan-git"]
-  svc_git["ctx.git<br/>Read-only Git"]
-  pkg_cinlan_git_local["cinlan-git-local"]
+  pkg_cinlan_tasks["cinlan-tasks"]
+  svc_cinlanTasks["ctx.cinlanTasks<br/>Cinlan task sources"]
+  pkg_workspace_git["workspace-git"]
+  svc_workspaceGit["ctx.workspaceGit<br/>Workspace git"]
   svc_cinlanAuth["ctx.cinlanAuth<br/>Cinlan request authentication"]
   pkg_llm_cinlan_api_key["llm-cinlan-api-key"]
   pkg_web_cinlan_api["web-cinlan-api"]
@@ -390,9 +391,8 @@ flowchart LR
   pkg_cinlan_account --> svc_cinlanAccount
   pkg_cinlan_auth --> svc_cinlanAuth
   pkg_cinlan_chat_import --> svc_cinlanChatImport
-  pkg_cinlan_git --> svc_git
-  pkg_cinlan_git_local --> svc_git
   pkg_cinlan_llm_api_extensions --> svc_cinlanLlmApiExtensions
+  pkg_cinlan_tasks --> svc_cinlanTasks
   pkg_cli_account --> svc_cliAccounts
   pkg_client_config --> svc_config
   pkg_client_connection --> svc_connection
@@ -556,6 +556,7 @@ flowchart LR
   pkg_working_directory --> svc_workingDirectory
   pkg_workspace --> svc_workspaceRegistry
   pkg_workspace_changes --> svc_workspaceChanges
+  pkg_workspace_git --> svc_workspaceGit
   svc_actionCards --> pkg_client_ui_action_cards
   svc_actionCards --> pkg_creation_recommendations
   svc_agentDefaultModel --> pkg_api_session_controller
@@ -807,7 +808,8 @@ flowchart LR
 | `ctx.subagentModelSelection` | `core` | [`tool-subagent`](../packages/subagent/tool-subagent) | - | [`tool-subagent`](../packages/subagent/tool-subagent) | - | Owns the default-off settings namespace that Agent-scoped delegation tools sample when composing a new top-level Session. |
 | `ctx.credentials` | `seam` | [`credentials`](../packages/credentials/credentials) | [`credentials-local`](../packages/credentials/credentials-local) | [`api-settings-controller`](../packages/api/settings-controller), [`cinlan-auth`](../packages/account/cinlan-auth), [`llm-pi-ai`](../packages/llm/llm-pi-ai) | - | Configuration carries references to secrets; providers own the values. Consumers resolve per operation, so a rotated credential reaches the very next request; the settings controller exposes value-free views and write-only storage. |
 | `ctx.cinlanAccount` | `service` | [`cinlan-account`](../packages/account/cinlan-account) | - | [`cinlan-auth`](../packages/account/cinlan-auth), [`llm-cinlan-account`](../packages/llm/llm-cinlan-account) | - | The Host owns browser authorization and local credentials and releases per-request credentials to Cinlan request authentication; the account model route registers its running-task report, and UI consumers receive state without tokens. |
-| `ctx.git` | `service` | [`cinlan-git`](../packages/cinlan/cinlan-git) | [`cinlan-git-local`](../packages/cinlan/cinlan-git-local) | - | - | The seam is a Service Definition only: an abstract GitRuntime with four read paths — resolveRepository, status, diff, and log. Providers supply repository resolution and the read paths a coding surface needs; write operations, publishing, and worktree isolation are separate consumers and providers and do not widen this contract. |
+| `ctx.cinlanTasks` | `service` | [`cinlan-tasks`](../packages/cinlan/cinlan-tasks) | - | - | - | Serves the cinlanTasks Remote namespace: GitHub, GitLab, and Gitee repository detection, issue pages, the assigned view, GitLab merge requests, issue edits, and the durable issue-to-session links in its own storage domain. |
+| `ctx.workspaceGit` | `service` | `workspace-git` | - | - | - | Serves the workspaceGit Remote namespace: the uncommitted snapshot and per-file diffs of a registered workspace through bounded git commands, with stage, unstage, discard, hunk-level stage and reversal, commit, fetch, pull, and push. |
 | `ctx.cinlanAuth` | `service` | [`cinlan-auth`](../packages/account/cinlan-auth) | - | [`llm-cinlan-account`](../packages/llm/llm-cinlan-account), [`llm-cinlan-api-key`](../packages/llm/llm-cinlan-api-key), [`web-cinlan-api`](../packages/web/web-cinlan-api), [`web-search-cinlan`](../packages/web/web-search-cinlan) | - | Every Cinlan API consumer names the credential kinds its API accepts; the service orders the API key and the account sign-in by billing, binds each to its deployment, and releases request headers. |
 | `ctx.authorization` | `seam` | [`authorization`](../packages/credentials/authorization) | - | [`llm-pi-ai`](../packages/llm/llm-pi-ai) | - | Flows are registered by the plugin that knows how to obtain one credential and keyed by the record they write; the seam owns the conversation and the one-attempt-per-key lifecycle, never the protocol. |
 | `ctx.productAnalytics` | `service` | [`client-product-analytics`](../packages/client/product-analytics) | - | - | - | Accepts selected Desktop events, enriches available login identity, and observes live compaction under the live Host collection policy. |
@@ -844,7 +846,7 @@ flowchart LR
 | `ctx.ssh` | `core` | [`ssh`](../packages/ssh/ssh) | - | [`fs-ssh`](../packages/ssh/fs-ssh), [`subprocess-ssh`](../packages/ssh/subprocess-ssh), [`sandbox-ssh`](../packages/ssh/sandbox-ssh) | - | Owns one authenticated OpenSSH connection, installed helper identity, independent program streams and disconnect cleanup for the paired remote providers. |
 | `ctx.subprocess` | `seam` | [`subprocess`](../packages/subprocess/subprocess) | [`subprocess-local`](../packages/subprocess/subprocess-local), [`subprocess-ssh`](../packages/ssh/subprocess-ssh) | [`bash-local`](../packages/shell/bash-local), [`bash-sandbox`](../packages/shell/bash-sandbox), [`terminal-bash`](../packages/terminal/terminal-bash), [`lsp-stdio`](../packages/lsp/lsp-stdio), [`subagent-acp`](../packages/subagent/subagent-acp), [`subagent-codex`](../packages/subagent/subagent-codex), [`subagent-claude-code`](../packages/subagent/subagent-claude-code) | - | The bash executors, the PTY shell backend, the LSP host, and the out-of-process ACP, Codex, and Claude Code subagent backends spawn through ctx.subprocess; the service owns process coordinates, tree/session lifetime, stdio dispositions, terminal mechanics, and kill escalation. |
 | `ctx.shell` | `seam` | [`shell`](../packages/shell/shell) | [`bash-local`](../packages/shell/bash-local), [`bash-sandbox`](../packages/shell/bash-sandbox), [`pwsh-local`](../packages/shell/pwsh-local) | [`tool-bash`](../packages/shell/tool-bash), [`tool-pwsh`](../packages/shell/tool-pwsh), [`hooks-claude-code`](../packages/experimental/hooks-claude-code), [`hooks-codex`](../packages/experimental/hooks-codex) | - | The model-facing shell tools and hook bridges consume this seam; sandboxed, remote, or PowerShell executors replace bash-local without touching them. |
-| `ctx.shellEnv` | `core` | [`shell-env`](../packages/shell/shell-env) | - | [`tool-bash`](../packages/shell/tool-bash), [`tool-pwsh`](../packages/shell/tool-pwsh) | - | Plugins declare effect-scoped DSH_* facts; each shell tool collects one trusted snapshot per execution and its executor rebuilds the namespace. |
+| `ctx.shellEnv` | `core` | [`shell-env`](../packages/shell/shell-env) | - | [`tool-bash`](../packages/shell/tool-bash), [`tool-pwsh`](../packages/shell/tool-pwsh) | - | Plugins declare effect-scoped CLH_* facts; each shell tool collects one trusted snapshot per execution and its executor rebuilds the namespace. |
 | `ctx.terminals` | `seam` | [`terminal`](../packages/terminal/terminal) | [`terminal-bash`](../packages/terminal/terminal-bash), [`terminal-panel`](../packages/experimental/terminal-panel) | [`tool-terminal`](../packages/experimental/tool-terminal) | - | The registry owns exact-Agent session identity and cleanup; backends own terminal mechanics, while tool-terminal exposes the owner-scoped model tools. |
 | `ctx.sandbox` | `seam` | [`sandbox`](../packages/sandbox/sandbox) | [`sandbox-local`](../packages/sandbox/sandbox-local), [`sandbox-ssh`](../packages/ssh/sandbox-ssh) | [`bash-sandbox`](../packages/shell/bash-sandbox), [`terminal-bash`](../packages/terminal/terminal-bash), [`api-terminal-controller`](../packages/api/terminal-controller) | - | Consumers hand over the exact argv they are about to spawn; same-world backends wrap it under a per-call policy and report enforcement. |
 | `ctx.sandboxPolicy` | `core` | [`sandbox-policy`](../packages/sandbox/sandbox-policy) | - | [`bash-sandbox`](../packages/shell/bash-sandbox), [`fs-sandbox`](../packages/fs/fs-sandbox), [`terminal-bash`](../packages/terminal/terminal-bash), [`terminal-panel`](../packages/experimental/terminal-panel) | - | The one home for the deployment default mode + workspace root; only the sandboxed executor and provider read the service (the tool layers use the pure `sandbox/mode` fold it also exports). Both enforcing families read it so bash and fs cannot confine to different roots. |

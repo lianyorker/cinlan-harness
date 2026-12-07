@@ -338,8 +338,7 @@
     "scripts/client-bundle-purity.spec.ts"
   ],
   "references": [
-    { "path": "./packages/cinlan/cinlan-git" },
-    { "path": "./packages/cinlan/cinlan-git-local" },
+    { "path": "./packages/cinlan/cinlan-account" },
     { "path": "./packages/cinlan/cinlan-tasks/tsconfig.host.json" },
     { "path": "./packages/cinlan/cinlan-tasks-bundle" },
     { "path": "./packages/experimental/im-bundle" },

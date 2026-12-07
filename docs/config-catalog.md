@@ -418,6 +418,40 @@ export interface SearchLimits {
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-api-workspace-files -->
 
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-api-workspace-git -->
+<a id="cinlanclh-api-workspace-git"></a>
+
+## `@cinlan/clh-api-workspace-git`
+
+- `inject`: `subprocess` · `workspaceRegistry`
+- `refs`: `Volatile` (`@cinlan/cordis`)
+- `source`: [`packages/api/workspace-git/src/index.ts:45`](../packages/api/workspace-git/src/index.ts)
+
+```ts config-catalog
+/** Deployment-controlled limits of the working-tree read; the four the settings page edits are volatile. */
+export interface Config {
+  /** git executable name or path resolved by the active subprocess provider. */
+  readonly gitExecutable: Volatile<string>
+  /** Maximum entries one snapshot lists; the complete count still reports. */
+  readonly maxEntries: Volatile<number>
+  /** Maximum bytes of one untracked file counted for line stats. */
+  readonly maxUntrackedBytes: Volatile<number>
+  /** Maximum captured stdout bytes for one command. */
+  readonly maxOutputBytes: number
+  /** Milliseconds allowed for graceful subprocess termination. */
+  readonly graceMs: number
+  /** Wall-clock bound for one command. */
+  readonly timeoutMs: Volatile<number>
+  /** Maximum UTF-8 bytes of one commit message. */
+  readonly maxCommitMessageBytes: number
+  /** Commits the history read lists, newest first. */
+  readonly historyLimit: Volatile<number>
+  /** Wall-clock bound for one fetch, pull, or push; network answers this long count as failure. */
+  readonly networkTimeoutMs: number
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-api-workspace-git -->
+
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-attachment-local -->
 <a id="cinlanclh-attachment-local"></a>
 
@@ -576,28 +610,58 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-cinlan-chat-import -->
 
-<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-git-local -->
-<a id="cinlanclh-cinlan-git-local"></a>
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-tasks -->
+<a id="cinlanclh-cinlan-tasks"></a>
 
-## `@cinlan/clh-cinlan-git-local`
+## `@cinlan/clh-cinlan-tasks`
 
-- `inject`: `subprocess`
-- `source`: [`packages/cinlan/cinlan-git-local/src/index.ts:9`](../packages/cinlan/cinlan-git-local/src/index.ts)
+- `inject`: `subprocess` · `workspaceRegistry` · `storageDomain`
+- `refs`: `Volatile` (`@cinlan/cordis`)
+- `source`: [`packages/cinlan/cinlan-tasks/src/index.ts:57`](../packages/cinlan/cinlan-tasks/src/index.ts)
 
 ```ts config-catalog
-/** Deployment-controlled local Git command and observation limits. */
+/** Deployment-controlled CLI names and observation limits. */
 export interface Config {
-  /** Git executable name or path resolved by the active subprocess provider. */
-  executable: string
-  /** Maximum captured stdout or stderr bytes for one observation. */
-  maxOutputBytes: number
-  /** Maximum commit count accepted from one log request. */
-  maxLogEntries: number
+  /** gh executable name or path resolved by the active subprocess provider. */
+  readonly ghExecutable: string
+  /** git executable used for local remote detection only. */
+  readonly gitExecutable: string
+  /** Maximum captured stdout or stderr bytes for one command. */
+  readonly maxOutputBytes: number
+  /** Issues requested per page, passed as the API's per_page. */
+  readonly perPage: number
   /** Milliseconds allowed for graceful subprocess termination. */
-  graceMs: number
+  readonly graceMs: number
+  /** Wall-clock bound for one command; network answers this long count as failure. */
+  readonly timeoutMs: number
+  /** GitLab REST API base URL; self-hosted deployments point this at their host. */
+  readonly gitlabApiBaseUrl: string
+  /** Environment variable that carries the GitLab personal access token, when set. */
+  readonly gitlabTokenEnv: Volatile<string>
+  /** Gitee REST API base URL; self-hosted deployments point this at their host. */
+  readonly giteeApiBaseUrl: string
+  /** Environment variable that carries the Gitee personal access token, when set. */
+  readonly giteeTokenEnv: Volatile<string>
+  /** Providers the task panel offers; the settings page edits the list and the panel reads it. */
+  readonly visibleProviders: Volatile<readonly TasksProviderId[]>
+  /** Provider the task panel opens on. The settings page keeps it inside {@link visibleProviders}. */
+  readonly defaultProvider: Volatile<TasksProviderId>
+  /** Local directories of issue repositories, as `owner/name` pairs; the issue-to-session flow opens Sessions there. */
+  readonly repoPaths: Volatile<readonly TasksRepoPath[]>
+}
+
+/** One provider id of {@link TASK_PROVIDER_IDS}. */
+export type TasksProviderId = typeof TASK_PROVIDER_IDS[number]
+
+/** One repository's local directory, for opening Sessions from its issues. */
+export interface TasksRepoPath {
+  /** The repository as `owner/name`. */
+  readonly repo: string
+  /** Absolute path of its local clone on the Host. */
+  readonly path: string
 }
 ```
-<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-git-local -->
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-tasks -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-cli-account -->
 <a id="cinlanclh-cli-account"></a>
@@ -6203,6 +6267,8 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 <!-- BEGIN GENERATED config-catalog:no-config -->
 | `package` | `inject` | `source` |
 | --- | --- | --- |
+| `@cinlan/cinlan-account` | — | [`packages/cinlan/cinlan-account/src/index.ts`](../packages/cinlan/cinlan-account/src/index.ts) |
+| `@cinlan/cinlan-tasks-bundle` | — | [`packages/cinlan/cinlan-tasks-bundle/src/index.ts`](../packages/cinlan/cinlan-tasks-bundle/src/index.ts) |
 | `@cinlan/clh-acp-app` | `cmdlineArgs` | [`packages/bundle/acp-app/src/index.ts`](../packages/bundle/acp-app/src/index.ts) |
 | `@cinlan/clh-agent` | `sessionProjections` | [`packages/core/agent/src/index.ts`](../packages/core/agent/src/index.ts) |
 | `@cinlan/clh-api-remote-access` | — | [`packages/api/remote-access/src/index.ts`](../packages/api/remote-access/src/index.ts) |
@@ -6276,6 +6342,7 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@cinlan/clh-client-ui-skill` | — | [`packages/client/ui-skill/src/index.ts`](../packages/client/ui-skill/src/index.ts) |
 | `@cinlan/clh-client-ui-slots` | — | [`packages/client/ui-slots/src/index.js`](../packages/client/ui-slots/src/index.js) |
 | `@cinlan/clh-client-ui-subagent` | — | [`packages/client/ui-subagent/src/index.ts`](../packages/client/ui-subagent/src/index.ts) |
+| `@cinlan/clh-client-ui-tasks` | — | [`packages/cinlan/client-ui-tasks/src/index.ts`](../packages/cinlan/client-ui-tasks/src/index.ts) |
 | `@cinlan/clh-client-ui-tool` | — | [`packages/client/ui-tool/src/index.ts`](../packages/client/ui-tool/src/index.ts) |
 | `@cinlan/clh-client-ui-user-questions` | — | [`packages/client/ui-user-questions/src/index.ts`](../packages/client/ui-user-questions/src/index.ts) |
 | `@cinlan/clh-client-ui-workflow-run` | — | [`packages/client/ui-workflow-run/src/index.ts`](../packages/client/ui-workflow-run/src/index.ts) |
@@ -6346,7 +6413,6 @@ Abstract service classes — a deployment loads a concrete implementation packag
 | `package` | `class` | `inject` | `source` |
 | --- | --- | --- | --- |
 | `@cinlan/clh-attachment` | `AttachmentStore` | — | [`packages/attachment/attachment/src/index.ts`](../packages/attachment/attachment/src/index.ts) |
-| `@cinlan/clh-cinlan-git` | `GitRuntime` | — | [`packages/cinlan/cinlan-git/src/index.ts`](../packages/cinlan/cinlan-git/src/index.ts) |
 | `@cinlan/clh-compaction` | `CompactionEngine` | — | [`packages/compaction/compaction/src/index.ts`](../packages/compaction/compaction/src/index.ts) |
 | `@cinlan/clh-credentials` | `CredentialProvider` | — | [`packages/credentials/credentials/src/index.ts`](../packages/credentials/credentials/src/index.ts) |
 | `@cinlan/clh-file-reference` | `FileReferenceService` | — | [`packages/context/file-reference/src/index.ts`](../packages/context/file-reference/src/index.ts) |

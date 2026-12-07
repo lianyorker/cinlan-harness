@@ -540,8 +540,6 @@
       "@cinlan/clh-chunked-list": ["./packages/util/chunked-list/src"],
       "@cinlan/clh-cinlan-auth": ["./packages/account/cinlan-auth/src"],
       "@cinlan/clh-cinlan-chat-import": ["./packages/experimental/cinlan-chat-import/src"],
-      "@cinlan/clh-cinlan-git": ["./packages/cinlan/cinlan-git/src"],
-      "@cinlan/clh-cinlan-git-local": ["./packages/cinlan/cinlan-git-local/src"],
       "@cinlan/clh-cinlan-llm-api-extensions": ["./packages/llm/cinlan-llm-api-extensions/src"],
       "@cinlan/clh-cinlan-tasks": ["./packages/cinlan/cinlan-tasks/src"],
       "@cinlan/clh-client-ui-read-aloud": ["./packages/experimental/client-ui-read-aloud/src"],

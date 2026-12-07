@@ -2,7 +2,9 @@
 
 [English](git.md) | 中文
 
-[`clh-git`](../../packages/cinlan/cinlan-git/README.md) 包是只读 Git 能力缝。它是**服务定义**：抽象类 `GitRuntime` 提供 `ctx.git`，自身不含实现。Provider 提供仓库定位与编码界面所需的读路径；侧栏、AI Commit 之类的 Consumer 都通过同一契约读取，而不是各自 shell 出去。
+> 状态（2026-12-07）：`clh-git` 与 `clh-git-local` 已删除——从未挂载，工作区 Git 由 `packages/api/workspace-git` 实现；当前文档见 [docs/subsystems/git.zh.md](../../subsystems/git.md)。下文保留为历史记录。
+
+`clh-git` 包曾是只读 Git 能力缝。它是**服务定义**：抽象类 `GitRuntime` 提供 `ctx.git`，自身不含实现。Provider 提供仓库定位与编码界面所需的读路径；侧栏、AI Commit 之类的 Consumer 都通过同一契约读取，而不是各自 shell 出去。
 
 ## 契约
 

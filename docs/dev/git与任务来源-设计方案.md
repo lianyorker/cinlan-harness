@@ -213,4 +213,6 @@ issue 选取器里该 issue 显示"已关联会话"，点击可续（模型 C �
 
 **与设计的差异**：AI 生成提交信息（切片 2）未做；新建会话菜单里的「从 issue 开始」入口未做，由任务面板的开工按钮承担；GitLab 与 Gitee 比设计（只写 GitHub）多接入了两家；切片 5（worktree）未做。
 
+**清理**（2026-12-07）：`packages/cinlan/cinlan-git` 与 `packages/cinlan/cinlan-git-local` 已删除——从未挂载，§2.2 列的「死因」成立，工作区 Git 由 `packages/api/workspace-git` 承担；`docs/subsystems/git.md` 改为记录 `workspaceGit` 与 `cinlanTasks` 两个服务。
+
 **仍未解决**：「上一轮」只能看到本次运行期间完成的轮次。`workspace/changes` 会话事件只记录轮次号，改动文件列表留在 Host 内存里；要支持本次运行之前的轮次，需要给会话事件增加字段，走持久化变更流程。

@@ -25,3 +25,23 @@ tsconfig.base.json  # Cinlan: path aliases of the new packages, required by veri
 tsconfig.client.json  # Cinlan: client project references for cinlan-tasks and client-ui-tasks
 tsconfig.host.json  # Cinlan: host project references for workspace-git, cinlan-tasks, and cinlan-tasks-bundle
 scripts/product-package-policy.ts  # Cinlan: optional roles for the profile-stacked cinlan-account and task-source packages
+scripts/gen-cordis-catalog.ts  # Cinlan: drops the type-ownership entries of the removed cinlan-git packages
+scripts/gen-doc-graphs.ts  # Cinlan: drops the seam-graph entry of the removed cinlan-git packages
+docs/config-catalog.md  # Cinlan: regenerated after the cinlan-git packages were removed
+docs/capability-seams.md  # Cinlan: regenerated after the cinlan-git packages were removed
+D packages/cinlan/cinlan-git/README.md  # Cinlan: the never-mounted read-only git seam is superseded by packages/api/workspace-git
+D packages/cinlan/cinlan-git/package.json  # Cinlan: removed with the package
+D packages/cinlan/cinlan-git/src/index.ts  # Cinlan: removed with the package
+D packages/cinlan/cinlan-git/src/types.ts  # Cinlan: removed with the package
+D packages/cinlan/cinlan-git-local/README.md  # Cinlan: the never-mounted local provider is superseded by packages/api/workspace-git
+D packages/cinlan/cinlan-git-local/package.json  # Cinlan: removed with the package
+D packages/cinlan/cinlan-git-local/scripts/smoke-status.mts  # Cinlan: removed with the package
+D packages/cinlan/cinlan-git-local/src/index.ts  # Cinlan: removed with the package
+D packages/cinlan/cinlan-git-local/tsconfig.json  # Cinlan: removed with the package
+docs/subsystems/git.md  # Cinlan: the git page now documents the workspaceGit and cinlanTasks services instead of the removed seam
+docs/subsystems/git.zh.md  # Cinlan: Chinese pair of docs/subsystems/git.md
+docs/config-catalog.zh.md  # Cinlan: Chinese pair of the regenerated config catalog
+docs/module-graph.md  # Cinlan: regenerated after the removal and the new packages
+docs/module-graph.zh.md  # Cinlan: Chinese pair of docs/module-graph.md
+docs/dependency-catalog.json  # Cinlan: regenerated after the removal and the new packages
+packages/preset/agent-preset/skills/clh-doc/references/packages.md  # Cinlan: regenerated group list after the removal

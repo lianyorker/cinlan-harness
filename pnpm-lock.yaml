@@ -3820,31 +3820,6 @@ importers:
 
   packages/cinlan/cinlan-account: {}
 
-  packages/cinlan/cinlan-git:
-    devDependencies:
-      '@cinlan/clh-brand':
-        specifier: workspace:^
-        version: link:../../util/brand
-      '@cinlan/cordis':
-        specifier: workspace:^
-        version: link:../../../vendor/cordis
-
-  packages/cinlan/cinlan-git-local:
-    dependencies:
-      '@cinlan/schemastery':
-        specifier: link:../../../vendor/schemastery
-        version: link:../../../vendor/schemastery
-    devDependencies:
-      '@cinlan/clh-cinlan-git':
-        specifier: workspace:^
-        version: link:../cinlan-git
-      '@cinlan/clh-subprocess':
-        specifier: workspace:^
-        version: link:../../subprocess/subprocess
-      '@cinlan/cordis':
-        specifier: workspace:^
-        version: link:../../../vendor/cordis
-
   packages/cinlan/cinlan-tasks:
     dependencies:
       '@cinlan/clh-storage-domain':

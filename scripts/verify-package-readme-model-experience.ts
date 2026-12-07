@@ -51,8 +51,6 @@ const NO_MODEL_EXPERIENCE_SECTION: Readonly<Record<string, string>> = {
  */
 const SENTENCE_MODEL_EXPERIENCE: Readonly<Record<string, SentenceContract>> = {
   'packages/cinlan/cinlan-account': { kind: 'none', reason: 'The bundle changes provider composition only and contributes nothing to a model request.' },
-  'packages/cinlan/cinlan-git': { kind: 'none', reason: 'The git service seam answers Host calls and registers no prompt, tool, or session event.' },
-  'packages/cinlan/cinlan-git-local': { kind: 'none', reason: 'The git service implementation answers Host calls and registers no prompt, tool, or session event.' },
   'packages/api/workspace-git': { kind: 'none', reason: 'The service answers browser calls over the workspaceGit Remote namespace and sends no model request.' },
   'packages/cinlan/cinlan-tasks': { kind: 'none', reason: 'The service answers browser calls over the cinlanTasks Remote namespace and sends no model request.' },
   'packages/cinlan/client-ui-tasks': { kind: 'none', reason: 'Browser-side issue browsing; registers nothing model-facing.' },
