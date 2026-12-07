@@ -33,12 +33,13 @@ export function formLabels(t: Translate): SettingsFormLabels {
   }
 }
 
-/** One probe's status line: its dot and its text. */
-export function probeStatus(
-  probe: SshProbeResult | undefined, pinned: boolean, t: Translate,
-): { readonly dot: StateDotState; readonly text: string } {
-  if (pinned) return { dot: 'done', text: t('ssh.probe.reachable') }
-  if (probe === undefined) return { dot: 'idle', text: t('ssh.unpinned') }
+/**
+ * One probe result's status line: its dot and its text.
+ * @param probe - the finished probe's result.
+ * @param t - the namespace-bound translate.
+ * @returns the status the row shows beside its actions.
+ */
+export function probeStatus(probe: SshProbeResult, t: Translate): { readonly dot: StateDotState; readonly text: string } {
   switch (probe.verdict) {
     case 'reachable': return { dot: 'done', text: t('ssh.probe.reachable') }
     case 'unknown-key': return { dot: 'warning', text: t('ssh.probe.unknown') }
@@ -49,11 +50,11 @@ export function probeStatus(
 
 /** The status line of one host: the probe in flight, a failed probe, or the probe result. */
 function probeStatusOf(
-  probe: SshProbeState | undefined, result: SshProbeResult | undefined, pinned: boolean, t: Translate,
+  probe: SshProbeState | undefined, result: SshProbeResult | undefined, t: Translate,
 ): { readonly dot: StateDotState; readonly text: string } | undefined {
   if (probe?.state === 'running') return { dot: 'ongoing', text: t('ssh.testing') }
   if (probe?.state === 'failed') return { dot: 'error', text: t('ssh.probe.failed', { message: probe.message }) }
-  return result === undefined ? undefined : probeStatus(result, pinned, t)
+  return result === undefined ? undefined : probeStatus(result, t)
 }
 
 /** The add and edit host dialog's text fields. */
@@ -131,10 +132,10 @@ export function SshSettingsCard({
       if (accepted) { setDialog(undefined); refreshHosts() } else setWriteFailed(true)
     })
   }
-  const input = (key: keyof HostText, label: string, placeholder: string, hint?: string) => (
+  const input = (key: keyof HostText, label: string, example: string, hint?: string) => (
     <div className={css.settingsModalField}>
       <label className={css.settingsModalLabel} htmlFor={headingId + '-host-' + key}>{label}</label>
-      <input id={headingId + '-host-' + key} className={css.settingsInput} aria-label={label} placeholder={placeholder} value={dialog?.text[key] ?? ''}
+      <input id={headingId + '-host-' + key} className={css.settingsInput} aria-label={label} placeholder={example} value={dialog?.text[key] ?? ''}
         data-modal-autofocus={key === 'target' ? true : undefined} disabled={!state.writable}
         onChange={(event) => { if (dialog !== undefined) setDialog({ ...dialog, text: { ...dialog.text, [key]: event.target.value } }) }} />
       {hint !== undefined && <div className={css.settingsRowDescription}>{hint}</div>}
@@ -144,7 +145,7 @@ export function SshSettingsCard({
     const probe = probes[host.alias]
     const pinned = hosts.pins[host.alias] !== undefined
     const result = probe?.state === 'done' ? probe.result : undefined
-    const status = probeStatusOf(probe, result, pinned, t)
+    const status = probeStatusOf(probe, result, t)
     const trustable = result?.verdict === 'unknown-key' && result.fingerprint !== undefined && !pinned
     return (
       <div key={host.alias} className={css.settingsRow} data-host={host.alias}>
@@ -167,7 +168,7 @@ export function SshSettingsCard({
         <div className={css.settingsRowControl}>
           {status !== undefined && <span className={css.settingsStatus}><StateDot state={status.dot} />{status.text}</span>}
           <button type="button" className={css.settingsTextButton} disabled={probe?.state === 'running'} onClick={() => { probeHost(host.alias) }}>{t('ssh.test')}</button>
-          <HostMenu host={host} pinned={pinned} disabled={disabled} t={t}
+          <HostMenu host={host} pinned={pinned} trustable={trustable} disabled={disabled} t={t}
             onTrust={() => { if (result?.fingerprint !== undefined) void pinHost(host.alias, result.fingerprint).then(setWriteFailed) }}
             onUnpin={() => { void unpinHost(host.alias).then(setWriteFailed) }}
             onEdit={() => { open(host, host.alias) }}
@@ -248,7 +249,7 @@ export function SshSettingsCard({
                   <div className={css.settingsRowTitle}>{t('ssh.extraOptions')}</div>
                   <div className={css.settingsRowDescription}>{state.extraSshOptions.invalid ? t('ssh.invalidOption') : t('ssh.extraOptionsHint')}</div>
                 </div>
-                <LinesField id={headingId + '-extra-options'} label={t('ssh.extraOptions')} value={state.extraSshOptions.text} placeholder={t('ssh.extraOptionsHint')} disabled={disabled}
+                <LinesField id={headingId + '-extra-options'} label={t('ssh.extraOptions')} value={state.extraSshOptions.text} placeholder={t('ssh.extraOptionsExample')} disabled={disabled}
                   onChange={(text) => { edit('extraSshOptions', text) }} />
               </div>
               {Object.keys(hosts.pins).length > 0 && (
@@ -286,15 +287,15 @@ export function SshSettingsCard({
           </div>
         )}>
         <div className={css.settingsModalFields}>
-          {input('label', t('ssh.form.label'), t('ssh.form.labelHint'))}
-          {input('alias', t('ssh.form.alias'), t('ssh.form.alias'))}
-          {input('target', t('ssh.form.target'), t('ssh.form.target'))}
+          {input('label', t('ssh.form.label'), t('ssh.form.labelExample'))}
+          {input('alias', t('ssh.form.alias'), t('ssh.form.aliasExample'))}
+          {input('target', t('ssh.form.target'), t('ssh.form.targetExample'))}
         </div>
         <button type="button" className={css.settingsDisclosure} aria-expanded={advanced} onClick={() => { setAdvanced(!advanced) }}>{t('ssh.form.advanced')} <IconChevronDownOutlineRegular size={12} /></button>
         {advanced && (
           <div className={css.settingsModalFields}>
-            {input('identityFile', t('ssh.form.identityFile'), '~/.ssh/id_ed25519', t('ssh.form.identityFileHint'))}
-            {input('proxyJump', t('ssh.form.proxyJump'), 'bastion', t('ssh.form.proxyJumpHint'))}
+            {input('identityFile', t('ssh.form.identityFile'), t('ssh.form.identityExample'), t('ssh.form.identityFileHint'))}
+            {input('proxyJump', t('ssh.form.proxyJump'), t('ssh.form.jumpExample'), t('ssh.form.proxyJumpHint'))}
           </div>
         )}
         {formError !== undefined && <div className={css.settingsNotice} role="alert">{formError}</div>}
@@ -304,9 +305,11 @@ export function SshSettingsCard({
 }
 
 /** The row menu: trust actions, edit, and remove, each present only when it applies. */
-function HostMenu({ host, pinned, disabled, t, onTrust, onUnpin, onEdit, onRemove }: {
+function HostMenu({ host, pinned, trustable, disabled, t, onTrust, onUnpin, onEdit, onRemove }: {
   host: SshHostView
   pinned: boolean
+  /** Whether a probe offered a fingerprint this host can trust. */
+  trustable: boolean
   disabled: boolean
   t: Translate
   onTrust: () => void
@@ -317,7 +320,7 @@ function HostMenu({ host, pinned, disabled, t, onTrust, onUnpin, onEdit, onRemov
   const [open, setOpen] = useState(false)
   const manual = host.source === 'manual'
   const items = [
-    ...!pinned ? [{ id: 'trust', label: t('ssh.pin') }] : [],
+    ...!pinned ? [{ id: 'trust', label: t('ssh.trust'), disabled: !trustable }] : [],
     ...pinned ? [{ id: 'unpin', label: t('ssh.unpin') }] : [],
     ...manual ? [{ id: 'edit', label: t('ssh.edit') }] : [],
     ...manual ? [{ id: 'remove', label: t('ssh.remove'), danger: true }] : [],

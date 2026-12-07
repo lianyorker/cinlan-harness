@@ -136,15 +136,15 @@ export function McpSettingsCard({
   const edit = (state: FormState, key: keyof FormText, value: string): void => {
     setForm({ ...state, text: { ...state.text, [key]: value } })
   }
-  const field = (state: FormState, key: keyof FormText, label: string, hint: string, lines = false) => (
+  const field = (state: FormState, key: keyof FormText, label: string, hint: string, example: string, lines = false) => (
     <div className={css.settingsRowStack}>
       <div className={css.settingsRowText}>
         <div className={css.settingsRowTitle}>{label}</div>
         {hint !== '' && <div className={css.settingsRowDescription}>{hint}</div>}
       </div>
       {lines
-        ? <LinesField id={headingId + '-form-' + key} label={label} value={state.text[key]} placeholder={hint} disabled={disabled} onChange={(value) => { edit(state, key, value) }} />
-        : <input id={headingId + '-form-' + key} className={css.settingsInput} aria-label={label} placeholder={label} value={state.text[key]} disabled={disabled} onChange={(event) => { edit(state, key, event.target.value) }} />}
+        ? <LinesField id={headingId + '-form-' + key} label={label} value={state.text[key]} placeholder={example} disabled={disabled} onChange={(value) => { edit(state, key, value) }} />
+        : <input id={headingId + '-form-' + key} className={css.settingsInput} aria-label={label} placeholder={example} value={state.text[key]} disabled={disabled} onChange={(event) => { edit(state, key, event.target.value) }} />}
     </div>
   )
   return (
@@ -214,7 +214,7 @@ export function McpSettingsCard({
                         onChange={(transport) => { setForm({ ...current, transport }) }} />
                     </div>
                   </div>
-                  <div className={css.settingsFields}>{field(current, 'name', t('mcp.form.name'), '')}</div>
+                  <div className={css.settingsFields}>{field(current, 'name', t('mcp.form.name'), '', t('mcp.form.nameExample'))}</div>
                   {current.transport === 'ssh' && (
                     <div className={css.settingsRow}>
                       <div className={css.settingsRowText}><div className={css.settingsRowTitle}>{t('mcp.form.host')}</div><div className={css.settingsRowDescription}>{t('mcp.form.hostHint')}</div></div>
@@ -224,14 +224,14 @@ export function McpSettingsCard({
                       </div>
                     </div>
                   )}
-                  {current.transport !== 'streamable-http' && field(current, 'command', t('mcp.form.command'), '')}
-                  {current.transport === 'streamable-http' && field(current, 'url', t('mcp.form.url'), '')}
-                  {current.transport !== 'streamable-http' && field(current, 'args', t('mcp.form.args'), t('mcp.form.argsHint'), true)}
-                  {current.transport === 'streamable-http' && field(current, 'headers', t('mcp.form.headers'), t('mcp.form.headersHint'), true)}
-                  {current.transport === 'stdio' && field(current, 'env', t('mcp.form.env'), t('mcp.form.envHint'), true)}
-                  {current.transport === 'ssh' && field(current, 'env', t('mcp.form.env'), t('mcp.form.remoteEnvHint'), true)}
-                  {current.transport === 'stdio' && field(current, 'cwd', t('mcp.form.cwd'), '')}
-                  {field(current, 'timeout', t('mcp.form.startupTimeout'), '')}
+                  {current.transport !== 'streamable-http' && field(current, 'command', t('mcp.form.command'), '', t('mcp.form.commandExample'))}
+                  {current.transport === 'streamable-http' && field(current, 'url', t('mcp.form.url'), '', t('mcp.form.urlExample'))}
+                  {current.transport !== 'streamable-http' && field(current, 'args', t('mcp.form.args'), t('mcp.form.argsHint'), t('mcp.form.argsExample'), true)}
+                  {current.transport === 'streamable-http' && field(current, 'headers', t('mcp.form.headers'), t('mcp.form.headersHint'), t('mcp.form.headersExample'), true)}
+                  {current.transport === 'stdio' && field(current, 'env', t('mcp.form.env'), t('mcp.form.envHint'), t('mcp.form.envExample'), true)}
+                  {current.transport === 'ssh' && field(current, 'env', t('mcp.form.env'), t('mcp.form.remoteEnvHint'), t('mcp.form.envExample'), true)}
+                  {current.transport === 'stdio' && field(current, 'cwd', t('mcp.form.cwd'), '', t('mcp.form.cwdExample'))}
+                  {field(current, 'timeout', t('mcp.form.startupTimeout'), '', t('mcp.form.timeoutExample'))}
                   <div className={css.settingsRow}>
                     <div className={css.settingsRowText}><div className={css.settingsRowTitle}>{t('mcp.form.toolLoading')}</div></div>
                     <div className={css.settingsRowControl}>

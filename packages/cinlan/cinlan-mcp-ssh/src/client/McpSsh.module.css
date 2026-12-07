@@ -7,6 +7,10 @@
 .settingsRow { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 0; border-bottom: 0.5px solid var(--dsw-alias-border-l2); }
 .settingsRow:last-child { border-bottom: none; }
 .settingsRowStack { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+/* Sections inside one staged form keep the page's section rhythm, and a stacked block owns its own card padding. */
+.settingsGroup + .settingsGroup { margin-top: 28px; }
+.settingsCard > .settingsRowStack { padding: 14px 0 16px; }
+.settingsRowStack > .settingsFields { padding: 0; }
 .settingsRowText { min-width: 0; }
 .settingsRowTitle { font-size: 14px; line-height: 20px; }
 .settingsRowDescription { margin-top: 4px; color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 18px; user-select: text; overflow-wrap: anywhere; }

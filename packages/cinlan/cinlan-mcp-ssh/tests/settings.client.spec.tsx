@@ -204,7 +204,6 @@ describe('the SSH section', () => {
     expect(await screen.findByText('web')).toBeTruthy()
     expect(screen.getByText('root@web.net')).toBeTruthy()
     expect(screen.getByText(text('ssh.trusted'))).toBeTruthy()
-    expect(screen.queryByText(text('ssh.unpinned'))).toBeNull()
 
     const buttons = screen.getAllByRole('button', { name: text('ssh.test') })
     fireEvent.click(buttons[1]!)
