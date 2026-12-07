@@ -44,16 +44,26 @@ export interface SshHostView {
   readonly target: string
   /** `ProxyJump` of the alias, when its configuration declares one. */
   readonly proxyJump?: string
+  /** The identity file the connection uses, when one is configured. */
+  readonly identityFile?: string
+  /** A display label; set only for manual hosts. */
+  readonly label?: string
   /** Whether the alias comes from the OpenSSH configuration or from the manual list. */
   readonly source: SshHostSource
 }
 
-/** A host added by hand: an alias plus the `user@host:port` OpenSSH connects to. */
+/** A host added by hand: an alias plus the `user@host:port` OpenSSH connects to, with optional connection settings. */
 export interface SshManualHost {
   /** Alias the connection names; it must not start with a hyphen. */
   readonly alias: string
   /** `user@host:port`; the user and port are optional. */
   readonly target: string
+  /** Display label; absent shows the alias alone. */
+  readonly label?: string
+  /** Identity file passed as `-i`; absent uses the user's default identities. */
+  readonly identityFile?: string
+  /** Jump host passed as `ProxyJump`; absent connects directly. */
+  readonly proxyJump?: string
 }
 
 /** One MCP server that runs on a remote host over SSH; this package registers it with the MCP manager. */

@@ -154,11 +154,26 @@ describe('cinlanMcpSsh', () => {
     expect(entry.args).toEqual(expect.arrayContaining(['-o', 'UserKnownHostsFile=' + pinsFile, '-o', 'HostKeyAlias=lab', '-p', '2222', 'dev@10.0.0.9', '--', "'TOKEN=a b'"]))
   })
 
+  it("passes a manual host's identity file and jump host to ssh, for probes and registrations alike", async () => {
+    await script('lab', '@HOSTKEY@', 0)
+    const { service, register } = await harness({
+      manualHosts: [{ alias: 'lab', target: 'dev@10.0.0.9:2222', label: 'Lab', identityFile: '~/.ssh/id_lab', proxyJump: 'bastion' }],
+      sshServers: { docs: { host: 'lab', command: 'npx', args: [], env: {}, enabled: true, startupTimeoutMs: 5_000, toolLoading: 'eager' } },
+    })
+    await until(() => register.mock.calls.length === 1)
+    const args: readonly string[] = register.mock.calls[0]?.[1].args ?? []
+    expect(args).toEqual(expect.arrayContaining(['-i', '~/.ssh/id_lab', '-o', 'ProxyJump=bastion', '-p', '2222', 'dev@10.0.0.9']))
+    const listed = await service.listHosts(new AbortController().signal)
+    expect(listed.find(entry => entry.alias === 'lab')).toMatchObject({ alias: 'lab', label: 'Lab', identityFile: '~/.ssh/id_lab', proxyJump: 'bastion' })
+  })
+
   it('refuses settings it could not act on, naming the field', () => {
     const settings = (input: Record<string, unknown>): Config => CinlanMcpSsh.Config(input)
     expect(() => { CinlanMcpSsh.validateConfig(settings({})) }).not.toThrow()
     expect(() => { CinlanMcpSsh.validateConfig(settings({ extraSshOptions: ['BatchMode=no'] })) }).toThrow('extraSshOptions: "BatchMode" is set by this package')
     expect(() => { CinlanMcpSsh.validateConfig(settings({ manualHosts: [{ alias: 'a', target: 'a b' }] })) }).toThrow('manualHosts.a: the target is user@host:port')
+    expect(() => { CinlanMcpSsh.validateConfig(settings({ manualHosts: [{ alias: 'a', target: 'a', proxyJump: 'not an alias' }] })) }).toThrow('manualHosts.a.proxyJump')
+    expect(() => { CinlanMcpSsh.validateConfig(settings({ manualHosts: [{ alias: 'a', target: 'a', identityFile: '-x' }] })) }).toThrow('manualHosts.a.identityFile')
     expect(() => { CinlanMcpSsh.validateConfig(settings({ hostKeyPins: { lab: 'MD5:abc' } })) }).toThrow('hostKeyPins.lab: a pin is a SHA256 fingerprint')
     expect(() => { CinlanMcpSsh.validateConfig(settings({ sshServers: { docs: { host: 'lab', command: ' ' } } })) }).toThrow('sshServers.docs.command: an SSH server requires a command')
     expect(() => { CinlanMcpSsh.validateConfig(settings({ sshServers: { 'bad name': { host: 'lab', command: 'x' } } })) }).toThrow('sshServers.bad name: server name must match')

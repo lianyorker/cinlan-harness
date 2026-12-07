@@ -1,7 +1,7 @@
 /** Local controls of the SSH and MCP cards: a dropdown over the shared Menu, and a multi-line list field. */
 
 import { useId, useState, type ReactNode } from 'react'
-import { Menu } from '@cinlan/clh-client-ui-primitives/client'
+import { IconEllipsisOutlineRegular, Menu } from '@cinlan/clh-client-ui-primitives/client'
 import css from './McpSsh.module.css'
 
 /** One choice of a {@link SelectMenu}. */
@@ -93,5 +93,43 @@ export function LinesField({ id, label, value, placeholder, rows = 3, disabled =
       value={value}
       onChange={(event) => { onChange(event.target.value) }}
     />
+  )
+}
+
+/** One server row's menu actions. */
+export interface ServerMenuProps {
+  /** Whether restart is in flight for this row. */
+  readonly restarting: boolean
+  /** Whether every control refuses input. */
+  readonly disabled: boolean
+  /** The row menu's copy. */
+  readonly labels: { readonly menu: string; readonly restart: string; readonly edit: string; readonly remove: string }
+  readonly onRestart: () => void
+  readonly onEdit: () => void
+  readonly onRemove: () => void
+}
+
+/**
+ * The server row's `…` menu: restart, edit, and remove.
+ * @param props - the state flags, the copy, and the actions.
+ * @returns the anchored menu.
+ */
+export function ServerMenu({ restarting, disabled, labels, onRestart, onEdit, onRemove }: ServerMenuProps): ReactNode {
+  const [open, setOpen] = useState(false)
+  return (
+    <Menu open={open} align="end" portal onClose={() => { setOpen(false) }}
+      items={[
+        { id: 'restart', label: labels.restart, disabled: restarting },
+        { id: 'edit', label: labels.edit },
+        { id: 'remove', label: labels.remove, danger: true },
+      ]}
+      onSelect={(id) => {
+        setOpen(false)
+        if (id === 'restart') onRestart()
+        else if (id === 'edit') onEdit()
+        else onRemove()
+      }}
+      anchor={<button type="button" className={css.settingsIconMore} aria-haspopup="menu" aria-label={labels.menu} disabled={disabled}
+        onClick={() => { setOpen(!open) }}><IconEllipsisOutlineRegular size={14} /></button>} />
   )
 }

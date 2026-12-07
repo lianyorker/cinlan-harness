@@ -27,7 +27,7 @@ kind: "package-reference"
 
 | Remote 方法 | 返回 | 用途 |
 |---|---|---|
-| `listHosts()` | `SshHostView[]` | OpenSSH 配置里每个具体别名及其解析后的 `user@host:port` 和 `ProxyJump`，然后是手动主机；每次调用都会重新读文件 |
+| `listHosts()` | `SshHostView[]` | OpenSSH 配置里每个具体别名及其解析后的 `user@host:port`、`IdentityFile` 和 `ProxyJump`，然后是手动主机；每次调用都会重新读文件 |
 | `probeHost(alias)` | `SshProbeResult` | 以 `ssh -o BatchMode=yes … <alias> true` 探测，归类为 `reachable`、`unknown-key`（附带对方提供的 SHA256 指纹）、`changed-key` 或 `unreachable`（附带 ssh 的输出） |
 
 ### Settings
@@ -43,11 +43,11 @@ kind: "package-reference"
 | `unknownKeyPolicy` | `confirm` | `confirm` 只连接用户已记录密钥的未固定主机；`pin` 在首次使用时记录未知密钥 |
 | `changedKeyPolicy` | `reject` | 密钥与记录或固定值不一致的主机一律拒绝 |
 | `hostKeyPins` | `{}` | 按别名固定的 SHA256 指纹 |
-| `manualHosts` | `[]` | 手动添加的主机：别名及其 `user@host:port` |
+| `manualHosts` | `[]` | 手动添加的主机：别名、`user@host:port`，以及可选的 `label`、`identityFile`（`-i`）和 `proxyJump`（`ProxyJump`） |
 | `sshServers` | `{}` | 按服务器名存放的 SSH 传输 MCP 服务器；`host`、`command`、`args`、`env`、`enabled`、`startupTimeoutMs`、`toolLoading` |
 | `sshExecutable` / `sshConfigFile` / `maxOutputBytes` / `graceMs` / `probeTimeoutMs` | `ssh`、`~/.ssh/config`、… | 部署参数：可执行文件、配置文件，以及一次 ssh 运行的各项上限 |
 
-SSH 分区列出主机及其固定状态，并提供**测试连接**操作；测试未知主机时会显示其指纹，**固定指纹**立即写入固定值。**取消固定**和**移除**（手动主机）也是立即生效的。连接设置和密钥策略是一个暂存表单，带一个保存和一个撤销。MCP 分区列出管理器的服务器和本包的 SSH 服务器，并显示管理器推送的状态；测试和重启立即执行，而添加、编辑、删除和启用开关走暂存，由一次保存写入——本地与 HTTP 服务器写入管理器的 `servers` Map，SSH 服务器写入本包的 `sshServers` Map——再由管理器挂载。
+SSH 分区把主机分成「来自配置」和「手动添加」两组列出，每行显示别名、等宽的 `user@host:port · 身份文件 · 跳板` 一行，以及测试之后才出现的探测结果。**测试连接**立即执行；密钥尚未信任的主机会显示指纹和**信任此密钥**操作，行菜单里有**取消固定**、**编辑主机**和**移除**（手动主机）。**添加主机**打开一个弹窗，填别名和 `user@host:port`，可选标签，「高级」里是身份文件和跳板主机。超时、未知密钥策略、变更密钥策略和额外选项这些高级设置是一个暂存表单，带一个保存和一个撤销。MCP 分区列出管理器的服务器和本包的 SSH 服务器，并显示管理器推送的状态；测试和重启立即执行，添加和编辑打开弹窗，删除和启用开关就地生效，这些修改都走暂存，由一次保存写入——本地与 HTTP 服务器写入管理器的 `servers` Map，SSH 服务器写入本包的 `sshServers` Map——再由管理器挂载。
 
 ### Host keys
 

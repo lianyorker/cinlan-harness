@@ -27,7 +27,7 @@ Mount the package through [`clh-cinlan-mcp-ssh-bundle`](../cinlan-mcp-ssh-bundle
 
 | Remote method | Returns | Purpose |
 |---|---|---|
-| `listHosts()` | `SshHostView[]` | Every concrete alias of the OpenSSH configuration with its resolved `user@host:port` and `ProxyJump`, then the manual hosts; the file is read on every call |
+| `listHosts()` | `SshHostView[]` | Every concrete alias of the OpenSSH configuration with its resolved `user@host:port`, `IdentityFile`, and `ProxyJump`, then the manual hosts; the file is read on every call |
 | `probeHost(alias)` | `SshProbeResult` | `ssh -o BatchMode=yes … <alias> true` classified as `reachable`, `unknown-key` with the offered SHA256 fingerprint, `changed-key`, or `unreachable` with ssh's output |
 
 ### Settings
@@ -43,11 +43,11 @@ Every setting is volatile and the Settings page edits it through the shared conf
 | `unknownKeyPolicy` | `confirm` | `confirm` connects to an unpinned host only when the user already recorded its key; `pin` records an unknown key on first use |
 | `changedKeyPolicy` | `reject` | A host whose key differs from the recorded or pinned one is refused |
 | `hostKeyPins` | `{}` | Pinned SHA256 fingerprints by alias |
-| `manualHosts` | `[]` | Hosts added by hand: an alias and its `user@host:port` |
+| `manualHosts` | `[]` | Hosts added by hand: an alias, its `user@host:port`, and the optional `label`, `identityFile` (`-i`), and `proxyJump` (`ProxyJump`) |
 | `sshServers` | `{}` | SSH-transport MCP servers by server name; `host`, `command`, `args`, `env`, `enabled`, `startupTimeoutMs`, `toolLoading` |
 | `sshExecutable` / `sshConfigFile` / `maxOutputBytes` / `graceMs` / `probeTimeoutMs` | `ssh`, `~/.ssh/config`, … | Deployment knobs: the executable, the configuration file, and the bounds of one ssh run |
 
-The SSH section lists the hosts with their pin state and a **Test connection** action; testing an unknown host shows its fingerprint, and **Pin fingerprint** writes the pin at once. **Unpin** and **Remove** (manual hosts) are immediate too. The connection settings and the key policies are one staged form with a Save and a Discard. The MCP section lists the manager's servers and this package's SSH servers with the status the manager streams; test and restart run at once, while add, edit, delete, and the enabled switch are staged and written by one Save — the manager's `servers` map for local and HTTP servers, this package's `sshServers` map for SSH servers — and the manager mounts the result.
+The SSH section lists the hosts in two groups, from the configuration and added by hand, each row showing the alias, a monospace `user@host:port · identity · jump` line, and — once tested — the probe result. **Test connection** runs at once; a host whose key is not yet trusted shows its fingerprint with a **Trust this key** action, and the row menu holds **Unpin**, **Edit host**, and **Remove** (manual hosts). **Add host** opens a dialog with the alias, the `user@host:port`, an optional label, and an **Advanced** disclosure for the identity file and the jump host. The advanced settings — timeouts, the unknown-key policy, the changed-key policy, and extra options — are one staged form with a Save and a Discard. The MCP section lists the manager's servers and this package's SSH servers with the status the manager streams; test and restart run at once, add and edit open a dialog, and delete and the enabled switch act in place, while every such change is staged and written by one Save — the manager's `servers` map for local and HTTP servers, this package's `sshServers` map for SSH servers — and the manager mounts the result.
 
 ### Host keys
 

@@ -156,21 +156,22 @@ const RESERVED_SSH_OPTIONS: ReadonlySet<string> = new Set([
 
 /** A dictionary key naming why a manual host or a server draft is not accepted. */
 export type DraftErrorKey =
-  | 'ssh.invalidAlias' | 'ssh.invalidTarget' | 'ssh.duplicateAlias'
+  | 'ssh.invalidAlias' | 'ssh.invalidTarget' | 'ssh.duplicateAlias' | 'ssh.invalidIdentity' | 'ssh.invalidJump'
   | 'mcp.form.invalidName' | 'mcp.form.duplicateName' | 'mcp.form.needsCommand' | 'mcp.form.needsUrl' | 'mcp.form.needsHost'
   | 'mcp.form.invalidPairs' | 'mcp.form.invalidHeaders' | 'mcp.form.invalidTimeout'
 
 /**
- * Refuse a manual host before it is written.
- * @param alias - the alias its entry declares.
- * @param target - the `user@host:port` to connect to.
- * @param taken - aliases that already exist.
+ * Refuse a manual host before it is written, the way the Host does.
+ * @param host - the manual host.
+ * @param taken - aliases that already exist, other than the host's own.
  * @returns the key naming the refusal, or undefined when the host is acceptable.
  */
-export function manualHostError(alias: string, target: string, taken: Iterable<string>): DraftErrorKey | undefined {
-  if (!ALIAS.test(alias)) return 'ssh.invalidAlias'
-  if (!TARGET.test(target)) return 'ssh.invalidTarget'
-  for (const existing of taken) if (existing === alias) return 'ssh.duplicateAlias'
+export function manualHostError(host: SshManualHost, taken: Iterable<string>): DraftErrorKey | undefined {
+  if (!ALIAS.test(host.alias)) return 'ssh.invalidAlias'
+  if (!TARGET.test(host.target)) return 'ssh.invalidTarget'
+  if (host.identityFile !== undefined && (host.identityFile.trim() === '' || host.identityFile.startsWith('-'))) return 'ssh.invalidIdentity'
+  if (host.proxyJump !== undefined && !ALIAS.test(host.proxyJump)) return 'ssh.invalidJump'
+  for (const existing of taken) if (existing === host.alias) return 'ssh.duplicateAlias'
   return undefined
 }
 
@@ -344,8 +345,15 @@ export interface SshSettingsInjected extends SettingsFormActions {
   pinHost(alias: string, fingerprint: string): Promise<boolean>
   /** Remove a host's pin. @param alias - the host. @returns whether the Host accepted the write. */
   unpinHost(alias: string): Promise<boolean>
-  /** Add a manual host. @param alias - its alias. @param target - its user@host:port. @returns whether the Host accepted the write. */
-  addHost(alias: string, target: string): Promise<boolean>
+  /** Add a manual host. @param host - the host. @returns whether the Host accepted the write. */
+  addHost(host: SshManualHost): Promise<boolean>
+  /**
+   * Replace a manual host's entry under the same alias.
+   * @param alias - its current alias.
+   * @param host - its new entry.
+   * @returns whether the Host accepted the write.
+   */
+  updateHost(alias: string, host: SshManualHost): Promise<boolean>
   /** Remove a manual host. @param alias - its alias. @returns whether the Host accepted the write. */
   removeHost(alias: string): Promise<boolean>
 }
@@ -437,8 +445,9 @@ export class SshSettingsController {
       probeHost: (alias) => { void this.runProbe(alias) },
       pinHost: (alias, fingerprint) => this.write([{ op: 'set', path: ['hostKeyPins', alias], value: fingerprint }]),
       unpinHost: alias => this.write([{ op: 'unset', path: ['hostKeyPins', alias] }]),
-      addHost: (alias, target) => this.writeManualHosts(current => [...current.filter(host => host.alias !== alias), { alias, target }]),
-      removeHost: alias => this.writeManualHosts(current => current.filter(host => host.alias !== alias)),
+      addHost: host => this.writeManualHosts(current => [...current.filter(entry => entry.alias !== host.alias), host]),
+      updateHost: (alias, host) => this.writeManualHosts(current => [...current.filter(entry => entry.alias !== alias), host]),
+      removeHost: alias => this.writeManualHosts(current => current.filter(entry => entry.alias !== alias)),
     }
   }
 

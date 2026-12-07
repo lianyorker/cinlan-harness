@@ -1,19 +1,19 @@
 /**
- * The SSH settings section: the host list with its connection tests and fingerprint pins (immediate actions), the
- * connection settings and the key policies (one staged form with Save and Discard).
+ * The SSH settings section: the host list in two groups (the OpenSSH configuration and the hosts added by hand) with a
+ * connection test and a row menu, the add and edit host dialog, and the advanced settings as one staged form.
  */
 
 import { useEffect, useId, useState, type ReactNode } from 'react'
 import {
-  SegmentedControl, SettingsForm, SettingsValueField, StateDot,
-  type SettingsFieldState, type SettingsFormLabels, type StateDotState,
+  IconChevronDownOutlineRegular, IconEllipsisOutlineRegular, Menu, Modal, SegmentedControl, SettingsForm, SettingsValueField,
+  StateDot, Tag, type SettingsFieldState, type SettingsFormLabels, type StateDotState,
 } from '@cinlan/clh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@cinlan/clh-client-ui-slots/client'
 // Type-only: the `settings.section` list this entry registers into.
 import type {} from '@cinlan/clh-client-ui-settings/client'
-import type { SshHostView, SshProbeResult } from '@cinlan/clh-cinlan-mcp-ssh/types'
-import { LinesField, SelectMenu } from './McpSshControls.tsx'
-import { manualHostError, type SshSettingsInjected } from './mcp-ssh-settings.ts'
+import type { SshHostView, SshManualHost, SshProbeResult } from '@cinlan/clh-cinlan-mcp-ssh/types'
+import { LinesField } from './McpSshControls.tsx'
+import { manualHostError, type SshProbeState, type SshSettingsInjected } from './mcp-ssh-settings.ts'
 import { NS } from './locales.ts'
 import css from './McpSsh.module.css'
 
@@ -37,7 +37,7 @@ export function formLabels(t: Translate): SettingsFormLabels {
 export function probeStatus(
   probe: SshProbeResult | undefined, pinned: boolean, t: Translate,
 ): { readonly dot: StateDotState; readonly text: string } {
-  if (pinned) return { dot: 'done', text: t('ssh.pinned') }
+  if (pinned) return { dot: 'done', text: t('ssh.probe.reachable') }
   if (probe === undefined) return { dot: 'idle', text: t('ssh.unpinned') }
   switch (probe.verdict) {
     case 'reachable': return { dot: 'done', text: t('ssh.probe.reachable') }
@@ -47,80 +47,153 @@ export function probeStatus(
   }
 }
 
+/** The status line of one host: the probe in flight, a failed probe, or the probe result. */
+function probeStatusOf(
+  probe: SshProbeState | undefined, result: SshProbeResult | undefined, pinned: boolean, t: Translate,
+): { readonly dot: StateDotState; readonly text: string } | undefined {
+  if (probe?.state === 'running') return { dot: 'ongoing', text: t('ssh.testing') }
+  if (probe?.state === 'failed') return { dot: 'error', text: t('ssh.probe.failed', { message: probe.message }) }
+  return result === undefined ? undefined : probeStatus(result, pinned, t)
+}
+
+/** The add and edit host dialog's text fields. */
+interface HostText {
+  readonly label: string
+  readonly alias: string
+  readonly target: string
+  readonly identityFile: string
+  readonly proxyJump: string
+}
+
+/** The dialog's text for one host; an add starts blank. */
+function textOf(host: SshManualHost | undefined): HostText {
+  return {
+    label: host?.label ?? '', alias: host?.alias ?? '', target: host?.target ?? '',
+    identityFile: host?.identityFile ?? '', proxyJump: host?.proxyJump ?? '',
+  }
+}
+
+/** The dialog's text as a manual host, with blank optionals left out. */
+function hostOf(text: HostText): SshManualHost {
+  return {
+    alias: text.alias.trim(), target: text.target.trim(),
+    ...text.label.trim() === '' ? {} : { label: text.label.trim() },
+    ...text.identityFile.trim() === '' ? {} : { identityFile: text.identityFile.trim() },
+    ...text.proxyJump.trim() === '' ? {} : { proxyJump: text.proxyJump.trim() },
+  }
+}
+
+/** The monospace detail line of one host: target, identity file, and jump host. */
+function detailOf(host: SshHostView): string {
+  return [host.target, host.identityFile ?? '', host.proxyJump === undefined ? '' : '↳ ' + host.proxyJump].filter(part => part !== '').join(' · ')
+}
+
 /**
  * Render the SSH section.
  * @param props - the staged form, the host list, the probes, the actions, and the namespace-bound translate.
  * @returns the section element.
  */
 export function SshSettingsCard({
-  useSettings, useHosts, useProbes, edit, resetField, save, discard, refreshHosts, probeHost, pinHost, unpinHost, addHost, removeHost, t,
+  useSettings, useHosts, useProbes, edit, resetField, save, discard, refreshHosts, probeHost, pinHost, unpinHost,
+  addHost, updateHost, removeHost, t,
 }: SshSettingsCardProps): ReactNode {
   const state = useSettings(snapshot => snapshot)
   const hosts = useHosts(snapshot => snapshot)
   const probes = useProbes(snapshot => snapshot)
   const headingId = useId()
-  const [alias, setAlias] = useState('')
-  const [target, setTarget] = useState('')
+  const [dialog, setDialog] = useState<{ readonly text: HostText; readonly editing: string | undefined } | undefined>(undefined)
+  const [advanced, setAdvanced] = useState(false)
   const [formError, setFormError] = useState<string | undefined>(undefined)
   const [writeFailed, setWriteFailed] = useState(false)
   useEffect(() => { refreshHosts() }, [refreshHosts])
   const disabled = !state.writable || state.saving
-  const hostOptions = hosts.hosts.map(host => ({ value: host.alias, label: host.alias + (host.target === host.alias ? '' : ' · ' + host.target) }))
-  const stagedDefault = state.defaultHost.text
-  const defaultOptions = [{ value: '', label: t('ssh.noDefault') }, ...hostOptions]
-  const field = (id: string, label: string, hint: string, invalid: string, stateOf: SettingsFieldState, name: string, numeric: boolean) => (
+  const configHosts = hosts.hosts.filter(host => host.source === 'config')
+  const manualHosts = hosts.hosts.filter(host => host.source === 'manual')
+  const field = (id: string, label: string, hint: string, invalid: string, stateOf: SettingsFieldState, name: string) => (
     <SettingsValueField id={id} label={label} hint={hint} overriddenLabel={t('common.overridden')} resetLabel={t('common.reset')}
-      invalidLabel={invalid} numeric={numeric} disabled={disabled} {...stateOf}
+      invalidLabel={invalid} numeric disabled={disabled} {...stateOf}
       onEdit={(text) => { edit(name, text) }} onReset={() => { resetField(name) }} />
   )
-  const submitHost = (): void => {
-    const error = manualHostError(alias.trim(), target.trim(), hosts.hosts.map(host => host.alias))
+  const open = (host: SshManualHost | undefined, editing: string | undefined): void => {
+    setFormError(undefined)
+    setAdvanced(false)
+    setDialog({ text: textOf(host), editing })
+  }
+  const submit = (): void => {
+    if (dialog === undefined) return
+    const host = hostOf(dialog.text)
+    const taken = hosts.hosts.map(entry => entry.alias).filter(alias => alias !== dialog.editing)
+    const error = manualHostError(host, taken)
     if (error !== undefined) { setFormError(t(error)); return }
     setFormError(undefined)
-    void addHost(alias.trim(), target.trim()).then((accepted) => {
-      if (accepted) { setAlias(''); setTarget('') } else setWriteFailed(true)
+    const write = dialog.editing === undefined ? addHost(host) : updateHost(dialog.editing, host)
+    void write.then((accepted) => {
+      if (accepted) { setDialog(undefined); refreshHosts() } else setWriteFailed(true)
     })
   }
+  const input = (key: keyof HostText, label: string, placeholder: string, hint?: string) => (
+    <div className={css.settingsModalField}>
+      <label className={css.settingsModalLabel} htmlFor={headingId + '-host-' + key}>{label}</label>
+      <input id={headingId + '-host-' + key} className={css.settingsInput} aria-label={label} placeholder={placeholder} value={dialog?.text[key] ?? ''}
+        data-modal-autofocus={key === 'target' ? true : undefined} disabled={!state.writable}
+        onChange={(event) => { if (dialog !== undefined) setDialog({ ...dialog, text: { ...dialog.text, [key]: event.target.value } }) }} />
+      {hint !== undefined && <div className={css.settingsRowDescription}>{hint}</div>}
+    </div>
+  )
   const row = (host: SshHostView): ReactNode => {
     const probe = probes[host.alias]
-    const pin = hosts.pins[host.alias]
-    const status = probe?.state === 'running'
-      ? { dot: 'ongoing' as const, text: t('ssh.testing') }
-      : probe?.state === 'failed'
-        ? { dot: 'error' as const, text: t('ssh.probe.failed', { message: probe.message }) }
-        : probeStatus(probe?.state === 'done' ? probe.result : undefined, pin !== undefined, t)
-    const fingerprint = probe?.state === 'done' ? probe.result.fingerprint : undefined
+    const pinned = hosts.pins[host.alias] !== undefined
+    const result = probe?.state === 'done' ? probe.result : undefined
+    const status = probeStatusOf(probe, result, pinned, t)
+    const trustable = result?.verdict === 'unknown-key' && result.fingerprint !== undefined && !pinned
     return (
-      <div key={host.alias} className={css.settingsRow}>
+      <div key={host.alias} className={css.settingsRow} data-host={host.alias}>
         <div className={css.settingsRowText}>
-          <div className={css.settingsRowTitle}>{host.alias}{host.source === 'manual' ? ' · ' + t('ssh.manual') : ''}</div>
-          <div className={css.settingsRowDescription}>{host.target}{host.proxyJump === undefined ? '' : ' · ' + t('ssh.via', { host: host.proxyJump })}</div>
-          {fingerprint !== undefined && <div className={css.settingsRowDescription}>{t('ssh.fingerprint', { fingerprint })}</div>}
-          {probe?.state === 'done' && probe.result.output !== undefined && <div className={css.settingsRowDescription}>{probe.result.output}</div>}
+          <div className={css.settingsRowTitle}>
+            {host.label ?? host.alias}
+            {host.label !== undefined && <span className={css.settingsAlias}>{host.alias}</span>}
+            {pinned && <Tag tone="neutral">{t('ssh.trusted')}</Tag>}
+          </div>
+          <div className={css.settingsMono}>{detailOf(host)}</div>
+          {result?.fingerprint !== undefined && (
+            <div className={css.settingsRowDescription}>
+              {t('ssh.fingerprint', { fingerprint: result.fingerprint })}
+              {trustable && <button type="button" className={css.settingsLinkButton} disabled={!state.writable}
+                onClick={() => { if (result.fingerprint !== undefined) void pinHost(host.alias, result.fingerprint).then(setWriteFailed) }}>{t('ssh.trust')}</button>}
+            </div>
+          )}
+          {result?.output !== undefined && result.verdict === 'unreachable' && <div className={css.settingsRowDescription}>{result.output}</div>}
         </div>
         <div className={css.settingsRowControl}>
-          <span className={css.settingsStatus}><StateDot state={status.dot} />{status.text}</span>
-          <div className={css.settingsRowActions}>
-            <button type="button" className={css.settingsActionButton} disabled={probe?.state === 'running'} onClick={() => { probeHost(host.alias) }}>{t('ssh.test')}</button>
-            {pin === undefined
-              ? <button type="button" className={css.settingsActionButton} disabled={fingerprint === undefined} onClick={() => { if (fingerprint !== undefined) void pinHost(host.alias, fingerprint).then(setWriteFailed) }}>{t('ssh.pin')}</button>
-              : <button type="button" className={css.settingsActionButton} onClick={() => { void unpinHost(host.alias).then(setWriteFailed) }}>{t('ssh.unpin')}</button>}
-            {host.source === 'manual' && <button type="button" className={css.settingsActionButton} onClick={() => { void removeHost(host.alias).then(setWriteFailed) }}>{t('ssh.remove')}</button>}
-          </div>
+          {status !== undefined && <span className={css.settingsStatus}><StateDot state={status.dot} />{status.text}</span>}
+          <button type="button" className={css.settingsTextButton} disabled={probe?.state === 'running'} onClick={() => { probeHost(host.alias) }}>{t('ssh.test')}</button>
+          <HostMenu host={host} pinned={pinned} disabled={disabled} t={t}
+            onTrust={() => { if (result?.fingerprint !== undefined) void pinHost(host.alias, result.fingerprint).then(setWriteFailed) }}
+            onUnpin={() => { void unpinHost(host.alias).then(setWriteFailed) }}
+            onEdit={() => { open(host, host.alias) }}
+            onRemove={() => {
+              void removeHost(host.alias).then((accepted) => { if (accepted) refreshHosts(); else setWriteFailed(true) })
+            }} />
         </div>
       </div>
     )
   }
   return (
     <div className={css.settingsSection}>
-      <h2 className={css.settingsPageTitle}>{t('ssh.title')}</h2>
+      <div className={css.settingsHeader}>
+        <h2 className={css.settingsPageTitle}>{t('ssh.title')}</h2>
+        <div className={css.settingsRowActions}>
+          <button type="button" className={css.settingsActionButton} disabled={hosts.loading} onClick={refreshHosts}>{t('ssh.refresh')}</button>
+          <button type="button" className={css.settingsActionButton} disabled={!state.writable} onClick={() => { open(undefined, undefined) }}>+ {t('ssh.addTitle')}</button>
+        </div>
+      </div>
+      <p className={css.settingsIntro}>{t('ssh.intro')}</p>
       {state.available && (
         <SettingsForm labels={formLabels(t)} state={state} onSave={save} onDiscard={discard}>
           <section className={css.settingsGroup} aria-labelledby={headingId + '-hosts'}>
-            <h3 className={css.settingsHeading} id={headingId + '-hosts'}>{t('ssh.hostsTitle')}</h3>
+            <h3 className={css.settingsHeading} id={headingId + '-hosts'}>{t('ssh.count', { count: hosts.hosts.length })}</h3>
             <div className={css.settingsCard}>
-              <div className={css.settingsRow}><div className={css.settingsRowDescription}>{t('ssh.hostsHint')}</div></div>
-              {hosts.loading && <div className={css.settingsRow}><div className={css.settingsRowDescription}>{t('ssh.loading')}</div></div>}
+              {hosts.loading && hosts.hosts.length === 0 && <div className={css.settingsRow}><div className={css.settingsRowDescription}>{t('ssh.loading')}</div></div>}
               {hosts.failed && (
                 <div className={css.settingsRow}>
                   <div className={css.settingsRowText}><div className={css.settingsRowDescription}>{t('ssh.failed')}</div></div>
@@ -128,62 +201,30 @@ export function SshSettingsCard({
                 </div>
               )}
               {!hosts.loading && !hosts.failed && hosts.hosts.length === 0 && <div className={css.settingsRow}><div className={css.settingsRowDescription}>{t('ssh.empty')}</div></div>}
-              {hosts.hosts.map(row)}
-              <div className={css.settingsRowStack}>
-                <div className={css.settingsRow}>
-                  <div className={css.settingsRowText}>
-                    <div className={css.settingsRowTitle}>{t('ssh.addTitle')}</div>
-                    <div className={css.settingsRowDescription}>{t('ssh.invalidTarget')}</div>
-                  </div>
-                </div>
-                <div className={css.settingsFields}>
-                  <input className={css.settingsInput} aria-label={t('ssh.aliasLabel')} placeholder={t('ssh.aliasLabel')} value={alias} disabled={!state.writable} onChange={(event) => { setAlias(event.target.value) }} />
-                  <input className={css.settingsInput} aria-label={t('ssh.targetLabel')} placeholder={t('ssh.targetLabel')} value={target} disabled={!state.writable} onChange={(event) => { setTarget(event.target.value) }} />
-                </div>
-                <div className={css.settingsRow}>
-                  <div className={css.settingsRowText}>
-                    {formError !== undefined && <div className={css.settingsRowDescription}>{formError}</div>}
-                  </div>
-                  <div className={css.settingsRowControl}>
-                    <button type="button" className={css.settingsActionButton} disabled={!state.writable || alias.trim() === '' || target.trim() === ''} onClick={submitHost}>{t('ssh.add')}</button>
-                  </div>
-                </div>
-              </div>
+              {configHosts.length > 0 && (
+                <>
+                  <div className={css.settingsGroupHeader}>{t('ssh.fromConfig')} · {configHosts.length}</div>
+                  {configHosts.map(row)}
+                </>
+              )}
+              {manualHosts.length > 0 && (
+                <>
+                  <div className={css.settingsGroupHeader}>{t('ssh.fromManual')} · {manualHosts.length}</div>
+                  {manualHosts.map(row)}
+                </>
+              )}
               {writeFailed && <div className={css.settingsRow}><div className={css.settingsRowDescription}>{t('ssh.writeFailed')}</div></div>}
             </div>
           </section>
-          <section className={css.settingsGroup} aria-labelledby={headingId + '-connection'}>
-            <h3 className={css.settingsHeading} id={headingId + '-connection'}>{t('ssh.connectionTitle')}</h3>
+          <section className={css.settingsGroup} aria-labelledby={headingId + '-advanced'}>
+            <h3 className={css.settingsHeading} id={headingId + '-advanced'}>{t('ssh.advancedTitle')}</h3>
             <div className={css.settingsCard}>
               <div className={css.settingsRowStack}>
                 <div className={css.settingsFields}>
-                  {field(headingId + '-timeout', t('ssh.connectTimeout'), t('ssh.connectTimeoutHint'), t('common.invalidNumber'), state.connectTimeoutSec, 'connectTimeoutSec', true)}
-                  {field(headingId + '-keepalive', t('ssh.keepalive'), t('ssh.keepaliveHint'), t('common.invalidNumber'), state.keepaliveSec, 'keepaliveSec', true)}
+                  {field(headingId + '-timeout', t('ssh.connectTimeout'), t('ssh.connectTimeoutHint'), t('common.invalidNumber'), state.connectTimeoutSec, 'connectTimeoutSec')}
+                  {field(headingId + '-keepalive', t('ssh.keepalive'), t('ssh.keepaliveHint'), t('common.invalidNumber'), state.keepaliveSec, 'keepaliveSec')}
                 </div>
               </div>
-              <div className={css.settingsRow}>
-                <div className={css.settingsRowText}>
-                  <div className={css.settingsRowTitle}>{t('ssh.defaultHost')}</div>
-                  <div className={css.settingsRowDescription}>{t('ssh.defaultHostHint')}</div>
-                </div>
-                <div className={css.settingsRowControl}>
-                  <SelectMenu id={headingId + '-default-host'} label={t('ssh.defaultHost')} value={stagedDefault} options={defaultOptions} disabled={disabled}
-                    onChange={(next) => { edit('defaultHost', next) }} fallback={t('ssh.noDefault')} />
-                </div>
-              </div>
-              <div className={css.settingsRowStack}>
-                <div className={css.settingsRowText}>
-                  <div className={css.settingsRowTitle}>{t('ssh.extraOptions')}</div>
-                  <div className={css.settingsRowDescription}>{state.extraSshOptions.invalid ? t('ssh.invalidOption') : t('ssh.extraOptionsHint')}</div>
-                </div>
-                <LinesField id={headingId + '-extra-options'} label={t('ssh.extraOptions')} value={state.extraSshOptions.text} placeholder={t('ssh.extraOptionsHint')} disabled={disabled}
-                  onChange={(text) => { edit('extraSshOptions', text) }} />
-              </div>
-            </div>
-          </section>
-          <section className={css.settingsGroup} aria-labelledby={headingId + '-security'}>
-            <h3 className={css.settingsHeading} id={headingId + '-security'}>{t('ssh.securityTitle')}</h3>
-            <div className={css.settingsCard}>
               <div className={css.settingsRow}>
                 <div className={css.settingsRowText}>
                   <div className={css.settingsRowTitle}>{t('ssh.unknownKeyPolicy')}</div>
@@ -202,21 +243,30 @@ export function SshSettingsCard({
                 </div>
                 <div className={css.settingsRowControl}><span className={css.settingsStatus}>{t('ssh.policy.reject')}</span></div>
               </div>
-            </div>
-            <h3 className={css.settingsHeading}>{t('ssh.pinsTitle')}</h3>
-            <div className={css.settingsCard}>
-              {Object.keys(hosts.pins).length === 0 && <div className={css.settingsRow}><div className={css.settingsRowDescription}>{t('ssh.noPins')}</div></div>}
-              {Object.entries(hosts.pins).map(([pinned, fingerprint]) => (
-                <div key={pinned} className={css.settingsRow}>
-                  <div className={css.settingsRowText}>
-                    <div className={css.settingsRowTitle}>{pinned}</div>
-                    <div className={css.settingsRowDescription}>{fingerprint}</div>
-                  </div>
-                  <div className={css.settingsRowControl}>
-                    <button type="button" className={css.settingsActionButton} disabled={!state.writable} onClick={() => { void unpinHost(pinned).then(setWriteFailed) }}>{t('ssh.clearPin')}</button>
-                  </div>
+              <div className={css.settingsRowStack}>
+                <div className={css.settingsRowText}>
+                  <div className={css.settingsRowTitle}>{t('ssh.extraOptions')}</div>
+                  <div className={css.settingsRowDescription}>{state.extraSshOptions.invalid ? t('ssh.invalidOption') : t('ssh.extraOptionsHint')}</div>
                 </div>
-              ))}
+                <LinesField id={headingId + '-extra-options'} label={t('ssh.extraOptions')} value={state.extraSshOptions.text} placeholder={t('ssh.extraOptionsHint')} disabled={disabled}
+                  onChange={(text) => { edit('extraSshOptions', text) }} />
+              </div>
+              {Object.keys(hosts.pins).length > 0 && (
+                <>
+                  <div className={css.settingsGroupHeader}>{t('ssh.pinsTitle')}</div>
+                  {Object.entries(hosts.pins).map(([pinned, fingerprint]) => (
+                    <div key={pinned} className={css.settingsRow}>
+                      <div className={css.settingsRowText}>
+                        <div className={css.settingsRowTitle}>{pinned}</div>
+                        <div className={css.settingsMono}>{fingerprint}</div>
+                      </div>
+                      <div className={css.settingsRowControl}>
+                        <button type="button" className={css.settingsTextButton} disabled={!state.writable} onClick={() => { void unpinHost(pinned).then(setWriteFailed) }}>{t('ssh.unpin')}</button>
+                      </div>
+                    </div>
+                  ))}
+                </>
+              )}
             </div>
           </section>
           <div className={css.settingsFormActions}>
@@ -224,6 +274,65 @@ export function SshSettingsCard({
           </div>
         </SettingsForm>
       )}
+      <Modal open={dialog !== undefined} onClose={() => { setDialog(undefined) }} title={dialog?.editing === undefined ? t('ssh.form.titleAdd') : t('ssh.form.titleEdit')}
+        closeLabel={t('common.cancel')}
+        {...dialog?.editing === undefined ? { description: t('ssh.form.intro') } : {}}
+        footer={(
+          <div className={css.settingsModalFooter}>
+            <button type="button" className={css.settingsActionButton} onClick={() => { setDialog(undefined) }}>{t('common.cancel')}</button>
+            <button type="button" className={css.settingsActionButtonPrimary} data-modal-autofocus disabled={!state.writable || dialog?.text.alias.trim() === '' || dialog?.text.target.trim() === ''} onClick={submit}>
+              {dialog?.editing === undefined ? t('ssh.form.add') : t('ssh.form.apply')}
+            </button>
+          </div>
+        )}>
+        <div className={css.settingsModalFields}>
+          {input('label', t('ssh.form.label'), t('ssh.form.labelHint'))}
+          {input('alias', t('ssh.form.alias'), t('ssh.form.alias'))}
+          {input('target', t('ssh.form.target'), t('ssh.form.target'))}
+        </div>
+        <button type="button" className={css.settingsDisclosure} aria-expanded={advanced} onClick={() => { setAdvanced(!advanced) }}>{t('ssh.form.advanced')} <IconChevronDownOutlineRegular size={12} /></button>
+        {advanced && (
+          <div className={css.settingsModalFields}>
+            {input('identityFile', t('ssh.form.identityFile'), '~/.ssh/id_ed25519', t('ssh.form.identityFileHint'))}
+            {input('proxyJump', t('ssh.form.proxyJump'), 'bastion', t('ssh.form.proxyJumpHint'))}
+          </div>
+        )}
+        {formError !== undefined && <div className={css.settingsNotice} role="alert">{formError}</div>}
+      </Modal>
     </div>
+  )
+}
+
+/** The row menu: trust actions, edit, and remove, each present only when it applies. */
+function HostMenu({ host, pinned, disabled, t, onTrust, onUnpin, onEdit, onRemove }: {
+  host: SshHostView
+  pinned: boolean
+  disabled: boolean
+  t: Translate
+  onTrust: () => void
+  onUnpin: () => void
+  onEdit: () => void
+  onRemove: () => void
+}): ReactNode {
+  const [open, setOpen] = useState(false)
+  const manual = host.source === 'manual'
+  const items = [
+    ...!pinned ? [{ id: 'trust', label: t('ssh.pin') }] : [],
+    ...pinned ? [{ id: 'unpin', label: t('ssh.unpin') }] : [],
+    ...manual ? [{ id: 'edit', label: t('ssh.edit') }] : [],
+    ...manual ? [{ id: 'remove', label: t('ssh.remove'), danger: true }] : [],
+  ]
+  if (items.length === 0) return <span className={css.settingsRowSpacer} />
+  return (
+    <Menu open={open} align="end" portal onClose={() => { setOpen(false) }} items={items}
+      onSelect={(id) => {
+        setOpen(false)
+        if (id === 'trust') onTrust()
+        else if (id === 'unpin') onUnpin()
+        else if (id === 'edit') onEdit()
+        else onRemove()
+      }}
+      anchor={<button type="button" className={css.settingsIconMore} aria-haspopup="menu" aria-label={t('ssh.menu')} disabled={disabled}
+        onClick={() => { setOpen(!open) }}><IconEllipsisOutlineRegular size={14} /></button>} />
   )
 }

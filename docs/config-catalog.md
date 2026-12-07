@@ -669,12 +669,18 @@ export interface Config {
   readonly sshServers: Volatile<Readonly<Record<string, SshMcpServer>>>
 }
 
-/** A host added by hand: an alias plus the `user@host:port` OpenSSH connects to. */
+/** A host added by hand: an alias plus the `user@host:port` OpenSSH connects to, with optional connection settings. */
 export interface SshManualHost {
   /** Alias the connection names; it must not start with a hyphen. */
   readonly alias: string
   /** `user@host:port`; the user and port are optional. */
   readonly target: string
+  /** Display label; absent shows the alias alone. */
+  readonly label?: string
+  /** Identity file passed as `-i`; absent uses the user's default identities. */
+  readonly identityFile?: string
+  /** Jump host passed as `ProxyJump`; absent connects directly. */
+  readonly proxyJump?: string
 }
 
 /** One MCP server that runs on a remote host over SSH; this package registers it with the MCP manager. */
@@ -6586,7 +6592,7 @@ Imported as libraries by other packages; a `cordis.yml` cannot load them.
 | `@cinlan/clh-session-snapshot` | — | [`packages/test-support/session-snapshot/src/index.ts`](../packages/test-support/session-snapshot/src/index.ts) |
 | `@cinlan/clh-session-telemetry` | — | [`packages/session/session-telemetry/src/index.ts`](../packages/session/session-telemetry/src/index.ts) |
 | `@cinlan/clh-session-title-llm` | — | [`packages/session/session-title-llm/src/index.ts`](../packages/session/session-title-llm/src/index.ts) |
-| `@cinlan/clh-ssh-config` | — | [`packages/util/ssh-config/src/index.js`](../packages/util/ssh-config/src/index.js) |
+| `@cinlan/clh-ssh-config` | — | [`packages/util/ssh-config/src/index.ts`](../packages/util/ssh-config/src/index.ts) |
 | `@cinlan/clh-ssh-helper-runtime` | — | [`packages/ssh/ssh-helper-runtime/src/index.ts`](../packages/ssh/ssh-helper-runtime/src/index.ts) |
 | `@cinlan/clh-timeout` | — | [`packages/util/timeout/src/index.ts`](../packages/util/timeout/src/index.ts) |
 | `@cinlan/clh-tool-testkit` | — | [`packages/test-support/tool-testkit/src/index.ts`](../packages/test-support/tool-testkit/src/index.ts) |

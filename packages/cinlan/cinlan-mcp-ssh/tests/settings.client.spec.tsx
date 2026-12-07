@@ -79,12 +79,14 @@ describe('the SSH section model', () => {
 
     await face.pinHost('lab', UNKNOWN)
     await face.unpinHost('lab')
-    await face.addHost('lab', 'dev@10.0.0.9:2222')
+    await face.addHost({ alias: 'lab', target: 'dev@10.0.0.9:2222', identityFile: '~/.ssh/id_lab' })
+    await face.updateHost('lab', { alias: 'lab', target: 'dev@10.0.0.9:2222', proxyJump: 'bastion' })
     await face.removeHost('lab')
     expect(scope.mutate.mock.calls.map(call => call[0])).toEqual([
       [{ op: 'set', path: ['hostKeyPins', 'lab'], value: UNKNOWN }],
       [{ op: 'unset', path: ['hostKeyPins', 'lab'] }],
-      [{ op: 'set', path: ['manualHosts'], value: [{ alias: 'lab', target: 'dev@10.0.0.9:2222' }] }],
+      [{ op: 'set', path: ['manualHosts'], value: [{ alias: 'lab', target: 'dev@10.0.0.9:2222', identityFile: '~/.ssh/id_lab' }] }],
+      [{ op: 'set', path: ['manualHosts'], value: [{ alias: 'lab', target: 'dev@10.0.0.9:2222', proxyJump: 'bastion' }] }],
       [{ op: 'set', path: ['manualHosts'], value: [] }],
     ])
     expect(scope.mutate.mock.calls.every(call => call[1] === 3)).toBe(true)
@@ -201,14 +203,14 @@ describe('the SSH section', () => {
     render(<SshSettingsCard {...bindSsh(controller.inject())} />)
     expect(await screen.findByText('web')).toBeTruthy()
     expect(screen.getByText('root@web.net')).toBeTruthy()
-    expect(screen.getAllByText(text('ssh.pinned')).length).toBeGreaterThan(0)
-    expect(screen.getByText(text('ssh.unpinned'))).toBeTruthy()
+    expect(screen.getByText(text('ssh.trusted'))).toBeTruthy()
+    expect(screen.queryByText(text('ssh.unpinned'))).toBeNull()
 
     const buttons = screen.getAllByRole('button', { name: text('ssh.test') })
     fireEvent.click(buttons[1]!)
     await waitFor(() => { expect(calls.probe).toHaveBeenCalledWith('lab', expect.any(AbortSignal)) })
     expect(await screen.findByText(text('ssh.fingerprint', { fingerprint: UNKNOWN }))).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: text('ssh.pin') }))
+    fireEvent.click(screen.getByRole('button', { name: text('ssh.trust') }))
     await waitFor(() => { expect(scope.mutate).toHaveBeenCalledWith([{ op: 'set', path: ['hostKeyPins', 'lab'], value: UNKNOWN }], 3) })
     controller.dispose()
   })
@@ -220,10 +222,11 @@ describe('the SSH section', () => {
     })
     const controller = new SshSettingsController(scope, { loadHosts: async () => [], probe: async () => reachable })
     render(<SshSettingsCard {...bindSsh(controller.inject())} />)
-    fireEvent.change(screen.getByRole('textbox', { name: text('ssh.aliasLabel') }), { target: { value: 'lab' } })
-    fireEvent.change(screen.getByRole('textbox', { name: text('ssh.targetLabel') }), { target: { value: 'not a host' } })
-    fireEvent.click(screen.getByRole('button', { name: text('ssh.add') }))
-    expect((await screen.findAllByText(text('ssh.invalidTarget'))).length).toBeGreaterThan(1)
+    fireEvent.click(screen.getByRole('button', { name: '+ ' + text('ssh.addTitle') }))
+    fireEvent.change(screen.getByRole('textbox', { name: text('ssh.form.alias') }), { target: { value: 'lab' } })
+    fireEvent.change(screen.getByRole('textbox', { name: text('ssh.form.target') }), { target: { value: 'not a host' } })
+    fireEvent.click(screen.getByRole('button', { name: text('ssh.form.add') }))
+    expect((await screen.findByRole('alert')).textContent).toBe(text('ssh.invalidTarget'))
     expect(scope.mutate).not.toHaveBeenCalled()
     controller.dispose()
   })

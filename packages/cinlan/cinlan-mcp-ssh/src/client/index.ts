@@ -17,6 +17,7 @@ import type {} from '@cinlan/clh-client-ui-renderer/client'
 import type {} from '@cinlan/clh-client-ui-slots/client'
 import cinlanMcpSshRemote from '@cinlan/clh-cinlan-mcp-ssh/remote'
 import type { McpStatusView } from './mcp-ssh-settings.ts'
+import type { SshHostView, SshProbeResult } from '../types.ts'
 import { McpSettingsCard } from './McpSettingsCard.tsx'
 import { McpSettingsController, SshSettingsController } from './mcp-ssh-settings.ts'
 import { dictionaries, NS, type CinlanMcpSshKey } from './locales.ts'
@@ -40,6 +41,12 @@ const SSH_ENTRY = 'cinlan-mcp-ssh'
  */
 export const inject = ['slots', 'locale', 'remote', 'remote.mcpManager', 'configForms']
 
+/** The mounted cinlanMcpSsh namespace, as the generated contribution declares it. */
+interface SshRemote {
+  listHosts(signal?: AbortSignal): Promise<RemoteResult<SshHostView[]>>
+  probeHost(alias: string, signal?: AbortSignal): Promise<RemoteResult<SshProbeResult>>
+}
+
 /** Unwrap one Remote result into its value, throwing a readable failure otherwise. */
 async function unwrap<Value>(call: Promise<RemoteResult<Value>>, operation: string): Promise<Value> {
   const result = await call
@@ -56,7 +63,7 @@ export async function apply(ctx: ClientContext): Promise<void> {
   const namespace = await ctx.remote.$mount(cinlanMcpSshRemote)
   // The mounted namespace is read through the global service store: a property read on `ctx` needs an inject
   // declaration, which cannot name a service this entry provides itself.
-  const sshRemote = ctx.get('remote.cinlanMcpSsh')
+  const sshRemote = ctx.get('remote.cinlanMcpSsh') as SshRemote | undefined
   if (sshRemote === undefined) throw new Error('cinlan-mcp-ssh: the mounted Remote namespace is unavailable')
   ctx.effect(() => () => { void namespace() }, 'cinlan-mcp-ssh: Remote namespace')
 

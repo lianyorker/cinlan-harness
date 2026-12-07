@@ -131,6 +131,9 @@ export class CinlanMcpSsh extends TypertRemoteService {
     manualHosts: z.array(z.object({
       alias: z.string().required(),
       target: z.string().required(),
+      label: z.string(),
+      identityFile: z.string(),
+      proxyJump: z.string(),
     })).default([]).volatile(),
     sshServers: z.dict(z.object({
       host: z.string().required(),
@@ -192,10 +195,19 @@ export class CinlanMcpSsh extends TypertRemoteService {
     const config = hosts.map((host): SshHostView => {
       const { alias, options } = host
       const target = (options.user === undefined ? '' : options.user + '@') + (options.hostName ?? alias) + (options.port === undefined ? '' : ':' + String(options.port))
-      return { alias, target, ...options.proxyJump === undefined ? {} : { proxyJump: options.proxyJump }, source: 'config' }
+      const optional = {
+        ...options.proxyJump === undefined ? {} : { proxyJump: options.proxyJump },
+        ...options.identityFile === undefined ? {} : { identityFile: options.identityFile },
+      }
+      return { alias, target, ...optional, source: 'config' }
     })
     const manual = this.config.manualHosts.get().filter(host => !hosts.some(entry => entry.alias === host.alias))
-    return [...config, ...manual.map((host): SshHostView => ({ alias: host.alias, target: host.target, source: 'manual' }))]
+    return [...config, ...manual.map((host): SshHostView => ({
+      alias: host.alias, target: host.target, source: 'manual',
+      ...host.label === undefined ? {} : { label: host.label },
+      ...host.identityFile === undefined ? {} : { identityFile: host.identityFile },
+      ...host.proxyJump === undefined ? {} : { proxyJump: host.proxyJump },
+    }))]
   }
 
   /**
@@ -234,6 +246,11 @@ export class CinlanMcpSsh extends TypertRemoteService {
     for (const host of config.manualHosts.get()) {
       if (!ALIAS.test(host.alias)) throw new Error('manualHosts: invalid alias "' + host.alias + '"')
       if (!TARGET.test(host.target)) throw new Error('manualHosts.' + host.alias + ': the target is user@host:port')
+      if (host.label !== undefined && host.label.trim() === '') throw new Error('manualHosts.' + host.alias + ': the label is empty')
+      if (host.identityFile !== undefined && (host.identityFile.trim() === '' || host.identityFile.startsWith('-'))) {
+        throw new Error('manualHosts.' + host.alias + '.identityFile: a file path is required')
+      }
+      if (host.proxyJump !== undefined && !ALIAS.test(host.proxyJump)) throw new Error('manualHosts.' + host.alias + '.proxyJump: a host alias is required')
       if (seen.has(host.alias)) throw new Error('manualHosts.' + host.alias + ': the alias is listed twice')
       seen.add(host.alias)
     }
@@ -335,7 +352,7 @@ export class CinlanMcpSsh extends TypertRemoteService {
     return {
       transport: 'stdio',
       command: this.config.sshExecutable,
-      args: [...this.connectionOptions(spec.host, pinned), ...destination, '--', ...remoteCommand(spec)],
+      args: [...this.connectionOptions(spec.host, pinned), ...manualOptions(manual), ...destination, '--', ...remoteCommand(spec)],
       env: {},
       cwd: '',
       startupTimeoutMs: spec.startupTimeoutMs,
@@ -357,7 +374,7 @@ export class CinlanMcpSsh extends TypertRemoteService {
     if (destination === undefined) {
       throw new RemoteError('cinlan-mcp-ssh/command-failed', 'invalid manual host ' + alias, { operation: 'probe', detail: manual.target })
     }
-    return destination
+    return [...manualOptions(manual), ...destination]
   }
 
   /** Every `-o` option a connection to one alias uses; a pinned alias consults only the pin file. */
@@ -396,6 +413,19 @@ export class CinlanMcpSsh extends TypertRemoteService {
 }
 
 export default CinlanMcpSsh
+
+/**
+ * The ssh arguments a manual host's optional settings add: its identity file as `-i` and its jump host as `ProxyJump`.
+ * @param manual - the manual host, or undefined for a configuration alias.
+ * @returns the arguments that precede the destination.
+ */
+function manualOptions(manual: SshManualHost | undefined): string[] {
+  if (manual === undefined) return []
+  return [
+    ...manual.identityFile === undefined ? [] : ['-i', manual.identityFile],
+    ...manual.proxyJump === undefined ? [] : ['-o', 'ProxyJump=' + manual.proxyJump],
+  ]
+}
 
 /**
  * The ssh destination of one manual host: `-p port` and `user@host`.

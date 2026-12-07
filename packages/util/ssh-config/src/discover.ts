@@ -15,6 +15,8 @@ export interface SshHostOptions {
   readonly port?: number
   /** `ProxyJump`; absent for a direct connection. */
   readonly proxyJump?: string
+  /** `IdentityFile`, as written; absent when OpenSSH uses its default identities. */
+  readonly identityFile?: string
 }
 
 /** One concrete `Host` alias with the options OpenSSH would apply to it. */
@@ -39,7 +41,7 @@ export interface SshConfigDiscoveryOptions {
 
 /** The host option each directive this reader keeps sets. */
 const OPTION_OF: Readonly<Record<string, keyof SshHostOptions>> = {
-  hostname: 'hostName', user: 'user', port: 'port', proxyjump: 'proxyJump',
+  hostname: 'hostName', user: 'user', port: 'port', proxyjump: 'proxyJump', identityfile: 'identityFile',
 }
 
 /** One option directive below the `Host` patterns whose blocks it belongs to. */
@@ -152,6 +154,7 @@ function withOption(options: SshHostOptions, option: keyof SshHostOptions, value
     case 'user': return { ...options, user: value }
     case 'port': return { ...options, port: Number(value) }
     case 'proxyJump': return { ...options, proxyJump: value }
+    case 'identityFile': return { ...options, identityFile: value }
   }
 }
 

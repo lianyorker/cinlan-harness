@@ -55,6 +55,7 @@ describe('discoverSshHosts', () => {
       '  Port 2222',
       'Host build',
       '  Port 2200',
+      '  IdentityFile ~/.ssh/id_build',
       '  HostName build.example.net',
       'Host *',
       '  ServerAliveInterval 60',
@@ -64,7 +65,7 @@ describe('discoverSshHosts', () => {
     const directories = new Set<string>()
     expect(await discoverSshHosts(file, { optional: true, directories })).toEqual([
       { alias: 'web', options: { hostName: 'example.net', user: 'root', port: 2222, proxyJump: 'bastion' } },
-      { alias: 'build', options: { hostName: 'example.net', user: 'root', port: 2222, proxyJump: 'bastion' } },
+      { alias: 'build', options: { hostName: 'example.net', user: 'root', port: 2222, proxyJump: 'bastion', identityFile: '~/.ssh/id_build' } },
     ])
     expect(directories.has(join(directory ?? '', '.ssh'))).toBe(true)
   })
