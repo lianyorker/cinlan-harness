@@ -19,7 +19,6 @@
 .settingsStatus { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; }
 .settingsNotice { margin-top: 6px; font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-secondary); }
 .settingsFields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 20px; padding: 14px 0 16px; }
-.settingsFormActions { display: flex; justify-content: flex-end; gap: 8px; padding: 4px 0 0; }
 .settingsActionButton { height: 26px; padding: 0 10px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: 7px; background: var(--dsw-alias-card-fill); color: var(--dsw-alias-label-primary); font-size: 12px; cursor: pointer; }
 .settingsActionButton:disabled { cursor: default; opacity: 0.55; }
 .settingsSelectButton { height: 26px; max-width: 260px; padding: 0 8px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: 6px; background: var(--dsw-alias-card-fill); color: var(--dsw-alias-label-primary); font-size: 12px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

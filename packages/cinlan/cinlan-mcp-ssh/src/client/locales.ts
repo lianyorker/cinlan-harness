@@ -4,13 +4,12 @@
 export const NS = 'cinlanMcpSsh'
 
 /** One dictionary key of this namespace. */
-export type CinlanMcpSshKey = 'mcp.form.timeoutExample' | 'mcp.form.headersExample' | 'mcp.form.urlExample' | 'mcp.form.cwdExample' | 'mcp.form.envExample' | 'mcp.form.argsExample' | 'mcp.form.commandExample' | 'mcp.form.nameExample' | 'ssh.form.jumpExample' | 'ssh.form.identityExample' | 'ssh.form.targetExample' | 'ssh.form.aliasExample' | 'ssh.form.labelExample' | 'ssh.extraOptionsExample' | 'mcp.menu' | 'ssh.menu' | 'ssh.invalidJump' | 'ssh.invalidIdentity' | 'mcp.form.intro' | 'mcp.form.titleEdit' | 'mcp.form.titleAdd' | 'ssh.advancedTitle' | 'ssh.form.titleEdit' | 'ssh.form.titleAdd' | 'ssh.form.apply' | 'ssh.form.add' | 'ssh.form.proxyJumpHint' | 'ssh.form.proxyJump' | 'ssh.form.identityFileHint' | 'ssh.form.identityFile' | 'ssh.form.advanced' | 'ssh.form.target' | 'ssh.form.alias' | 'ssh.form.labelHint' | 'ssh.form.label' | 'ssh.form.intro' | 'ssh.trusted' | 'ssh.trust' | 'ssh.edit' | 'ssh.fromManual' | 'ssh.fromConfig' | 'ssh.count' | 'ssh.refresh' | 'ssh.intro' | 'common.cancel' | 'ssh.connectionTitle' | 'ssh.securityTitle' | 'common.save' | 'common.saving' | 'common.discard' | 'common.unavailable' | 'common.readOnly' | 'common.saveFailed' | 'common.invalidNumber' | 'common.overridden' | 'common.reset' | 'ssh.title' | 'ssh.hostsTitle' | 'ssh.hostsHint' | 'ssh.empty' | 'ssh.loading' | 'ssh.failed' | 'ssh.retry' | 'ssh.manual' | 'ssh.via' | 'ssh.test' | 'ssh.testing' | 'ssh.unpin' | 'ssh.remove' | 'ssh.addTitle' | 'ssh.aliasLabel' | 'ssh.targetLabel' | 'ssh.add' | 'ssh.invalidAlias' | 'ssh.invalidTarget' | 'ssh.duplicateAlias' | 'ssh.writeFailed' | 'ssh.probe.reachable' | 'ssh.probe.unknown' | 'ssh.probe.changed' | 'ssh.probe.unreachable' | 'ssh.probe.failed' | 'ssh.fingerprint' | 'ssh.connectTimeout' | 'ssh.connectTimeoutHint' | 'ssh.keepalive' | 'ssh.keepaliveHint' | 'ssh.defaultHost' | 'ssh.defaultHostHint' | 'ssh.noDefault' | 'ssh.extraOptions' | 'ssh.extraOptionsHint' | 'ssh.invalidOption' | 'ssh.unknownKeyPolicy' | 'ssh.policy.confirm' | 'ssh.policy.pin' | 'ssh.policyHint.confirm' | 'ssh.policyHint.pin' | 'ssh.changedKeyPolicy' | 'ssh.policy.reject' | 'ssh.rejectHint' | 'ssh.pinsTitle' | 'ssh.noPins' | 'ssh.clearPin' | 'mcp.title' | 'mcp.serversTitle' | 'mcp.serversHint' | 'mcp.empty' | 'mcp.enabled' | 'mcp.disabled' | 'mcp.test' | 'mcp.restart' | 'mcp.edit' | 'mcp.delete' | 'mcp.add' | 'mcp.probe.ok' | 'mcp.probe.failed' | 'mcp.probe.running' | 'mcp.restarted' | 'mcp.restarting' | 'mcp.restart.failed' | 'mcp.transport.stdio' | 'mcp.transport.http' | 'mcp.transport.ssh' | 'mcp.status.unknown' | 'mcp.status.connecting' | 'mcp.status.connected' | 'mcp.status.reconnecting' | 'mcp.status.waitingCredentials' | 'mcp.status.waitingAuthorization' | 'mcp.status.failed' | 'mcp.status.closed' | 'mcp.status.cleanupFailed' | 'mcp.status.loadFailed' | 'mcp.form.name' | 'mcp.form.transport' | 'mcp.form.command' | 'mcp.form.args' | 'mcp.form.argsHint' | 'mcp.form.env' | 'mcp.form.envHint' | 'mcp.form.remoteEnvHint' | 'mcp.form.cwd' | 'mcp.form.url' | 'mcp.form.headers' | 'mcp.form.headersHint' | 'mcp.form.host' | 'mcp.form.hostHint' | 'mcp.form.startupTimeout' | 'mcp.form.toolLoading' | 'mcp.form.toolLoading.eager' | 'mcp.form.toolLoading.on-demand' | 'mcp.form.enabled' | 'mcp.form.stage' | 'mcp.form.cancel' | 'mcp.form.invalidName' | 'mcp.form.duplicateName' | 'mcp.form.needsCommand' | 'mcp.form.needsUrl' | 'mcp.form.needsHost' | 'mcp.form.invalidPairs' | 'mcp.form.invalidHeaders' | 'mcp.form.invalidTimeout'
+export type CinlanMcpSshKey = 'mcp.form.timeoutExample' | 'mcp.form.headersExample' | 'mcp.form.urlExample' | 'mcp.form.cwdExample' | 'mcp.form.envExample' | 'mcp.form.argsExample' | 'mcp.form.commandExample' | 'mcp.form.nameExample' | 'ssh.form.jumpExample' | 'ssh.form.identityExample' | 'ssh.form.targetExample' | 'ssh.form.aliasExample' | 'ssh.form.labelExample' | 'ssh.extraOptionsExample' | 'mcp.menu' | 'ssh.menu' | 'ssh.invalidJump' | 'ssh.invalidIdentity' | 'mcp.form.intro' | 'mcp.form.titleEdit' | 'mcp.form.titleAdd' | 'ssh.advancedTitle' | 'ssh.form.titleEdit' | 'ssh.form.titleAdd' | 'ssh.form.apply' | 'ssh.form.add' | 'ssh.form.proxyJumpHint' | 'ssh.form.proxyJump' | 'ssh.form.identityFileHint' | 'ssh.form.identityFile' | 'ssh.form.advanced' | 'ssh.form.target' | 'ssh.form.alias' | 'ssh.form.labelHint' | 'ssh.form.label' | 'ssh.form.intro' | 'ssh.trusted' | 'ssh.trust' | 'ssh.edit' | 'ssh.fromManual' | 'ssh.fromConfig' | 'ssh.count' | 'ssh.refresh' | 'ssh.intro' | 'common.cancel' | 'ssh.connectionTitle' | 'ssh.securityTitle' | 'common.save' | 'common.saving' | 'common.unavailable' | 'common.readOnly' | 'common.saveFailed' | 'common.invalidNumber' | 'common.overridden' | 'common.reset' | 'ssh.title' | 'ssh.hostsTitle' | 'ssh.hostsHint' | 'ssh.empty' | 'ssh.loading' | 'ssh.failed' | 'ssh.retry' | 'ssh.manual' | 'ssh.via' | 'ssh.test' | 'ssh.testing' | 'ssh.unpin' | 'ssh.remove' | 'ssh.addTitle' | 'ssh.aliasLabel' | 'ssh.targetLabel' | 'ssh.add' | 'ssh.invalidAlias' | 'ssh.invalidTarget' | 'ssh.duplicateAlias' | 'ssh.writeFailed' | 'ssh.probe.reachable' | 'ssh.probe.unknown' | 'ssh.probe.changed' | 'ssh.probe.unreachable' | 'ssh.probe.failed' | 'ssh.fingerprint' | 'ssh.connectTimeout' | 'ssh.connectTimeoutHint' | 'ssh.keepalive' | 'ssh.keepaliveHint' | 'ssh.defaultHost' | 'ssh.defaultHostHint' | 'ssh.noDefault' | 'ssh.extraOptions' | 'ssh.extraOptionsHint' | 'ssh.invalidOption' | 'ssh.unknownKeyPolicy' | 'ssh.policy.confirm' | 'ssh.policy.pin' | 'ssh.policyHint.confirm' | 'ssh.policyHint.pin' | 'ssh.changedKeyPolicy' | 'ssh.policy.reject' | 'ssh.rejectHint' | 'ssh.pinsTitle' | 'ssh.noPins' | 'ssh.clearPin' | 'mcp.title' | 'mcp.serversTitle' | 'mcp.serversHint' | 'mcp.empty' | 'mcp.enabled' | 'mcp.disabled' | 'mcp.test' | 'mcp.restart' | 'mcp.edit' | 'mcp.delete' | 'mcp.add' | 'mcp.probe.ok' | 'mcp.probe.failed' | 'mcp.probe.running' | 'mcp.restarted' | 'mcp.restarting' | 'mcp.restart.failed' | 'mcp.transport.stdio' | 'mcp.transport.http' | 'mcp.transport.ssh' | 'mcp.status.unknown' | 'mcp.status.connecting' | 'mcp.status.connected' | 'mcp.status.reconnecting' | 'mcp.status.waitingCredentials' | 'mcp.status.waitingAuthorization' | 'mcp.status.failed' | 'mcp.status.closed' | 'mcp.status.cleanupFailed' | 'mcp.status.loadFailed' | 'mcp.form.name' | 'mcp.form.transport' | 'mcp.form.command' | 'mcp.form.args' | 'mcp.form.argsHint' | 'mcp.form.env' | 'mcp.form.envHint' | 'mcp.form.remoteEnvHint' | 'mcp.form.cwd' | 'mcp.form.url' | 'mcp.form.headers' | 'mcp.form.headersHint' | 'mcp.form.host' | 'mcp.form.hostHint' | 'mcp.form.startupTimeout' | 'mcp.form.toolLoading' | 'mcp.form.toolLoading.eager' | 'mcp.form.toolLoading.on-demand' | 'mcp.form.enabled' | 'mcp.form.stage' | 'mcp.form.cancel' | 'mcp.form.invalidName' | 'mcp.form.duplicateName' | 'mcp.form.needsCommand' | 'mcp.form.needsUrl' | 'mcp.form.needsHost' | 'mcp.form.invalidPairs' | 'mcp.form.invalidHeaders' | 'mcp.form.invalidTimeout'
 
 /** zh dictionary (the key-set source of truth). */
 export const zh = {
   'common.save': '保存',
   'common.saving': '保存中…',
-  'common.discard': '撤销',
   'common.unavailable': '此 Host 未提供这项设置',
   'common.readOnly': '设置为只读',
   'common.saveFailed': '保存未被接受',
@@ -177,7 +176,6 @@ export const zh = {
 export const en = {
   'common.save': 'Save',
   'common.saving': 'Saving…',
-  'common.discard': 'Discard',
   'common.unavailable': 'This Host does not serve these settings',
   'common.readOnly': 'Settings are read-only',
   'common.saveFailed': 'The save was not accepted',
@@ -344,7 +342,6 @@ export const en = {
 export const ja = {
   'common.save': '保存',
   'common.saving': '保存中…',
-  'common.discard': '取り消す',
   'common.unavailable': 'この Host はこの設定を提供していません',
   'common.readOnly': '設定は読み取り専用です',
   'common.saveFailed': '保存されませんでした',
@@ -511,7 +508,6 @@ export const ja = {
 export const es = {
   'common.save': 'Guardar',
   'common.saving': 'Guardando…',
-  'common.discard': 'Descartar',
   'common.unavailable': 'Este Host no ofrece esta configuración',
   'common.readOnly': 'Los ajustes son de solo lectura',
   'common.saveFailed': 'El guardado no fue aceptado',
@@ -678,7 +674,6 @@ export const es = {
 export const fr = {
   'common.save': 'Enregistrer',
   'common.saving': 'Enregistrement…',
-  'common.discard': 'Abandonner',
   'common.unavailable': 'Cet Host ne fournit pas ces réglages',
   'common.readOnly': 'Les réglages sont en lecture seule',
   'common.saveFailed': 'L\'enregistrement a été refusé',
@@ -845,7 +840,6 @@ export const fr = {
 export const de = {
   'common.save': 'Speichern',
   'common.saving': 'Speichern…',
-  'common.discard': 'Verwerfen',
   'common.unavailable': 'Dieser Host stellt diese Einstellungen nicht bereit',
   'common.readOnly': 'Die Einstellungen sind schreibgeschützt',
   'common.saveFailed': 'Das Speichern wurde nicht angenommen',
@@ -1012,7 +1006,6 @@ export const de = {
 export const ru = {
   'common.save': 'Сохранить',
   'common.saving': 'Сохранение…',
-  'common.discard': 'Отменить правки',
   'common.unavailable': 'Этот Host не предоставляет эти настройки',
   'common.readOnly': 'Настройки доступны только для чтения',
   'common.saveFailed': 'Сохранение не принято',
@@ -1179,7 +1172,6 @@ export const ru = {
 export const pt = {
   'common.save': 'Salvar',
   'common.saving': 'Salvando…',
-  'common.discard': 'Descartar',
   'common.unavailable': 'Este Host não fornece estas configurações',
   'common.readOnly': 'As configurações são somente leitura',
   'common.saveFailed': 'O salvamento não foi aceito',

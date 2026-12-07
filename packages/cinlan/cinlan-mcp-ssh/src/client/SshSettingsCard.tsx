@@ -270,9 +270,6 @@ export function SshSettingsCard({
               )}
             </div>
           </section>
-          <div className={css.settingsFormActions}>
-            <button type="button" className={css.settingsActionButton} disabled={!state.dirty && !state.failed} onClick={discard}>{t('common.discard')}</button>
-          </div>
         </SettingsForm>
       )}
       <Modal open={dialog !== undefined} onClose={() => { setDialog(undefined) }} title={dialog?.editing === undefined ? t('ssh.form.titleAdd') : t('ssh.form.titleEdit')}

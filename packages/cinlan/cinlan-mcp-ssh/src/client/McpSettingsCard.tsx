@@ -251,9 +251,6 @@ export function McpSettingsCard({
               )}
             </Modal>
           </section>
-          <div className={css.settingsFormActions}>
-            <button type="button" className={css.settingsActionButton} disabled={!state.dirty && !state.failed} onClick={() => { discard(); setForm(undefined) }}>{t('common.discard')}</button>
-          </div>
         </SettingsForm>
       )}
     </div>
