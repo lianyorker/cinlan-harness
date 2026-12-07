@@ -108,7 +108,7 @@ export function apply(ctx: ClientContext): void {
   ctx.effect(() => ctx.configForms.whileServed(['cinlan-tasks'], () => ctx.slots.inject('settings.section', () => ctx.slots.register({
     name: 'settings.section',
     id: 'integrations',
-    order: 25,
+    order: 24,
     label: () => t('integrations.title'),
     locale: NS,
     inject: (): TasksIntegrationsInjected => integrationsFace,
@@ -116,7 +116,7 @@ export function apply(ctx: ClientContext): void {
   ctx.effect(() => ctx.configForms.whileServed(['cinlan-tasks'], () => ctx.slots.inject('settings.section', () => ctx.slots.register({
     name: 'settings.section',
     id: 'tasks',
-    order: 26,
+    order: 25,
     label: () => t('settings.title'),
     locale: NS,
     inject: (): TasksSettingsInjected => tasksSettingsFace,
@@ -166,7 +166,7 @@ export function apply(ctx: ClientContext): void {
   ctx.effect(() => ctx.configForms.whileServed(['workspace-git'], () => ctx.slots.inject('settings.section', () => ctx.slots.register({
     name: 'settings.section',
     id: 'workspace-git',
-    order: 27,
+    order: 26,
     label: () => t('gitSettings.title'),
     locale: NS,
     inject: (): WorkspaceGitSettingsInjected => gitSettingsFace,
