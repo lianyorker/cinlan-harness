@@ -60,7 +60,7 @@ export function TasksIntegrationsCard({
     <div className={css.settingsSection}>
       <h2 className={css.settingsPageTitle}>{t('integrations.title' as never)}</h2>
       <section className={css.settingsGroup} aria-labelledby={headingId + '-github'}>
-        <h3 className={css.settingsHeading} id={headingId + '-github'}>GitHub</h3>
+        <h3 className={css.settingsHeading} id={headingId + '-github'}>{t('provider.github' as never)}</h3>
         <div className={css.settingsCard}>
           <div className={css.settingsRow}>
             <div className={css.settingsRowText}>

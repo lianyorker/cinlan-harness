@@ -828,6 +828,7 @@ export function WorkspaceGitTab({
     <Menu
       open={moreOpen === path}
       align="end"
+      portal
       onClose={() => { setMoreOpen(undefined) }}
       anchor={<span className={css.gitViewedButton} role="button" tabIndex={-1} title={t('gitTab.moreActions' as never)} onClick={(event) => { event.stopPropagation(); setMoreOpen(current => current === path ? undefined : path) }}><IconEllipsisOutlineRegular size={11} /></span>}
       items={[
