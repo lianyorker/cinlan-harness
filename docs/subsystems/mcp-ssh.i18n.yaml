@@ -1,0 +1,10 @@
+# Bilingual-pair consistency record for mcp-ssh.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/mcp-ssh.md
+/mcp-over-ssh:
+  en: d3b34223f8d849ab
+  zh: beb548aa707f9051
+/mcp-over-ssh/ssh-hosts-and-servers:
+  en: fd1aeaa8de0819f2
+  zh: 99f6c706baae5665

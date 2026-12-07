@@ -102,6 +102,7 @@ export const SERVICE_PAGE: Record<string, string> = {
   cinlanAccount: 'account.md',
   cinlanAuth: 'account.md',
   cinlanTasks: 'git.md',
+  cinlanMcpSsh: 'mcp-ssh.md',
   workspaceGit: 'git.md',
   credentials: 'credentials.md',
   credentialsController: 'credentials.md',
@@ -345,6 +346,12 @@ export const EVENT_WALK_EXEMPTIONS: Record<string, string> = {
  * appear on more than one page.
  */
 export const LINK_MAP: Readonly<Record<string, string>> = {
+  SshHostSource: '../../packages/cinlan/cinlan-mcp-ssh/README.md#use-this-package',
+  SshHostView: '../../packages/cinlan/cinlan-mcp-ssh/README.md#use-this-package',
+  SshManualHost: '../../packages/cinlan/cinlan-mcp-ssh/README.md#use-this-package',
+  SshMcpServer: '../../packages/cinlan/cinlan-mcp-ssh/README.md#use-this-package',
+  SshProbeResult: '../../packages/cinlan/cinlan-mcp-ssh/README.md#use-this-package',
+  SshProbeVerdict: '../../packages/cinlan/cinlan-mcp-ssh/README.md#use-this-package',
   TasksActivityEntry: '../../packages/cinlan/cinlan-tasks/README.md#use-this-package',
   TasksAssignedRequest: '../../packages/cinlan/cinlan-tasks/README.md#use-this-package',
   TasksAuthStatus: '../../packages/cinlan/cinlan-tasks/README.md#use-this-package',
@@ -369,6 +376,8 @@ export const LINK_MAP: Readonly<Record<string, string>> = {
   TasksMergeRequestsRequest: '../../packages/cinlan/cinlan-tasks/README.md#use-this-package',
   TasksSource: '../../packages/cinlan/cinlan-tasks/README.md#use-this-package',
   WorkspaceGitBranches: '../../packages/api/workspace-git/README.md#use-this-package',
+  WorkspaceGitCommitDraft: '../../packages/api/workspace-git/README.md#use-this-package',
+  WorkspaceGitCommitDraftRequest: '../../packages/api/workspace-git/README.md#use-this-package',
   WorkspaceGitCommit: '../../packages/api/workspace-git/README.md#use-this-package',
   WorkspaceGitCommitRequest: '../../packages/api/workspace-git/README.md#use-this-package',
   WorkspaceGitFileDiff: '../../packages/api/workspace-git/README.md#use-this-package',

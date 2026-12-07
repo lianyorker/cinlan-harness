@@ -41,6 +41,7 @@ const NO_MODEL_EXPERIENCE_SECTION: Readonly<Record<string, string>> = {
   'packages/util/workspace-path': 'The package only formats Workspace paths for browser UI; it never constructs model input.',
   'packages/util/values': 'The package only validates, snapshots, compares, freezes, or rejects caller-owned values; consumers own every model-facing use.',
   'packages/util/official-bundles': 'The package only lists bundle package names and their display metadata; the loaded plugin tree owns model context.',
+  'packages/util/ssh-config': 'The package only reads OpenSSH client configuration files for settings surfaces; model-facing consumers own any rendered use.',
   'packages/util/code-language': 'The package only maps a filename suffix to a syntax-highlighting language id; the read consumer owns the persisted hint.',
 }
 
@@ -55,6 +56,8 @@ const SENTENCE_MODEL_EXPERIENCE: Readonly<Record<string, SentenceContract>> = {
   'packages/cinlan/cinlan-tasks': { kind: 'none', reason: 'The service answers browser calls over the cinlanTasks Remote namespace and sends no model request.' },
   'packages/cinlan/client-ui-tasks': { kind: 'none', reason: 'Browser-side issue browsing; registers nothing model-facing.' },
   'packages/cinlan/cinlan-tasks-bundle': { kind: 'none', reason: 'The bundle patch inserts plugin rows and constructs no model request.' },
+  'packages/cinlan/cinlan-mcp-ssh': { kind: 'indirect', reason: 'The service registers SSH-transport MCP servers with the MCP manager; the mounted mcp-client instances own the tools and instructions that enter requests.' },
+  'packages/cinlan/cinlan-mcp-ssh-bundle': { kind: 'none', reason: 'The bundle patch inserts the cinlan-mcp-ssh row and constructs no model request.' },
   'packages/experimental/im-bundle': { kind: 'indirect', reason: 'The application bundle delegates message context and tools to the IM packages.' },
   'packages/experimental/llm-mock': { kind: 'none', reason: 'The mock route answers every call with fixed text and sends no model request.' },
   'packages/shared-texture/shared-texture': { kind: 'none', reason: 'Shared-texture service definitions and renderer bridge types add no model input.' },

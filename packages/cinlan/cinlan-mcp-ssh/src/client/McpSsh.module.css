@@ -1,0 +1,31 @@
+/* Settings cards of the SSH and MCP sections: the shared settings chrome, one row per host or server. */
+.settingsSection { display: flex; flex-direction: column; gap: 28px; width: 100%; min-width: 0; padding: 8px 0; color: var(--dsw-alias-label-primary); }
+.settingsPageTitle { margin: 0 0 -4px; font-size: 18px; line-height: 28px; font-weight: 500; }
+.settingsGroup { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.settingsHeading { margin: 0 0 8px; font-size: 13px; font-weight: 600; line-height: 20px; color: var(--dsw-alias-label-primary); }
+.settingsCard { min-width: 0; padding: 0 16px; border: 0.5px solid var(--dsw-alias-settings-card-stroke); border-radius: var(--dsw-radius-xl); background: var(--dsw-alias-settings-card-fill); }
+.settingsRow { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 0; border-bottom: 0.5px solid var(--dsw-alias-border-l2); }
+.settingsRow:last-child { border-bottom: none; }
+.settingsRowStack { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.settingsRowText { min-width: 0; }
+.settingsRowTitle { font-size: 14px; line-height: 20px; }
+.settingsRowDescription { margin-top: 4px; color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 18px; user-select: text; overflow-wrap: anywhere; }
+.settingsRowControl { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.settingsRowActions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.settingsStatus { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; }
+.settingsNotice { margin-top: 6px; font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-secondary); }
+.settingsFields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 20px; padding: 14px 0 16px; }
+.settingsFormActions { display: flex; justify-content: flex-end; gap: 8px; padding: 4px 0 0; }
+.settingsActionButton { height: 26px; padding: 0 10px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: 7px; background: var(--dsw-alias-card-fill); color: var(--dsw-alias-label-primary); font-size: 12px; cursor: pointer; }
+.settingsActionButton:disabled { cursor: default; opacity: 0.55; }
+.settingsSelectButton { height: 26px; max-width: 260px; padding: 0 8px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: 6px; background: var(--dsw-alias-card-fill); color: var(--dsw-alias-label-primary); font-size: 12px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.settingsSelectButton:disabled { cursor: default; opacity: 0.55; }
+.settingsInput, .settingsTextarea { min-width: 0; padding: 4px 8px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: 6px; background: var(--dsw-alias-card-fill); color: var(--dsw-alias-label-primary); font-size: 12px; font-family: inherit; }
+.settingsInput { height: 26px; }
+.settingsTextarea { height: auto; min-height: 26px; resize: vertical; line-height: 18px; }
+.settingsInput:focus, .settingsTextarea:focus, .settingsSelectButton:focus-visible { outline: none; border-color: var(--dsw-alias-border-l1); }
+.settingsInput:disabled, .settingsTextarea:disabled { opacity: 0.55; }
+@media (hover: hover) {
+  .settingsActionButton:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); }
+  .settingsSelectButton:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); }
+}

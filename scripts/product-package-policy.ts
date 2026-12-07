@@ -62,6 +62,9 @@ export const PRODUCT_PACKAGE_POLICY: Readonly<Record<string, ProductPackagePolic
   'packages/cinlan/cinlan-tasks-bundle': { category: 'optional', reason: 'Patch-only bundle that a profile stacks to mount the task sources; no shipped template selects it.' },
   'packages/cinlan/cinlan-tasks': { category: 'optional', reason: 'cinlanTasks Host service, mounted only through cinlan-tasks-bundle.' },
   'packages/cinlan/client-ui-tasks': { category: 'optional', reason: 'Changes tab and Tasks panel, mounted only through cinlan-tasks-bundle.' },
+  'packages/cinlan/cinlan-mcp-ssh-bundle': { category: 'optional', reason: 'Patch-only bundle that a profile stacks to mount MCP over SSH; no shipped template selects it.' },
+  'packages/cinlan/cinlan-mcp-ssh': { category: 'optional', reason: 'cinlanMcpSsh Host service and its SSH and MCP settings sections, mounted only through cinlan-mcp-ssh-bundle.' },
+  'packages/util/ssh-config': { category: 'optional', reason: 'OpenSSH configuration reader shared by the optional cinlan-mcp-ssh package and the experimental environment-ssh-config provider.' },
   'packages/util/package-manifest': { category: 'declarations', reason: 'Shared package metadata declarations have no runtime mount.' },
   'packages/client/config': { category: 'declarations', reason: 'Types of browser-synced plugin configuration; Client Modules implements them and plugins import them type-only.' },
 }

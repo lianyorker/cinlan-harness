@@ -1,0 +1,95 @@
+{
+  "name": "@cinlan/clh-cinlan-mcp-ssh",
+  "description": "MCP over SSH: SSH host settings, host-key pins, and the SSH and MCP settings sections (cinlanMcpSsh Remote namespace)",
+  "version": "0.2.3-alpha.2",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lianyorker/cinlan-harness.git",
+    "directory": "packages/cinlan/cinlan-mcp-ssh"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
+  ],
+  "license": "MIT",
+  "clh": {
+    "client": {
+      "inject": [
+        "@cinlan/clh-cinlan-mcp-ssh",
+        "@cinlan/clh-client-ui-primitives"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "dependencies": {
+    "@cinlan/clh-home-paths": "workspace:*",
+    "@cinlan/clh-ssh-config": "workspace:*",
+    "@cinlan/clh-typert-protocol": "workspace:*",
+    "@cinlan/schemastery": "workspace:~",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@cinlan/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@cinlan/clh-api-gateway": "workspace:*",
+    "@cinlan/clh-api-remotes": "workspace:*",
+    "@cinlan/clh-client-locale": "workspace:*",
+    "@cinlan/clh-client-store": "workspace:*",
+    "@cinlan/clh-client-test-runtime": "workspace:*",
+    "@cinlan/clh-client-ui-primitives": "workspace:*",
+    "@cinlan/clh-client-ui-renderer": "workspace:*",
+    "@cinlan/clh-client-ui-settings": "workspace:*",
+    "@cinlan/clh-client-ui-slots": "workspace:*",
+    "@cinlan/clh-mcp-client": "workspace:*",
+    "@cinlan/clh-mcp-manager": "workspace:*",
+    "@cinlan/clh-subprocess": "workspace:*",
+    "@cinlan/clh-subprocess-local": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/cordis-plugin-loader": "workspace:~",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

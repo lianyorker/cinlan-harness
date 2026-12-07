@@ -626,6 +626,79 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-cinlan-chat-import -->
 
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-mcp-ssh -->
+<a id="cinlanclh-cinlan-mcp-ssh"></a>
+
+## `@cinlan/clh-cinlan-mcp-ssh`
+
+- `inject`: `subprocess` · `mcpManager`
+- `refs`: `Volatile` (`@cinlan/cordis`)
+- `source`: [`packages/cinlan/cinlan-mcp-ssh/src/index.ts:38`](../packages/cinlan/cinlan-mcp-ssh/src/index.ts)
+
+```ts config-catalog
+/** Settings this package exposes while the Host runs; the Settings page edits them through the shared configuration form. */
+export interface Config {
+  /** ssh executable name or path, resolved by the active subprocess provider; the MCP manager starts the same executable. */
+  readonly sshExecutable: string
+  /** OpenSSH client configuration the host list reads. */
+  readonly sshConfigFile: string
+  /** Maximum captured stdout or stderr bytes for one ssh run. */
+  readonly maxOutputBytes: number
+  /** Milliseconds allowed for graceful ssh termination. */
+  readonly graceMs: number
+  /** Wall-clock bound of one ssh run; a stalled host counts as unreachable. */
+  readonly probeTimeoutMs: number
+  /** Seconds ssh waits for a TCP connection before it fails. */
+  readonly connectTimeoutSec: Volatile<number>
+  /** Seconds between keepalive messages; 0 sends none. */
+  readonly keepaliveSec: Volatile<number>
+  /** Host an SSH-transport MCP server form selects by default; blank selects none. */
+  readonly defaultHost: Volatile<string>
+  /** Extra `-o` options for every connection, one per row, as `Keyword=value`. */
+  readonly extraSshOptions: Volatile<readonly string[]>
+  /**
+   * `confirm` connects to an unpinned host only when its key is already recorded by the user;
+   * `pin` records an unknown key on first use.
+   */
+  readonly unknownKeyPolicy: Volatile<'confirm' | 'pin'>
+  /** A host whose key differs from the recorded or pinned one is refused; no other policy exists. */
+  readonly changedKeyPolicy: Volatile<'reject'>
+  /** Pinned host-key fingerprints by alias, as OpenSSH prints them: `SHA256:…`. */
+  readonly hostKeyPins: Volatile<Readonly<Record<string, string>>>
+  /** Hosts added by hand beside the OpenSSH configuration. */
+  readonly manualHosts: Volatile<readonly SshManualHost[]>
+  /** SSH-transport MCP servers by server name; an enabled server is registered with the MCP manager. */
+  readonly sshServers: Volatile<Readonly<Record<string, SshMcpServer>>>
+}
+
+/** A host added by hand: an alias plus the `user@host:port` OpenSSH connects to. */
+export interface SshManualHost {
+  /** Alias the connection names; it must not start with a hyphen. */
+  readonly alias: string
+  /** `user@host:port`; the user and port are optional. */
+  readonly target: string
+}
+
+/** One MCP server that runs on a remote host over SSH; this package registers it with the MCP manager. */
+export interface SshMcpServer {
+  /** Remote alias the server runs on; a host the SSH settings section lists. */
+  readonly host: string
+  /** Command started on the host, through its login shell. */
+  readonly command: string
+  /** Arguments passed to the command. */
+  readonly args: readonly string[]
+  /** Environment variables set on the host before the command; values may use `${credential:REF}` templates. */
+  readonly env: Readonly<Record<string, string>>
+  /** Whether the server is registered with the MCP manager and its tools are offered. */
+  readonly enabled: boolean
+  /** Per-attempt startup budget in milliseconds, including the SSH connection. */
+  readonly startupTimeoutMs: number
+  /** `on-demand` keeps the server's tools out of every tool list until an agent loads them. */
+  readonly toolLoading: 'eager' | 'on-demand'
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-mcp-ssh -->
+
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-tasks -->
 <a id="cinlanclh-cinlan-tasks"></a>
 
@@ -6284,6 +6357,7 @@ export interface Config {
 | `package` | `inject` | `source` |
 | --- | --- | --- |
 | `@cinlan/cinlan-account` | — | [`packages/cinlan/cinlan-account/src/index.ts`](../packages/cinlan/cinlan-account/src/index.ts) |
+| `@cinlan/cinlan-mcp-ssh-bundle` | — | [`packages/cinlan/cinlan-mcp-ssh-bundle/src/index.ts`](../packages/cinlan/cinlan-mcp-ssh-bundle/src/index.ts) |
 | `@cinlan/cinlan-tasks-bundle` | — | [`packages/cinlan/cinlan-tasks-bundle/src/index.ts`](../packages/cinlan/cinlan-tasks-bundle/src/index.ts) |
 | `@cinlan/clh-acp-app` | `cmdlineArgs` | [`packages/bundle/acp-app/src/index.ts`](../packages/bundle/acp-app/src/index.ts) |
 | `@cinlan/clh-agent` | `sessionProjections` | [`packages/core/agent/src/index.ts`](../packages/core/agent/src/index.ts) |
@@ -6514,6 +6588,7 @@ export interface Config {
 | `@cinlan/clh-session-snapshot` | — | [`packages/test-support/session-snapshot/src/index.ts`](../packages/test-support/session-snapshot/src/index.ts) |
 | `@cinlan/clh-session-telemetry` | — | [`packages/session/session-telemetry/src/index.ts`](../packages/session/session-telemetry/src/index.ts) |
 | `@cinlan/clh-session-title-llm` | — | [`packages/session/session-title-llm/src/index.ts`](../packages/session/session-title-llm/src/index.ts) |
+| `@cinlan/clh-ssh-config` | — | [`packages/util/ssh-config/src/index.js`](../packages/util/ssh-config/src/index.js) |
 | `@cinlan/clh-ssh-helper-runtime` | — | [`packages/ssh/ssh-helper-runtime/src/index.ts`](../packages/ssh/ssh-helper-runtime/src/index.ts) |
 | `@cinlan/clh-timeout` | — | [`packages/util/timeout/src/index.ts`](../packages/util/timeout/src/index.ts) |
 | `@cinlan/clh-tool-testkit` | — | [`packages/test-support/tool-testkit/src/index.ts`](../packages/test-support/tool-testkit/src/index.ts) |

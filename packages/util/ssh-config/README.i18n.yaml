@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/util/ssh-config/README.md
+/:
+  en: 51a6efb740a0115f
+  zh: 51a6efb740a0115f
+/cinlan-clh-ssh-config:
+  en: 57b245d1cfc226b8
+  zh: 00e1d9091bd5328f
+/cinlan-clh-ssh-config/summary:
+  en: 73f0c518a6a7f3e5
+  zh: 3c2a182036b6a0b5
+/cinlan-clh-ssh-config/use-this-package:
+  en: 626e16c6e48f23b8
+  zh: 924eaa8325439b70
+/cinlan-clh-ssh-config/known-limitations-and-deferred-work:
+  en: 3edf6f59b46541bd
+  zh: 01641b487abc7776

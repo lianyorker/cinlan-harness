@@ -26,6 +26,9 @@
     },
     {
       "path": "../../util/home-paths"
+    },
+    {
+      "path": "../../util/ssh-config"
     }
   ]
 }

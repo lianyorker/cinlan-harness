@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/cinlan/cinlan-mcp-ssh/README.md
+/:
+  en: 3dc8af5844597770
+  zh: 872684e44dffafbe
+/cinlan-clh-cinlan-mcp-ssh:
+  en: ae02190b23dbd382
+  zh: 5cb03107b86a1414
+/cinlan-clh-cinlan-mcp-ssh/summary:
+  en: a7408a59ab016cad
+  zh: d67905968359c171
+/cinlan-clh-cinlan-mcp-ssh/table-of-contents:
+  en: 93a8a4a4e6cfbf16
+  zh: 93a8a4a4e6cfbf16
+/cinlan-clh-cinlan-mcp-ssh/use-this-package:
+  en: 38b6abd8f473065f
+  zh: d28627c85addc2f1
+/cinlan-clh-cinlan-mcp-ssh/use-this-package/settings:
+  en: b9112f454c419a0e
+  zh: 832c85472a936877
+/cinlan-clh-cinlan-mcp-ssh/use-this-package/host-keys:
+  en: 1dad61d2d6d38da1
+  zh: cf071455c621e00e
+/cinlan-clh-cinlan-mcp-ssh/ssh-transport-design:
+  en: 242d4277910ca209
+  zh: 5831e878afdfbafe
+/cinlan-clh-cinlan-mcp-ssh/model-experience:
+  en: 9a233e3e1d81c29a
+  zh: 9a233e3e1d81c29a
+/cinlan-clh-cinlan-mcp-ssh/model-experience/kv-cache-effect:
+  en: 99d63b42e8fd6d20
+  zh: 99d63b42e8fd6d20
+/cinlan-clh-cinlan-mcp-ssh/known-limitations-and-deferred-work:
+  en: a145b9e17547bd58
+  zh: 07db373c6d756d06

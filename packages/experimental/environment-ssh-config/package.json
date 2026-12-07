@@ -39,8 +39,8 @@
   "dependencies": {
     "@cinlan/schemastery": "workspace:~",
     "zod": "4.6.6",
-    "ssh-config": "5.3.0",
-    "@cinlan/clh-home-paths": "workspace:*"
+    "@cinlan/clh-home-paths": "workspace:*",
+    "@cinlan/clh-ssh-config": "workspace:*"
   },
   "devDependencies": {
     "@cinlan/cordis": "workspace:~",
@@ -53,6 +53,7 @@
     "@cinlan/clh-subprocess": "workspace:*",
     "@cinlan/clh-subprocess-local": "workspace:*",
     "@cinlan/clh-llm": "workspace:*",
-    "@cinlan/clh-environment-ssh": "workspace:*"
+    "@cinlan/clh-environment-ssh": "workspace:*",
+    "@cinlan/clh-ssh-config": "workspace:*"
   }
 }

@@ -1,0 +1,15 @@
+# MCP over SSH composition layer (bundle patch).
+#
+# What this layer ships:
+#   1. `cinlan-mcp-ssh` — the Host service behind the cinlanMcpSsh Remote
+#      namespace: the SSH host list and connection probes, pinned host keys,
+#      and the SSH-transport MCP servers it registers with the MCP manager.
+#      Its browser half registers the SSH and MCP settings sections.
+#
+# Nothing here replaces base rows; the entry is an additive insert. The
+# service waits for the `subprocess` seam and the `mcp-manager` row, so a
+# profile that lacks them shows neither settings section.
+
+- insert:
+  - id: cinlan-mcp-ssh
+    name: '@cinlan/clh-cinlan-mcp-ssh'

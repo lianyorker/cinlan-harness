@@ -1,0 +1,28 @@
+{
+  "name": "@cinlan/cinlan-mcp-ssh-bundle",
+  "description": "MCP over SSH composition layer: mounts the cinlanMcpSsh host service and its SSH and MCP settings sections as a patch-only profile bundle",
+  "version": "0.2.3-alpha.2",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lianyorker/cinlan-harness.git",
+    "directory": "packages/cinlan/cinlan-mcp-ssh-bundle"
+  },
+  "type": "module",
+  "exports": {
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@cinlan/clh-cinlan-mcp-ssh": "workspace:*"
+  },
+  "clh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

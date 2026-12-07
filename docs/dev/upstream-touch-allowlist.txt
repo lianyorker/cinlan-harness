@@ -25,6 +25,12 @@ tsconfig.base.json  # Cinlan: path aliases of the new packages, required by veri
 tsconfig.client.json  # Cinlan: client project references for cinlan-tasks and client-ui-tasks
 tsconfig.host.json  # Cinlan: host project references for workspace-git, cinlan-tasks, and cinlan-tasks-bundle
 scripts/product-package-policy.ts  # Cinlan: optional roles for the profile-stacked cinlan-account and task-source packages
+scripts/package-dependency-policy.ts  # Cinlan: classifies the Harness-home path and OpenSSH-config reader exports the cinlan-mcp-ssh Host service imports
+packages/experimental/environment-ssh-config/  # Cinlan: its OpenSSH configuration reader moved to packages/util/ssh-config so cinlan-mcp-ssh shares it
+packages/util/ssh-config/  # Cinlan: the shared OpenSSH configuration reader (new util package) that cinlan-mcp-ssh and environment-ssh-config import
+docs/subsystems/mcp-ssh.md  # Cinlan: subsystem page of the cinlanMcpSsh service (the git page pattern), registered in scripts/gen-cordis-catalog.ts
+docs/subsystems/mcp-ssh.zh.md  # Cinlan: Chinese pair of docs/subsystems/mcp-ssh.md
+docs/subsystems/mcp-ssh.i18n.yaml  # Cinlan: bilingual-pair record of docs/subsystems/mcp-ssh.md
 scripts/gen-cordis-catalog.ts  # Cinlan: drops the type-ownership entries of the removed cinlan-git packages
 scripts/gen-doc-graphs.ts  # Cinlan: drops the seam-graph entry of the removed cinlan-git packages
 docs/config-catalog.md  # Cinlan: regenerated after the cinlan-git packages were removed

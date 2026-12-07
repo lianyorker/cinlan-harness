@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/cinlan/cinlan-mcp-ssh-bundle/README.md
+/:
+  en: 62313e5334054820
+  zh: 550968ec68e77bd2
+/cinlan-cinlan-mcp-ssh-bundle:
+  en: 6edf5098e3b978c9
+  zh: 8a92973b983b7dc1
+/cinlan-cinlan-mcp-ssh-bundle/summary:
+  en: 7db4a1c2a0b8fa18
+  zh: e7bf40bd224389cf
+/cinlan-cinlan-mcp-ssh-bundle/dev-note:
+  en: ed6a16c70404f391
+  zh: f500147a4553a83d
+/cinlan-cinlan-mcp-ssh-bundle/model-experience:
+  en: a3ed194c890b82d6
+  zh: efd4cd2792ce726c
+/cinlan-cinlan-mcp-ssh-bundle/model-experience/kv-cache-effect:
+  en: 5c37efaa2d0a993f
+  zh: cd406cd3261ad3af
+/cinlan-cinlan-mcp-ssh-bundle/known-limitations-and-deferred-work:
+  en: 76fd71c09a4c7cca
+  zh: 9fc7c42683dfb319

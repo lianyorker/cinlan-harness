@@ -69,6 +69,9 @@ const SAFE_HOST_DEPENDENCY_EXPORTS = {
   '@cinlan/clh-session-format': ['sessionFormatLogFilename'],
   '@cinlan/clh-storage-domain': ['defineDomain'],
   '@cinlan/clh-timeout': ['MAX_TIMER_DELAY_MS'],
+  // Both only resolve paths under the caller's Harness home or read a caller-named OpenSSH file; neither keeps state.
+  '@cinlan/clh-home-paths': ['clhPath'],
+  '@cinlan/clh-ssh-config': ['discoverSshHosts'],
   // Both operate only on the caller's subprocess service and handle; the module memoizes only the binary path.
   '@cinlan/clh-util-ripgrep': ['readRipgrepLines', 'spawnRipgrep'],
   '@cinlan/schemastery': ['default'],
