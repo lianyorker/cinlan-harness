@@ -38,6 +38,7 @@ The shipped Web bundle mounts this plugin. Mount it in any composition with the 
 | `commitDraftMaxPatchBytes` | `65536` | Staged patch bytes placed in the draft prompt; the rest is cut and named |
 | `commitDraftEnabled` | `true` | Whether commit drafts run at all |
 | `commitDraftPrompt` | the shipped template | Draft prompt over `{stagedFiles}`, `{stagedPatch}`, and `{branch}`; blank turns drafting off |
+| `commitDraftModel` | (blank) | `provider/model` the drafting child uses; blank follows the Session's model |
 
 `gitExecutable`, `maxEntries`, `maxUntrackedBytes`, `timeoutMs`, `historyLimit`, `commitDraftEnabled`, and `commitDraftPrompt` are volatile: the Settings page's Git section edits them while the service runs, and the service reads each through its reference instead of restarting.
 Every `WorkspaceGitEntry` carries `staged` (its index change against HEAD) and `unstaged` (its working-tree change against the index) when the status compares with HEAD; a repository without commits compares with the empty tree. A blank or oversized message fails with `workspace-git/invalid-commit-message`, and a commit over an unchanged index with `workspace-git/nothing-staged`.

@@ -20,7 +20,7 @@ Web 出厂 bundle 已挂载本插件。在任何具备 `subprocess` 能力且 Ho
   config:
     maxEntries: 500
 ```
-配置字段与默认值见英文版表格；AI 起草相关的 `commitDraft*` 字段同在其中，`commitDraftEnabled` 与 `commitDraftPrompt` 为 volatile 字段，提示词模板留空即关闭起草。`gitExecutable`、`maxEntries`、`maxUntrackedBytes`、`timeoutMs` 为 volatile 字段：设置页「Git」分区可在服务运行期间修改，服务通过引用读取新值而不重启。`maxCommitMessageBytes` 限制提交信息字节数。跟踪上游的分支带 `upstream { name, ahead, behind }`。获取、拉取、推送在同一工作区同时只跑一个（否则报 `workspace-git/busy`），受 `networkTimeoutMs` 限制，并关闭 git 的交互式登录提示。对比 HEAD 时每个条目带 `staged`（暂存区相对 HEAD 的变更）与 `unstaged`（工作区相对暂存区的变更）；无提交的仓库与空树对比。空或超限的提交信息以 `workspace-git/invalid-commit-message` 失败，暂存区无变化时提交以 `workspace-git/nothing-staged` 失败。本插件需要 `subprocess` 与 `workspaceRegistry` 服务；命令以部署方清洗过的环境在仓库目录执行，不触碰仓库的 refs、index 与 objects。
+配置字段与默认值见英文版表格；AI 起草相关的 `commitDraft*` 字段同在其中，`commitDraftEnabled` 与 `commitDraftPrompt` 为 volatile 字段，提示词模板留空即关闭起草；`commitDraftModel` 写成 provider/model 指定起草模型，留空跟随当前会话。`gitExecutable`、`maxEntries`、`maxUntrackedBytes`、`timeoutMs` 为 volatile 字段：设置页「Git」分区可在服务运行期间修改，服务通过引用读取新值而不重启。`maxCommitMessageBytes` 限制提交信息字节数。跟踪上游的分支带 `upstream { name, ahead, behind }`。获取、拉取、推送在同一工作区同时只跑一个（否则报 `workspace-git/busy`），受 `networkTimeoutMs` 限制，并关闭 git 的交互式登录提示。对比 HEAD 时每个条目带 `staged`（暂存区相对 HEAD 的变更）与 `unstaged`（工作区相对暂存区的变更）；无提交的仓库与空树对比。空或超限的提交信息以 `workspace-git/invalid-commit-message` 失败，暂存区无变化时提交以 `workspace-git/nothing-staged` 失败。本插件需要 `subprocess` 与 `workspaceRegistry` 服务；命令以部署方清洗过的环境在仓库目录执行，不触碰仓库的 refs、index 与 objects。
 | Remote 调用 | 返回 | 含义 |
 |---|---|---|
 | `status({ workspaceId })` | `WorkspaceGitSnapshot` | 按序返回每个未提交条目的状态、行数与重命名来源；无提交的仓库 `head` 为空 |

@@ -66,7 +66,7 @@ const CONFIG: Config = {
   gitExecutable: live('git'), maxEntries: live(500), maxUntrackedBytes: live(2 * 1024 * 1024), maxOutputBytes: 4 * 1024 * 1024,
   graceMs: 2000, timeoutMs: live(20000), maxCommitMessageBytes: 64 * 1024, historyLimit: live(20), networkTimeoutMs: 60000,
   commitDraftTimeoutMs: 120000, commitDraftProvider: 'spawn', commitDraftPreset: 'workspace-git-commit-draft', commitDraftMaxPatchBytes: 64 * 1024,
-  commitDraftEnabled: live(true), commitDraftPrompt: live(DEFAULT_COMMIT_DRAFT_PROMPT),
+  commitDraftEnabled: live(true), commitDraftPrompt: live(DEFAULT_COMMIT_DRAFT_PROMPT), commitDraftModel: live(''),
 }
 
 const git = (cwd: string, ...args: string[]): Promise<string> =>
@@ -355,7 +355,7 @@ describe('stage, unstage, and commit', () => {
         startActivation: async (spec: SubagentActivationSpec) => { started.push(spec); return activation },
       })
       host.provide('agents', { get: (id: string) => options.agent === false || id !== 'session-1' ? undefined : { id } })
-      const defaults = { commitDraftEnabled: live(true), commitDraftPrompt: live(DEFAULT_COMMIT_DRAFT_PROMPT) }
+      const defaults = { commitDraftEnabled: live(true), commitDraftPrompt: live(DEFAULT_COMMIT_DRAFT_PROMPT), commitDraftModel: live('') }
       const config: Config = { ...CONFIG, ...defaults, ...options.config }
       const service = new WorkspaceGit(host, config)
       return { host, service, started, disposed: () => disposed }
@@ -431,6 +431,23 @@ describe('stage, unstage, and commit', () => {
       await expect(empty.service.draftCommit({ workspaceId: 'repo', sessionId: 'session-1' }, signal())).rejects.toMatchObject({ code: 'workspace-git/commit-draft-failed' })
       expect(failed.disposed()).toBe(1)
       expect(empty.disposed()).toBe(1)
+    }, 60000)
+
+    it('routes the drafting child to the configured provider/model and refuses a malformed route', async () => {
+      const routed = await draftHarness({ config: { commitDraftModel: live('  openai/gpt-x  ') } })
+      await routed.service.draftCommit({ workspaceId: 'repo', sessionId: 'session-1' }, signal())
+      expect((routed.started[0] as SubagentActivationSpec).agentOptions).toEqual({ provider: 'openai', model: 'gpt-x' })
+
+      const inherited = await draftHarness()
+      await inherited.service.draftCommit({ workspaceId: 'repo', sessionId: 'session-1' }, signal())
+      expect((inherited.started[0] as SubagentActivationSpec).agentOptions).toBeUndefined()
+
+      for (const route of ['openai', '/gpt-x', 'openai/']) {
+        const broken = await draftHarness({ config: { commitDraftModel: live(route) } })
+        await expect(broken.service.draftCommit({ workspaceId: 'repo', sessionId: 'session-1' }, signal())).rejects.toMatchObject({
+          code: 'workspace-git/commit-draft-unavailable', details: { reason: 'model' },
+        })
+      }
     }, 60000)
 
     it('registers the no-tool preset when the preset registry is mounted', async () => {

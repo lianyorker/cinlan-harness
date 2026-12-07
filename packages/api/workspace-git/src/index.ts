@@ -82,6 +82,8 @@ export interface Config {
   readonly commitDraftEnabled: Volatile<boolean>
   /** The draft prompt template over `{stagedFiles}`, `{stagedPatch}`, and `{branch}`. */
   readonly commitDraftPrompt: Volatile<string>
+  /** The drafting child's `provider/model`; blank follows the Session's model. */
+  readonly commitDraftModel: Volatile<string>
 }
 
 /** The Config as the composition supplies it; the service reads the four volatile fields through their references. */
@@ -97,6 +99,7 @@ interface ConfigInput {
   commitDraftMaxPatchBytes?: number
   commitDraftEnabled?: boolean
   commitDraftPrompt?: string
+  commitDraftModel?: string
 }
 
 
@@ -188,6 +191,7 @@ export class WorkspaceGit extends TypertRemoteService {
     commitDraftMaxPatchBytes: z.number().step(1).min(1024).max(1024 * 1024).default(64 * 1024),
     commitDraftEnabled: z.boolean().default(true).volatile(),
     commitDraftPrompt: z.string().default(DEFAULT_COMMIT_DRAFT_PROMPT).volatile(),
+    commitDraftModel: z.string().default('').volatile(),
   }) as z<ConfigInput, Config>
 
   /**
@@ -459,6 +463,11 @@ export class WorkspaceGit extends TypertRemoteService {
     const files = parseNameStatus(staged.stdout)
     if (files.length === 0) throw new RemoteError('workspace-git/nothing-staged', 'the index matches HEAD, so there is nothing to draft', {})
     const prompt = this.commitPrompt(files, patch.stdout, branch)
+    // "provider/model" names the drafting model; anything else that is not blank is refused before a child starts.
+    const route = this.config.commitDraftModel.get().trim()
+    const slash = route.indexOf('/')
+    if (route !== '' && (slash <= 0 || slash === route.length - 1)) throw this.draftUnavailable('model')
+    const draftModel = slash <= 0 ? {} : { agentOptions: { provider: route.slice(0, slash), model: route.slice(slash + 1) } }
     const deadline = AbortSignal.any([signal, AbortSignal.timeout(this.config.commitDraftTimeoutMs)])
     let activation: SubagentActivation | undefined
     try {
@@ -469,6 +478,7 @@ export class WorkspaceGit extends TypertRemoteService {
         signal: deadline,
         parent,
         agentPreset: this.config.commitDraftPreset,
+        ...draftModel,
         prompt: [{ type: 'text', text: prompt }],
       })
       const result = await activation.result
@@ -504,7 +514,7 @@ export class WorkspaceGit extends TypertRemoteService {
    * Fail with the dedicated code when no child can draft: the feature is off or its prompt is blank,
    * a service is missing, or the Session has no live Agent.
    */
-  private draftUnavailable(reason: 'disabled' | 'no-service' | 'no-agent'): RemoteError {
+  private draftUnavailable(reason: 'disabled' | 'no-service' | 'no-agent' | 'model'): RemoteError {
     return new RemoteError('workspace-git/commit-draft-unavailable', 'the commit draft cannot run: ' + reason, { reason })
   }
 

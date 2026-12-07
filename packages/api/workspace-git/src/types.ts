@@ -29,7 +29,7 @@ declare module '@cinlan/clh-typert-protocol' {
     /** A hunk-level stage or reversal was asked for a path whose hunks cannot be selected one by one. */
     'workspace-git/hunk-conflict': { readonly path: string; readonly reason: 'untracked' | 'conflict' | 'unknown-hunk' }
     /** The commit draft cannot run: the feature is off, a service it needs is not mounted, or the Session has no live Agent. */
-    'workspace-git/commit-draft-unavailable': { readonly reason: 'disabled' | 'no-service' | 'no-agent' }
+    'workspace-git/commit-draft-unavailable': { readonly reason: 'disabled' | 'no-service' | 'no-agent' | 'model' }
     /** The drafting child did not complete or returned no usable message. */
     'workspace-git/commit-draft-failed': { readonly detail: string }
   }

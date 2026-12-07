@@ -462,6 +462,8 @@ export interface Config {
   readonly commitDraftEnabled: Volatile<boolean>
   /** The draft prompt template over `{stagedFiles}`, `{stagedPatch}`, and `{branch}`. */
   readonly commitDraftPrompt: Volatile<string>
+  /** The drafting child's `provider/model`; blank follows the Session's model. */
+  readonly commitDraftModel: Volatile<string>
 }
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-api-workspace-git -->
