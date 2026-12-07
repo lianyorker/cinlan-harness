@@ -1,11 +1,11 @@
 /**
- * The MCP settings section: the server list with live status, test, and restart (immediate actions), and the
- * add, edit, delete, and enable edits a save writes as one configuration change. The add and edit form is local
- * state until it is staged.
+ * The MCP settings section: the server list with live status, test, and restart, and the add and edit dialog.
+ * Every configuration change — the dialog's save, the enabled switch, and removal — is written at once; nothing
+ * is staged.
  */
 
 import { useId, useState, type ReactNode } from 'react'
-import { Button, Modal, SegmentedControl, SettingsForm, StateDot, Switch, Tag, type StateDotState } from '@cinlan/clh-client-ui-primitives/client'
+import { Button, Modal, SegmentedControl, StateDot, Switch, Tag, type StateDotState } from '@cinlan/clh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@cinlan/clh-client-ui-slots/client'
 // Type-only: the `settings.section` list this entry registers into.
 import type {} from '@cinlan/clh-client-ui-settings/client'
@@ -14,7 +14,6 @@ import {
   type DraftErrorKey, type McpActionState, type McpServerDraft, type McpServerRow, type McpSettingsInjected, type McpStatus,
   type McpTransport,
 } from './mcp-ssh-settings.ts'
-import { formLabels } from './SshSettingsCard.tsx'
 import { LinesField, SelectMenu } from './McpSshControls.tsx'
 import { ServerMenu } from './McpSshControls.tsx'
 import { NS } from './locales.ts'
@@ -89,12 +88,11 @@ export function actionText(action: McpActionState | undefined, kind: 'probe' | '
 
 /**
  * Render the MCP section.
- * @param props - the staged form, the server list, the action outcomes, the actions, and the namespace-bound translate.
+ * @param props - the section state, the server list, the action outcomes, the actions, and the namespace-bound translate.
  * @returns the section element.
  */
 export function McpSettingsCard({
-  useSettings, useServers, useActions, useHosts, save, discard, stagedEntry, stageServer, removeServer, toggleServer,
-  probeServer, restartServer, t,
+  useSettings, useServers, useActions, useHosts, entryOf, saveServer, removeServer, toggleServer, probeServer, restartServer, t,
 }: McpSettingsCardProps): ReactNode {
   const state = useSettings(snapshot => snapshot)
   const servers = useServers(snapshot => snapshot)
@@ -130,8 +128,9 @@ export function McpSettingsCard({
     }
     const error: DraftErrorKey | undefined = draftError(draft, servers.rows.map(row => row.name).filter(name => name !== state.editing))
     if (error !== undefined) { setFormError(t(error)); return }
-    stageServer(draft, state.editing)
-    setForm(undefined)
+    void saveServer(draft, state.editing).then((accepted) => {
+      if (accepted) { setForm(undefined); setFormError(undefined) } else setFormError(t('common.saveFailed'))
+    })
   }
   const edit = (state: FormState, key: keyof FormText, value: string): void => {
     setForm({ ...state, text: { ...state.text, [key]: value } })
@@ -149,109 +148,108 @@ export function McpSettingsCard({
   )
   return (
     <div className={css.settingsSection}>
-      <h2 className={css.settingsPageTitle}>{t('mcp.title')}</h2>
+      <div className={css.settingsHeader}>
+        <h2 className={css.settingsPageTitle}>{t('mcp.title')}</h2>
+        <div className={css.settingsRowActions}>
+          <button type="button" className={css.settingsActionButton} disabled={disabled} onClick={() => { open({ ...EMPTY_DRAFT, host: hostOptions[0]?.value ?? '' }, undefined) }}>+ {t('mcp.add')}</button>
+        </div>
+      </div>
+      <p className={css.settingsIntro}>{t('mcp.intro')}</p>
+      {!state.available && <p className={css.settingsNotice} role="status">{t('common.unavailable')}</p>}
+      {state.available && !state.writable && <p className={css.settingsNotice} role="status">{t('common.readOnly')}</p>}
       {state.available && (
-        <SettingsForm labels={formLabels(t)} state={state} onSave={save} onDiscard={() => { discard(); setForm(undefined) }}>
-          <section className={css.settingsGroup} aria-labelledby={headingId + '-servers'}>
-            <h3 className={css.settingsHeading} id={headingId + '-servers'}>{t('mcp.serversTitle')}</h3>
-            <div className={css.settingsCard}>
-              <div className={css.settingsRow}><div className={css.settingsRowDescription}>{t('mcp.serversHint')}</div></div>
-              {servers.failed && <div className={css.settingsRow}><div className={css.settingsRowDescription}>{t('ssh.failed')}</div></div>}
-              {servers.rows.length === 0 && <div className={css.settingsRow}><div className={css.settingsRowDescription}>{t('mcp.empty')}</div></div>}
-              {servers.rows.map(row => (
-                <div key={row.name} className={css.settingsRow}>
-                  <div className={css.settingsRowText}>
-                    <div className={css.settingsRowTitle}>{row.name}<Tag tone="quiet">{transportLabel[row.transport]}</Tag></div>
-                    <div className={css.settingsMono}>{row.target}</div>
-                    <div className={css.settingsRowDescription}>
-                      <span className={css.settingsStatus}><StateDot state={statusLine(row, t).dot} />{statusLine(row, t).text}</span>
-                      <ServerAction action={actionText(actions[row.name + ':probe'], 'probe', t)} />
-                      <ServerAction action={actionText(actions[row.name + ':restart'], 'restart', t)} />
-                    </div>
-                  </div>
-                  <div className={css.settingsRowControl}>
-                    <Switch checked={row.enabled} onChange={() => { toggleServer(row.name) }} label={row.name + ' · ' + t('mcp.form.enabled')} disabled={disabled} />
-                    <button type="button" className={css.settingsTextButton} disabled={probeRunning(row.name)} onClick={() => { probeServer(row.name) }}>{t('mcp.test')}</button>
-                    <ServerMenu disabled={disabled} restarting={restartRunning(row.name)}
-                      labels={{ menu: t('mcp.menu'), restart: t('mcp.restart'), edit: t('mcp.edit'), remove: t('mcp.delete') }}
-                      onRestart={() => { restartServer(row.name) }}
-                      onEdit={() => {
-                        const staged = stagedEntry(row.name)
-                        if (staged !== undefined) {
-                          open(draftOf(row.name, staged.entry, staged.transport, hostOptions.map(option => option.value)), row.name)
-                        }
-                      }}
-                      onRemove={() => { removeServer(row.name) }} />
+        <section className={css.settingsGroup} aria-labelledby={headingId + '-servers'}>
+          <h3 className={css.settingsHeading} id={headingId + '-servers'}>{t('mcp.serversTitle')}</h3>
+          <div className={css.settingsCard}>
+            <div className={css.settingsRow}><div className={css.settingsRowDescription}>{t('mcp.serversHint')}</div></div>
+            {servers.failed && <div className={css.settingsRow}><div className={css.settingsRowDescription}>{t('ssh.failed')}</div></div>}
+            {servers.rows.length === 0 && <div className={css.settingsRow}><div className={css.settingsRowDescription}>{t('mcp.empty')}</div></div>}
+            {servers.rows.map(row => (
+              <div key={row.name} className={css.settingsRow}>
+                <div className={css.settingsRowText}>
+                  <div className={css.settingsRowTitle}>{row.name}<Tag tone="quiet">{transportLabel[row.transport]}</Tag></div>
+                  <div className={css.settingsMono}>{row.target}</div>
+                  <div className={css.settingsRowDescription}>
+                    <span className={css.settingsStatus}><StateDot state={statusLine(row, t).dot} />{statusLine(row, t).text}</span>
+                    <ServerAction action={actionText(actions[row.name + ':probe'], 'probe', t)} />
+                    <ServerAction action={actionText(actions[row.name + ':restart'], 'restart', t)} />
                   </div>
                 </div>
-              ))}
-              {current === undefined && (
+                <div className={css.settingsRowControl}>
+                  <Switch checked={row.enabled} onChange={() => { void toggleServer(row.name) }} label={row.name + ' · ' + t('mcp.form.enabled')} disabled={disabled} />
+                  <button type="button" className={css.settingsTextButton} disabled={probeRunning(row.name)} onClick={() => { probeServer(row.name) }}>{t('mcp.test')}</button>
+                  <ServerMenu disabled={disabled} restarting={restartRunning(row.name)}
+                    labels={{ menu: t('mcp.menu'), restart: t('mcp.restart'), edit: t('mcp.edit'), remove: t('mcp.delete') }}
+                    onRestart={() => { restartServer(row.name) }}
+                    onEdit={() => {
+                      const stored = entryOf(row.name)
+                      if (stored !== undefined) {
+                        open(draftOf(row.name, stored.entry, stored.transport, hostOptions.map(option => option.value)), row.name)
+                      }
+                    }}
+                    onRemove={() => { void removeServer(row.name) }} />
+                </div>
+              </div>
+            ))}
+            {state.failed && <div className={css.settingsRow}><div className={css.settingsRowDescription} role="status">{t('common.saveFailed')}</div></div>}
+          </div>
+          <Modal open={current !== undefined} onClose={() => { setForm(undefined); setFormError(undefined) }}
+            title={current?.editing === undefined ? t('mcp.form.titleAdd') : t('mcp.form.titleEdit')} description={t('mcp.form.intro')}
+            closeLabel={t('common.cancel')}
+            {...css.settingsModalScroll === undefined ? {} : { contentClassName: css.settingsModalScroll }}
+            footer={(
+              <div className={css.settingsModalFooter}>
+                <button type="button" className={css.settingsActionButton} onClick={() => { setForm(undefined); setFormError(undefined) }}>{t('mcp.form.cancel')}</button>
+                <Button variant="primary" size="sm" disabled={disabled} onClick={() => { if (current !== undefined) submit(current) }}>{t('common.save')}</Button>
+              </div>
+            )}>
+            {current !== undefined && (
+              <div className={css.settingsModalBody}>
                 <div className={css.settingsRow}>
-                  <div className={css.settingsRowText}><div className={css.settingsRowTitle}>{t('mcp.add')}</div></div>
+                  <div className={css.settingsRowText}><div className={css.settingsRowTitle}>{t('mcp.form.transport')}</div></div>
                   <div className={css.settingsRowControl}>
-                    <button type="button" className={css.settingsActionButton} disabled={disabled} onClick={() => { open({ ...EMPTY_DRAFT, host: hostOptions[0]?.value ?? '' }, undefined) }}>{t('mcp.add')}</button>
+                    <SegmentedControl id={headingId + '-transport'} label={t('mcp.form.transport')} value={current.transport} disabled={disabled}
+                      options={[{ value: 'stdio', label: transportLabel.stdio }, { value: 'streamable-http', label: transportLabel['streamable-http'] }, { value: 'ssh', label: transportLabel.ssh }]}
+                      onChange={(transport) => { setForm({ ...current, transport }) }} />
                   </div>
                 </div>
-              )}
-            </div>
-            <Modal open={current !== undefined} onClose={() => { setForm(undefined); setFormError(undefined) }}
-              title={current?.editing === undefined ? t('mcp.form.titleAdd') : t('mcp.form.titleEdit')} description={t('mcp.form.intro')}
-              closeLabel={t('common.cancel')}
-              {...css.settingsModalScroll === undefined ? {} : { contentClassName: css.settingsModalScroll }}
-              footer={(
-                <div className={css.settingsModalFooter}>
-                  <button type="button" className={css.settingsActionButton} onClick={() => { setForm(undefined); setFormError(undefined) }}>{t('mcp.form.cancel')}</button>
-                  <Button variant="primary" size="sm" disabled={disabled} onClick={() => { if (current !== undefined) submit(current) }}>{t('mcp.form.stage')}</Button>
-                </div>
-              )}>
-              {current !== undefined && (
-                <div className={css.settingsModalBody}>
+                <div className={css.settingsFields}>{field(current, 'name', t('mcp.form.name'), '', t('mcp.form.nameExample'))}</div>
+                {current.transport === 'ssh' && (
                   <div className={css.settingsRow}>
-                    <div className={css.settingsRowText}><div className={css.settingsRowTitle}>{t('mcp.form.transport')}</div></div>
+                    <div className={css.settingsRowText}><div className={css.settingsRowTitle}>{t('mcp.form.host')}</div><div className={css.settingsRowDescription}>{t('mcp.form.hostHint')}</div></div>
                     <div className={css.settingsRowControl}>
-                      <SegmentedControl id={headingId + '-transport'} label={t('mcp.form.transport')} value={current.transport} disabled={disabled}
-                        options={[{ value: 'stdio', label: transportLabel.stdio }, { value: 'streamable-http', label: transportLabel['streamable-http'] }, { value: 'ssh', label: transportLabel.ssh }]}
-                        onChange={(transport) => { setForm({ ...current, transport }) }} />
+                      <SelectMenu id={headingId + '-host'} label={t('mcp.form.host')} value={current.text.host} options={hostOptions} disabled={disabled} fallback={t('mcp.form.needsHost')}
+                        onChange={(host) => { setForm({ ...current, text: { ...current.text, host } }) }} />
                     </div>
                   </div>
-                  <div className={css.settingsFields}>{field(current, 'name', t('mcp.form.name'), '', t('mcp.form.nameExample'))}</div>
-                  {current.transport === 'ssh' && (
-                    <div className={css.settingsRow}>
-                      <div className={css.settingsRowText}><div className={css.settingsRowTitle}>{t('mcp.form.host')}</div><div className={css.settingsRowDescription}>{t('mcp.form.hostHint')}</div></div>
-                      <div className={css.settingsRowControl}>
-                        <SelectMenu id={headingId + '-host'} label={t('mcp.form.host')} value={current.text.host} options={hostOptions} disabled={disabled} fallback={t('mcp.form.needsHost')}
-                          onChange={(host) => { setForm({ ...current, text: { ...current.text, host } }) }} />
-                      </div>
-                    </div>
-                  )}
-                  {current.transport !== 'streamable-http' && field(current, 'command', t('mcp.form.command'), '', t('mcp.form.commandExample'))}
-                  {current.transport === 'streamable-http' && field(current, 'url', t('mcp.form.url'), '', t('mcp.form.urlExample'))}
-                  {current.transport !== 'streamable-http' && field(current, 'args', t('mcp.form.args'), t('mcp.form.argsHint'), t('mcp.form.argsExample'), true)}
-                  {current.transport === 'streamable-http' && field(current, 'headers', t('mcp.form.headers'), t('mcp.form.headersHint'), t('mcp.form.headersExample'), true)}
-                  {current.transport === 'stdio' && field(current, 'env', t('mcp.form.env'), t('mcp.form.envHint'), t('mcp.form.envExample'), true)}
-                  {current.transport === 'ssh' && field(current, 'env', t('mcp.form.env'), t('mcp.form.remoteEnvHint'), t('mcp.form.envExample'), true)}
-                  {current.transport === 'stdio' && field(current, 'cwd', t('mcp.form.cwd'), '', t('mcp.form.cwdExample'))}
-                  {field(current, 'timeout', t('mcp.form.startupTimeout'), '', t('mcp.form.timeoutExample'))}
-                  <div className={css.settingsRow}>
-                    <div className={css.settingsRowText}><div className={css.settingsRowTitle}>{t('mcp.form.toolLoading')}</div></div>
-                    <div className={css.settingsRowControl}>
-                      <SegmentedControl id={headingId + '-tool-loading'} label={t('mcp.form.toolLoading')} value={current.toolLoading} disabled={disabled}
-                        options={[{ value: 'eager', label: t('mcp.form.toolLoading.eager') }, { value: 'on-demand', label: t('mcp.form.toolLoading.on-demand') }]}
-                        onChange={(toolLoading) => { setForm({ ...current, toolLoading }) }} />
-                    </div>
+                )}
+                {current.transport !== 'streamable-http' && field(current, 'command', t('mcp.form.command'), '', t('mcp.form.commandExample'))}
+                {current.transport === 'streamable-http' && field(current, 'url', t('mcp.form.url'), '', t('mcp.form.urlExample'))}
+                {current.transport !== 'streamable-http' && field(current, 'args', t('mcp.form.args'), t('mcp.form.argsHint'), t('mcp.form.argsExample'), true)}
+                {current.transport === 'streamable-http' && field(current, 'headers', t('mcp.form.headers'), t('mcp.form.headersHint'), t('mcp.form.headersExample'), true)}
+                {current.transport === 'stdio' && field(current, 'env', t('mcp.form.env'), t('mcp.form.envHint'), t('mcp.form.envExample'), true)}
+                {current.transport === 'ssh' && field(current, 'env', t('mcp.form.env'), t('mcp.form.remoteEnvHint'), t('mcp.form.envExample'), true)}
+                {current.transport === 'stdio' && field(current, 'cwd', t('mcp.form.cwd'), '', t('mcp.form.cwdExample'))}
+                {field(current, 'timeout', t('mcp.form.startupTimeout'), '', t('mcp.form.timeoutExample'))}
+                <div className={css.settingsRow}>
+                  <div className={css.settingsRowText}><div className={css.settingsRowTitle}>{t('mcp.form.toolLoading')}</div></div>
+                  <div className={css.settingsRowControl}>
+                    <SegmentedControl id={headingId + '-tool-loading'} label={t('mcp.form.toolLoading')} value={current.toolLoading} disabled={disabled}
+                      options={[{ value: 'eager', label: t('mcp.form.toolLoading.eager') }, { value: 'on-demand', label: t('mcp.form.toolLoading.on-demand') }]}
+                      onChange={(toolLoading) => { setForm({ ...current, toolLoading }) }} />
                   </div>
-                  <div className={css.settingsRow}>
-                    <div className={css.settingsRowText}><div className={css.settingsRowTitle}>{t('mcp.form.enabled')}</div></div>
-                    <div className={css.settingsRowControl}><Switch checked={current.enabled} onChange={(enabled) => { setForm({ ...current, enabled }) }} label={t('mcp.form.enabled')} disabled={disabled} /></div>
-                  </div>
-                  {formError !== undefined && (
-                    <div className={css.settingsRow}><div className={css.settingsRowDescription}>{formError}</div></div>
-                  )}
                 </div>
-              )}
-            </Modal>
-          </section>
-        </SettingsForm>
+                <div className={css.settingsRow}>
+                  <div className={css.settingsRowText}><div className={css.settingsRowTitle}>{t('mcp.form.enabled')}</div></div>
+                  <div className={css.settingsRowControl}><Switch checked={current.enabled} onChange={(enabled) => { setForm({ ...current, enabled }) }} label={t('mcp.form.enabled')} disabled={disabled} /></div>
+                </div>
+                {formError !== undefined && (
+                  <div className={css.settingsRow}><div className={css.settingsRowDescription}>{formError}</div></div>
+                )}
+              </div>
+            )}
+          </Modal>
+        </section>
       )}
     </div>
   )

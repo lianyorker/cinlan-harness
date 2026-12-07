@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
  * The SSH and MCP settings sections over injected doubles: the host list with its probes and pins, the staged
- * connection settings, the staged server lists and their single save, and the live status the manager streams.
+ * connection settings, the server lists written at once, and the live status the manager streams.
  */
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -53,6 +53,9 @@ const host = (alias: string, source: 'config' | 'manual' = 'config'): SshHostVie
 const globals = {} as Partial<GlobalStandardProps> as GlobalStandardProps
 const reachable: SshProbeResult = { verdict: 'reachable', durationMs: 12 }
 const UNKNOWN = 'SHA256:' + 'a'.repeat(43)
+
+/** The one server the manager scope serves, as its `servers` entry. */
+const LOCAL = { transport: 'stdio' as const, command: 'npx', args: ['-y', 'x'], env: {}, cwd: '', url: '', headers: {}, enabled: true, startupTimeoutMs: 30_000, toolLoading: 'eager' as const }
 const unknownKey: SshProbeResult = { verdict: 'unknown-key', fingerprint: UNKNOWN, durationMs: 12 }
 
 afterEach(cleanup)
@@ -140,27 +143,30 @@ const ssh = (): SettingsFormScope<SshSettingsSection> & { readonly mutate: Write
 const hosts = createSnapshotStore<SshHostsState>({ hosts: [host('lab')], pins: {}, loading: false, failed: false })
 
 describe('the MCP section model', () => {
-  it('lists both maps, stages an SSH server, toggles and removes, and saves each list once', async () => {
+  it('writes an added server, an edit, a toggle, and a removal to the owning map at once', async () => {
     const calls = { probeServer: vi.fn(async () => ({ ok: true, toolCount: 2 })), restartServer: vi.fn(async () => undefined) }
-    const controller = new McpSettingsController(manager(), ssh(), hosts, calls)
+    const managerScope = manager()
+    const sshScope = ssh()
+    const controller = new McpSettingsController(managerScope, sshScope, hosts, calls)
     const face = controller.inject()
     expect(face.hooks.servers.getSnapshot().rows.map(row => [row.name, row.transport])).toEqual([['local', 'stdio']])
-    expect(face.hooks.settings.getSnapshot().dirty).toBe(false)
+    expect(face.hooks.settings.getSnapshot()).toMatchObject({ available: true, writable: true, saving: false, failed: false })
 
-    face.stageServer({ ...EMPTY_DRAFT, name: 'docs', transport: 'ssh', host: 'lab', command: 'npx', args: ['-y', 'docs'], env: { TOKEN: 'a' } }, undefined)
-    expect(face.hooks.servers.getSnapshot().rows.map(row => [row.name, row.transport])).toEqual([['local', 'stdio'], ['docs', 'ssh']])
-    expect(face.hooks.settings.getSnapshot().dirty).toBe(true)
-    face.stageServer({ ...EMPTY_DRAFT, name: 'local', transport: 'streamable-http', url: 'https://mcp.example.com' }, 'local')
-    expect(face.hooks.servers.getSnapshot().rows.map(row => [row.name, row.transport])).toEqual([['local', 'streamable-http'], ['docs', 'ssh']])
-    face.toggleServer('local')
-    face.toggleServer('docs')
-    expect(face.hooks.servers.getSnapshot().rows.map(row => row.enabled)).toEqual([false, false])
-    face.removeServer('docs')
-    expect(face.hooks.servers.getSnapshot().rows.map(row => row.name)).toEqual(['local'])
+    expect(await face.saveServer({ ...EMPTY_DRAFT, name: 'docs', transport: 'ssh', host: 'lab', command: 'npx', args: ['-y', 'docs'], env: { TOKEN: 'a' } }, undefined)).toBe(true)
+    expect(sshScope.mutate).toHaveBeenCalledWith([{ op: 'set', path: ['sshServers'], value: { docs: { host: 'lab', command: 'npx', args: ['-y', 'docs'], env: { TOKEN: 'a' }, enabled: true, startupTimeoutMs: 60_000, toolLoading: 'eager' } } }])
+    expect(managerScope.mutate).not.toHaveBeenCalled()
 
-    face.save()
-    await waitFor(() => { expect(face.hooks.settings.getSnapshot().saving).toBe(false) })
-    expect(face.hooks.settings.getSnapshot()).toMatchObject({ dirty: false, failed: false })
+    // An edit that renames the server replaces its key in the manager's own map.
+    expect(await face.saveServer({ ...EMPTY_DRAFT, name: 'local2', transport: 'streamable-http', url: 'https://mcp.example.com' }, 'local')).toBe(true)
+    expect(managerScope.mutate).toHaveBeenCalledWith([{ op: 'set', path: ['servers'], value: { local2: { transport: 'streamable-http', command: '', args: [], env: {}, cwd: '', url: 'https://mcp.example.com', headers: {}, enabled: true, startupTimeoutMs: 60_000, toolLoading: 'eager' } } }])
+    expect(sshScope.mutate).toHaveBeenCalledTimes(1)
+
+    expect(await face.toggleServer('local')).toBe(true)
+    expect(managerScope.mutate).toHaveBeenLastCalledWith([{ op: 'set', path: ['servers'], value: { local: { ...LOCAL, enabled: false } } }])
+
+    expect(await face.removeServer('local')).toBe(true)
+    expect(managerScope.mutate).toHaveBeenLastCalledWith([{ op: 'set', path: ['servers'], value: {} }])
+    expect(sshScope.mutate).toHaveBeenCalledTimes(1)
     controller.dispose()
   })
 
@@ -232,7 +238,7 @@ describe('the SSH section', () => {
 })
 
 describe('the MCP section', () => {
-  it('lists servers with their live status and stages an enabled switch', async () => {
+  it('lists servers with their live status and writes the enabled switch at once', async () => {
     const calls = { probeServer: vi.fn(async () => ({ ok: true, toolCount: 1 })), restartServer: vi.fn(async () => undefined) }
     const managerScope = manager()
     const controller = new McpSettingsController(managerScope, ssh(), hosts, calls)
@@ -251,9 +257,9 @@ describe('the MCP section', () => {
     render(<McpSettingsCard {...props} />)
     expect(await screen.findByText(text('mcp.status.connected', { count: 3 }))).toBeTruthy()
     expect(screen.getByText('npx -y x')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: text('common.save') })).toBeNull()
     fireEvent.click(screen.getByRole('switch', { name: 'local · ' + text('mcp.form.enabled') }))
-    expect(face.hooks.settings.getSnapshot().dirty).toBe(true)
-    expect(face.hooks.servers.getSnapshot().rows[0]?.enabled).toBe(false)
+    await waitFor(() => { expect(managerScope.mutate).toHaveBeenCalledWith([{ op: 'set', path: ['servers'], value: { local: { ...LOCAL, enabled: false } } }]) })
     controller.dispose()
   })
 })

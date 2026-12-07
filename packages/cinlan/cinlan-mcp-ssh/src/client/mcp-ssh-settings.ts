@@ -1,8 +1,8 @@
 /**
  * The settings model of the SSH and MCP sections: the staged form over the Host's `cinlan-mcp-ssh` settings
- * (timeouts, default host, extra options, key policies), the host list with its probes and pins, the staged server
- * drafts of the MCP manager's `servers` and of this package's `sshServers`, and the live server status the manager
- * streams.
+ * (timeouts, default host, extra options, key policies), the host list with its probes and pins, the MCP server
+ * drafts written at once to the MCP manager's `servers` and to this package's `sshServers`, and the live server
+ * status the manager streams.
  */
 
 import { createSnapshotStore, type ObservableSnapshot, type SnapshotStore } from '@cinlan/clh-client-store'
@@ -70,7 +70,7 @@ export type SshProbeState =
   | { readonly state: 'done'; readonly result: SshProbeResult }
   | { readonly state: 'failed'; readonly message: string }
 
-/** The transport a staged MCP server uses. */
+/** The transport an MCP server uses. */
 export type McpTransport = 'stdio' | 'streamable-http' | 'ssh'
 
 /** Runtime status of one managed server, as the MCP manager streams it. */
@@ -115,8 +115,17 @@ export type McpActionState =
   | { readonly state: 'done'; readonly text?: string }
   | { readonly state: 'failed'; readonly message: string }
 
-/** The staged form state of the MCP card. */
-export interface McpSettingsState extends SettingsFormShell {}
+/** What the MCP section needs to know about the Host document. */
+export interface McpSettingsState {
+  /** False while neither configuration namespace is served to this client. */
+  readonly available: boolean
+  /** Whether the Host document accepts writes. */
+  readonly writable: boolean
+  /** Whether a configuration write is crossing the wire. */
+  readonly saving: boolean
+  /** Whether the last configuration write was refused. */
+  readonly failed: boolean
+}
 
 /** The add or edit form's values, before validation. */
 export interface McpServerDraft {
@@ -206,7 +215,7 @@ export function parseHeaders(text: string): Record<string, string> | undefined {
 }
 
 /**
- * Refuse a server draft before it is staged.
+ * Refuse a server draft before it is written.
  * @param draft - the form's values.
  * @param taken - names other servers hold; the edited server's own name is left out by the caller.
  * @returns the key naming the refusal, or undefined when the draft is acceptable.
@@ -267,7 +276,7 @@ export function draftOf(
 }
 
 /**
- * The manager entry one staged draft writes.
+ * The manager entry one draft writes.
  * @param draft - the validated form values.
  * @returns the entry for the MCP manager's `servers` map.
  */
@@ -281,7 +290,7 @@ export function managedEntryOf(draft: McpServerDraft): ManagedServerEntry {
 }
 
 /**
- * The SSH server one staged draft writes.
+ * The SSH server one draft writes.
  * @param draft - the validated form values.
  * @returns the entry for this package's `sshServers` map.
  */
@@ -521,44 +530,49 @@ export interface McpCalls {
   readonly restartServer: (name: string) => Promise<void>
 }
 
-/** Actions and observable state the MCP section binds. */
-export interface McpSettingsInjected extends SettingsFormActions {
+/** Actions and observable state the MCP section binds. Every configuration change is written at once. */
+export interface McpSettingsInjected {
   hooks: {
     settings: SnapshotStore<McpSettingsState>
     servers: ObservableSnapshot<McpServersState>
     actions: SnapshotStore<Readonly<Record<string, McpActionState>>>
     hosts: ObservableSnapshot<SshHostsState>
   }
-  /** The staged entry of one server, for its edit form. @param name - the server's name. @returns its entry and transport, or undefined. */
-  stagedEntry(name: string): { readonly entry: ManagedServerEntry | SshMcpServer; readonly transport: McpTransport } | undefined
   /**
-   * Stage one server: a new one, or the edited replacement of the server named `editing`.
+   * The stored entry of one server, for its edit form.
+   * @param name - the server's name.
+   * @returns its entry and transport, or undefined when no list holds it.
+   */
+  entryOf(name: string): { readonly entry: ManagedServerEntry | SshMcpServer; readonly transport: McpTransport } | undefined
+  /**
+   * Write one server: a new one, or the edited replacement of the server named `editing`.
    * @param draft - the validated form values.
    * @param editing - the name of the server being edited, or undefined for an add.
+   * @returns whether the Host accepted the write.
    */
-  stageServer(draft: McpServerDraft, editing: string | undefined): void
-  /** Remove one server from the staged list. @param name - the server's name. */
-  removeServer(name: string): void
-  /** Flip one server's enabled switch in the staged list. @param name - the server's name. */
-  toggleServer(name: string): void
+  saveServer(draft: McpServerDraft, editing: string | undefined): Promise<boolean>
+  /** Remove one server. @param name - the server's name. @returns whether the Host accepted the write. */
+  removeServer(name: string): Promise<boolean>
+  /** Flip one server's enabled switch. @param name - the server's name. @returns whether the Host accepted the write. */
+  toggleServer(name: string): Promise<boolean>
   /** Probe one server; its outcome lands in `actions`. @param name - the server's name. */
   probeServer(name: string): void
   /** Restart one server; its outcome lands in `actions`. @param name - the server's name. */
   restartServer(name: string): void
 }
 
-/** The staged server lists. */
-interface Drafts {
+/** The two configuration maps that hold servers. */
+interface ServerLists {
   readonly manager: Record<string, ManagedServerEntry>
   readonly ssh: Record<string, SshMcpServer>
 }
 
 /**
- * The staged server lists over the MCP manager's `servers` and this package's `sshServers`, merged with the live
- * status the manager streams. One save writes each list that holds a draft.
+ * The MCP server list over the MCP manager's `servers` and this package's `sshServers`, merged with the live status
+ * the manager streams. Adding, editing, removing, and enabling each write their own map at once; the manager mounts
+ * the result.
  */
 export class McpSettingsController {
-  private drafts: Drafts | undefined
   private statuses = new Map<string, McpStatusView>()
   private streamFailed = false
   private saving = false
@@ -571,7 +585,7 @@ export class McpSettingsController {
   /**
    * @param manager - the shared configuration form for the `mcp-manager` namespace.
    * @param ssh - the shared configuration form for the `cinlan-mcp-ssh` namespace.
-   * @param hosts - the SSH host list, for the staged rows' target summary.
+   * @param hosts - the SSH host list, for the rows' host dropdown.
    * @param calls - the Remote calls.
    */
   constructor(
@@ -595,28 +609,17 @@ export class McpSettingsController {
     return {
       available: manager.status === 'ready' || ssh.status === 'ready',
       writable: manager.writable && ssh.writable,
-      dirty: this.drafts !== undefined,
-      invalid: false, saving: this.saving, failed: this.failed,
+      saving: this.saving,
+      failed: this.failed,
     }
   }
 
-  /** The stored and staged lists. */
-  private lists(): Drafts {
-    return this.listsOf(this.drafts)
-  }
-
-  /** The staged lists, each started from the stored list when no draft exists yet. */
-  private listsOf(drafts: Drafts | undefined): Drafts {
-    return drafts ?? {
-      manager: { ...(this.manager.getSnapshot().value?.servers ?? {}) },
-      ssh: { ...(this.ssh.getSnapshot().value?.sshServers ?? {}) },
+  /** The stored lists. */
+  private lists(): ServerLists {
+    return {
+      manager: this.manager.getSnapshot().value?.servers ?? {},
+      ssh: this.ssh.getSnapshot().value?.sshServers ?? {},
     }
-  }
-
-  /** The staged lists without one server. */
-  private without(drafts: Drafts | undefined, name: string): Drafts {
-    const lists = this.listsOf(drafts)
-    return { manager: omit(lists.manager, name), ssh: omit(lists.ssh, name) }
   }
 
   private rowsOf(): McpServersState {
@@ -639,11 +642,11 @@ export class McpSettingsController {
   }
 
   /**
-   * The staged entry of one server, for its edit form.
+   * The stored entry of one server, for its edit form.
    * @param name - the server's name.
    * @returns its entry and transport, or undefined when no list holds it.
    */
-  stagedEntryFor(name: string): { readonly entry: ManagedServerEntry | SshMcpServer; readonly transport: McpTransport } | undefined {
+  entryFor(name: string): { readonly entry: ManagedServerEntry | SshMcpServer; readonly transport: McpTransport } | undefined {
     const lists = this.lists()
     const managed = lists.manager[name]
     if (managed !== undefined) return { entry: managed, transport: managed.transport }
@@ -653,43 +656,29 @@ export class McpSettingsController {
 
   /**
    * Bind the MCP section to the slot renderer.
-   * @returns the form state, the server list, the action outcomes, and the actions.
+   * @returns the section state, the server list, the action outcomes, and the actions.
    */
   inject(): McpSettingsInjected {
     return {
       hooks: { settings: this.state, servers: this.servers, actions: this.actions, hosts: this.hosts },
-      // The card stages servers through stageServer, removeServer, and toggleServer; no field of its own resets.
-      edit: () => undefined,
-      resetField: () => undefined,
-      save: () => { void this.save() },
-      discard: () => {
-        this.drafts = undefined
-        this.failed = false
-        this.state.set(this.shell())
-        this.servers.set(this.rowsOf())
-      },
-      stagedEntry: name => this.stagedEntryFor(name),
-      stageServer: (draft, editing) => {
-        this.publish((drafts) => {
-          const lists = editing === undefined ? this.listsOf(drafts) : this.without(drafts, editing)
-          if (draft.transport === 'ssh') return { manager: lists.manager, ssh: { ...lists.ssh, [draft.name]: sshServerOf(draft) } }
-          return { manager: { ...lists.manager, [draft.name]: managedEntryOf(draft) }, ssh: lists.ssh }
-        })
-      },
-      removeServer: (name) => {
-        this.publish(drafts => this.without(drafts, name))
-      },
+      entryOf: name => this.entryFor(name),
+      saveServer: (draft, editing) => this.write((lists) => {
+        const base = editing === undefined ? lists : { manager: omit(lists.manager, editing), ssh: omit(lists.ssh, editing) }
+        return draft.transport === 'ssh'
+          ? { manager: base.manager, ssh: withEntry(base.ssh, draft.name, sshServerOf(draft)) }
+          : { manager: withEntry(base.manager, draft.name, managedEntryOf(draft)), ssh: base.ssh }
+      }),
+      removeServer: name => this.write(lists => ({ manager: omit(lists.manager, name), ssh: omit(lists.ssh, name) })),
       toggleServer: (name) => {
-        this.publish((drafts) => {
-          const lists = { ...(drafts ?? this.lists()) }
-          const managed = lists.manager[name]
-          if (managed !== undefined) lists.manager = { ...lists.manager, [name]: { ...managed, enabled: !managed.enabled } }
-          else {
-            const server = lists.ssh[name]
-            if (server !== undefined) lists.ssh = { ...lists.ssh, [name]: { ...server, enabled: !server.enabled } }
-          }
-          return lists
-        })
+        const lists = this.lists()
+        const managed = lists.manager[name]
+        if (managed !== undefined) {
+          const flipped = { ...managed, enabled: !managed.enabled }
+          return this.write(() => ({ manager: withEntry(lists.manager, name, flipped), ssh: lists.ssh }))
+        }
+        const server = lists.ssh[name]
+        if (server === undefined) return Promise.resolve(false)
+        return this.write(() => ({ manager: lists.manager, ssh: { ...lists.ssh, [name]: { ...server, enabled: !server.enabled } } }))
       },
       probeServer: (name) => {
         void this.runAction(name + ':probe', 'probe', this.calls.probeServer(name, new AbortController().signal).then(
@@ -729,33 +718,27 @@ export class McpSettingsController {
     }
   }
 
-  private async save(): Promise<void> {
-    if (this.saving || this.drafts === undefined) return
-    const drafts = this.drafts
+  /** Write every list the update replaces, once, with the latest revision; a refused write leaves the stored lists as they were. */
+  private async write(update: (lists: ServerLists) => ServerLists): Promise<boolean> {
+    if (this.saving) return false
+    const stored = this.lists()
+    const next = update(stored)
     this.saving = true
     this.failed = false
     this.state.set(this.shell())
     let landed = true
     try {
-      landed = await this.manager.mutate([{ op: 'set', path: ['servers'], value: drafts.manager }], this.manager.getSnapshot().revision)
-      if (landed) landed = await this.ssh.mutate([{ op: 'set', path: ['sshServers'], value: drafts.ssh }], this.ssh.getSnapshot().revision)
+      if (next.manager !== stored.manager) landed = await this.manager.mutate([{ op: 'set', path: ['servers'], value: next.manager }])
+      if (landed && next.ssh !== stored.ssh) landed = await this.ssh.mutate([{ op: 'set', path: ['sshServers'], value: next.ssh }])
     } catch (_writeFailed) {
-      // A rejected write keeps the staged lists so the user can correct them.
+      // A refused write leaves the lists as the Host last served them.
       landed = false
     }
     this.saving = false
     this.failed = !landed
-    if (landed) this.drafts = undefined
     this.state.set(this.shell())
     this.servers.set(this.rowsOf())
-  }
-
-  /** Replace the staged lists through the updater and republish the form and the rows. */
-  private publish(update: (drafts: Drafts | undefined) => Drafts): void {
-    this.drafts = update(this.drafts)
-    this.failed = false
-    this.state.set(this.shell())
-    this.servers.set(this.rowsOf())
+    return landed
   }
 
   /** Release the accepted-value subscriptions. */
@@ -764,7 +747,12 @@ export class McpSettingsController {
   }
 }
 
-/** One record without the named key. */
+/** One record with one more entry. */
+function withEntry<T>(record: Readonly<Record<string, T>>, name: string, entry: T): Record<string, T> {
+  return { ...record, [name]: entry }
+}
+
+/** One record without the named key; a record that lacks the key is returned as it is. */
 function omit<T>(record: Readonly<Record<string, T>>, name: string): Record<string, T> {
-  return Object.fromEntries(Object.entries(record).filter(([key]) => key !== name))
+  return Object.hasOwn(record, name) ? Object.fromEntries(Object.entries(record).filter(([key]) => key !== name)) : record
 }

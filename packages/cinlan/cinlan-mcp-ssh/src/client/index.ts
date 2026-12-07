@@ -74,7 +74,7 @@ export async function apply(ctx: ClientContext): Promise<void> {
   })
   ctx.effect(() => () => { ssh.dispose() }, 'cinlan-mcp-ssh: SSH settings subscription')
 
-  // The MCP section: the staged server lists over the manager's and this package's configuration, and the live status.
+  // The MCP section: the server lists written at once over the manager's and this package's configuration, and the live status.
   const mcp = new McpSettingsController(
     ctx.configForms.get(MCP_MANAGER_ENTRY),
     ctx.configForms.get(SSH_ENTRY),

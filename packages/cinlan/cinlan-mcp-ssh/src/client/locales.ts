@@ -4,7 +4,7 @@
 export const NS = 'cinlanMcpSsh'
 
 /** One dictionary key of this namespace. */
-export type CinlanMcpSshKey = 'mcp.form.timeoutExample' | 'mcp.form.headersExample' | 'mcp.form.urlExample' | 'mcp.form.cwdExample' | 'mcp.form.envExample' | 'mcp.form.argsExample' | 'mcp.form.commandExample' | 'mcp.form.nameExample' | 'ssh.form.jumpExample' | 'ssh.form.identityExample' | 'ssh.form.targetExample' | 'ssh.form.aliasExample' | 'ssh.form.labelExample' | 'ssh.extraOptionsExample' | 'mcp.menu' | 'ssh.menu' | 'ssh.invalidJump' | 'ssh.invalidIdentity' | 'mcp.form.intro' | 'mcp.form.titleEdit' | 'mcp.form.titleAdd' | 'ssh.advancedTitle' | 'ssh.form.titleEdit' | 'ssh.form.titleAdd' | 'ssh.form.apply' | 'ssh.form.add' | 'ssh.form.proxyJumpHint' | 'ssh.form.proxyJump' | 'ssh.form.identityFileHint' | 'ssh.form.identityFile' | 'ssh.form.advanced' | 'ssh.form.target' | 'ssh.form.alias' | 'ssh.form.labelHint' | 'ssh.form.label' | 'ssh.form.intro' | 'ssh.trusted' | 'ssh.trust' | 'ssh.edit' | 'ssh.fromManual' | 'ssh.fromConfig' | 'ssh.count' | 'ssh.refresh' | 'ssh.intro' | 'common.cancel' | 'ssh.connectionTitle' | 'ssh.securityTitle' | 'common.save' | 'common.saving' | 'common.unavailable' | 'common.readOnly' | 'common.saveFailed' | 'common.invalidNumber' | 'common.overridden' | 'common.reset' | 'ssh.title' | 'ssh.hostsTitle' | 'ssh.hostsHint' | 'ssh.empty' | 'ssh.loading' | 'ssh.failed' | 'ssh.retry' | 'ssh.manual' | 'ssh.via' | 'ssh.test' | 'ssh.testing' | 'ssh.unpin' | 'ssh.remove' | 'ssh.addTitle' | 'ssh.aliasLabel' | 'ssh.targetLabel' | 'ssh.add' | 'ssh.invalidAlias' | 'ssh.invalidTarget' | 'ssh.duplicateAlias' | 'ssh.writeFailed' | 'ssh.probe.reachable' | 'ssh.probe.unknown' | 'ssh.probe.changed' | 'ssh.probe.unreachable' | 'ssh.probe.failed' | 'ssh.fingerprint' | 'ssh.connectTimeout' | 'ssh.connectTimeoutHint' | 'ssh.keepalive' | 'ssh.keepaliveHint' | 'ssh.defaultHost' | 'ssh.defaultHostHint' | 'ssh.noDefault' | 'ssh.extraOptions' | 'ssh.extraOptionsHint' | 'ssh.invalidOption' | 'ssh.unknownKeyPolicy' | 'ssh.policy.confirm' | 'ssh.policy.pin' | 'ssh.policyHint.confirm' | 'ssh.policyHint.pin' | 'ssh.changedKeyPolicy' | 'ssh.policy.reject' | 'ssh.rejectHint' | 'ssh.pinsTitle' | 'ssh.noPins' | 'ssh.clearPin' | 'mcp.title' | 'mcp.serversTitle' | 'mcp.serversHint' | 'mcp.empty' | 'mcp.enabled' | 'mcp.disabled' | 'mcp.test' | 'mcp.restart' | 'mcp.edit' | 'mcp.delete' | 'mcp.add' | 'mcp.probe.ok' | 'mcp.probe.failed' | 'mcp.probe.running' | 'mcp.restarted' | 'mcp.restarting' | 'mcp.restart.failed' | 'mcp.transport.stdio' | 'mcp.transport.http' | 'mcp.transport.ssh' | 'mcp.status.unknown' | 'mcp.status.connecting' | 'mcp.status.connected' | 'mcp.status.reconnecting' | 'mcp.status.waitingCredentials' | 'mcp.status.waitingAuthorization' | 'mcp.status.failed' | 'mcp.status.closed' | 'mcp.status.cleanupFailed' | 'mcp.status.loadFailed' | 'mcp.form.name' | 'mcp.form.transport' | 'mcp.form.command' | 'mcp.form.args' | 'mcp.form.argsHint' | 'mcp.form.env' | 'mcp.form.envHint' | 'mcp.form.remoteEnvHint' | 'mcp.form.cwd' | 'mcp.form.url' | 'mcp.form.headers' | 'mcp.form.headersHint' | 'mcp.form.host' | 'mcp.form.hostHint' | 'mcp.form.startupTimeout' | 'mcp.form.toolLoading' | 'mcp.form.toolLoading.eager' | 'mcp.form.toolLoading.on-demand' | 'mcp.form.enabled' | 'mcp.form.stage' | 'mcp.form.cancel' | 'mcp.form.invalidName' | 'mcp.form.duplicateName' | 'mcp.form.needsCommand' | 'mcp.form.needsUrl' | 'mcp.form.needsHost' | 'mcp.form.invalidPairs' | 'mcp.form.invalidHeaders' | 'mcp.form.invalidTimeout'
+export type CinlanMcpSshKey = 'mcp.intro' | 'mcp.form.timeoutExample' | 'mcp.form.headersExample' | 'mcp.form.urlExample' | 'mcp.form.cwdExample' | 'mcp.form.envExample' | 'mcp.form.argsExample' | 'mcp.form.commandExample' | 'mcp.form.nameExample' | 'ssh.form.jumpExample' | 'ssh.form.identityExample' | 'ssh.form.targetExample' | 'ssh.form.aliasExample' | 'ssh.form.labelExample' | 'ssh.extraOptionsExample' | 'mcp.menu' | 'ssh.menu' | 'ssh.invalidJump' | 'ssh.invalidIdentity' | 'mcp.form.intro' | 'mcp.form.titleEdit' | 'mcp.form.titleAdd' | 'ssh.advancedTitle' | 'ssh.form.titleEdit' | 'ssh.form.titleAdd' | 'ssh.form.apply' | 'ssh.form.add' | 'ssh.form.proxyJumpHint' | 'ssh.form.proxyJump' | 'ssh.form.identityFileHint' | 'ssh.form.identityFile' | 'ssh.form.advanced' | 'ssh.form.target' | 'ssh.form.alias' | 'ssh.form.labelHint' | 'ssh.form.label' | 'ssh.form.intro' | 'ssh.trusted' | 'ssh.trust' | 'ssh.edit' | 'ssh.fromManual' | 'ssh.fromConfig' | 'ssh.count' | 'ssh.refresh' | 'ssh.intro' | 'common.cancel' | 'ssh.connectionTitle' | 'ssh.securityTitle' | 'common.save' | 'common.saving' | 'common.unavailable' | 'common.readOnly' | 'common.saveFailed' | 'common.invalidNumber' | 'common.overridden' | 'common.reset' | 'ssh.title' | 'ssh.hostsTitle' | 'ssh.hostsHint' | 'ssh.empty' | 'ssh.loading' | 'ssh.failed' | 'ssh.retry' | 'ssh.manual' | 'ssh.via' | 'ssh.test' | 'ssh.testing' | 'ssh.unpin' | 'ssh.remove' | 'ssh.addTitle' | 'ssh.aliasLabel' | 'ssh.targetLabel' | 'ssh.add' | 'ssh.invalidAlias' | 'ssh.invalidTarget' | 'ssh.duplicateAlias' | 'ssh.writeFailed' | 'ssh.probe.reachable' | 'ssh.probe.unknown' | 'ssh.probe.changed' | 'ssh.probe.unreachable' | 'ssh.probe.failed' | 'ssh.fingerprint' | 'ssh.connectTimeout' | 'ssh.connectTimeoutHint' | 'ssh.keepalive' | 'ssh.keepaliveHint' | 'ssh.defaultHost' | 'ssh.defaultHostHint' | 'ssh.noDefault' | 'ssh.extraOptions' | 'ssh.extraOptionsHint' | 'ssh.invalidOption' | 'ssh.unknownKeyPolicy' | 'ssh.policy.confirm' | 'ssh.policy.pin' | 'ssh.policyHint.confirm' | 'ssh.policyHint.pin' | 'ssh.changedKeyPolicy' | 'ssh.policy.reject' | 'ssh.rejectHint' | 'ssh.pinsTitle' | 'ssh.noPins' | 'ssh.clearPin' | 'mcp.title' | 'mcp.serversTitle' | 'mcp.serversHint' | 'mcp.empty' | 'mcp.enabled' | 'mcp.disabled' | 'mcp.test' | 'mcp.restart' | 'mcp.edit' | 'mcp.delete' | 'mcp.add' | 'mcp.probe.ok' | 'mcp.probe.failed' | 'mcp.probe.running' | 'mcp.restarted' | 'mcp.restarting' | 'mcp.restart.failed' | 'mcp.transport.stdio' | 'mcp.transport.http' | 'mcp.transport.ssh' | 'mcp.status.unknown' | 'mcp.status.connecting' | 'mcp.status.connected' | 'mcp.status.reconnecting' | 'mcp.status.waitingCredentials' | 'mcp.status.waitingAuthorization' | 'mcp.status.failed' | 'mcp.status.closed' | 'mcp.status.cleanupFailed' | 'mcp.status.loadFailed' | 'mcp.form.name' | 'mcp.form.transport' | 'mcp.form.command' | 'mcp.form.args' | 'mcp.form.argsHint' | 'mcp.form.env' | 'mcp.form.envHint' | 'mcp.form.remoteEnvHint' | 'mcp.form.cwd' | 'mcp.form.url' | 'mcp.form.headers' | 'mcp.form.headersHint' | 'mcp.form.host' | 'mcp.form.hostHint' | 'mcp.form.startupTimeout' | 'mcp.form.toolLoading' | 'mcp.form.toolLoading.eager' | 'mcp.form.toolLoading.on-demand' | 'mcp.form.enabled' | 'mcp.form.cancel' | 'mcp.form.invalidName' | 'mcp.form.duplicateName' | 'mcp.form.needsCommand' | 'mcp.form.needsUrl' | 'mcp.form.needsHost' | 'mcp.form.invalidPairs' | 'mcp.form.invalidHeaders' | 'mcp.form.invalidTimeout'
 
 /** zh dictionary (the key-set source of truth). */
 export const zh = {
@@ -113,7 +113,6 @@ export const zh = {
   'mcp.form.toolLoading.eager': '立即加载',
   'mcp.form.toolLoading.on-demand': '按需加载',
   'mcp.form.enabled': '启用',
-  'mcp.form.stage': '加入暂存',
   'mcp.form.cancel': '取消',
   'mcp.form.invalidName': '名称须匹配 [A-Za-z0-9_-]{1,32}',
   'mcp.form.duplicateName': '这个名称已被使用',
@@ -151,7 +150,7 @@ export const zh = {
   'ssh.advancedTitle': '高级设置',
   'mcp.form.titleAdd': '添加 MCP 服务器',
   'mcp.form.titleEdit': '编辑 MCP 服务器',
-  'mcp.form.intro': '添加后先暂存，保存设置时写入',
+  'mcp.form.intro': '保存即写入配置',
   'ssh.invalidIdentity': '身份文件须是文件路径',
   'ssh.invalidJump': '跳板主机须是主机别名',
   'ssh.menu': '主机操作',
@@ -170,6 +169,7 @@ export const zh = {
   'mcp.form.urlExample': 'https://mcp.example.com/mcp',
   'mcp.form.headersExample': 'Authorization: Bearer ${credential:MCP_TOKEN}',
   'mcp.form.timeoutExample': '60000',
+  'mcp.intro': '添加、编辑、删除和启用开关都立即生效。',
 }
 
 /** en dictionary. */
@@ -279,7 +279,6 @@ export const en = {
   'mcp.form.toolLoading.eager': 'Eager',
   'mcp.form.toolLoading.on-demand': 'On demand',
   'mcp.form.enabled': 'Enabled',
-  'mcp.form.stage': 'Stage',
   'mcp.form.cancel': 'Cancel',
   'mcp.form.invalidName': 'The name must match [A-Za-z0-9_-]{1,32}',
   'mcp.form.duplicateName': 'This name is taken',
@@ -317,7 +316,7 @@ export const en = {
   'ssh.advancedTitle': 'Advanced settings',
   'mcp.form.titleAdd': 'Add MCP server',
   'mcp.form.titleEdit': 'Edit MCP server',
-  'mcp.form.intro': 'Staged first; written when you save the settings',
+  'mcp.form.intro': 'Saving writes it to the configuration at once',
   'ssh.invalidIdentity': 'The identity file is a file path',
   'ssh.invalidJump': 'The jump host is a host alias',
   'ssh.menu': 'Host actions',
@@ -336,6 +335,7 @@ export const en = {
   'mcp.form.urlExample': 'https://mcp.example.com/mcp',
   'mcp.form.headersExample': 'Authorization: Bearer ${credential:MCP_TOKEN}',
   'mcp.form.timeoutExample': '60000',
+  'mcp.intro': 'Adding, editing, removing, and the enabled switch take effect at once.',
 }
 
 /** ja dictionary. */
@@ -445,7 +445,6 @@ export const ja = {
   'mcp.form.toolLoading.eager': '即時',
   'mcp.form.toolLoading.on-demand': '必要時',
   'mcp.form.enabled': '有効',
-  'mcp.form.stage': 'ステージに追加',
   'mcp.form.cancel': 'キャンセル',
   'mcp.form.invalidName': '名前は [A-Za-z0-9_-]{1,32} に一致します',
   'mcp.form.duplicateName': 'この名前は既に使われています',
@@ -483,7 +482,7 @@ export const ja = {
   'ssh.advancedTitle': '詳細設定',
   'mcp.form.titleAdd': 'MCP サーバーを追加',
   'mcp.form.titleEdit': 'MCP サーバーを編集',
-  'mcp.form.intro': '追加後はステージに置かれ、設定の保存時に書き込まれます',
+  'mcp.form.intro': '保存するとすぐに設定へ書き込まれます',
   'ssh.invalidIdentity': '認証ファイルはファイルパスです',
   'ssh.invalidJump': 'ジャンプホストはホストのエイリアスです',
   'ssh.menu': 'ホストの操作',
@@ -502,6 +501,7 @@ export const ja = {
   'mcp.form.urlExample': 'https://mcp.example.com/mcp',
   'mcp.form.headersExample': 'Authorization: Bearer ${credential:MCP_TOKEN}',
   'mcp.form.timeoutExample': '60000',
+  'mcp.intro': '追加・編集・削除・有効スイッチはその場で反映されます。',
 }
 
 /** es dictionary. */
@@ -611,7 +611,6 @@ export const es = {
   'mcp.form.toolLoading.eager': 'Inmediata',
   'mcp.form.toolLoading.on-demand': 'Bajo demanda',
   'mcp.form.enabled': 'Habilitado',
-  'mcp.form.stage': 'Preparar',
   'mcp.form.cancel': 'Cancelar',
   'mcp.form.invalidName': 'El nombre debe coincidir con [A-Za-z0-9_-]{1,32}',
   'mcp.form.duplicateName': 'Este nombre ya está en uso',
@@ -649,7 +648,7 @@ export const es = {
   'ssh.advancedTitle': 'Ajustes avanzados',
   'mcp.form.titleAdd': 'Añadir servidor MCP',
   'mcp.form.titleEdit': 'Editar servidor MCP',
-  'mcp.form.intro': 'Se prepara primero y se escribe al guardar los ajustes',
+  'mcp.form.intro': 'Al guardar se escribe de inmediato en la configuración',
   'ssh.invalidIdentity': 'El archivo de identidad debe ser una ruta',
   'ssh.invalidJump': 'El host de salto es un alias de host',
   'ssh.menu': 'Acciones del host',
@@ -668,6 +667,7 @@ export const es = {
   'mcp.form.urlExample': 'https://mcp.example.com/mcp',
   'mcp.form.headersExample': 'Authorization: Bearer ${credential:MCP_TOKEN}',
   'mcp.form.timeoutExample': '60000',
+  'mcp.intro': 'Añadir, editar, eliminar y el interruptor de habilitado se aplican al instante.',
 }
 
 /** fr dictionary. */
@@ -777,7 +777,6 @@ export const fr = {
   'mcp.form.toolLoading.eager': 'Immédiat',
   'mcp.form.toolLoading.on-demand': 'À la demande',
   'mcp.form.enabled': 'Activé',
-  'mcp.form.stage': 'Préparer',
   'mcp.form.cancel': 'Annuler',
   'mcp.form.invalidName': 'Le nom doit correspondre à [A-Za-z0-9_-]{1,32}',
   'mcp.form.duplicateName': 'Ce nom est déjà utilisé',
@@ -815,7 +814,7 @@ export const fr = {
   'ssh.advancedTitle': 'Réglages avancés',
   'mcp.form.titleAdd': 'Ajouter un serveur MCP',
   'mcp.form.titleEdit': 'Modifier le serveur MCP',
-  'mcp.form.intro': 'Préparé d\'abord ; écrit à l\'enregistrement des réglages',
+  'mcp.form.intro': 'L\'enregistrement écrit immédiatement dans la configuration',
   'ssh.invalidIdentity': 'Le fichier d\'identité est un chemin de fichier',
   'ssh.invalidJump': 'L\'hôte de rebond est un alias d\'hôte',
   'ssh.menu': 'Actions de l\'hôte',
@@ -834,6 +833,7 @@ export const fr = {
   'mcp.form.urlExample': 'https://mcp.example.com/mcp',
   'mcp.form.headersExample': 'Authorization: Bearer ${credential:MCP_TOKEN}',
   'mcp.form.timeoutExample': '60000',
+  'mcp.intro': 'L\'ajout, la modification, la suppression et le commutateur d\'activation s\'appliquent immédiatement.',
 }
 
 /** de dictionary. */
@@ -943,7 +943,6 @@ export const de = {
   'mcp.form.toolLoading.eager': 'Sofort',
   'mcp.form.toolLoading.on-demand': 'Bei Bedarf',
   'mcp.form.enabled': 'Aktiviert',
-  'mcp.form.stage': 'Vormerken',
   'mcp.form.cancel': 'Abbrechen',
   'mcp.form.invalidName': 'Der Name muss [A-Za-z0-9_-]{1,32} entsprechen',
   'mcp.form.duplicateName': 'Dieser Name ist vergeben',
@@ -981,7 +980,7 @@ export const de = {
   'ssh.advancedTitle': 'Erweiterte Einstellungen',
   'mcp.form.titleAdd': 'MCP-Server hinzufügen',
   'mcp.form.titleEdit': 'MCP-Server bearbeiten',
-  'mcp.form.intro': 'Zuerst vorgemerkt; beim Speichern der Einstellungen geschrieben',
+  'mcp.form.intro': 'Beim Speichern wird sofort in die Konfiguration geschrieben',
   'ssh.invalidIdentity': 'Die Identitätsdatei ist ein Dateipfad',
   'ssh.invalidJump': 'Der Sprunghost ist ein Host-Alias',
   'ssh.menu': 'Host-Aktionen',
@@ -1000,6 +999,7 @@ export const de = {
   'mcp.form.urlExample': 'https://mcp.example.com/mcp',
   'mcp.form.headersExample': 'Authorization: Bearer ${credential:MCP_TOKEN}',
   'mcp.form.timeoutExample': '60000',
+  'mcp.intro': 'Hinzufügen, Bearbeiten, Entfernen und der Aktivierungsschalter wirken sofort.',
 }
 
 /** ru dictionary. */
@@ -1109,7 +1109,6 @@ export const ru = {
   'mcp.form.toolLoading.eager': 'Сразу',
   'mcp.form.toolLoading.on-demand': 'По требованию',
   'mcp.form.enabled': 'Включён',
-  'mcp.form.stage': 'В черновик',
   'mcp.form.cancel': 'Отмена',
   'mcp.form.invalidName': 'Имя должно соответствовать [A-Za-z0-9_-]{1,32}',
   'mcp.form.duplicateName': 'Это имя занято',
@@ -1147,7 +1146,7 @@ export const ru = {
   'ssh.advancedTitle': 'Дополнительные настройки',
   'mcp.form.titleAdd': 'Добавить MCP-сервер',
   'mcp.form.titleEdit': 'Изменить MCP-сервер',
-  'mcp.form.intro': 'Сначала в черновик; записывается при сохранении настроек',
+  'mcp.form.intro': 'Сохранение сразу записывает в конфигурацию',
   'ssh.invalidIdentity': 'Файл ключа должен быть путём к файлу',
   'ssh.invalidJump': 'Прыжковый узел — это псевдоним узла',
   'ssh.menu': 'Действия с узлом',
@@ -1166,6 +1165,7 @@ export const ru = {
   'mcp.form.urlExample': 'https://mcp.example.com/mcp',
   'mcp.form.headersExample': 'Authorization: Bearer ${credential:MCP_TOKEN}',
   'mcp.form.timeoutExample': '60000',
+  'mcp.intro': 'Добавление, изменение, удаление и переключатель включения применяются сразу.',
 }
 
 /** pt dictionary. */
@@ -1275,7 +1275,6 @@ export const pt = {
   'mcp.form.toolLoading.eager': 'Imediata',
   'mcp.form.toolLoading.on-demand': 'Sob demanda',
   'mcp.form.enabled': 'Habilitado',
-  'mcp.form.stage': 'Preparar',
   'mcp.form.cancel': 'Cancelar',
   'mcp.form.invalidName': 'O nome deve corresponder a [A-Za-z0-9_-]{1,32}',
   'mcp.form.duplicateName': 'Este nome já está em uso',
@@ -1313,7 +1312,7 @@ export const pt = {
   'ssh.advancedTitle': 'Configurações avançadas',
   'mcp.form.titleAdd': 'Adicionar servidor MCP',
   'mcp.form.titleEdit': 'Editar servidor MCP',
-  'mcp.form.intro': 'Preparado primeiro; gravado ao salvar as configurações',
+  'mcp.form.intro': 'Salvar grava imediatamente na configuração',
   'ssh.invalidIdentity': 'O arquivo de identidade é um caminho de arquivo',
   'ssh.invalidJump': 'O host de salto é um alias de host',
   'ssh.menu': 'Ações do host',
@@ -1332,6 +1331,7 @@ export const pt = {
   'mcp.form.urlExample': 'https://mcp.example.com/mcp',
   'mcp.form.headersExample': 'Authorization: Bearer ${credential:MCP_TOKEN}',
   'mcp.form.timeoutExample': '60000',
+  'mcp.intro': 'Adicionar, editar, remover e a chave de ativação têm efeito imediato.',
 }
 
 /** Every dictionary this plugin registers, keyed by locale code. */
