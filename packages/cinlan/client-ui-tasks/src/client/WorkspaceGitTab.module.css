@@ -195,13 +195,16 @@ button.gitHunkHeader {
 .gitHunkRangeOld { color: var(--dsw-alias-code-diff-deleted); }
 .gitHunkRangeNew { color: var(--dsw-alias-code-diff-added); }
 
-.gitSplit { display: flex; }
-.gitSplitCol { flex: 1 1 0; min-width: 0; overflow: hidden; }
+.gitSplit { display: flex; flex-direction: column; }
+/* One paired line per row, so a wrapped side stretches the other side with it and the two columns stay aligned. */
+.gitSplitRow { display: flex; align-items: stretch; }
+.gitSplitCol { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; overflow: hidden; }
+.gitSplitCol > span { flex: 1 0 auto; }
 .gitSplitCol + .gitSplitCol { border-left: 0.5px solid var(--dsw-alias-border-l1); }
-.gitSplitGap { display: block; height: 16px; background: var(--dsw-alias-interactive-bg-hover); }
+.gitSplitGap { display: block; min-height: 16px; background: var(--dsw-alias-interactive-bg-hover); }
 
 @container (max-width: 520px) {
-  .gitSplit { flex-direction: column; }
+  .gitSplitRow { flex-direction: column; }
   .gitSplitCol { flex: none; }
   .gitSplitCol + .gitSplitCol { border-left: none; border-top: 0.5px solid var(--dsw-alias-border-l1); }
 }
@@ -227,16 +230,17 @@ button.gitHunkHeader {
 
 .gitGutter {
   flex-shrink: 0;
-  width: 44px;
-  padding-right: 10px;
+  min-width: 44px;
+  padding: 0 10px 0 6px;
   text-align: right;
   color: var(--dsw-alias-label-tertiary);
   font-variant-numeric: tabular-nums;
   user-select: none;
 }
 
-.gitLineAdded .gitGutter { color: var(--dsw-alias-file-diff-added-gutter); }
-.gitLineDeleted .gitGutter { color: var(--dsw-alias-file-diff-deleted-gutter); }
+/* The theme's gutter tokens are fills: the number stays in the tertiary label color over them. */
+.gitLineAdded .gitGutter { background: var(--dsw-alias-file-diff-added-gutter); }
+.gitLineDeleted .gitGutter { background: var(--dsw-alias-file-diff-deleted-gutter); }
 
 .gitLineMark { flex-shrink: 0; width: 12px; color: var(--dsw-alias-label-tertiary); user-select: none; }
 .gitLineAdded .gitLineMark { color: var(--dsw-alias-code-diff-added); }

@@ -340,8 +340,12 @@ function HunkView({ hunk, wrap, highlighter, split, actions }: {
       {actions !== undefined && <div className={css.gitHunkHead}>{actions}</div>}
       {split ? (
         <div className={css.gitSplit}>
-          <div className={css.gitSplitCol}>{pairs.map((pair, index) => pair.left === undefined ? <span key={index} className={css.gitSplitGap} /> : <DiffLineView key={index} line={pair.left} wrap={wrap} highlighter={highlighter} side="left" />)}</div>
-          <div className={css.gitSplitCol}>{pairs.map((pair, index) => pair.right === undefined ? <span key={index} className={css.gitSplitGap} /> : <DiffLineView key={index} line={pair.right} wrap={wrap} highlighter={highlighter} side="right" />)}</div>
+          {pairs.map((pair, index) => (
+            <div key={index} className={css.gitSplitRow}>
+              <div className={css.gitSplitCol}>{pair.left === undefined ? <span className={css.gitSplitGap} /> : <DiffLineView line={pair.left} wrap={wrap} highlighter={highlighter} side="left" />}</div>
+              <div className={css.gitSplitCol}>{pair.right === undefined ? <span className={css.gitSplitGap} /> : <DiffLineView line={pair.right} wrap={wrap} highlighter={highlighter} side="right" />}</div>
+            </div>
+          ))}
         </div>
       ) : pairs.flatMap((pair, index) => [
         pair.left === undefined ? null : <DiffLineView key={'l' + index} line={pair.left} wrap={wrap} highlighter={highlighter} side="unified" />,
