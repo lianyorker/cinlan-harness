@@ -9,10 +9,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { Context } from '@cinlan/cordis'
+import { Context, Service } from '@cinlan/cordis'
+import type { PresetDefinition } from '@cinlan/clh-agent-preset-registry'
+import type { SubagentActivation, SubagentActivationSpec, SubagentResult } from '@cinlan/clh-subagent'
 import { SubprocessRuntime, type SubprocessHandle, type SubprocessSpawnSpec, type SubprocessTerminalHandle, type SubprocessTerminalSpawnSpec } from '@cinlan/clh-subprocess'
 import { parsePorcelain, selectHunks } from '../src/parse.ts'
 import { WorkspaceGit, type Config } from '../src/index.ts'
+import { COMMIT_DRAFT_PRESET, DEFAULT_COMMIT_DRAFT_PROMPT } from '../src/draft.ts'
 
 const run = promisify(execFile)
 
@@ -62,6 +65,8 @@ const live = <Value>(value: Value): { get(): Value } => ({ get: () => value })
 const CONFIG: Config = {
   gitExecutable: live('git'), maxEntries: live(500), maxUntrackedBytes: live(2 * 1024 * 1024), maxOutputBytes: 4 * 1024 * 1024,
   graceMs: 2000, timeoutMs: live(20000), maxCommitMessageBytes: 64 * 1024, historyLimit: live(20), networkTimeoutMs: 60000,
+  commitDraftTimeoutMs: 120000, commitDraftProvider: 'spawn', commitDraftPreset: 'workspace-git-commit-draft', commitDraftMaxPatchBytes: 64 * 1024,
+  commitDraftEnabled: live(true), commitDraftPrompt: live(DEFAULT_COMMIT_DRAFT_PROMPT),
 }
 
 const git = (cwd: string, ...args: string[]): Promise<string> =>
@@ -321,6 +326,126 @@ describe('stage, unstage, and commit', () => {
     await expect(service.stageHunks({ ...request, path: 'missing.txt', hunks: [0] }, signal())).rejects.toMatchObject({ code: 'workspace-git/unknown-file' })
     expect(await git(repo, 'diff', '--cached', '--name-only')).toBe('')
   }, 120000)
+
+  describe('commit draft', () => {
+    /** Stubs for the optional services the draft reaches through `ctx.get`; the child is a scripted answer. */
+    async function draftHarness(options: {
+      text?: string
+      stopReason?: SubagentResult['stopReason']
+      diagnostic?: string
+      agent?: boolean
+      config?: Partial<Config>
+    } = {}) {
+      const host = new Context()
+      await host.plugin(TestSubprocess)
+      host.provide('workspaceRegistry', { list: () => [...workspaces] })
+      const started: SubagentActivationSpec[] = []
+      let disposed = 0
+      const activation: SubagentActivation = {
+        childId: 'child-1' as never,
+        name: 'agent-1',
+        result: Promise.resolve({
+          output: options.stopReason !== undefined && options.stopReason !== 'completed' ? [] : [{ type: 'text', text: options.text ?? 'feat: add a\n\nBody.' }],
+          stopReason: options.stopReason ?? 'completed',
+          ...(options.diagnostic === undefined ? {} : { diagnostic: options.diagnostic }),
+        }),
+        dispose: async () => { disposed += 1 },
+      }
+      host.provide('subagents', {
+        startActivation: async (spec: SubagentActivationSpec) => { started.push(spec); return activation },
+      })
+      host.provide('agents', { get: (id: string) => options.agent === false || id !== 'session-1' ? undefined : { id } })
+      const defaults = { commitDraftEnabled: live(true), commitDraftPrompt: live(DEFAULT_COMMIT_DRAFT_PROMPT) }
+      const config: Config = { ...CONFIG, ...defaults, ...options.config }
+      const service = new WorkspaceGit(host, config)
+      return { host, service, started, disposed: () => disposed }
+    }
+
+    beforeEach(async () => {
+      await writeFile(join(repo, 'a.txt'), 'a\n')
+      await writeFile(join(repo, 'renamed.txt'), 'gone\n')
+      await git(repo, 'add', '-A')
+      await git(repo, 'commit', '-q', '-m', 'base')
+      await writeFile(join(repo, 'a.txt'), 'a\nb\n')
+      await git(repo, 'add', '-A')
+      await git(repo, 'mv', 'renamed.txt', 'moved.txt')
+    })
+
+    it('drafts from the staged file list, patch, and branch through one no-tool child and disposes it', async () => {
+      const { service, started, disposed } = await draftHarness({ text: '```\nfeat: rename and extend\n```\n' })
+
+      expect(await service.draftCommit({ workspaceId: 'repo', sessionId: 'session-1' }, signal()))
+        .toEqual({ message: 'feat: rename and extend', childSessionId: 'child-1' })
+
+      expect(started).toHaveLength(1)
+      const spec = started[0] as SubagentActivationSpec
+      expect(spec).toMatchObject({ provider: 'spawn', label: 'workspace-git:commit-draft', delivery: 'caller', agentPreset: COMMIT_DRAFT_PRESET.id })
+      expect(COMMIT_DRAFT_PRESET.plugins).toEqual([])
+      const prompt = (spec.prompt[0] as { text: string }).text
+      expect(prompt).toContain('Branch: ' + (await git(repo, 'rev-parse', '--abbrev-ref', 'HEAD')))
+      expect(prompt).toContain('renamed moved.txt (from renamed.txt)')
+      expect(prompt).toContain('+b')
+      expect(disposed()).toBe(1)
+    }, 60000)
+
+    it('cuts an oversized patch, names the cut, and keeps the file list whole', async () => {
+      await writeFile(join(repo, 'big.txt'), Array.from({ length: 400 }, (_, i) => 'line ' + i + '\n').join(''))
+      await git(repo, 'add', 'big.txt')
+      const { service, started } = await draftHarness({ config: { commitDraftMaxPatchBytes: 2048 } })
+
+      await service.draftCommit({ workspaceId: 'repo', sessionId: 'session-1' }, signal())
+
+      const prompt = (started[0]?.prompt[0] as { text: string }).text
+      expect(prompt).toContain('added big.txt')
+      expect(prompt).toContain('… (truncated)')
+      expect(prompt).toContain('Staged patch:')
+    }, 60000)
+
+    it('refuses to draft when the feature is off, a service is missing, the Session has no Agent, or nothing is staged', async () => {
+      const off = await draftHarness({ config: { commitDraftEnabled: live(false) } })
+      await expect(off.service.draftCommit({ workspaceId: 'repo', sessionId: 'session-1' }, signal()))
+        .rejects.toMatchObject({ code: 'workspace-git/commit-draft-unavailable', details: { reason: 'disabled' } })
+      const noAgent = await draftHarness({ agent: false })
+      await expect(noAgent.service.draftCommit({ workspaceId: 'repo', sessionId: 'session-1' }, signal()))
+        .rejects.toMatchObject({ code: 'workspace-git/commit-draft-unavailable', details: { reason: 'no-agent' } })
+      // A Host without the subagent and agent services names the missing service.
+      const bareCtx = new Context()
+      await bareCtx.plugin(TestSubprocess)
+      bareCtx.provide('workspaceRegistry', { list: () => [...workspaces] })
+      const bare = new WorkspaceGit(bareCtx, CONFIG)
+      await expect(bare.draftCommit({ workspaceId: 'repo', sessionId: 'session-1' }, signal())).rejects.toMatchObject({
+        code: 'workspace-git/commit-draft-unavailable', details: { reason: 'no-service' },
+      })
+      await git(repo, 'reset', '-q', 'HEAD')
+      const staged = await draftHarness()
+      await expect(staged.service.draftCommit({ workspaceId: 'repo', sessionId: 'session-1' }, signal()))
+        .rejects.toMatchObject({ code: 'workspace-git/nothing-staged' })
+    }, 60000)
+
+    it('reports a child that stopped without a message and still disposes it', async () => {
+      const failed = await draftHarness({ stopReason: 'error', diagnostic: 'model unavailable' })
+      await expect(failed.service.draftCommit({ workspaceId: 'repo', sessionId: 'session-1' }, signal())).rejects.toMatchObject({
+        code: 'workspace-git/commit-draft-failed', details: { detail: 'error: model unavailable' },
+      })
+      const empty = await draftHarness({ text: '   ' })
+      await expect(empty.service.draftCommit({ workspaceId: 'repo', sessionId: 'session-1' }, signal())).rejects.toMatchObject({ code: 'workspace-git/commit-draft-failed' })
+      expect(failed.disposed()).toBe(1)
+      expect(empty.disposed()).toBe(1)
+    }, 60000)
+
+    it('registers the no-tool preset when the preset registry is mounted', async () => {
+      const { host, service } = await draftHarness()
+      const registered: PresetDefinition[] = []
+      let unregistered = 0
+      host.provide('agentPresets', { register: async (definition: PresetDefinition) => { registered.push(definition); return async () => { unregistered += 1 } } })
+      const disposers: (() => Promise<void>)[] = []
+      for await (const disposer of service[Service.init]()) disposers.push(disposer)
+      expect(registered).toEqual([COMMIT_DRAFT_PRESET])
+      for (const dispose of disposers) await dispose()
+      expect(unregistered).toBe(1)
+    })
+  })
+
 })
 
 describe('selectHunks', () => {

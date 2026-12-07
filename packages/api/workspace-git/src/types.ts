@@ -28,6 +28,10 @@ declare module '@cinlan/clh-typert-protocol' {
     'workspace-git/busy': { readonly workspaceId: string }
     /** A hunk-level stage or reversal was asked for a path whose hunks cannot be selected one by one. */
     'workspace-git/hunk-conflict': { readonly path: string; readonly reason: 'untracked' | 'conflict' | 'unknown-hunk' }
+    /** The commit draft cannot run: the feature is off, a service it needs is not mounted, or the Session has no live Agent. */
+    'workspace-git/commit-draft-unavailable': { readonly reason: 'disabled' | 'no-service' | 'no-agent' }
+    /** The drafting child did not complete or returned no usable message. */
+    'workspace-git/commit-draft-failed': { readonly detail: string }
   }
 }
 
@@ -105,6 +109,23 @@ export interface WorkspaceGitCommit {
   readonly branch: string
   /** The first line of the commit message. */
   readonly summary: string
+}
+
+
+/** A commit draft request: the workspace whose index is read and the live Session whose tree drafts. */
+export interface WorkspaceGitCommitDraftRequest {
+  /** The workspace whose staged changes are described. */
+  readonly workspaceId: string
+  /** The live Session whose Agent tree runs the drafting child. */
+  readonly sessionId: string
+}
+
+/** The outcome of one commit draft; nothing is committed. */
+export interface WorkspaceGitCommitDraft {
+  /** The drafted commit message, trimmed and without a code fence. */
+  readonly message: string
+  /** The child Session that produced the draft. */
+  readonly childSessionId: string
 }
 
 /** One commit of the current branch's history, for the committed-changes scope. */

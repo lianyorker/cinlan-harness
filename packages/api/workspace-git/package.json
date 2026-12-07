@@ -73,8 +73,12 @@
     "@cinlan/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-agent-preset-registry": "workspace:*",
     "@cinlan/clh-api-gateway": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
     "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-subagent": "workspace:*",
     "@cinlan/clh-subprocess": "workspace:*",
     "@cinlan/clh-workspace": "workspace:*",
     "@cinlan/clh-workspace-changes": "workspace:*",

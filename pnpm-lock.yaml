@@ -2230,12 +2230,24 @@ importers:
         specifier: 4.6.6
         version: 4.6.6
     devDependencies:
+      '@cinlan/clh-agent':
+        specifier: workspace:*
+        version: link:../../core/agent
+      '@cinlan/clh-agent-preset-registry':
+        specifier: workspace:*
+        version: link:../../preset/agent-preset-registry
       '@cinlan/clh-api-gateway':
         specifier: workspace:*
         version: link:../gateway
+      '@cinlan/clh-llm':
+        specifier: workspace:*
+        version: link:../../llm/llm
       '@cinlan/clh-session':
         specifier: workspace:*
         version: link:../../core/session
+      '@cinlan/clh-subagent':
+        specifier: workspace:*
+        version: link:../../subagent/subagent
       '@cinlan/clh-subprocess':
         specifier: workspace:*
         version: link:../../subprocess/subprocess

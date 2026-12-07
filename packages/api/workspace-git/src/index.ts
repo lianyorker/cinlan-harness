@@ -7,7 +7,14 @@
 
 import { readFile, stat } from 'node:fs/promises'
 import { isAbsolute, join, relative, resolve, sep } from 'node:path'
-import { Context, type Volatile } from '@cinlan/cordis'
+import { Context, Service, type Volatile } from '@cinlan/cordis'
+import type {} from '@cinlan/clh-agent'
+import { COMMIT_DRAFT_PRESET, DEFAULT_COMMIT_DRAFT_PROMPT } from './draft.ts'
+import type {} from '@cinlan/clh-agent-preset-registry'
+import type { ContentBlock } from '@cinlan/clh-llm'
+import type { SessionId } from '@cinlan/clh-session'
+import type { SubagentActivation } from '@cinlan/clh-subagent'
+import type {} from '@cinlan/clh-subagent'
 import z from '@cinlan/schemastery'
 import { Remote, RemoteError, TypertRemoteService } from '@cinlan/clh-typert-protocol'
 import type { SubprocessOutputReader } from '@cinlan/clh-subprocess'
@@ -19,6 +26,8 @@ import type {
   WorkspaceGitBranches,
   WorkspaceGitCommit,
   WorkspaceGitCommitRequest,
+  WorkspaceGitCommitDraft,
+  WorkspaceGitCommitDraftRequest,
   WorkspaceGitEntry,
   WorkspaceGitFileDiff,
   WorkspaceGitHunksRequest,
@@ -61,6 +70,18 @@ export interface Config {
   readonly historyLimit: Volatile<number>
   /** Wall-clock bound for one fetch, pull, or push; network answers this long count as failure. */
   readonly networkTimeoutMs: number
+  /** Wall-clock bound for one commit draft; a slower child is stopped. */
+  readonly commitDraftTimeoutMs: number
+  /** Subagent provider that runs the drafting child. */
+  readonly commitDraftProvider: string
+  /** No-tool preset the drafting child runs under. */
+  readonly commitDraftPreset: string
+  /** Maximum UTF-8 bytes of the staged patch placed in the draft prompt; the rest is cut and named. */
+  readonly commitDraftMaxPatchBytes: number
+  /** Whether the commit draft runs at all; the Settings page's Git section edits it. */
+  readonly commitDraftEnabled: Volatile<boolean>
+  /** The draft prompt template over `{stagedFiles}`, `{stagedPatch}`, and `{branch}`. */
+  readonly commitDraftPrompt: Volatile<string>
 }
 
 /** The Config as the composition supplies it; the service reads the four volatile fields through their references. */
@@ -70,7 +91,14 @@ interface ConfigInput {
   maxUntrackedBytes?: number
   timeoutMs?: number
   historyLimit?: number
+  commitDraftTimeoutMs?: number
+  commitDraftProvider?: string
+  commitDraftPreset?: string
+  commitDraftMaxPatchBytes?: number
+  commitDraftEnabled?: boolean
+  commitDraftPrompt?: string
 }
+
 
 interface CommandResult {
   readonly stdout: string
@@ -154,6 +182,12 @@ export class WorkspaceGit extends TypertRemoteService {
     maxCommitMessageBytes: z.number().step(1).min(1).default(64 * 1024),
     historyLimit: z.number().step(1).min(1).max(200).default(20).volatile(),
     networkTimeoutMs: z.number().step(1).min(1000).max(600000).default(120000),
+    commitDraftTimeoutMs: z.number().step(1).min(1000).max(600000).default(120000),
+    commitDraftProvider: z.string().default('spawn'),
+    commitDraftPreset: z.string().default(COMMIT_DRAFT_PRESET.id),
+    commitDraftMaxPatchBytes: z.number().step(1).min(1024).max(1024 * 1024).default(64 * 1024),
+    commitDraftEnabled: z.boolean().default(true).volatile(),
+    commitDraftPrompt: z.string().default(DEFAULT_COMMIT_DRAFT_PROMPT).volatile(),
   }) as z<ConfigInput, Config>
 
   /**
@@ -166,6 +200,13 @@ export class WorkspaceGit extends TypertRemoteService {
   constructor(ctx: Context, private readonly config: Config) {
     super(ctx, 'workspaceGit')
   }
+
+  /** Register the no-tool child preset every commit draft runs under; a composition without the preset registry drafts nothing. */
+  protected async* [Service.init](): AsyncGenerator<() => Promise<void>> {
+    const presets = this.ctx.get('agentPresets')
+    if (presets !== undefined) yield await presets.register(COMMIT_DRAFT_PRESET)
+  }
+
 
   /**
    * Read the uncommitted state of one workspace directory.
@@ -388,6 +429,90 @@ export class WorkspaceGit extends TypertRemoteService {
     if (committed.exitCode !== 0) throw this.failure('commit', committed)
     return { commit: await this.revParseHead(cwd, signal), branch: await this.branchName(cwd, signal), summary: message.split('\n')[0] ?? '' }
   }
+
+  /**
+   * Draft a commit message for the staged changes through one fresh no-tool
+   * child Agent of the Session's tree; the draft only returns, nothing is
+   * committed. The staged patch is truncated to `commitDraftMaxPatchBytes`
+   * and the child is stopped once `commitDraftTimeoutMs` passes.
+   * @param request - the workspace whose index is read and the live Session whose tree drafts.
+   * @param signal - cancels the git reads and the child.
+   * @returns the drafted message and the child Session that produced it.
+   */
+  @Remote
+  async draftCommit(request: WorkspaceGitCommitDraftRequest, signal: AbortSignal): Promise<WorkspaceGitCommitDraft> {
+    if (!this.config.commitDraftEnabled.get() || this.config.commitDraftPrompt.get().trim() === '') throw this.draftUnavailable('disabled')
+    const subagents = this.ctx.get('subagents')
+    const agents = this.ctx.get('agents')
+    if (subagents === undefined || agents === undefined) throw this.draftUnavailable('no-service')
+    const parent = agents.get(request.sessionId as SessionId)
+    if (parent === undefined) throw this.draftUnavailable('no-agent')
+    const cwd = this.workspacePath(request.workspaceId)
+    this.assertRepository(request.workspaceId, await this.run(cwd, ['rev-parse', '--is-inside-work-tree'], signal))
+    const [staged, patch, branch] = await Promise.all([
+      this.run(cwd, ['diff', '--cached', '--name-status', '-z', '--'], signal),
+      this.run(cwd, ['diff', '--cached', '--no-color', '--'], signal),
+      this.branchName(cwd, signal),
+    ])
+    if (staged.exitCode !== 0) throw this.failure('diff --cached --name-status', staged)
+    if (patch.exitCode !== 0) throw this.failure('diff --cached', patch)
+    const files = parseNameStatus(staged.stdout)
+    if (files.length === 0) throw new RemoteError('workspace-git/nothing-staged', 'the index matches HEAD, so there is nothing to draft', {})
+    const prompt = this.commitPrompt(files, patch.stdout, branch)
+    const deadline = AbortSignal.any([signal, AbortSignal.timeout(this.config.commitDraftTimeoutMs)])
+    let activation: SubagentActivation | undefined
+    try {
+      activation = await subagents.startActivation({
+        provider: this.config.commitDraftProvider,
+        label: 'workspace-git:commit-draft',
+        delivery: 'caller',
+        signal: deadline,
+        parent,
+        agentPreset: this.config.commitDraftPreset,
+        prompt: [{ type: 'text', text: prompt }],
+      })
+      const result = await activation.result
+      if (result.stopReason !== 'completed') {
+        throw this.draftFailed(result.diagnostic === undefined ? result.stopReason : result.stopReason + ': ' + result.diagnostic)
+      }
+      const message = result.output
+        .filter((block): block is Extract<ContentBlock, { type: 'text' }> => block.type === 'text')
+        .map(block => block.text)
+        .join('')
+        .trim()
+        .replace(/^```[a-z]*\n([\s\S]*?)\n?```$/i, '$1')
+        .trim()
+      if (message.length === 0) throw this.draftFailed('the child returned no message')
+      return { message, childSessionId: String(activation.childId) }
+    } finally {
+      await activation?.dispose()
+    }
+  }
+
+  /** The prompt for the commit draft: the configured template over the staged file list, the truncated patch, and the branch. */
+  private commitPrompt(files: readonly PorcelainEntry[], patch: string, branch: string): string {
+    const listing = files.map(file => file.status + ' ' + file.path + (file.oldPath === undefined ? '' : ' (from ' + file.oldPath + ')')).join('\n')
+    const limit = this.config.commitDraftMaxPatchBytes
+    const body = Buffer.byteLength(patch, 'utf8') <= limit ? patch : Buffer.from(patch, 'utf8').subarray(0, limit).toString('utf8') + '\n… (truncated)'
+    return this.config.commitDraftPrompt.get()
+      .replaceAll('{stagedFiles}', listing)
+      .replaceAll('{stagedPatch}', body)
+      .replaceAll('{branch}', branch)
+  }
+
+  /**
+   * Fail with the dedicated code when no child can draft: the feature is off or its prompt is blank,
+   * a service is missing, or the Session has no live Agent.
+   */
+  private draftUnavailable(reason: 'disabled' | 'no-service' | 'no-agent'): RemoteError {
+    return new RemoteError('workspace-git/commit-draft-unavailable', 'the commit draft cannot run: ' + reason, { reason })
+  }
+
+  /** Fail with the dedicated code when the drafting child did not return a usable message. */
+  private draftFailed(detail: string): RemoteError {
+    return new RemoteError('workspace-git/commit-draft-failed', 'the commit draft failed: ' + detail, { detail })
+  }
+
 
   /**
    * List the files the Session's latest completed turn changed inside the

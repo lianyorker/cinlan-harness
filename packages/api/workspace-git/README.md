@@ -32,8 +32,14 @@ The shipped Web bundle mounts this plugin. Mount it in any composition with the 
 | `maxCommitMessageBytes` | `65536` | Maximum UTF-8 bytes of one commit message |
 | `historyLimit` | `20` | Commits `log` lists, newest first |
 | `networkTimeoutMs` | `120000` | Wall-clock bound for one fetch, pull, or push |
+| `commitDraftTimeoutMs` | `120000` | Wall-clock bound for one commit draft; a slower child is stopped |
+| `commitDraftProvider` | `spawn` | Subagent provider that runs the drafting child |
+| `commitDraftPreset` | `workspace-git-commit-draft` | No-tool preset the drafting child runs under; the service registers a preset of this id when the preset registry is mounted |
+| `commitDraftMaxPatchBytes` | `65536` | Staged patch bytes placed in the draft prompt; the rest is cut and named |
+| `commitDraftEnabled` | `true` | Whether commit drafts run at all |
+| `commitDraftPrompt` | the shipped template | Draft prompt over `{stagedFiles}`, `{stagedPatch}`, and `{branch}`; blank turns drafting off |
 
-`gitExecutable`, `maxEntries`, `maxUntrackedBytes`, and `timeoutMs` are volatile: the Settings page's Git section edits them while the service runs, and the service reads each through its reference instead of restarting.
+`gitExecutable`, `maxEntries`, `maxUntrackedBytes`, `timeoutMs`, `historyLimit`, `commitDraftEnabled`, and `commitDraftPrompt` are volatile: the Settings page's Git section edits them while the service runs, and the service reads each through its reference instead of restarting.
 Every `WorkspaceGitEntry` carries `staged` (its index change against HEAD) and `unstaged` (its working-tree change against the index) when the status compares with HEAD; a repository without commits compares with the empty tree. A blank or oversized message fails with `workspace-git/invalid-commit-message`, and a commit over an unchanged index with `workspace-git/nothing-staged`.
 This plugin requires the `subprocess` and `workspaceRegistry` services. Every command runs against the workspace's directory with the deployment's scrubbed environment. The read calls leave the repository's refs, index, and objects untouched; each write call below changes exactly what its row names.
 | Remote call | Returns | Meaning |
@@ -53,6 +59,7 @@ Every snapshot of a branch that tracks an upstream carries `upstream { name, ahe
 | `commit({ workspaceId, message })` | `WorkspaceGitCommit { commit, branch, summary }` | Commits the staged changes through `git commit --file=-`; hooks run as configured and a refusing hook fails with git's own output. Nothing is pushed |
 | `stageHunks({ workspaceId, path, hunks })` | `WorkspaceGitSnapshot` | Stages exactly the listed zero-based hunks of one tracked file's change against HEAD through `git apply --cached`, so a file can be staged hunk by hunk; an untracked or conflicted path, or a position outside its diff, fails with `workspace-git/hunk-conflict` |
 | `discardHunks({ workspaceId, path, hunks })` | `WorkspaceGitSnapshot` | Reverses exactly the listed hunks in the working tree through `git apply --reverse`; the index and the file's other hunks stay as they are |
+| `draftCommit({ workspaceId, sessionId })` | `WorkspaceGitCommitDraft { message, childSessionId }` | Drafts a commit message for the staged changes through one fresh no-tool child Agent of the Session's tree; the staged patch is cut to `commitDraftMaxPatchBytes` and the child is stopped after `commitDraftTimeoutMs`. Nothing is committed. Off, or with a blank `commitDraftPrompt`, it fails with `workspace-git/commit-draft-unavailable`; a child that stops or returns nothing fails with `workspace-git/commit-draft-failed` |
 <a id="understand-the-implementation"></a>
 ## Understand the implementation
 `src/parse.ts` parses `git status --porcelain=v1 -z` and `git diff --numstat -z`; renames arrive as one `old -> new` field and split into `path` and `oldPath`. Status lists every untracked file individually (`--untracked-files=all`), never a collapsed directory. Untracked files never enter numstat, so their line counts come from reading the file itself within the byte cap. `diff` re-checks that the requested path is currently listed, then serves `git diff <base> --unified=3` hunks; a tracked entry with no textual hunks is binary. A named base is verified with `rev-parse --verify` first and reports `workspace-git/unknown-base` when it does not resolve; `git rev-list --left-right --count <base>...HEAD` yields the ahead/behind pair.

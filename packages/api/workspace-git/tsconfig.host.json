@@ -7,16 +7,20 @@
   },
   "files": [
     "src/index.ts",
+    "src/draft.ts",
     "src/types.ts",
     "src/parse.ts"
   ],
   "references": [
     { "path": "../../../vendor/cordis" },
     { "path": "../../../vendor/schemastery" },
-    { "path": "../../subprocess/subprocess" },
-    { "path": "../../workspace/workspace" },
+    { "path": "../../core/agent" },
     { "path": "../../core/session" },
     { "path": "../../deliverables/workspace-changes" },
-    { "path": "../../typert/protocol" }
+    { "path": "../../llm/llm" },
+    { "path": "../../preset/agent-preset-registry" },
+    { "path": "../../subagent/subagent" },
+    { "path": "../../typert/protocol" },
+    { "path": "../../workspace/workspace" }
   ]
 }

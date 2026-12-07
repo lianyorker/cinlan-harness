@@ -425,7 +425,7 @@ export interface SearchLimits {
 
 - `inject`: `subprocess` · `workspaceRegistry`
 - `refs`: `Volatile` (`@cinlan/cordis`)
-- `source`: [`packages/api/workspace-git/src/index.ts:45`](../packages/api/workspace-git/src/index.ts)
+- `source`: [`packages/api/workspace-git/src/index.ts:54`](../packages/api/workspace-git/src/index.ts)
 
 ```ts config-catalog
 /** Deployment-controlled limits of the working-tree read; the four the settings page edits are volatile. */
@@ -448,6 +448,18 @@ export interface Config {
   readonly historyLimit: Volatile<number>
   /** Wall-clock bound for one fetch, pull, or push; network answers this long count as failure. */
   readonly networkTimeoutMs: number
+  /** Wall-clock bound for one commit draft; a slower child is stopped. */
+  readonly commitDraftTimeoutMs: number
+  /** Subagent provider that runs the drafting child. */
+  readonly commitDraftProvider: string
+  /** No-tool preset the drafting child runs under. */
+  readonly commitDraftPreset: string
+  /** Maximum UTF-8 bytes of the staged patch placed in the draft prompt; the rest is cut and named. */
+  readonly commitDraftMaxPatchBytes: number
+  /** Whether the commit draft runs at all; the Settings page's Git section edits it. */
+  readonly commitDraftEnabled: Volatile<boolean>
+  /** The draft prompt template over `{stagedFiles}`, `{stagedPatch}`, and `{branch}`. */
+  readonly commitDraftPrompt: Volatile<string>
 }
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-api-workspace-git -->
