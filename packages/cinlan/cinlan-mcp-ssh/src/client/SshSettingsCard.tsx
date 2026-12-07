@@ -5,7 +5,7 @@
 
 import { useEffect, useId, useState, type ReactNode } from 'react'
 import {
-  IconChevronDownOutlineRegular, IconEllipsisOutlineRegular, Menu, Modal, SegmentedControl, SettingsForm, SettingsValueField,
+  Button, IconChevronDownOutlineRegular, IconEllipsisOutlineRegular, Menu, Modal, SegmentedControl, SettingsForm, SettingsValueField,
   StateDot, Tag, type SettingsFieldState, type SettingsFormLabels, type StateDotState,
 } from '@cinlan/clh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@cinlan/clh-client-ui-slots/client'
@@ -280,9 +280,9 @@ export function SshSettingsCard({
         footer={(
           <div className={css.settingsModalFooter}>
             <button type="button" className={css.settingsActionButton} onClick={() => { setDialog(undefined) }}>{t('common.cancel')}</button>
-            <button type="button" className={css.settingsActionButtonPrimary} data-modal-autofocus disabled={!state.writable || dialog?.text.alias.trim() === '' || dialog?.text.target.trim() === ''} onClick={submit}>
+            <Button variant="primary" size="sm" data-modal-autofocus disabled={!state.writable || dialog?.text.alias.trim() === '' || dialog?.text.target.trim() === ''} onClick={submit}>
               {dialog?.editing === undefined ? t('ssh.form.add') : t('ssh.form.apply')}
-            </button>
+            </Button>
           </div>
         )}>
         <div className={css.settingsModalFields}>

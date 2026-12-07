@@ -5,7 +5,7 @@
  */
 
 import { useId, useState, type ReactNode } from 'react'
-import { Modal, SegmentedControl, SettingsForm, StateDot, Switch, Tag, type StateDotState } from '@cinlan/clh-client-ui-primitives/client'
+import { Button, Modal, SegmentedControl, SettingsForm, StateDot, Switch, Tag, type StateDotState } from '@cinlan/clh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@cinlan/clh-client-ui-slots/client'
 // Type-only: the `settings.section` list this entry registers into.
 import type {} from '@cinlan/clh-client-ui-settings/client'
@@ -201,7 +201,7 @@ export function McpSettingsCard({
               footer={(
                 <div className={css.settingsModalFooter}>
                   <button type="button" className={css.settingsActionButton} onClick={() => { setForm(undefined); setFormError(undefined) }}>{t('mcp.form.cancel')}</button>
-                  <button type="button" className={css.settingsActionButtonPrimary} disabled={disabled} onClick={() => { if (current !== undefined) submit(current) }}>{t('mcp.form.stage')}</button>
+                  <Button variant="primary" size="sm" disabled={disabled} onClick={() => { if (current !== undefined) submit(current) }}>{t('mcp.form.stage')}</Button>
                 </div>
               )}>
               {current !== undefined && (
