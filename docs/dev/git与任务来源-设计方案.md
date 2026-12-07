@@ -211,7 +211,9 @@ issue 选取器里该 issue 显示"已关联会话"，点击可续（模型 C �
 - 任务页（`packages/cinlan/cinlan-tasks` + `TasksPage`）：GitHub、GitLab、Gitee 议题，GitLab 合并请求，分配给我，从 issue 开会话。模型 C 已实现：issue 与会话的关联记录在 Host 的存储域（`cinlan_tasks.issue_links`）里，已有关联会话时行内提供「继续会话」和「新开会话」，关联的会话不存在时先清除再新开，新开的会话成为新的关联。
 - 组合：`@cinlan/cinlan-tasks-bundle` 由 profile 显式叠加；`workspace-git` 的 Host 行由 web bundle 挂载。
 
-**与设计的差异**：AI 生成提交信息（切片 2）未做；新建会话菜单里的「从 issue 开始」入口未做，由任务面板的开工按钮承担；GitLab 与 Gitee 比设计（只写 GitHub）多接入了两家；切片 5（worktree）未做。
+**补做**（2026-12-07）：AI 生成提交信息已落地——变更页提交框旁的「✨ AI 起草」让 Host 在当前会话的 Agent 树下起一个无工具的子 Agent 起草，提示词模板在设置 → Git 里编辑，变量 `{stagedFiles}`、`{stagedPatch}`、`{branch}`。
+
+**与设计的差异**：新建会话菜单里的「从 issue 开始」入口未做，由任务面板的开工按钮承担；GitLab 与 Gitee 比设计（只写 GitHub）多接入了两家；切片 5（worktree）未做。
 
 **清理**（2026-12-07）：`packages/cinlan/cinlan-git` 与 `packages/cinlan/cinlan-git-local` 已删除——从未挂载，§2.2 列的「死因」成立，工作区 Git 由 `packages/api/workspace-git` 承担；`docs/subsystems/git.md` 改为记录 `workspaceGit` 与 `cinlanTasks` 两个服务。
 
