@@ -223,6 +223,9 @@ describe('staging', () => {
     expect(await screen.findByText('two')).toBeTruthy()
     expect(calls.loadDiff).toHaveBeenCalledWith('ws', 'a.txt', undefined)
     expect(screen.getByText('three')).toBeTruthy()
+    // The unified gutter shows both numbers on a context line and the one number a deleted or added line has.
+    expect(screen.getByText('1 1')).toBeTruthy()
+    expect(screen.getAllByText('2')).toHaveLength(2)
   })
 
   it('stages one hunk and reverses another after confirmation', async () => {

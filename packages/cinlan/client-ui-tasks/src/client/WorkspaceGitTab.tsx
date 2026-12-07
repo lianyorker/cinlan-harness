@@ -311,7 +311,8 @@ const DOT_CLASSES: Record<WorkspaceGitEntry['status'], string> = {
 function DiffLineView({ line, wrap, highlighter, side }: { readonly line: DiffLine; readonly wrap: boolean; readonly highlighter: (code: string) => HighlightSpan[][] | undefined; readonly side: 'left' | 'right' | 'unified' }): ReactNode {
   const tokens = tokensFor(highlighter, line.segments)
   const cls = line.kind === 'added' ? css.gitLineAdded : line.kind === 'deleted' ? css.gitLineDeleted : css.gitLineContext
-  const gutterNumber = side === 'right' ? line.newNo : side === 'left' ? line.oldNo : line.oldNo + (line.newNo === '' || line.oldNo === '' ? '' : ' ')
+  // The unified view shows both numbers; an added line has only the new one and a deleted line only the old one.
+  const gutterNumber = side === 'right' ? line.newNo : side === 'left' ? line.oldNo : [line.oldNo, line.newNo].filter(number => number !== '').join(' ')
   return (
     <span className={wrap ? cls + ' ' + css.gitWrap : cls}>
       <span className={css.gitGutter}>{gutterNumber}</span>
