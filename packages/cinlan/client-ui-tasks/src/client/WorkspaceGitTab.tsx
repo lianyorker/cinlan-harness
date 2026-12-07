@@ -7,7 +7,7 @@
  */
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
-import type { WorkspaceGitBranches, WorkspaceGitCommit, WorkspaceGitEntry, WorkspaceGitFileDiff, WorkspaceGitHunk, WorkspaceGitLog, WorkspaceGitSnapshot, WorkspaceGitSyncOutcome, WorkspaceGitTurnPaths } from '@cinlan/clh-api-workspace-git/types'
+import type { WorkspaceGitBranches, WorkspaceGitCommit, WorkspaceGitCommitDraft, WorkspaceGitEntry, WorkspaceGitFileDiff, WorkspaceGitHunk, WorkspaceGitLog, WorkspaceGitSnapshot, WorkspaceGitSyncOutcome, WorkspaceGitTurnPaths } from '@cinlan/clh-api-workspace-git/types'
 import type { HighlightSpan } from '@cinlan/clh-client-ui-primitives/client'
 import {
   FileTypeIcon,
@@ -73,6 +73,8 @@ export interface WorkspaceGitInjected {
   readonly stageHunks: (workspaceId: string, path: string, hunks: readonly number[]) => Promise<WorkspaceGitSnapshot>
   /** Reverse exactly the listed hunks in the working tree; resolves to the refreshed HEAD snapshot. */
   readonly discardHunks: (workspaceId: string, path: string, hunks: readonly number[]) => Promise<WorkspaceGitSnapshot>
+  /** Draft a commit message for the staged changes through the Session's no-tool child; nothing is committed. */
+  readonly draftCommit: (workspaceId: string, sessionId: string) => Promise<WorkspaceGitCommitDraft>
   /** Commit the staged changes with the message. */
   readonly commit: (workspaceId: string, message: string) => Promise<WorkspaceGitCommit>
   /** The workspace the viewed Session belongs to; undefined when unresolvable. */
@@ -557,7 +559,8 @@ function FileTree({ nodes, selected, viewed, onSelect, onMarkViewed, staged, ent
  */
 export function WorkspaceGitTab({
   sessionId, useTabInfo, useHideGenerated, useTreeWidth, useDefaultView, useDefaultWrap, usePushHint, loadStatus, loadDiff,
-  setTreeWidth, loadBranches, loadLog, loadTurnPaths, sync, stage, unstage, discard, stageHunks, discardHunks, commit, workspaceOf, t,
+  setTreeWidth, loadBranches, loadLog, loadTurnPaths, sync, stage, unstage, discard, stageHunks, discardHunks, draftCommit,
+  commit, workspaceOf, t,
 }: WorkspaceGitTabProps): ReactNode {
   const { tab } = useTabInfo()
   const { actions } = tab
@@ -612,7 +615,7 @@ export function WorkspaceGitTab({
   }, [scope, loadTurnPaths, workspaceId, sessionId, tick])
   const [viewed, setViewed] = useState<ReadonlySet<string>>(new Set())
   const [message, setMessage] = useState('')
-  const [writing, setWriting] = useState<'stage' | 'commit' | undefined>(undefined)
+  const [writing, setWriting] = useState<'stage' | 'commit' | 'draft' | undefined>(undefined)
   const [commitOutcome, setCommitOutcome] = useState<WorkspaceGitCommit | undefined>(undefined)
   const [commitError, setCommitError] = useState<string | undefined>(undefined)
   // The paths whose discard waits for confirmation, and the file row whose actions menu is open.
@@ -729,6 +732,7 @@ export function WorkspaceGitTab({
     if (text.includes('workspace-git/nothing-staged')) return t('gitTab.nothingStaged' as never)
     if (text.includes('workspace-git/busy')) return t('gitTab.busy' as never)
     if (text.includes('workspace-git/hunk-conflict')) return t('gitTab.hunkConflict' as never)
+    if (text.includes('workspace-git/commit-draft-unavailable')) return t('gitTab.draftUnavailable' as never)
     return text
   }
 
@@ -799,6 +803,18 @@ export function WorkspaceGitTab({
       (reason: unknown) => { setWriting(undefined); setCommitError(describeFailure(reason)) },
     )
   }
+
+  /** Ask the Host's drafting child for a message over the staged changes and put it in the box, replacing what is there. */
+  const draftMessage = (): void => {
+    if (workspaceId === undefined || writing !== undefined || stagedPaths.size === 0) return
+    setWriting('draft')
+    setCommitError(undefined)
+    draftCommit(workspaceId, sessionId).then(
+      (outcome) => { setWriting(undefined); setMessage(outcome.message) },
+      (reason: unknown) => { setWriting(undefined); setCommitError(describeFailure(reason)) },
+    )
+  }
+
 
   /** Drag the splitter: the tree follows the pointer, and the width is stored when the drag ends. */
   const startTreeResize = (event: ReactPointerEvent<HTMLDivElement>): void => {
@@ -1020,6 +1036,7 @@ export function WorkspaceGitTab({
                 <span className={css.gitCommitCount}>{t('gitTab.stagedCount' as never, { count: stagedPaths.size })}</span>
                 {filtered.some(entry => entry.staged !== undefined) && <button type="button" className={css.gitLinkButton} disabled={writing !== undefined} onClick={() => { toggleStage(filtered.filter(entry => entry.staged !== undefined).map(entry => entry.path), false) }}>{t('gitTab.unstageAll' as never)}</button>}
                 {filtered.some(entry => entry.unstaged !== undefined) && <button type="button" className={css.gitLinkButton} disabled={writing !== undefined} onClick={() => { toggleStage(filtered.filter(entry => entry.unstaged !== undefined).map(entry => entry.path), true) }}>{t('gitTab.stageAll' as never)}</button>}
+                <button type="button" className={css.gitLinkButton} disabled={writing !== undefined || stagedPaths.size === 0} onClick={draftMessage}>{t((writing === 'draft' ? 'gitTab.drafting' : 'gitTab.draft') as never)}</button>
                 <span className={css.gitHeadSpacer} />
                 <button type="button" className={css.gitCommitButton} disabled={writing !== undefined || stagedPaths.size === 0 || message.trim() === ''} onClick={submitCommit}>
                   {t((writing === 'commit' ? 'gitTab.committing' : 'gitTab.commit') as never)}

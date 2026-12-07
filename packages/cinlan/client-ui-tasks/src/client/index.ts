@@ -233,6 +233,8 @@ export function apply(ctx: ClientContext): void {
           unwrap(ctx.remote.workspaceGit.stageHunks({ workspaceId, path, hunks }), 'workspaceGit.stageHunks'),
         discardHunks: (workspaceId, path, hunks) =>
           unwrap(ctx.remote.workspaceGit.discardHunks({ workspaceId, path, hunks }), 'workspaceGit.discardHunks'),
+        draftCommit: (workspaceId, sessionId) =>
+          unwrap(ctx.remote.workspaceGit.draftCommit({ workspaceId, sessionId }), 'workspaceGit.draftCommit'),
         commit: (workspaceId, message) =>
           unwrap(ctx.remote.workspaceGit.commit({ workspaceId, message }), 'workspaceGit.commit'),
         workspaceOf,

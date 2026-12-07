@@ -79,6 +79,7 @@ function gitCalls() {
     discard: vi.fn<WorkspaceGitInjected['discard']>(async () => current),
     stageHunks: vi.fn<WorkspaceGitInjected['stageHunks']>(async () => current),
     discardHunks: vi.fn<WorkspaceGitInjected['discardHunks']>(async () => current),
+    draftCommit: vi.fn<WorkspaceGitInjected['draftCommit']>(async () => ({ message: 'feat: drafted', childSessionId: 'child-1' })),
     commit: vi.fn<WorkspaceGitInjected['commit']>(async () => ({ commit: 'fedcba9876543210fedcba9876543210fedcba98', branch: 'main', summary: 'feat: shipped' })),
     sync: vi.fn<WorkspaceGitInjected['sync']>(async (): Promise<WorkspaceGitSyncOutcome> => ({ snapshot: current, output: '' })),
   }
@@ -112,6 +113,7 @@ function mount(snapshot: WorkspaceGitSnapshot, pushHint = true): { readonly call
     discard: calls.discard,
     stageHunks: calls.stageHunks,
     discardHunks: calls.discardHunks,
+    draftCommit: calls.draftCommit,
     commit: calls.commit,
     workspaceOf: () => ({ workspaceId: 'ws', path: '/repo' }),
     sessionId: 'session-1' as WorkspaceGitTabProps['sessionId'],
@@ -311,6 +313,28 @@ describe('commit', () => {
     fireEvent.click(await screen.findByRole('button', { name: text('gitTab.pushHint', { count: 1 }) }))
 
     expect(calls.sync).toHaveBeenCalledWith('ws', 'push')
+  })
+
+
+  it('puts the drafted message in the box, or names why no draft could run', async () => {
+    const { calls } = mount(staged())
+    calls.draftCommit.mockResolvedValueOnce({ message: 'feat: shipped the staged change', childSessionId: 'child-1' })
+    await screen.findByTitle('a.txt')
+    const draft = await screen.findByRole('button', { name: en['gitTab.draft'] })
+
+    fireEvent.click(draft)
+    expect(calls.draftCommit).toHaveBeenCalledWith('ws', 'session-1')
+    await waitFor(() => { expect((screen.getByRole('textbox', { name: en['gitTab.commitPlaceholder'] }) as HTMLTextAreaElement).value).toBe('feat: shipped the staged change') })
+
+    calls.draftCommit.mockRejectedValueOnce(new Error('workspace-git/commit-draft-unavailable: the commit draft cannot run: disabled'))
+    fireEvent.click(screen.getByRole('button', { name: en['gitTab.draft'] }))
+    expect((await screen.findByText(en['gitTab.draftUnavailable'])).textContent).toBe(en['gitTab.draftUnavailable'])
+  })
+
+  it('offers no draft without a staged file', async () => {
+    mount(snapshotOf([entry('a.txt', { unstaged: 'modified' })]))
+    await screen.findByTitle('a.txt')
+    expect((await screen.findByRole('button', { name: en['gitTab.draft'] })).hasAttribute('disabled')).toBe(true)
   })
 
   it('offers no push when the push hint is turned off', async () => {

@@ -34,6 +34,8 @@ export interface WorkspaceGitSettingsSection {
   timeoutMs: number
   /** Commits the branch menu's history lists. */
   historyLimit: number
+  /** The commit-draft prompt template; blank turns drafting off. */
+  commitDraftPrompt: string
 }
 
 /** Effective values and drafts presented by the card. */
@@ -43,6 +45,7 @@ export interface WorkspaceGitSettingsState extends SettingsFormShell {
   maxUntrackedBytes: SettingsFieldState
   timeoutMs: SettingsFieldState
   historyLimit: SettingsFieldState
+  commitDraftPrompt: SettingsFieldState
 }
 
 /** Actions and observable state bound by the slot renderer. */
@@ -99,6 +102,7 @@ export class WorkspaceGitSettingsController {
       boundedNumberField('maxUntrackedBytes', 1024, 64 * 1024 * 1024),
       boundedNumberField('timeoutMs', 1000, 120000),
       boundedNumberField('historyLimit', 1, 200),
+      settingsTextField('commitDraftPrompt'),
     ])
     this.store = this.form.bind(() => ({
       ...this.form.shell(),
@@ -107,6 +111,7 @@ export class WorkspaceGitSettingsController {
       maxUntrackedBytes: this.form.field('maxUntrackedBytes'),
       timeoutMs: this.form.field('timeoutMs'),
       historyLimit: this.form.field('historyLimit'),
+      commitDraftPrompt: this.form.field('commitDraftPrompt'),
     }))
   }
 
@@ -147,6 +152,7 @@ function formLabels(t: Translate): SettingsFormLabels {
 /** The form field each input id edits. */
 const FIELD_OF: Readonly<Record<string, keyof WorkspaceGitSettingsSection>> = {
   'git-settings-executable': 'gitExecutable', 'git-settings-entries': 'maxEntries', 'git-settings-untracked': 'maxUntrackedBytes', 'git-settings-timeout': 'timeoutMs', 'git-settings-history': 'historyLimit',
+  'git-settings-draft-prompt': 'commitDraftPrompt',
 }
 
 /** The staged Host fields of one group. */
@@ -154,7 +160,7 @@ function HostFields({ state, actions, t }: { readonly state: WorkspaceGitSetting
   const disabled = !state.writable || state.saving
   const field = (id: string, label: string, hint: string, invalid: string, stateOf: SettingsFieldState) => (
     <SettingsValueField id={id} label={label} hint={hint} overriddenLabel={t('gitSettings.overridden' as never)}
-      resetLabel={t('gitSettings.reset' as never)} invalidLabel={invalid} numeric={id !== 'git-settings-executable'} disabled={disabled} {...stateOf}
+      resetLabel={t('gitSettings.reset' as never)} invalidLabel={invalid} numeric={id !== 'git-settings-executable' && id !== 'git-settings-draft-prompt'} disabled={disabled} {...stateOf}
       onEdit={(text) => { actions.edit(FIELD_OF[id] ?? 'timeoutMs', text) }}
       onReset={() => { actions.resetField(FIELD_OF[id] ?? 'timeoutMs') }} />
   )
@@ -165,6 +171,7 @@ function HostFields({ state, actions, t }: { readonly state: WorkspaceGitSetting
       {field('git-settings-untracked', t('gitSettings.maxUntrackedBytes' as never), t('gitSettings.maxUntrackedBytesHint' as never), t('gitSettings.invalidNumber' as never), state.maxUntrackedBytes)}
       {field('git-settings-timeout', t('gitSettings.timeoutMs' as never), t('gitSettings.timeoutMsHint' as never), t('gitSettings.invalidNumber' as never), state.timeoutMs)}
       {field('git-settings-history', t('gitSettings.historyLimit' as never), t('gitSettings.historyLimitHint' as never), t('gitSettings.invalidNumber' as never), state.historyLimit)}
+      {field('git-settings-draft-prompt', t('gitSettings.draftPrompt' as never), t('gitSettings.draftPromptHint' as never), t('gitSettings.invalidText' as never), state.commitDraftPrompt)}
     </div>
   )
 }
