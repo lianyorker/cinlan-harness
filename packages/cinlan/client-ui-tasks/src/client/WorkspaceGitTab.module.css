@@ -242,9 +242,18 @@ button.gitHunkHeader {
 .gitLineAdded .gitGutter { background: var(--dsw-alias-file-diff-added-gutter); }
 .gitLineDeleted .gitGutter { background: var(--dsw-alias-file-diff-deleted-gutter); }
 
-.gitLineMark { flex-shrink: 0; width: 12px; color: var(--dsw-alias-label-tertiary); user-select: none; }
-.gitLineAdded .gitLineMark { color: var(--dsw-alias-code-diff-added); }
-.gitLineDeleted .gitLineMark { color: var(--dsw-alias-code-diff-deleted); }
+/* The sign column leads the line, as in a GitHub or Codex diff: a solid marker strip with a white sign on changed lines. */
+.gitLineMark {
+  flex-shrink: 0;
+  width: 16px;
+  text-align: center;
+  font-weight: 700;
+  color: transparent;
+  background: var(--dsw-alias-border-l1);
+  user-select: none;
+}
+.gitLineAdded .gitLineMark { color: #fff; background: var(--dsw-alias-file-diff-added-marker); }
+.gitLineDeleted .gitLineMark { color: #fff; background: var(--dsw-alias-file-diff-deleted-marker); }
 
 .gitLineText { flex: 1; min-width: 0; overflow: hidden; }
 

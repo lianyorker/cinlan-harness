@@ -315,8 +315,8 @@ function DiffLineView({ line, wrap, highlighter, side }: { readonly line: DiffLi
   const gutterNumber = side === 'right' ? line.newNo : side === 'left' ? line.oldNo : [line.oldNo, line.newNo].filter(number => number !== '').join(' ')
   return (
     <span className={wrap ? cls + ' ' + css.gitWrap : cls}>
+      <span className={css.gitLineMark}>{line.kind === 'added' ? '+' : line.kind === 'deleted' ? '−' : ''}</span>
       <span className={css.gitGutter}>{gutterNumber}</span>
-      <span className={css.gitLineMark}>{line.kind === 'added' ? '+' : line.kind === 'deleted' ? '−' : ' '}</span>
       <span className={css.gitLineText}>
         {tokens.map((token, index) => (
           <span key={index} style={token.style} className={token.changed ? css.gitTokenChanged : undefined}>{token.text}</span>
