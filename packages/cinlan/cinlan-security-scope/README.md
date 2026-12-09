@@ -46,17 +46,18 @@ The store is the directory `$CLH_HOME/security/grants`. Each grant is one file `
 | `scope` | yes | `external`, `lab`, `self-owned`, or `loopback`; recorded and returned, never used to allow or deny |
 | `targets` | yes | Non-empty list of exact IP addresses, CIDR blocks, or domain names |
 | `actions` | yes | Non-empty list of `recon`, `scan`, `exploit`, `lateral` |
-| `window` | yes | `{ from, to }`, both ISO-8601 instants with an explicit zone and `from` earlier than `to` |
+| `window` | no | `{ from, to }`, both ISO-8601 instants with an explicit zone and `from` earlier than `to`; an absent window authorizes at every instant until the record is removed, and a window that names only one of the two instants is invalid |
 | `backends` | no | List of backend names; validated and returned, not interpreted |
 | `proxyEntries` | no | Object whose keys are `recon`, `scan`, `exploit`, `lateral` and whose values are non-empty proxy pool entry ids; validated and returned, not interpreted |
 | `egressPolicy` | no | `{ requireNonHostEgress?: boolean }`; validated and returned, not interpreted |
 | `evidencePolicy` | no | String; validated and returned, not interpreted |
 
-A file that is not JSON, is not an object, whose `id` differs from its file name, whose required field is missing or malformed, or that holds one invalid `targets` entry is left out with its reason in the Host log, and the remaining grants are still evaluated. A record larger than 64 KiB is rejected without being read.
+A file that is not JSON, is not an object, whose `id` differs from its file name, whose required field is missing or malformed, whose `window` is not an object or names only one of its two instants, or that holds one invalid `targets` entry is left out with its reason in the Host log, and the remaining grants are still evaluated. A record larger than 64 KiB is rejected without being read.
+A record without `window` authorizes at every instant until its file is removed, so an authorization nobody revokes keeps authorizing work; give a record an end instant unless the authorization is meant to be permanent. An older release of this package requires `window` and leaves a record without one out with the reason `the field "window" is missing`, so a store shared with an older release must keep `window` on every record.
 ### Target matching
 An entry is an exact IPv4 or IPv6 address, a CIDR block whose address and target share a family, or a domain name; a leading `*.` makes a domain entry match every name strictly below it. Domain comparison lowercases both sides and drops one trailing dot. An address entry never covers a domain target and a domain entry never covers an address target, so `::ffff:1.2.3.4` is not `1.2.3.4`. A target that is not a bare host — a URL, a `host:port` pair, an address with a zone identifier — matches no entry.
 ### Decision order
-A call is authorized when one grant's window contains the evaluation instant (`from` inclusive, `to` exclusive), its `actions` list the tool's action, and one of its `targets` entries covers the target. Otherwise the code names the first missing condition: no valid record at all, then a record that covers the action and target but is not valid now (or a store whose every record is outside its window), then no currently valid record listing the action, then no currently valid record covering the target. Every decision is one Host log line naming the tool, the action, the target, and the grant or the code; no other argument is logged.
+A call is authorized when one grant is valid at the evaluation instant — its window contains it (`from` inclusive, `to` exclusive) or it declares no window — its `actions` list the tool's action, and one of its `targets` entries covers the target. Otherwise the code names the first missing condition: no valid record at all, then a record that covers the action and target but is not valid now (or a store whose every record is outside its window), then no currently valid record listing the action, then no currently valid record covering the target. Every decision is one Host log line naming the tool, the action, the target, and the grant or the code; no other argument is logged.
 
 <a id="session-entry"></a>
 ## Session entry

@@ -54,6 +54,18 @@ function grant(overrides: Record<string, unknown> = {}): Grant {
   }
 }
 
+/** A valid record that declares no window, so it authorizes at every instant. */
+function openGrant(overrides: Record<string, unknown> = {}): Grant {
+  return {
+    id: 'engagement-1',
+    name: 'Internal lab',
+    scope: 'lab',
+    targets: ['10.0.0.0/24'],
+    actions: ['scan'],
+    ...overrides,
+  }
+}
+
 /** The file names one directory holds, or nothing when it does not exist. */
 async function files(root: string): Promise<readonly string[]> {
   try {
@@ -85,6 +97,32 @@ describe('writeGrant', () => {
     expect(JSON.parse(text)).toEqual(record)
   })
 
+  it('writes a record that declares no window and reads it back without one', async () => {
+    const root = await store()
+    const record = openGrant()
+    await writeGrant(root, record)
+
+    expect(await files(root)).toEqual(['engagement-1.json'])
+    expect(await readGrants(root, 200, () => {})).toEqual([record])
+    expect(await readFile(join(root, 'engagement-1.json'), 'utf8')).not.toContain('window')
+  })
+
+  it('refuses a record without a window whose other fields are invalid', async () => {
+    const root = await store()
+    for (const overrides of [
+      { targets: [] },
+      { targets: ['not a host'] },
+      { actions: [] },
+      { actions: ['phish'] },
+      { scope: 'dmz' },
+      { name: '' },
+    ]) {
+      await expect(writeGrant(root, openGrant(overrides)))
+        .rejects.toMatchObject({ code: 'SECURITY_SCOPE_GRANT_INVALID' })
+    }
+    expect(await files(root)).toEqual([])
+  })
+
   it('replaces the record of the same id and leaves no temporary file', async () => {
     const root = await store()
     await writeGrant(root, grant())
@@ -103,6 +141,8 @@ describe('writeGrant', () => {
       ['actions', { actions: ['scan', 'phish'] }],
       ['window', { window: { from: 'Dec 8 2026', to: '2026-12-31T23:59:59Z' } }],
       ['window', { window: { from: '2026-12-31T23:59:59Z', to: '2026-01-01T00:00:00Z' } }],
+      ['window', { window: { from: '2026-01-01T00:00:00Z' } }],
+      ['window', { window: { to: '2026-12-31T23:59:59Z' } }],
       ['scope', { scope: 'dmz' }],
       ['name', { name: '' }],
       ['backends', { backends: ['debian-ops', 7] }],
@@ -196,6 +236,17 @@ describe('the grant store of the service', () => {
     await expect(service.saveGrant(grant({ id: '../evil' })))
       .rejects.toMatchObject({ code: 'SECURITY_SCOPE_GRANT_INVALID' })
     expect(await files(join(home, 'security', 'grants'))).toEqual(['engagement-1.json'])
+  })
+
+  it('saves a grant that declares no window and authorizes at every instant', async () => {
+    const { service } = await harness()
+    service.registerTool({ name: 'probe', action: 'scan', targetArg: 'target' })
+    await service.saveGrant(openGrant())
+
+    for (const now of [new Date('1999-01-01T00:00:00Z'), new Date('2026-06-01T00:00:00Z'), new Date('2999-12-31T23:59:59Z')]) {
+      expect(await service.evaluate({ tool: 'probe', args: { target: '10.0.0.5' }, now }))
+        .toMatchObject({ kind: 'allow', grantId: 'engagement-1', scope: 'lab' })
+    }
   })
 
   it('removes a record and reports one the store does not hold', async () => {

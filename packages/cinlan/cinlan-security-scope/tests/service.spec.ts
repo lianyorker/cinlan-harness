@@ -160,6 +160,33 @@ describe('securityScope.evaluate', () => {
     })
   })
 
+  it('allows a call at any instant when the grant declares no window', async () => {
+    const { home, service } = await harness()
+    service.registerTool({ name: 'probe', action: 'scan', targetArg: 'target' })
+    const open = grant()
+    delete open['window']
+    await writeGrant(home, open)
+    for (const now of [new Date('1999-01-01T00:00:00Z'), new Date('2026-06-01T00:00:00Z'), new Date('2999-12-31T23:59:59Z')]) {
+      expect(await service.evaluate({ tool: 'probe', args: { target: '10.0.0.5' }, now }))
+        .toMatchObject({ kind: 'allow', grantId: 'engagement-1' })
+    }
+  })
+
+  it('denies an unlisted action and an uncovered target although the grant declares no window', async () => {
+    const { home, service } = await harness()
+    const open = grant()
+    delete open['window']
+    await writeGrant(home, open)
+    service.registerTool({ name: 'exploiter', action: 'exploit', targetArg: 'target' })
+    expect(await service.evaluate({ tool: 'exploiter', args: { target: '10.0.0.5' } })).toMatchObject({
+      kind: 'deny', code: 'SECURITY_SCOPE_ACTION_NOT_AUTHORIZED',
+    })
+    service.registerTool({ name: 'probe', action: 'scan', targetArg: 'target' })
+    expect(await service.evaluate({ tool: 'probe', args: { target: '10.0.1.5' } })).toMatchObject({
+      kind: 'deny', code: 'SECURITY_SCOPE_TARGET_NOT_AUTHORIZED',
+    })
+  })
+
   it('reads the store again on every evaluation', async () => {
     const { home, service } = await harness()
     service.registerTool({ name: 'probe', action: 'scan', targetArg: 'target' })

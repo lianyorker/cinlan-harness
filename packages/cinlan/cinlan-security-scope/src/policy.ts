@@ -4,8 +4,9 @@
  * missing condition.
  *
  * A grant authorizes a call only when its window contains the instant
- * (`from` inclusive, `to` exclusive), its `actions` list the action, and one
- * of its `targets` entries covers the target. The denial code names the
+ * (`from` inclusive, `to` exclusive; a grant without a window is valid at
+ * every instant), its `actions` list the action, and one of its `targets`
+ * entries covers the target. The denial code names the
  * highest-priority gap so the model is told what is actually missing:
  *
  * 1. no valid record at all — `SECURITY_SCOPE_NO_GRANT`;
@@ -26,9 +27,11 @@ export type PolicyOutcome =
   | { readonly kind: 'allow'; readonly grant: Grant }
   | { readonly kind: 'deny'; readonly code: DenialCode }
 
-/** Whether the grant's window contains the instant. */
+/** Whether the grant's window contains the instant; a grant without a window is valid at every instant. */
 function isValidAt(grant: Grant, now: number): boolean {
-  return Date.parse(grant.window.from) <= now && now < Date.parse(grant.window.to)
+  const { window } = grant
+  if (window === undefined) return true
+  return Date.parse(window.from) <= now && now < Date.parse(window.to)
 }
 
 /** Whether one of the grant's target entries covers the target. */

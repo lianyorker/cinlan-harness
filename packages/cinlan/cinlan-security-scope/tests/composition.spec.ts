@@ -270,6 +270,20 @@ describe('the session entry on the tool executor', () => {
     })
   })
 
+  it('runs the tool body when a grant that declares no window authorizes the call', async () => {
+    const { ctx, home } = await boot()
+    const open = grant()
+    delete open['window']
+    await writeGrant(home, open)
+    const guarded = (await ctx.agents.create({
+      sessionId: brandString<SessionId>('guarded'),
+      setup: async (agentCtx) => { await agentCtx.plugin(sessionEntry) },
+    })).agent
+    expect(await call(ctx, guarded, 'probe_scan', { target: '10.0.0.5' })).toMatchObject({
+      isError: false, content: [{ type: 'text', text: 'executed 10.0.0.5' }],
+    })
+  })
+
   it('denies a call whose action argument is missing or unknown, and runs it when the argument names an authorized class', async () => {
     const { ctx, home } = await boot()
     await writeGrant(home, grant())

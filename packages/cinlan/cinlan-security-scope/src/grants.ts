@@ -3,10 +3,13 @@
  * read from disk on every evaluation so an authorization can never go stale.
  *
  * Every file is validated at this boundary. A record that is not JSON, is not
- * an object, whose `id` differs from its file name, or whose `name`,
- * `scope`, `targets`, `actions`, or `window` is missing or malformed is
- * left out with its reason, and the remaining records are still evaluated; one
- * damaged file never removes the rest of the store.
+ * an object, whose `id` differs from its file name, or whose `name`, `scope`,
+ * `targets`, or `actions` is missing or malformed is left out with its reason,
+ * and the remaining records are still evaluated; one damaged file never
+ * removes the rest of the store. `window` is optional: a record without one
+ * authorizes at every instant until it is removed, while a declared window
+ * that is malformed, names only one of its two instants, or does not start
+ * before it ends is left out like any other malformed field.
  *
  * The result is bounded twice: a record larger than {@link MAX_GRANT_FILE_BYTES}
  * is rejected without being read, and at most `limit` records are returned,
@@ -27,7 +30,7 @@ import { mkdir, readdir, readFile, rename, rm, stat, unlink, writeFile } from 'n
 import { dirname, join, resolve } from 'node:path'
 import { HarnessError } from '@cinlan/clh-error'
 import { parseTargetEntry } from './targets.ts'
-import type { Grant, GrantAction, GrantScope } from './types.ts'
+import type { Grant, GrantAction, GrantScope, GrantWindow } from './types.ts'
 
 /** Suffix of one grant record inside the grants directory. */
 export const GRANT_FILE_SUFFIX = '.json'
@@ -130,17 +133,21 @@ export function validateGrant(value: unknown, expectedId: string): GrantRead {
   if (!Array.isArray(actions) || actions.length === 0 || !actions.every(isAction)) {
     return { ok: false, reason: 'the field "actions" is not a non-empty array of ' + GRANT_ACTIONS.join(', ') }
   }
-  if (typeof window !== 'object' || window === null || Array.isArray(window)) {
-    return { ok: false, reason: 'the field "window" is missing' }
+  let declaredWindow: GrantWindow | undefined
+  if (window !== undefined) {
+    if (typeof window !== 'object' || window === null || Array.isArray(window)) {
+      return { ok: false, reason: 'the field "window" is not an object' }
+    }
+    const from = (window as Record<string, unknown>)['from']
+    const to = (window as Record<string, unknown>)['to']
+    const fromAt = typeof from === 'string' ? parseInstant(from) : undefined
+    const toAt = typeof to === 'string' ? parseInstant(to) : undefined
+    if (fromAt === undefined || toAt === undefined) {
+      return { ok: false, reason: 'the field "window" does not hold two ISO-8601 instants' }
+    }
+    if (fromAt >= toAt) return { ok: false, reason: 'the field "window" does not start before it ends' }
+    declaredWindow = { from: from as string, to: to as string }
   }
-  const from = (window as Record<string, unknown>)['from']
-  const to = (window as Record<string, unknown>)['to']
-  const fromAt = typeof from === 'string' ? parseInstant(from) : undefined
-  const toAt = typeof to === 'string' ? parseInstant(to) : undefined
-  if (fromAt === undefined || toAt === undefined) {
-    return { ok: false, reason: 'the field "window" does not hold two ISO-8601 instants' }
-  }
-  if (fromAt >= toAt) return { ok: false, reason: 'the field "window" does not start before it ends' }
 
   const backends = record['backends']
   if (backends !== undefined && (!Array.isArray(backends) || !backends.every(isNonEmptyString))) {
@@ -189,7 +196,7 @@ export function validateGrant(value: unknown, expectedId: string): GrantRead {
       scope,
       targets: targets as string[],
       actions,
-      window: { from: from as string, to: to as string },
+      ...declaredWindow === undefined ? {} : { window: declaredWindow },
       ...backends === undefined ? {} : { backends },
       ...stageEntries === undefined ? {} : { proxyEntries: stageEntries },
       ...egressPolicy === undefined ? {} : { egressPolicy: { ...requireNonHostEgress === undefined ? {} : { requireNonHostEgress } } },

@@ -110,20 +110,42 @@ describe('readGrants', () => {
     expect(reasons[0]).toContain('the field "targets" holds an entry that is not an IP address, a CIDR block, or a domain name')
   })
 
-  it('rejects a record whose window is missing, malformed, impossible, or inverted', async () => {
+  it('rejects a record whose window is malformed, half-declared, impossible, or inverted', async () => {
     const root = await store()
-    await write(root, grant({ id: 'a', window: undefined }))
     await write(root, grant({ id: 'b', window: { from: 'Dec 8 2026', to: '2026-12-31T23:59:59Z' } }))
     await write(root, grant({ id: 'c', window: { from: '2026-02-31T00:00:00Z', to: '2026-12-31T23:59:59Z' } }))
     await write(root, grant({ id: 'd', window: { from: '2026-12-31T23:59:59Z', to: '2026-01-01T00:00:00Z' } }))
+    await write(root, grant({ id: 'e', window: { from: '2026-01-01T00:00:00Z' } }))
+    await write(root, grant({ id: 'f', window: { to: '2026-12-31T23:59:59Z' } }))
+    await write(root, grant({ id: 'g', window: {} }))
+    await write(root, grant({ id: 'h', window: '2026-01-01T00:00:00Z' }))
+    await write(root, grant({ id: 'i', window: null }))
+    await write(root, grant({ id: 'j', window: ['2026-01-01T00:00:00Z', '2026-12-31T23:59:59Z'] }))
     const reasons: string[] = []
     expect(await readGrants(root, 200, (_file, reason) => { reasons.push(reason) })).toEqual([])
     expect([...reasons].sort()).toEqual([
       'the field "window" does not hold two ISO-8601 instants',
       'the field "window" does not hold two ISO-8601 instants',
+      'the field "window" does not hold two ISO-8601 instants',
+      'the field "window" does not hold two ISO-8601 instants',
+      'the field "window" does not hold two ISO-8601 instants',
       'the field "window" does not start before it ends',
-      'the field "window" is missing',
+      'the field "window" is not an object',
+      'the field "window" is not an object',
+      'the field "window" is not an object',
     ].sort())
+  })
+
+  it('reads a record that declares no window', async () => {
+    const root = await store()
+    await write(root, grant({ id: 'open', window: undefined }))
+    expect(await readGrants(root, 200, () => {})).toEqual([{
+      id: 'open',
+      name: 'Internal lab',
+      scope: 'lab',
+      targets: ['10.0.0.0/24'],
+      actions: ['scan'],
+    }])
   })
 
   it('rejects a record with an unknown scope, an empty action list, or an unknown action', async () => {

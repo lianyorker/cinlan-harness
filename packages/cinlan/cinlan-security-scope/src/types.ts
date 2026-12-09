@@ -41,8 +41,11 @@ export interface Grant {
   readonly targets: readonly string[]
   /** Non-empty list of action classes this grant authorizes. */
   readonly actions: readonly GrantAction[]
-  /** The validity window; a grant without one is invalid. */
-  readonly window: GrantWindow
+  /**
+   * The validity window; an absent window authorizes at every instant until the record is removed.
+   * A declared window must hold both instants: one that names only `from` or only `to` is invalid.
+   */
+  readonly window?: GrantWindow
   /** Execution backends the grant names; passed through without interpretation here. */
   readonly backends?: readonly string[]
   /**

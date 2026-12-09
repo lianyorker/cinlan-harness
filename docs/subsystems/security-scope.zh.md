@@ -6,7 +6,7 @@
 
 ## 授权存储与决策
 
-[`clh-cinlan-security-scope`](../../packages/cinlan/cinlan-security-scope/README.zh.md) 拥有 `ctx.securityScope`、`$CLH_HOME/security/grants` 下的授权存储，以及受守卫工具注册表。一条授权是一个文件 `<id>.json`，声明它的 `scope`、`targets`、`actions` 与 `window`，并可选地声明透传给执行后端的 `backends`、`proxyEntries`、`egressPolicy` 与 `evidencePolicy`；`evaluate()` 每次调用都列目录、读取最新的 `maxGrants` 个文件并逐条校验，所以授权绝不会陈旧。只有当某条授权的窗口包含评估时刻、其 actions 含该工具的动作、且某个 targets 条目覆盖该工具调用指明的目标时，调用才被放行。其余结果都带一个指出缺失条件的稳定错误码，每次决策在 Host 日志里记一行。`listGrants()`、`saveGrant(grant)` 与 `removeGrant(id)` 管理存储本身：保存按评估器自己的规则校验记录、原子写入并把目录读回，每次调用记一行 Host 日志；三个方法都不是模型工具。该服务自身不注册任何 `tools/pre-execute` 监听。
+[`clh-cinlan-security-scope`](../../packages/cinlan/cinlan-security-scope/README.zh.md) 拥有 `ctx.securityScope`、`$CLH_HOME/security/grants` 下的授权存储，以及受守卫工具注册表。一条授权是一个文件 `<id>.json`，声明它的 `scope`、`targets` 与 `actions`，并可选地声明 `window` 以及透传给执行后端的 `backends`、`proxyEntries`、`egressPolicy` 与 `evidencePolicy`；`evaluate()` 每次调用都列目录、读取最新的 `maxGrants` 个文件并逐条校验，所以授权绝不会陈旧。只有当某条授权在评估时刻有效——窗口包含该时刻，或根本没有声明窗口——其 actions 含该工具的动作、且某个 targets 条目覆盖该工具调用指明的目标时，调用才被放行。其余结果都带一个指出缺失条件的稳定错误码，每次决策在 Host 日志里记一行。`listGrants()`、`saveGrant(grant)` 与 `removeGrant(id)` 管理存储本身：保存按评估器自己的规则校验记录、原子写入并把目录读回，每次调用记一行 Host 日志；三个方法都不是模型工具。该服务自身不注册任何 `tools/pre-execute` 监听。
 
 ## 会话入口
 
