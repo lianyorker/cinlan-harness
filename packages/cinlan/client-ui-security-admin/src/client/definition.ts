@@ -12,6 +12,8 @@ import type {
 import type { EngagementSummary, LedgerPage, PocRecord } from '@cinlan/clh-cinlan-security-range/types'
 import type { AgentPresetDocument, AgentPresetRoster } from '@cinlan/clh-agent-preset-registry/types'
 import type { LocalizedText } from '@cinlan/clh-package-manifest'
+import type { ObservableSnapshot } from '@cinlan/clh-client-store'
+import type { GrantDialogRequest } from './grantDialogRequest.ts'
 
 /** The Agent preset a security-research Session runs. */
 export const SECURITY_PRESET = 'security-research'
@@ -28,6 +30,10 @@ export const SECURITY_PRESET_IDS = [
 
 /** The Remote calls the authorization-scope card reads and writes. */
 export interface GrantsCardInjected {
+  hooks: {
+    /** The requests the checkup card raises; a new sequence opens the dialog. */
+    grantDialogRequest: ObservableSnapshot<GrantDialogRequest>
+  }
   /** Read the grant records and every file that carries none. */
   readonly listGrants: () => Promise<GrantListing>
   /** Read every declared execution backend, whose ids a grant may name. */
@@ -68,6 +74,8 @@ export interface PreflightCardInjected {
   readonly invalidateEgress: () => Promise<void>
   /** Verify the egress of every declared backend and answer the records. */
   readonly verifyEgress: () => Promise<readonly EgressVerification[]>
+  /** Ask the authorization-scope card to open its dialog; the request reaches the card through the owner's source. */
+  readonly requestGrantDialog: () => void
 }
 
 /** The Remote call the toolkit card reads. */

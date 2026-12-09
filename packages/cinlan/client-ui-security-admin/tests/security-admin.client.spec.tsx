@@ -34,6 +34,9 @@ import { SecuritySection, type SecuritySectionProps } from '../src/client/Securi
 import { SecurityOrchestrationSection } from '../src/client/SecurityOrchestrationSection.tsx'
 import { SecuritySettingsSection } from '../src/client/SecuritySettingsSection.tsx'
 import { ToolkitCard } from '../src/client/ToolkitCard.tsx'
+import css from '../src/client/SecurityAdmin.module.css'
+import type { GrantDialogRequest } from '../src/client/grantDialogRequest.ts'
+import { readTargetLine, readTargetLines, thirtyDayWindow, validateDraft, windowOf, type DraftInput } from '../src/client/grantForm.ts'
 import { de, en, es, fr, ja, pt, ru, zh, type CinlanSecurityAdminKey } from '../src/client/locales.ts'
 import type {
   BackendsCardProps, GrantsCardProps, KnowledgeCardProps, OrchestrationPanelProps, PreflightCardProps, ScoreCardProps,
@@ -55,9 +58,9 @@ const resolveZh = (text: LocalizedText): string => typeof text === 'string' ? te
 
 // The aggregate program merges every framework seat of the assembled client; a spec drives only the seats
 // its behavior needs, so each surface is narrowed to the props it is rendered with.
-const Grants = GrantsCard as (props: Pick<GrantsCardProps, 'listGrants' | 'listBackends' | 'saveGrant' | 'removeGrant' | 'useRemoteAccess' | 't'>) => ReactNode
+const Grants = GrantsCard as (props: Pick<GrantsCardProps, 'listGrants' | 'listBackends' | 'saveGrant' | 'removeGrant' | 'useRemoteAccess' | 'useGrantDialogRequest' | 't'>) => ReactNode
 const Backends = BackendsCard as (props: Pick<BackendsCardProps, 'listBackends' | 'describeEgress' | 'verifyEgress' | 'useRemoteAccess' | 't'>) => ReactNode
-const Preflight = PreflightCard as (props: Pick<PreflightCardProps, 'preflight' | 'listBackends' | 'listGrants' | 'describeEgress' | 'describeToolkitConfig' | 'describeEgressConfig' | 'describeBackendConfig' | 'invalidateEgress' | 'verifyEgress' | 'useRemoteAccess' | 't'>) => ReactNode
+const Preflight = PreflightCard as (props: Pick<PreflightCardProps, 'preflight' | 'listBackends' | 'listGrants' | 'describeEgress' | 'describeToolkitConfig' | 'describeEgressConfig' | 'describeBackendConfig' | 'invalidateEgress' | 'verifyEgress' | 'requestGrantDialog' | 'useRemoteAccess' | 't'>) => ReactNode
 const Toolkit = ToolkitCard as (props: Pick<ToolkitCardProps, 'describeToolkit' | 't'>) => ReactNode
 const Score = ScoreCard as (props: Pick<ScoreCardProps, 'listScorePoints' | 'saveScorePoint' | 'getHumanScore' | 'recordHumanScore' | 'listEngagements' | 'useRemoteAccess' | 't'>) => ReactNode
 const Knowledge = KnowledgeCard as (props: Pick<KnowledgeCardProps, 'listPocs' | 't'>) => ReactNode
@@ -66,6 +69,9 @@ const Section = SecuritySection as (props: Pick<SecuritySectionProps, 'sessionId
 const Row = SecurityEnvironmentRow as (props: Pick<SecurityEnvironmentRowProps, 'listBackends' | 'describeEgress' | 'listGrants' | 'describeToolkit' | 'useRemoteAccess' | 't'>) => ReactNode
 const Page = SecuritySettingsSection as (props: Pick<SecuritySettingsSectionProps, 'renderSlot' | 't'>) => ReactNode
 const OrchestrationPage = SecurityOrchestrationSection as (props: Pick<SecurityOrchestrationSectionProps, 'renderSlot' | 't'>) => ReactNode
+
+/** The bound request hook the authorization-scope card reads, answering one sequence. */
+const dialogRequest = (sequence: number) => <S,>(selector: (request: GrantDialogRequest) => S): S => selector({ sequence })
 
 /** The access seat every card receives; it answers from `allowed`. */
 function rootSeats(allowed: readonly RemoteEndpoint[] = []) {
@@ -90,6 +96,12 @@ const grant = (id: string, overrides: Partial<Grant> = {}): Grant => ({
 })
 
 const listing = (grants: readonly Grant[], skipped: GrantListing['skipped'] = []): GrantListing => ({ grants, skipped })
+
+/** One record that declares no window, so it stays valid until it is removed. */
+const longLivedGrant = (id: string, overrides: Partial<Grant> = {}): Grant => {
+  const { window: _window, ...rest } = grant(id, overrides)
+  return rest
+}
 
 const backend = (id: string, overrides: Partial<BackendView> = {}): BackendView => ({
   id, kind: 'ssh-exec', label: `Host ${id}`, hops: [], chain: 'direct', trust: 'high', concurrency: null, ...overrides,
@@ -191,6 +203,7 @@ describe('security settings page', () => {
 describe('authorization scope card', () => {
   it('lists the grants and every file the store skipped', async () => {
     render(<Grants
+      useGrantDialogRequest={dialogRequest(0)}
       {...rootSeats(['securityAdmin/saveGrant', 'securityAdmin/removeGrant'])}
       listGrants={async () => listing([grant('lab-1')], [{ file: 'broken.json', reason: 'targets must not be empty' }])}
       listBackends={async () => [backend('lab-local')]}
@@ -209,6 +222,7 @@ describe('authorization scope card', () => {
     const listGrants = vi.fn(async () => listing([]))
     const saveGrant = vi.fn(async (_grant: Grant) => {})
     render(<Grants
+      useGrantDialogRequest={dialogRequest(0)}
       {...rootSeats(['securityAdmin/saveGrant'])}
       listGrants={listGrants}
       listBackends={async () => [backend('lab-local')]}
@@ -241,6 +255,7 @@ describe('authorization scope card', () => {
     })
     const saveGrant = vi.fn(async (_grant: Grant) => {})
     render(<Grants
+      useGrantDialogRequest={dialogRequest(0)}
       {...rootSeats(['securityAdmin/saveGrant'])}
       listGrants={async () => listing([stored])}
       listBackends={async () => [backend('lab-local')]}
@@ -269,6 +284,7 @@ describe('authorization scope card', () => {
   it('offers the declared backends and saves the ones the operator selects', async () => {
     const saveGrant = vi.fn(async (_grant: Grant) => {})
     render(<Grants
+      useGrantDialogRequest={dialogRequest(0)}
       {...rootSeats(['securityAdmin/saveGrant', 'securityAdmin/listBackends'])}
       listGrants={async () => listing([grant('lab-1')])}
       listBackends={async () => [backend('lab-local'), backend('ops-vm')]}
@@ -287,9 +303,10 @@ describe('authorization scope card', () => {
     expect(saveGrant.mock.calls[0]?.[0]).toMatchObject({ id: 'lab-1', backends: ['ops-vm'] })
   })
 
-  it('refuses an incomplete record before it calls the service', async () => {
+  it('names every field that is missing before it calls the service', async () => {
     const saveGrant = vi.fn(async () => {})
     render(<Grants
+      useGrantDialogRequest={dialogRequest(0)}
       {...rootSeats(['securityAdmin/saveGrant'])}
       listGrants={async () => listing([])}
       listBackends={async () => [backend('lab-local')]}
@@ -302,12 +319,17 @@ describe('authorization scope card', () => {
     fireEvent.click(screen.getByRole('button', { name: en['grants.new'] }))
     fireEvent.click(screen.getByRole('button', { name: en['grants.form.save'] }))
 
-    expect(await screen.findByText(en['grants.form.required'])).toBeTruthy()
+    expect(await screen.findByText(en['grants.form.id.required'])).toBeTruthy()
+    expect(screen.getByText(en['grants.form.name.required'])).toBeTruthy()
+    expect(screen.getByText(en['grants.form.targets.required'])).toBeTruthy()
+    expect(screen.getByText(en['grants.form.actions.required'])).toBeTruthy()
+    expect((await screen.findByRole('alert')).textContent).toBe(en['grants.form.invalid'])
     expect(saveGrant).not.toHaveBeenCalled()
   })
 
   it('shows the reason the owning service refused a record, unchanged', async () => {
     render(<Grants
+      useGrantDialogRequest={dialogRequest(0)}
       {...rootSeats(['securityAdmin/saveGrant'])}
       listGrants={async () => listing([])}
       listBackends={async () => [backend('lab-local')]}
@@ -335,6 +357,7 @@ describe('authorization scope card', () => {
     const listGrants = vi.fn(async () => listing([grant('lab-1')]))
     const removeGrant = vi.fn(async (_id: string) => {})
     render(<Grants
+      useGrantDialogRequest={dialogRequest(0)}
       {...rootSeats(['securityAdmin/removeGrant'])}
       listGrants={listGrants}
       listBackends={async () => [backend('lab-local')]}
@@ -354,6 +377,7 @@ describe('authorization scope card', () => {
 
   it('reports a failed read and hides the writes the session may not call', async () => {
     render(<Grants
+      useGrantDialogRequest={dialogRequest(0)}
       {...rootSeats([])}
       listGrants={async () => { throw new Error('securityAdmin.listGrants failed: security-admin/failed: unreadable') }}
       listBackends={async () => [backend('lab-local')]}
@@ -365,6 +389,170 @@ describe('authorization scope card', () => {
     expect((await screen.findByRole('alert')).textContent).toContain('unreadable')
     expect(screen.getByText(en['grants.writeDenied'])).toBeTruthy()
     expect(screen.queryByRole('button', { name: en['grants.new'] })).toBeNull()
+  })
+  it('keeps the dialog footer outside its scrolling body and shows the save error above the actions', async () => {
+    render(<Grants
+      useGrantDialogRequest={dialogRequest(0)}
+      {...rootSeats(['securityAdmin/saveGrant'])}
+      listGrants={async () => listing([])}
+      listBackends={async () => [backend('lab-local')]}
+      saveGrant={async () => { throw new Error('the record is larger than 65536 bytes') }}
+      removeGrant={async () => {}}
+      t={t}
+    />)
+    await screen.findByText(en['grants.empty'])
+    fireEvent.click(screen.getByRole('button', { name: en['grants.new'] }))
+
+    const dialog = screen.getByRole('dialog')
+    const body = dialog.firstElementChild
+    const footer = dialog.lastElementChild
+    const save = screen.getByRole('button', { name: en['grants.form.save'] })
+    const cancel = screen.getByRole('button', { name: en['grants.cancel'] })
+    expect(String(dialog.getAttribute('class'))).toContain(String(css.grantDialog))
+    expect(String(body?.getAttribute('class'))).toContain(String(css.grantDialogContent))
+    // The actions sit outside the scrolling body, so a long form never pushes them out of the dialog.
+    expect(footer?.contains(save)).toBe(true)
+    expect(footer?.contains(cancel)).toBe(true)
+    expect(body?.contains(save)).toBe(false)
+
+    fireEvent.change(screen.getByLabelText(en['grants.form.id']), { target: { value: 'lab-2' } })
+    fireEvent.change(screen.getByLabelText(en['grants.form.name']), { target: { value: 'Lab two' } })
+    fireEvent.change(screen.getByLabelText(en['grants.form.targets']), { target: { value: '10.0.0.9' } })
+    fireEvent.click(screen.getByRole('checkbox', { name: en['grants.action.recon'] }))
+    fireEvent.click(save)
+
+    const alert = await screen.findByRole('alert')
+    expect(alert.textContent).toBe(en['grants.saveFailed'].replace('{message}', 'the record is larger than 65536 bytes'))
+    expect(footer?.contains(alert)).toBe(true)
+    expect(body?.contains(alert)).toBe(false)
+  })
+
+  it('names each field that is not in order and takes the refusal away when a field changes', async () => {
+    const saveGrant = vi.fn(async () => {})
+    render(<Grants
+      useGrantDialogRequest={dialogRequest(0)}
+      {...rootSeats(['securityAdmin/saveGrant'])}
+      listGrants={async () => listing([])}
+      listBackends={async () => [backend('lab-local')]}
+      saveGrant={saveGrant}
+      removeGrant={async () => {}}
+      t={t}
+    />)
+    await screen.findByText(en['grants.empty'])
+    fireEvent.click(screen.getByRole('button', { name: en['grants.new'] }))
+    fireEvent.change(screen.getByLabelText(en['grants.form.id']), { target: { value: 'Lab 2' } })
+    fireEvent.change(screen.getByLabelText(en['grants.form.from']), { target: { value: '2026-01-01T00:00' } })
+    fireEvent.click(screen.getByRole('button', { name: en['grants.form.save'] }))
+
+    expect(await screen.findByText(en['grants.form.id.invalid'])).toBeTruthy()
+    expect(screen.getByText(en['grants.form.name.required'])).toBeTruthy()
+    expect(screen.getByText(en['grants.form.targets.required'])).toBeTruthy()
+    expect(screen.getByText(en['grants.form.actions.required'])).toBeTruthy()
+    expect(screen.getByText(en['grants.form.window.half'])).toBeTruthy()
+    expect(screen.getByRole('alert').textContent).toBe(en['grants.form.invalid'])
+    expect(saveGrant).not.toHaveBeenCalled()
+
+    fireEvent.change(screen.getByLabelText(en['grants.form.id']), { target: { value: 'lab-2' } })
+
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(screen.queryByText(en['grants.form.id.invalid'])).toBeNull()
+    expect(screen.getByText(en['grants.form.name.required'])).toBeTruthy()
+  })
+
+  it('normalizes a pasted URL to its host, says so, and passes a line it cannot read through', async () => {
+    const saveGrant = vi.fn(async (_grant: Grant) => {})
+    render(<Grants
+      useGrantDialogRequest={dialogRequest(0)}
+      {...rootSeats(['securityAdmin/saveGrant'])}
+      listGrants={async () => listing([])}
+      listBackends={async () => [backend('lab-local')]}
+      saveGrant={saveGrant}
+      removeGrant={async () => {}}
+      t={t}
+    />)
+    await screen.findByText(en['grants.empty'])
+    fireEvent.click(screen.getByRole('button', { name: en['grants.new'] }))
+    fireEvent.change(screen.getByLabelText(en['grants.form.id']), { target: { value: 'lab-2' } })
+    fireEvent.change(screen.getByLabelText(en['grants.form.name']), { target: { value: 'Lab two' } })
+    fireEvent.change(screen.getByLabelText(en['grants.form.targets']), { target: { value: 'https://10.0.0.9:8443/admin\n*.example.com\n*' } })
+    fireEvent.click(screen.getByRole('checkbox', { name: en['grants.action.recon'] }))
+
+    const ignored = (['scheme', 'port', 'path'] as const)
+      .map(part => en[`grants.form.targets.ignored.${part}`]).join(en['grants.form.targets.ignored.join'])
+    expect(screen.getByText(en['grants.form.targets.normalized'].replace('{host}', '10.0.0.9').replace('{ignored}', ignored))).toBeTruthy()
+    expect(screen.getByText(en['grants.form.targets.unrecognized'].replace('{line}', '*'))).toBeTruthy()
+    expect(screen.getByPlaceholderText(en['grants.form.targets.placeholder'])).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: en['grants.form.save'] }))
+
+    await waitFor(() => { expect(saveGrant).toHaveBeenCalledTimes(1) })
+    const record = saveGrant.mock.calls[0]?.[0]
+    expect(record?.targets).toEqual(['10.0.0.9', '*.example.com', '*'])
+    expect(record?.window).toBeUndefined()
+  })
+
+  it('saves a record with no window as long-lived and fills thirty days on request', async () => {
+    const saveGrant = vi.fn(async (_grant: Grant) => {})
+    render(<Grants
+      useGrantDialogRequest={dialogRequest(0)}
+      {...rootSeats(['securityAdmin/saveGrant'])}
+      listGrants={async () => listing([])}
+      listBackends={async () => [backend('lab-local')]}
+      saveGrant={saveGrant}
+      removeGrant={async () => {}}
+      t={t}
+    />)
+    await screen.findByText(en['grants.empty'])
+    fireEvent.click(screen.getByRole('button', { name: en['grants.new'] }))
+    fireEvent.change(screen.getByLabelText(en['grants.form.id']), { target: { value: 'lab-2' } })
+    fireEvent.change(screen.getByLabelText(en['grants.form.name']), { target: { value: 'Lab two' } })
+    fireEvent.change(screen.getByLabelText(en['grants.form.targets']), { target: { value: '10.0.0.9' } })
+    fireEvent.click(screen.getByRole('checkbox', { name: en['grants.action.recon'] }))
+
+    expect(screen.getByText(en['grants.form.window.longLived'])).toBeTruthy()
+    expect(screen.getByText(en['grants.form.window.longLivedWarning'])).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: en['grants.form.window.fill30'] }))
+
+    expect(screen.queryByText(en['grants.form.window.longLived'])).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: en['grants.form.save'] }))
+
+    await waitFor(() => { expect(saveGrant).toHaveBeenCalledTimes(1) })
+    const record = saveGrant.mock.calls[0]?.[0]
+    expect(new Date(record?.window?.from ?? '').getTime()).toBeLessThan(new Date(record?.window?.to ?? '').getTime())
+  })
+
+  it('lists a record without a window as long-lived', async () => {
+    render(<Grants
+      useGrantDialogRequest={dialogRequest(0)}
+      {...rootSeats([])}
+      listGrants={async () => listing([longLivedGrant('lab-1')])}
+      listBackends={async () => [backend('lab-local')]}
+      saveGrant={async () => {}}
+      removeGrant={async () => {}}
+      t={t}
+    />)
+
+    expect(await screen.findByText(en['grants.row.window.none'])).toBeTruthy()
+  })
+
+  it('opens a new record when the checkup card raises a request', async () => {
+    const props = {
+      ...rootSeats(['securityAdmin/saveGrant']),
+      listGrants: async () => listing([]),
+      listBackends: async () => [backend('lab-local')],
+      saveGrant: async () => {},
+      removeGrant: async () => {},
+      t,
+    }
+    const { rerender } = render(<Grants {...props} useGrantDialogRequest={dialogRequest(0)} />)
+    await screen.findByText(en['grants.empty'])
+    expect(screen.queryByRole('dialog')).toBeNull()
+
+    rerender(<Grants {...props} useGrantDialogRequest={dialogRequest(1)} />)
+
+    expect(await screen.findByRole('dialog')).toBeTruthy()
+    expect(screen.getByLabelText(en['grants.form.id'])).toBeTruthy()
   })
 })
 
@@ -418,7 +606,7 @@ describe('configuration checkup card', () => {
   const ALLOWED: readonly RemoteEndpoint[] = [
     'securityAdmin/preflight', 'securityAdmin/listBackends', 'securityAdmin/listGrants', 'securityAdmin/describeEgress',
     'securityAdmin/describeToolkitConfig', 'securityAdmin/describeEgressConfig', 'securityAdmin/describeBackendConfig',
-    'securityAdmin/invalidateEgress', 'securityAdmin/verifyEgress',
+    'securityAdmin/invalidateEgress', 'securityAdmin/verifyEgress', 'securityAdmin/saveGrant',
   ]
 
   /** Mount the card over the given reads; every read the options leave out answers its own default. */
@@ -432,6 +620,7 @@ describe('configuration checkup card', () => {
     readonly preflight: ReturnType<typeof vi.fn>
     readonly invalidateEgress: ReturnType<typeof vi.fn>
     readonly verifyEgress: ReturnType<typeof vi.fn>
+    readonly requestGrantDialog: ReturnType<typeof vi.fn>
   } => {
     const preflightCall = vi.fn(async (force?: boolean) => {
       if (force === true && options.forceFails === true) throw new Error('securityAdmin.preflight failed: security-admin/failed: no toolchain')
@@ -439,6 +628,7 @@ describe('configuration checkup card', () => {
     })
     const invalidateEgress = vi.fn(async () => {})
     const verifyEgress = vi.fn(async () => [egress('jump-1', 'verified')])
+    const requestGrantDialog = vi.fn()
     render(<Preflight
       {...rootSeats(options.allowed ?? ALLOWED)}
       preflight={preflightCall}
@@ -458,13 +648,20 @@ describe('configuration checkup card', () => {
       describeBackendConfig={async () => backendConfig()}
       invalidateEgress={invalidateEgress}
       verifyEgress={verifyEgress}
+      requestGrantDialog={requestGrantDialog}
       t={t}
     />)
-    return { preflight: preflightCall, invalidateEgress, verifyEgress }
+    return { preflight: preflightCall, invalidateEgress, verifyEgress, requestGrantDialog }
+  }
+
+  /** Open the evidence the four steps sit in front of. */
+  const openDetails = async (): Promise<void> => {
+    fireEvent.click(await screen.findByRole('button', { name: en['checkup.details'] }))
   }
 
   it('states every declaration item, where it is configured, and the matrix of one backend', async () => {
     mount()
+    await openDetails()
 
     expect(await screen.findByText(en['checkup.item.backends'])).toBeTruthy()
     expect(screen.getByText(en['checkup.item.tools'])).toBeTruthy()
@@ -484,6 +681,7 @@ describe('configuration checkup card', () => {
 
   it('shows the connection facts of a backend, with the pin and the pool it declares', async () => {
     mount()
+    await openDetails()
 
     expect(await screen.findByText(en['checkup.backend.title'].replace('{label}', 'Host jump-1').replace('{id}', 'jump-1'))).toBeTruthy()
     const hop = en['checkup.backend.hop']
@@ -499,6 +697,7 @@ describe('configuration checkup card', () => {
 
   it('marks the checks a backend cannot have as not applicable', async () => {
     mount({ backends: [backend('lab', { kind: 'local' })], reports: [preflight('lab')] })
+    await openDetails()
 
     await screen.findByText(en['checkup.item.backends'])
     // A local backend has no host key, no jump chain, no hop, and no helper; it declares no pool either.
@@ -508,6 +707,7 @@ describe('configuration checkup card', () => {
 
   it('names a grant that authorizes an undeclared backend and what to do next', async () => {
     mount({ grants: listing([grant('lab-1', { backends: ['ghost'] })]) })
+    await openDetails()
 
     expect(await screen.findByText(en['checkup.item.grant'].replace('{id}', 'lab-1').replace('{name}', 'Grant lab-1'))).toBeTruthy()
     expect(screen.getByText(en['checkup.detail.grant.unknownBackend'].replace('{ids}', 'ghost'))).toBeTruthy()
@@ -516,7 +716,7 @@ describe('configuration checkup card', () => {
 
   it('probes again with force, and verifies egress again after dropping the cached record', async () => {
     const reads = mount()
-    await screen.findByText(en['checkup.item.backends'])
+    await screen.findByText(en['checkup.step.probe.title'])
 
     fireEvent.click(screen.getByRole('button', { name: en['checkup.reprobe'] }))
     await waitFor(() => { expect(reads.preflight).toHaveBeenCalledWith(true) })
@@ -528,7 +728,7 @@ describe('configuration checkup card', () => {
 
   it('reports a forced probe that failed', async () => {
     mount({ forceFails: true })
-    await screen.findByText(en['checkup.item.backends'])
+    await screen.findByText(en['checkup.step.probe.title'])
 
     fireEvent.click(screen.getByRole('button', { name: en['checkup.reprobe'] }))
 
@@ -537,9 +737,43 @@ describe('configuration checkup card', () => {
 
   it('says an item may not be read when the session may not call its read', async () => {
     mount({ allowed: [] })
+    await openDetails()
 
     // Four declarations, the authorization records, and the probe reports.
     expect(await screen.findAllByText(en['checkup.detail.denied'])).toHaveLength(6)
+  })
+  it('shows the four steps and asks the authorization card to open its dialog', async () => {
+    const reads = mount()
+
+    expect(await screen.findByText(en['checkup.step.backends.title'])).toBeTruthy()
+    expect(screen.getByText(en['checkup.step.tools.title'])).toBeTruthy()
+    expect(screen.getByText(en['checkup.step.grants.title'])).toBeTruthy()
+    expect(screen.getByText(en['checkup.step.probe.title'])).toBeTruthy()
+    expect(screen.getByText(en['checkup.step.backends.body'].replace('{count}', '1'))).toBeTruthy()
+    expect(screen.getByText(en['checkup.step.tools.body'].replace('{count}', '1'))).toBeTruthy()
+    expect(screen.getByText(en['checkup.step.grants.body'].replace('{count}', '1'))).toBeTruthy()
+    expect(screen.getAllByRole('button', { name: en['checkup.step.copy'] })).toHaveLength(2)
+    // The evidence stays behind the details disclosure until an operator opens it.
+    expect(screen.queryByText(en['checkup.item.backends'])).toBeNull()
+
+    fireEvent.click(screen.getByRole('button', { name: en['checkup.step.openGrants'] }))
+
+    expect(reads.requestGrantDialog).toHaveBeenCalledTimes(1)
+  })
+
+  it('says the authorization step cannot be opened when the session may not write grants', async () => {
+    mount({ allowed: ALLOWED.filter(endpoint => endpoint !== 'securityAdmin/saveGrant') })
+
+    expect(await screen.findByText(en['checkup.step.grantsDenied'])).toBeTruthy()
+    expect(screen.queryByRole('button', { name: en['checkup.step.openGrants'] })).toBeNull()
+  })
+
+  it('marks a long-lived authorization as needing attention and says what to do', async () => {
+    mount({ grants: listing([longLivedGrant('lab-1', { backends: ['jump-1'] })]) })
+    await openDetails()
+
+    expect(await screen.findByText(en['checkup.detail.grant.longLived'])).toBeTruthy()
+    expect(screen.getByText(en['checkup.next'].replace('{next}', en['checkup.next.grant.longLived']))).toBeTruthy()
   })
 })
 
@@ -1052,5 +1286,75 @@ describe('environment row', () => {
     mount({ fail: true })
     const row = await screen.findByText(en['row.label'])
     await waitFor(() => { expect(row.parentElement?.textContent).toContain(en['row.failed']) })
+  })
+})
+
+
+describe('authorization form logic', () => {
+  /** A draft whose fields are all in order; the tests replace one field at a time. */
+  const draft = (overrides: Partial<DraftInput> = {}): DraftInput => ({
+    id: 'lab-1', name: 'Lab', targets: '10.0.0.5', actions: ['recon'], from: '', to: '', ...overrides,
+  })
+
+  it('reads a URL, a host:port pair, and a bracketed address as their host', () => {
+    expect(readTargetLine('https://10.0.0.9:8443/admin')).toEqual({
+      raw: 'https://10.0.0.9:8443/admin', entry: '10.0.0.9', ignored: ['scheme', 'port', 'path'], host: true,
+    })
+    expect(readTargetLine('example.com:8080')).toEqual({ raw: 'example.com:8080', entry: 'example.com', ignored: ['port'], host: true })
+    expect(readTargetLine('http://user:pw@[2001:db8::1]:22/')).toEqual({
+      raw: 'http://user:pw@[2001:db8::1]:22/', entry: '2001:db8::1', ignored: ['scheme', 'userinfo', 'port', 'path', 'brackets'], host: true,
+    })
+    expect(readTargetLine('  10.0.0.5  ')).toEqual({ raw: '10.0.0.5', entry: '10.0.0.5', ignored: [], host: true })
+  })
+
+  it('keeps a wildcard, a CIDR block, and an IPv6 address as they are', () => {
+    expect(readTargetLine('*.example.com')).toEqual({ raw: '*.example.com', entry: '*.example.com', ignored: [], host: true })
+    expect(readTargetLine('10.0.0.0/8')).toEqual({ raw: '10.0.0.0/8', entry: '10.0.0.0/8', ignored: [], host: true })
+    expect(readTargetLine('2001:db8::1')).toEqual({ raw: '2001:db8::1', entry: '2001:db8::1', ignored: [], host: true })
+  })
+
+  it('never widens a wildcard into its apex', () => {
+    expect(readTargetLine('https://*.example.com:443/a').entry).toBe('*.example.com')
+  })
+
+  it('passes a line that names no host through unchanged', () => {
+    for (const line of ['*', '/admin', 'https://', 'example.com:abc', '10.0.0.5/33']) {
+      expect(readTargetLine(line)).toEqual({ raw: line, entry: line, ignored: [], host: false })
+    }
+  })
+
+  it('reads the targets field as one entry per non-empty line', () => {
+    expect(readTargetLines('10.0.0.5\n\n  example.com:80  \n').map(line => line.entry)).toEqual(['10.0.0.5', 'example.com'])
+  })
+
+  it('judges the id, the name, the targets, the actions, and the window', () => {
+    expect(validateDraft(draft())).toEqual([])
+    expect(validateDraft(draft({ id: '' }))).toEqual([{ field: 'id', key: 'grants.form.id.required' }])
+    expect(validateDraft(draft({ id: 'Lab 1' }))).toEqual([{ field: 'id', key: 'grants.form.id.invalid' }])
+    expect(validateDraft(draft({ id: '.lab' }))).toEqual([{ field: 'id', key: 'grants.form.id.invalid' }])
+    expect(validateDraft(draft({ id: 'a'.repeat(65) }))).toEqual([{ field: 'id', key: 'grants.form.id.invalid' }])
+    expect(validateDraft(draft({ name: '  ' }))).toEqual([{ field: 'name', key: 'grants.form.name.required' }])
+    expect(validateDraft(draft({ targets: '\n  \n' }))).toEqual([{ field: 'targets', key: 'grants.form.targets.required' }])
+    expect(validateDraft(draft({ actions: [] }))).toEqual([{ field: 'actions', key: 'grants.form.actions.required' }])
+    expect(validateDraft(draft({ from: '2026-01-01T00:00' }))).toEqual([{ field: 'window', key: 'grants.form.window.half' }])
+    expect(validateDraft(draft({ to: '2026-01-01T00:00' }))).toEqual([{ field: 'window', key: 'grants.form.window.half' }])
+    expect(validateDraft(draft({ from: 'not a time', to: '2026-01-01T00:00' }))).toEqual([{ field: 'window', key: 'grants.form.window.unparsable' }])
+    expect(validateDraft(draft({ from: '2026-12-31T00:00', to: '2026-01-01T00:00' }))).toEqual([{ field: 'window', key: 'grants.form.window.order' }])
+    expect(validateDraft(draft({ from: '2026-01-01T00:00', to: '2026-12-31T00:00' }))).toEqual([])
+  })
+
+  it('leaves an empty window out of the record and writes a filled one as instants', () => {
+    expect(windowOf('', '')).toBeUndefined()
+    expect(windowOf('  ', '')).toBeUndefined()
+    expect(windowOf('2026-01-01T00:00', '2026-12-31T00:00')).toEqual({
+      from: new Date('2026-01-01T00:00').toISOString(), to: new Date('2026-12-31T00:00').toISOString(),
+    })
+  })
+
+  it('fills thirty days from a given instant', () => {
+    const filled = thirtyDayWindow(new Date('2026-03-01T10:00:00.000Z'))
+    const days = (Date.parse(filled.to) - Date.parse(filled.from)) / (24 * 60 * 60 * 1000)
+    expect(days).toBeGreaterThan(29.9)
+    expect(days).toBeLessThan(30.1)
   })
 })

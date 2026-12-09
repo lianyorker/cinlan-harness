@@ -1,8 +1,9 @@
 /**
  * The configuration checkup model: what the settings page read, folded into
- * the checklist items, their four states, the place each item is configured,
- * and the per-backend matrix. The module owns no copy and no seat: every line
- * it produces is a dictionary key with the values its placeholders take.
+ * the four steps an operator walks, the checklist items, their four states,
+ * the place each item is configured, and the per-backend matrix. The module
+ * owns no copy and no seat: every line it produces is a dictionary key with
+ * the values its placeholders take.
  */
 
 import type {
@@ -93,8 +94,27 @@ export interface CheckupReads {
   readonly backendConfig: Maybe<BackendConfigView>
 }
 
-/** The whole checkup: the declaration items, the authorization items, the probe items, and the matrix. */
+/** The one action a checkup step offers. */
+export type CheckupStepAction = 'copy-backends' | 'copy-tools' | 'open-grants' | 'reprobe'
+
+/** One step of the checkup wizard: what it is about, what the reads say about it, and the one action it offers. */
+export interface CheckupStep {
+  /** Identity of the step. */
+  readonly id: string
+  /** The step's name. */
+  readonly title: Line
+  /** The one plain sentence that says what the step is and where it is done. */
+  readonly body: Line
+  /** What the step's items concluded, the most severe of them. */
+  readonly state: CheckupState
+  /** The step's one action. */
+  readonly action: CheckupStepAction
+}
+
+/** The whole checkup: the four steps, the declaration items, the authorization items, the probe items, and the matrix. */
 export interface CheckupModel {
+  /** The four steps an operator walks to bring the deployment into order. */
+  readonly steps: readonly CheckupStep[]
   /** What cordis.yml declares. */
   readonly declarations: readonly CheckupItem[]
   /** What the grant store authorizes, and where it names a backend the deployment does not declare. */
@@ -161,6 +181,21 @@ function unread<T>(read: Maybe<T>): Line | undefined {
  */
 export function valueOf<T>(read: Maybe<T>): T | undefined {
   return read !== undefined && 'value' in read ? read.value : undefined
+}
+
+/** How much attention one state asks for; the worst state of a group is the group's own. An item that cannot apply asks for none. */
+const SEVERITY: Record<CheckupState, number> = { 'configured': 0, 'not-applicable': 0, 'missing': 2, 'attention': 3 }
+
+/**
+ * The most severe state of a group of items.
+ * @param states - the states of the group's items.
+ * @returns the state that asks for the most attention, or `configured` for an empty group.
+ */
+function worstOf(states: readonly CheckupState[]): CheckupState {
+  return states.reduce<CheckupState>(
+    (worst, state) => SEVERITY[state] > SEVERITY[worst] ? state : worst,
+    'configured',
+  )
 }
 
 /** The next step of a probe-derived item that is not in order. */
@@ -338,7 +373,9 @@ export function buildCheckup(reads: CheckupReads): CheckupModel {
     for (const grant of records) {
       const named = grant.backends ?? []
       const unknown = named.filter(id => !declared.includes(id))
-      const state: CheckupState = unknown.length > 0 || named.length === 0 ? 'attention' : 'configured'
+      // A record without a window stays valid until it is removed, so it asks for an expiry.
+      const longLived = grant.window === undefined
+      const state: CheckupState = unknown.length > 0 || named.length === 0 || longLived ? 'attention' : 'configured'
       grants.push({
         id: `grant-${grant.id}`,
         title: { key: 'checkup.item.grant', params: { id: grant.id, name: grant.name } },
@@ -351,11 +388,14 @@ export function buildCheckup(reads: CheckupReads): CheckupModel {
           ...unknown.length === 0
             ? []
             : [{ key: 'checkup.detail.grant.unknownBackend' as const, params: { ids: unknown.join(', ') } }],
+          ...longLived ? [{ key: 'checkup.detail.grant.longLived' as const }] : [],
         ],
         where: { key: 'checkup.where.grants' },
         ...unknown.length > 0
           ? { next: { key: 'checkup.next.grant.unknownBackend' } }
-          : named.length === 0 ? { next: { key: 'checkup.next.grant.backends' } } : {},
+          : named.length === 0
+            ? { next: { key: 'checkup.next.grant.backends' } }
+            : longLived ? { next: { key: 'checkup.next.grant.longLived' } } : {},
         writable: true,
       })
     }
@@ -406,5 +446,38 @@ export function buildCheckup(reads: CheckupReads): CheckupModel {
     })
     : []
 
-  return { declarations, grants, probes, matrix }
+  const declarationOf = (id: string): CheckupState => declarations.find(item => item.id === id)?.state ?? 'attention'
+  const steps: readonly CheckupStep[] = [
+    {
+      id: 'backends',
+      title: { key: 'checkup.step.backends.title' },
+      body: { key: 'checkup.step.backends.body', params: { count: backends.length } },
+      state: declarationOf('backends'),
+      action: 'copy-backends',
+    },
+    {
+      id: 'tools',
+      title: { key: 'checkup.step.tools.title' },
+      body: { key: 'checkup.step.tools.body', params: { count: tools.length } },
+      state: declarationOf('tools'),
+      action: 'copy-tools',
+    },
+    {
+      id: 'grants',
+      title: { key: 'checkup.step.grants.title' },
+      body: { key: 'checkup.step.grants.body', params: { count: records.length } },
+      state: worstOf(grants.map(item => item.state)),
+      action: 'open-grants',
+    },
+    {
+      id: 'probe',
+      title: { key: 'checkup.step.probe.title' },
+      body: { key: 'checkup.step.probe.body' },
+      // A deployment that was never probed has no report to judge.
+      state: probes.length === 0 ? 'missing' : worstOf(probes.map(item => item.state)),
+      action: 'reprobe',
+    },
+  ]
+
+  return { steps, declarations, grants, probes, matrix }
 }

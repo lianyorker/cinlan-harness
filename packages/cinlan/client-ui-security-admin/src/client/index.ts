@@ -33,6 +33,7 @@ import type { EngagementSummary, LedgerPage, PocRecord } from '@cinlan/clh-cinla
 import type { AgentPresetDocument, AgentPresetRoster } from '@cinlan/clh-agent-preset-registry/types'
 import securityAdminRemote from '@cinlan/clh-cinlan-security-admin/remote'
 import { BackendsCard } from './BackendsCard.tsx'
+import { createGrantDialogRequest } from './grantDialogRequest.ts'
 import { GrantsCard } from './GrantsCard.tsx'
 import { KnowledgeCard } from './KnowledgeCard.tsx'
 import { PreflightCard } from './PreflightCard.tsx'
@@ -135,11 +136,16 @@ function registerSurfaces(ctx: ClientContext): void {
   ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'client-ui-security-admin: dictionaries')
   const t = ctx.locale.bind(NS)
   const admin = ctx.remote.securityAdmin
+  // The checkup card and the authorization-scope card are separate registrations, so the request that opens the
+  // authorization dialog is owned here: the checkup card writes it, the authorization-scope card reads the source.
+  const grantDialog = createGrantDialogRequest()
 
   const grantsFace = (): GrantsCardInjected => ({
+    hooks: { grantDialogRequest: grantDialog.source },
     listGrants: async () => unwrap(admin.listGrants(), 'securityAdmin.listGrants'),
     listBackends: async () => unwrap(admin.listBackends(), 'securityAdmin.listBackends'),
-    saveGrant: async (grant) => { await unwrap(admin.saveGrant(grant), 'securityAdmin.saveGrant') },
+    // A refused record shows the owning service's own detail under a localized prefix, without the transport's wording.
+    saveGrant: async (grant) => { await unwrapDetail(admin.saveGrant(grant), 'securityAdmin.saveGrant') },
     removeGrant: async (id) => { await unwrap(admin.removeGrant(id), 'securityAdmin.removeGrant') },
   })
   const backendsFace = (): BackendsCardInjected => ({
@@ -159,6 +165,7 @@ function registerSurfaces(ctx: ClientContext): void {
     describeBackendConfig: async () => unwrap(admin.describeBackendConfig(), 'securityAdmin.describeBackendConfig'),
     invalidateEgress: async () => { await unwrap(admin.invalidateEgress(undefined), 'securityAdmin.invalidateEgress') },
     verifyEgress: async () => unwrap(admin.verifyEgress(undefined), 'securityAdmin.verifyEgress'),
+    requestGrantDialog: grantDialog.request,
   })
   const toolkitFace = (): ToolkitCardInjected => ({
     describeToolkit: async () => unwrap(admin.describeToolkit(), 'securityAdmin.describeToolkit'),

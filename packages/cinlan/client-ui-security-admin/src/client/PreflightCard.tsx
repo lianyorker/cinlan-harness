@@ -1,22 +1,27 @@
 /**
- * The configuration checkup card: what the deployment declares in cordis.yml,
- * what the grant store authorizes, what the last probe proved about every
- * backend, and the place each item is configured. The card changes no
- * configuration; its two actions force a new probe and a new egress
- * verification.
+ * The configuration checkup card: the four steps that bring a deployment into
+ * order, and behind them the full evidence — what cordis.yml declares, what
+ * the grant store authorizes, what the last probe proved about every backend,
+ * and the place each item is configured. The card changes no configuration
+ * itself: its steps copy a cordis.yml fragment, ask the authorization-scope
+ * card to open its dialog, and force a new probe.
  */
 
 import { useCallback, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { BackendView } from '@cinlan/clh-cinlan-security-admin/types'
-import { Button } from '@cinlan/clh-client-ui-primitives/client'
+import {
+  Button, DisclosureRow, IconChecklistOutlineRegular, StateDot, useClipboardCopy,
+} from '@cinlan/clh-client-ui-primitives/client'
+import type { StateDotState } from '@cinlan/clh-client-ui-primitives/client'
 // Type-only: the global useRemoteAccess seat this card gates its reads and actions with.
 import type {} from '@cinlan/clh-api-remote-access/client'
 import { Card } from './Card.tsx'
 import { messageOf, useRead } from './useRead.ts'
 import {
-  buildCheckup, CHECK_KEY, valueOf, type CheckupItem, type CheckupReads, type CheckupState, type Line, type Maybe,
+  buildCheckup, CHECK_KEY, valueOf, type CheckupItem, type CheckupReads, type CheckupState, type CheckupStep, type Line, type Maybe,
 } from './checkup.ts'
+import { BACKEND_SNIPPET, PRESET_PATCH_FILE, TOOLS_SNIPPET } from './presets.ts'
 import type { PreflightCardProps } from './slots.ts'
 import type { CinlanSecurityAdminKey } from './locales.ts'
 import css from './SecurityAdmin.module.css'
@@ -30,6 +35,14 @@ const STATE_KEY: Record<CheckupState, CinlanSecurityAdminKey> = {
   'missing': 'checkup.state.missing',
   'not-applicable': 'checkup.state.not-applicable',
   'attention': 'checkup.state.attention',
+}
+
+/** The dot one checkup state shows. */
+const DOT_OF_STATE: Record<CheckupState, StateDotState> = {
+  'configured': 'done',
+  'missing': 'warning',
+  'not-applicable': 'idle',
+  'attention': 'error',
 }
 
 /** The dictionary key of one hop's role. */
@@ -132,7 +145,7 @@ function BackendFacts({ backend, packageLimit, t }: {
         )}
         <span className={css.meta}>{t('checkup.backend.hops', { count: backend.hops.length })}</span>
         {backend.hops.map(hop => (
-          <span key={`${hop.role}:${hop.destination}`} className={css.meta}>
+          <span key={[hop.role, hop.destination].join(':')} className={css.meta}>
             {t('checkup.backend.hop', {
               role: t(ROLE_KEY[hop.role]),
               destination: hop.destination,
@@ -185,26 +198,31 @@ function BackendFacts({ backend, packageLimit, t }: {
 
 /**
  * Render the configuration checkup card.
- * @param props - the reads and actions of the checkup, the access seat, and the namespace-bound translate seat.
+ * @param props - the reads and actions of the checkup, the access seat, the dialog request, and the namespace-bound translate seat.
  * @returns the card element.
  */
 export function PreflightCard({
   preflight, listBackends, listGrants, describeEgress, describeToolkitConfig, describeEgressConfig, describeBackendConfig,
-  invalidateEgress, verifyEgress, useRemoteAccess, t,
+  invalidateEgress, verifyEgress, requestGrantDialog, useRemoteAccess, t,
 }: PreflightCardProps): ReactNode {
   const [refreshToken, setRefreshToken] = useState(0)
   const [probing, setProbing] = useState(false)
   const [verifying, setVerifying] = useState(false)
+  const [detailsOpen, setDetailsOpen] = useState(false)
   const [actionError, setActionError] = useState<string | undefined>(undefined)
   const canPreflight = useRemoteAccess('securityAdmin/preflight')
   const canBackends = useRemoteAccess('securityAdmin/listBackends')
   const canGrants = useRemoteAccess('securityAdmin/listGrants')
+  const canSaveGrant = useRemoteAccess('securityAdmin/saveGrant')
   const canEgress = useRemoteAccess('securityAdmin/describeEgress')
   const canToolkitConfig = useRemoteAccess('securityAdmin/describeToolkitConfig')
   const canEgressConfig = useRemoteAccess('securityAdmin/describeEgressConfig')
   const canBackendConfig = useRemoteAccess('securityAdmin/describeBackendConfig')
   const canInvalidateEgress = useRemoteAccess('securityAdmin/invalidateEgress')
   const canVerifyEgress = useRemoteAccess('securityAdmin/verifyEgress')
+  const note = t('checkup.step.snippet.note', { file: PRESET_PATCH_FILE })
+  const backendCopy = useClipboardCopy(note + '\n' + BACKEND_SNIPPET)
+  const toolsCopy = useClipboardCopy(note + '\n' + TOOLS_SNIPPET)
 
   const load = useCallback(async (): Promise<CheckupReads> => ({
     reports: await maybe(canPreflight, () => preflight()),
@@ -267,17 +285,48 @@ export function PreflightCard({
     </ul>
   )
 
+  const lineOf = (entry: Line): string => t(entry.key, entry.params)
+
+  const actionOf = (step: CheckupStep): ReactNode => {
+    switch (step.action) {
+      case 'copy-backends':
+        return (
+          <Button size="sm" variant="primary" onClick={backendCopy.onCopy}>
+            {backendCopy.copied ? t('checkup.step.copied') : t('checkup.step.copy')}
+          </Button>
+        )
+      case 'copy-tools':
+        return (
+          <Button size="sm" variant="primary" onClick={toolsCopy.onCopy}>
+            {toolsCopy.copied ? t('checkup.step.copied') : t('checkup.step.copy')}
+          </Button>
+        )
+      case 'open-grants':
+        // The authorization-scope card is registered by its own gate, and its dialog writes only with the write seat.
+        return canGrants && canSaveGrant
+          ? (
+            <Button size="sm" variant="primary" onClick={() => { requestGrantDialog() }}>
+              {t('checkup.step.openGrants')}
+            </Button>
+          )
+          : <p className={css.denied}>{t('checkup.step.grantsDenied')}</p>
+      case 'reprobe':
+        return canPreflight
+          ? (
+            <Button size="sm" variant="primary" disabled={probing || verifying} onClick={reprobe}>
+              {probing ? t('checkup.reprobing') : t('checkup.reprobe')}
+            </Button>
+          )
+          : <p className={css.denied}>{t('checkup.step.probeDenied')}</p>
+    }
+  }
+
   return (
     <Card
       title={t('checkup.title')}
       hint={t('checkup.hint')}
       actions={(
         <>
-          {canPreflight && (
-            <Button size="sm" variant="outline" disabled={probing || verifying} onClick={reprobe}>
-              {probing ? t('checkup.reprobing') : t('checkup.reprobe')}
-            </Button>
-          )}
           {canInvalidateEgress && canVerifyEgress && (
             <Button size="sm" variant="outline" disabled={verifying || probing} onClick={reverify}>
               {verifying ? t('checkup.reverifying') : t('checkup.reverify')}
@@ -293,65 +342,89 @@ export function PreflightCard({
       {actionError !== undefined && <p className={css.error} role="alert">{actionError}</p>}
       {model !== undefined && (
         <>
-          <p className={css.meta}>
-            {t('checkup.cache', { probeTtl: probeTtl ?? '', verifyTtl: verifyTtl ?? '' })}
-          </p>
-          <h5 className={css.subTitle}>{t('checkup.section.declarations')}</h5>
-          <ul className={css.list} aria-label={t('checkup.aria')}>
-            {model.declarations.map(item => <Item key={item.id} item={item} t={t} />)}
-          </ul>
-          <h5 className={css.subTitle}>{t('checkup.section.grants')}</h5>
-          {renderItems(model.grants)}
-          <h5 className={css.subTitle}>{t('checkup.section.probes')}</h5>
-          {groups.length === 0 && renderItems(model.probes)}
-          {groups.map(group => (
-            <div key={group}>
-              <p className={css.group}>{group}</p>
-              {renderItems(model.probes.filter(item => item.group === group))}
-            </div>
-          ))}
-          <h5 className={css.subTitle}>{t('checkup.section.matrix')}</h5>
-          {model.matrix.length === 0 && <p className={css.empty}>{t('checkup.matrix.empty')}</p>}
-          {model.matrix.map(group => (
-            <table key={group.backendId} className={css.table} aria-label={t('checkup.matrix.aria', { backend: group.backendId })}>
-              <caption className={css.group}>
-                {t('checkup.matrix.backend', { id: group.backendId, label: group.label, kind: group.kind })}
-                {' · '}
-                {t('checkup.checkedAt', { time: new Date(group.checkedAt).toISOString() })}
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">{t('checkup.matrix.check')}</th>
-                  <th scope="col">{t('checkup.matrix.state')}</th>
-                  <th scope="col">{t('checkup.matrix.detail')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {group.cells.map(cell => (
-                  <tr key={cell.check}>
-                    <th scope="row">{t(CHECK_KEY[cell.check])}</th>
-                    <td><span className={css.state} data-state={cell.state}>{t(STATE_KEY[cell.state])}</span></td>
-                    <td>
-                      {cell.detail}
-                      {cell.next !== undefined && (
-                        <span className={css.next}>{t('checkup.next', { next: t(cell.next.key, cell.next.params) })}</span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          ))}
-          <h5 className={css.subTitle}>{t('checkup.section.backends')}</h5>
-          {backends.length === 0
-            ? <p className={css.empty}>{t('checkup.backends.empty')}</p>
-            : (
-              <ul className={css.list}>
-                {backends.map(backend => (
-                  <BackendFacts key={backend.id} backend={backend} packageLimit={packageLimit} t={t} />
-                ))}
+          <ol className={css.steps} aria-label={t('checkup.steps.aria')}>
+            {model.steps.map(step => (
+              <li key={step.id} className={css.step}>
+                <div className={css.stepHead}>
+                  <StateDot state={DOT_OF_STATE[step.state]} />
+                  <span className={css.itemTitle}>{lineOf(step.title)}</span>
+                  <span className={css.state} data-state={step.state}>{t(STATE_KEY[step.state])}</span>
+                </div>
+                <p className={css.meta}>{lineOf(step.body)}</p>
+                {actionOf(step)}
+              </li>
+            ))}
+          </ol>
+          <DisclosureRow
+            icon={<IconChecklistOutlineRegular size={16} />}
+            title={t('checkup.details')}
+            open={detailsOpen}
+            expandable
+            onToggle={() => { setDetailsOpen(open => !open) }}
+          >
+            <div className={css.details}>
+              <p className={css.meta}>
+                {t('checkup.cache', { probeTtl: probeTtl ?? '', verifyTtl: verifyTtl ?? '' })}
+              </p>
+              <h5 className={css.subTitle}>{t('checkup.section.declarations')}</h5>
+              <ul className={css.list} aria-label={t('checkup.aria')}>
+                {model.declarations.map(item => <Item key={item.id} item={item} t={t} />)}
               </ul>
-            )}
+              <h5 className={css.subTitle}>{t('checkup.section.grants')}</h5>
+              {renderItems(model.grants)}
+              <h5 className={css.subTitle}>{t('checkup.section.probes')}</h5>
+              {model.probes.length === 0 && <p className={css.empty}>{t('checkup.probes.empty')}</p>}
+              {groups.length === 0 && renderItems(model.probes)}
+              {groups.map(group => (
+                <div key={group}>
+                  <p className={css.group}>{group}</p>
+                  {renderItems(model.probes.filter(item => item.group === group))}
+                </div>
+              ))}
+              <h5 className={css.subTitle}>{t('checkup.section.matrix')}</h5>
+              {model.matrix.length === 0 && <p className={css.empty}>{t('checkup.matrix.empty')}</p>}
+              {model.matrix.map(group => (
+                <table key={group.backendId} className={css.table} aria-label={t('checkup.matrix.aria', { backend: group.backendId })}>
+                  <caption className={css.group}>
+                    {t('checkup.matrix.backend', { id: group.backendId, label: group.label, kind: group.kind })}
+                    {' · '}
+                    {t('checkup.checkedAt', { time: new Date(group.checkedAt).toISOString() })}
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">{t('checkup.matrix.check')}</th>
+                      <th scope="col">{t('checkup.matrix.state')}</th>
+                      <th scope="col">{t('checkup.matrix.detail')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {group.cells.map(cell => (
+                      <tr key={cell.check}>
+                        <th scope="row">{t(CHECK_KEY[cell.check])}</th>
+                        <td><span className={css.state} data-state={cell.state}>{t(STATE_KEY[cell.state])}</span></td>
+                        <td>
+                          {cell.detail}
+                          {cell.next !== undefined && (
+                            <span className={css.next}>{t('checkup.next', { next: t(cell.next.key, cell.next.params) })}</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ))}
+              <h5 className={css.subTitle}>{t('checkup.section.backends')}</h5>
+              {backends.length === 0
+                ? <p className={css.empty}>{t('checkup.backends.empty')}</p>
+                : (
+                  <ul className={css.list}>
+                    {backends.map(backend => (
+                      <BackendFacts key={backend.id} backend={backend} packageLimit={packageLimit} t={t} />
+                    ))}
+                  </ul>
+                )}
+            </div>
+          </DisclosureRow>
         </>
       )}
     </Card>

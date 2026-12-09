@@ -331,6 +331,96 @@
   overflow-wrap: anywhere;
 }
 
+/* The authorization dialog: a capped, wider card whose body scrolls, so its footer never leaves the viewport.
+   The doubled class raises specificity above the primitive's own .dialog width, whatever the stylesheet order is. */
+.grantDialog.grantDialog {
+  max-height: min(100%, 720px);
+  width: min(560px, 100%);
+}
+
+.grantDialogContent.grantDialogContent {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* The dialog's footer column: the save error above the actions, both outside the scrolling body. */
+.modalFooter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.modalActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* One field's own problem, under the control it names. */
+.fieldError {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-state-danger-primary);
+  overflow-wrap: anywhere;
+}
+
+/* What each targets line will be submitted as. */
+.echo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The long-lived window's badge, warning, and one-click fill. */
+.windowNote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* The four checkup steps, each one status line, one sentence, and one action. */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.stepHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* The full evidence behind the steps. */
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 8px;
+}
+
 /* The backend a group of items or one matrix table belongs to. */
 .group {
   margin: 4px 0 0;

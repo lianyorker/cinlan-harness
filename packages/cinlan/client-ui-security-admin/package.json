@@ -35,6 +35,7 @@
     "@cinlan/clh-cinlan-security-admin": "workspace:*",
     "@cinlan/clh-cinlan-security-range": "workspace:*",
     "@cinlan/clh-client-locale": "workspace:*",
+    "@cinlan/clh-client-store": "workspace:*",
     "@cinlan/clh-client-test-runtime": "workspace:*",
     "@cinlan/clh-client-ui-primitives": "workspace:*",
     "@cinlan/clh-client-ui-renderer": "workspace:*",
