@@ -20,6 +20,10 @@
       "types": "./lib/types/types.d.ts",
       "default": "./lib/types/types.js"
     },
+    "./ssh-command": {
+      "types": "./lib/types/ssh-command.d.ts",
+      "default": "./lib/types/ssh-command.js"
+    },
     "./client": {
       "types": "./lib/types/client/index.d.ts",
       "default": "./lib/client.js"
