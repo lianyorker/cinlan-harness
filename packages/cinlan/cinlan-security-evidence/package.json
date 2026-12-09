@@ -30,6 +30,7 @@
   "files": [
     "lib/index.js",
     "lib/session.js",
+    "lib/**/*.js",
     "lib/redact.js",
     "lib/types/**/*.js",
     "lib/types/**/*.d.ts",
