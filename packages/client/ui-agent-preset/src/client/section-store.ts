@@ -1,6 +1,8 @@
 /** Preset roster, the new-task default and the read-only composition viewer for the settings section. */
 import type { Context } from '@cinlan/cordis'
 import type {} from '@cinlan/clh-api-remotes/client'
+// Type-only: pulls the locale plugin's Context merge (ctx.locale).
+import type {} from '@cinlan/clh-client-locale/client'
 import { createSnapshotStore, type SnapshotStore } from '@cinlan/clh-client-store'
 import type { AgentPresetRow } from '@cinlan/clh-agent-preset-registry/types'
 import { AGENT_PRESET_SETTINGS_NS, requiresCodingTools, writeDefaultPreset } from './settings-store.ts'
@@ -63,7 +65,9 @@ export class AgentPresetSectionController {
       if (request !== this.viewRequest) return
       if (!result.ok) throw new Error(result.error.message)
       const { name, content } = result.value
-      this.set({ view: { id, title: name ?? id, content } })
+      // The viewer title is resolved once, when the composition is read: the
+      // roster row beside it re-resolves the same declaration on every render.
+      this.set({ view: { id, title: name === undefined ? id : this.ctx.locale.resolveText(name), content } })
     } catch (error) { if (request === this.viewRequest) this.set({ error: message(error) }) }
   }
   /** Close the viewer. */

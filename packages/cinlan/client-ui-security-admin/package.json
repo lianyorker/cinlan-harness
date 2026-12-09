@@ -1,0 +1,72 @@
+{
+  "name": "@cinlan/clh-client-ui-security-admin",
+  "description": "Security research settings surfaces: the Security research settings page, the read-only Orchestration settings page, the Session panel section with its preset-fallback alert, and the Environment row, over the securityAdmin Remote namespace",
+  "version": "0.2.3-alpha.2",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@cinlan/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@cinlan/clh-agent-preset-registry": "workspace:*",
+    "@cinlan/clh-api-gateway": "workspace:*",
+    "@cinlan/clh-api-remote-access": "workspace:*",
+    "@cinlan/clh-api-remotes": "workspace:*",
+    "@cinlan/clh-api-session-controller": "workspace:*",
+    "@cinlan/clh-cinlan-security-admin": "workspace:*",
+    "@cinlan/clh-cinlan-security-range": "workspace:*",
+    "@cinlan/clh-client-locale": "workspace:*",
+    "@cinlan/clh-client-test-runtime": "workspace:*",
+    "@cinlan/clh-client-ui-primitives": "workspace:*",
+    "@cinlan/clh-client-ui-renderer": "workspace:*",
+    "@cinlan/clh-client-ui-session": "workspace:*",
+    "@cinlan/clh-client-ui-session-panel": "workspace:*",
+    "@cinlan/clh-client-ui-settings": "workspace:*",
+    "@cinlan/clh-client-ui-slots": "workspace:*",
+    "@cinlan/clh-client-ui-workspace": "workspace:*",
+    "@cinlan/clh-package-manifest": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-typert-protocol": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "clh": {
+    "client": {
+      "inject": [
+        "@cinlan/clh-cinlan-security-admin",
+        "@cinlan/clh-client-ui-primitives",
+        "@cinlan/clh-client-ui-session-panel",
+        "@cinlan/clh-client-ui-settings"
+      ],
+      "platform": "web"
+    }
+  }
+}

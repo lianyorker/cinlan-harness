@@ -1,0 +1,94 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/cinlan/cinlan-security-poc-kb/README.md
+/:
+  en: 4ac5c7e9038e38e6
+  zh: fd1cc58219bd3e66
+/cinlan-clh-cinlan-security-poc-kb:
+  en: b465cbca9132322c
+  zh: 4e77fb94713cef0f
+/cinlan-clh-cinlan-security-poc-kb/summary:
+  en: 9aa8fc25d016f92d
+  zh: 0d4d3a4905f3f0c5
+/cinlan-clh-cinlan-security-poc-kb/table-of-contents:
+  en: 3bd55a1c92aa05ca
+  zh: 3bd55a1c92aa05ca
+/cinlan-clh-cinlan-security-poc-kb/use-this-package:
+  en: 44afc52b91d37e99
+  zh: 6ae5a99c184ad9f4
+/cinlan-clh-cinlan-security-poc-kb/use-this-package/deployment-knobs:
+  en: 47e31f0f06152212
+  zh: c0523e9de4dd089a
+/cinlan-clh-cinlan-security-poc-kb/the-three-layers:
+  en: 6b487f77601f6f1f
+  zh: 5ec7a0080c0b8ae8
+/cinlan-clh-cinlan-security-poc-kb/the-three-layers/the-library:
+  en: 197e136f20f56bf8
+  zh: ddfef294d54e29af
+/cinlan-clh-cinlan-security-poc-kb/the-three-layers/the-playbook-corpus:
+  en: 00e13c38354447ed
+  zh: 1aa3b04ec73597a0
+/cinlan-clh-cinlan-security-poc-kb/the-three-layers/the-nuclei-index:
+  en: f10774ad12fec790
+  zh: 76fc2ba22f3e0230
+/cinlan-clh-cinlan-security-poc-kb/the-fingerprint-binding:
+  en: 5d3b5ea8281715df
+  zh: d5699f8e22401f52
+/cinlan-clh-cinlan-security-poc-kb/redaction-before-the-write:
+  en: f31208c2135b7f46
+  zh: 2ca5771c983a6429
+/cinlan-clh-cinlan-security-poc-kb/the-backfill:
+  en: 151941368beb4ebd
+  zh: bd9d781e4bddee6d
+/cinlan-clh-cinlan-security-poc-kb/session-entry:
+  en: 94215d972496f156
+  zh: 86b0b4052255bb3f
+/cinlan-clh-cinlan-security-poc-kb/model-experience:
+  en: 215e7ba838619b7b
+  zh: 215e7ba838619b7b
+/cinlan-clh-cinlan-security-poc-kb/model-experience/the-poc-tools:
+  en: ac97c4d9fe1b094b
+  zh: ac97c4d9fe1b094b
+/cinlan-clh-cinlan-security-poc-kb/model-experience/the-poc-tools/what-the-model-sees:
+  en: 01221f0d2465209e
+  zh: 716f98a25d8c448b
+/cinlan-clh-cinlan-security-poc-kb/model-experience/the-poc-tools/token-effect:
+  en: 198237d4136ac679
+  zh: 341f2cf3960214e1
+/cinlan-clh-cinlan-security-poc-kb/model-experience/the-poc-tools/kv-cache-effect:
+  en: f9464f376f0508c5
+  zh: 7652b42791892f8a
+/cinlan-clh-cinlan-security-poc-kb/model-experience/denied-poc-recording:
+  en: 4b8230f2c246b0d9
+  zh: 4b8230f2c246b0d9
+/cinlan-clh-cinlan-security-poc-kb/model-experience/denied-poc-recording/what-the-model-sees:
+  en: 62cce84b9852802f
+  zh: 537712b8a2f1bd32
+/cinlan-clh-cinlan-security-poc-kb/model-experience/denied-poc-recording/what-the-model-sees/denial-reason-for-an-unauthorized-poc-recording:
+  en: 746c47e2a0d62cd7
+  zh: 746c47e2a0d62cd7
+/cinlan-clh-cinlan-security-poc-kb/model-experience/denied-poc-recording/token-effect:
+  en: c485eacf5208fe37
+  zh: 6562bee0de43f5e6
+/cinlan-clh-cinlan-security-poc-kb/model-experience/denied-poc-recording/kv-cache-effect:
+  en: 930ac34a13f92c71
+  zh: 849300ffe559a61e
+/cinlan-clh-cinlan-security-poc-kb/model-experience/a-refusal-the-evidence-gate-makes:
+  en: cdde9500d476585c
+  zh: cdde9500d476585c
+/cinlan-clh-cinlan-security-poc-kb/model-experience/a-refusal-the-evidence-gate-makes/what-the-model-sees:
+  en: 74be46d8429faee2
+  zh: 62f3378a3c5f2411
+/cinlan-clh-cinlan-security-poc-kb/model-experience/a-refusal-the-evidence-gate-makes/what-the-model-sees/refusal-of-a-use-without-observed-evidence:
+  en: a80afefafb80f10e
+  zh: a80afefafb80f10e
+/cinlan-clh-cinlan-security-poc-kb/model-experience/a-refusal-the-evidence-gate-makes/token-effect:
+  en: 4134ec7574e717ed
+  zh: 58709377402c0a36
+/cinlan-clh-cinlan-security-poc-kb/model-experience/a-refusal-the-evidence-gate-makes/kv-cache-effect:
+  en: a7144228922fee94
+  zh: ae9abcf98f361c47
+/cinlan-clh-cinlan-security-poc-kb/known-limitations-and-deferred-work:
+  en: 73dca48bbffbbc38
+  zh: 83d22923a0046490

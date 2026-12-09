@@ -44,7 +44,7 @@ describe('Shipped profile templates', () => {
   it('stack each mode bundle on base except the standalone minimal SDK', () => {
     expect(PROFILE_TEMPLATES).toEqual({
       acp: { bundles: ['@cinlan/clh-base', '@cinlan/clh-acp-app'] },
-      web: { bundles: ['@cinlan/clh-base', '@cinlan/clh-web-app'] },
+      web: { bundles: ['@cinlan/clh-base', '@cinlan/clh-web-app', '@cinlan/cinlan-account', '@cinlan/cinlan-security-bundle'] },
       headless: { bundles: ['@cinlan/clh-base', '@cinlan/clh-headless'] },
       sdk: { bundles: ['@cinlan/clh-base', '@cinlan/clh-sdk-app'] },
       'sdk-minimal': { bundles: ['@cinlan/clh-sdk-minimal'] },

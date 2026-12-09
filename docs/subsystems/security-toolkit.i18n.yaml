@@ -1,0 +1,13 @@
+# Bilingual-pair consistency record for security-toolkit.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/security-toolkit.md
+/security-research-toolchain:
+  en: 0cee26948fad5527
+  zh: cbef67e5922ebcee
+/security-research-toolchain/probe-and-preflight:
+  en: e8eabca2dcebc94c
+  zh: 8c2883e7fe5503ad
+/security-research-toolchain/decisions:
+  en: 2ae22f841a228402
+  zh: f7b254574e72e180

@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/cinlan/cinlan-security-range/README.md
+/:
+  en: ee98f4dcb3f9b648
+  zh: df5d1b22b8dbd9db
+/cinlan-clh-cinlan-security-range:
+  en: a009e07003abc5fb
+  zh: 15fb689d2f651956
+/cinlan-clh-cinlan-security-range/summary:
+  en: 0e081f472dbd5b6e
+  zh: 24450cd9f5f82603
+/cinlan-clh-cinlan-security-range/table-of-contents:
+  en: e1e3853e3c51be2b
+  zh: 48fca3abb8471942
+/cinlan-clh-cinlan-security-range/use-this-package:
+  en: af111dfec41f7f59
+  zh: 46e4015d9bcc9172
+/cinlan-clh-cinlan-security-range/use-this-package/deployment-knobs:
+  en: 2e9307664089cc9e
+  zh: 817170d7d67c9b88
+/cinlan-clh-cinlan-security-range/ledger-listings:
+  en: c0f066092b13fc83
+  zh: 50f25fbaa48df679
+/cinlan-clh-cinlan-security-range/report:
+  en: 8dcd424f331da539
+  zh: be01e02b06e394af
+/cinlan-clh-cinlan-security-range/model-experience:
+  en: 9f5d9b2db47f9141
+  zh: 0b4f67a7bf802f5f
+/cinlan-clh-cinlan-security-range/model-experience/kv-cache-effect:
+  en: 47f982e326fe77fd
+  zh: 1f599ee3f6fd1ecb
+/cinlan-clh-cinlan-security-range/known-limitations-and-deferred-work:
+  en: dd8d4900e9d49cb8
+  zh: 54a0282eecc1a72e

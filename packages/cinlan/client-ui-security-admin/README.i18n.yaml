@@ -1,0 +1,40 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/cinlan/client-ui-security-admin/README.md
+/:
+  en: 84baf70360d45d73
+  zh: 81d74d7d15437fa5
+/cinlan-clh-client-ui-security-admin:
+  en: 70778f9c27fcd6dc
+  zh: e2d446cc186ffcb9
+/cinlan-clh-client-ui-security-admin/summary:
+  en: fbe4d929292c06f5
+  zh: 1cbfeb557bd35d49
+/cinlan-clh-client-ui-security-admin/table-of-contents:
+  en: f204e894331ee1d6
+  zh: f204e894331ee1d6
+/cinlan-clh-client-ui-security-admin/use-this-package:
+  en: 71441cd5ae68829a
+  zh: 9644914c2a8a3bc2
+/cinlan-clh-client-ui-security-admin/settings-page:
+  en: be5b85d40a1c05be
+  zh: 4d7bb8c526c53ad7
+/cinlan-clh-client-ui-security-admin/orchestration-page:
+  en: 135e266bd4fac189
+  zh: 4d6d78d7b3d5df04
+/cinlan-clh-client-ui-security-admin/session-panel-section:
+  en: ad6a41ea22223d6a
+  zh: 38e034c9f2b28d70
+/cinlan-clh-client-ui-security-admin/environment-row:
+  en: e089c415d4644e97
+  zh: 6bc0f07f348906cf
+/cinlan-clh-client-ui-security-admin/model-experience:
+  en: afc346a240da778c
+  zh: 4278d2cc0840cff0
+/cinlan-clh-client-ui-security-admin/model-experience/kv-cache-effect:
+  en: 47f982e326fe77fd
+  zh: 35cc0863703a658c
+/cinlan-clh-client-ui-security-admin/known-limitations-and-deferred-work:
+  en: 6de9f25890ccf18c
+  zh: 7242cd813629fc13

@@ -1,0 +1,13 @@
+# Bilingual-pair consistency record for security-admin.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/security-admin.md
+/:
+  en: 9b1c073aebecaa5f
+  zh: a2f02d5cf0fddac9
+/security-research-settings:
+  en: b3bac142348e0b80
+  zh: 99b770a1be52a243
+/security-research-settings/settings-reads-and-writes:
+  en: 9a7d3a127a8e7bf4
+  zh: daba625655e93b73

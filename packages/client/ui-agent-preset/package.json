@@ -69,6 +69,7 @@
     "@cinlan/clh-client-ui-settings": "workspace:*",
     "@cinlan/clh-client-ui-slots": "workspace:*",
     "@cinlan/clh-client-ui-workspace": "workspace:*",
+    "@cinlan/clh-package-manifest": "workspace:*",
     "@cinlan/clh-session": "workspace:*",
     "@cinlan/clh-util-values": "workspace:*",
     "react": "^19.3.1",

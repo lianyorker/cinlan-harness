@@ -1,0 +1,83 @@
+{
+  "name": "@cinlan/clh-cinlan-security-backend",
+  "description": "Security research execution backends: the local and ssh-exec providers behind ctx.securityBackend and the guarded security_exec tool",
+  "version": "0.2.3-alpha.2",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lianyorker/cinlan-harness.git",
+    "directory": "packages/cinlan/cinlan-security-backend"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./session": {
+      "types": "./lib/types/session.d.ts",
+      "default": "./lib/session.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/session.js",
+    "lib/*.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "dependencies": {
+    "@cinlan/clh-cinlan-mcp-ssh": "workspace:*",
+    "@cinlan/clh-cinlan-security-scope": "workspace:*",
+    "@cinlan/clh-fs-ssh": "workspace:*",
+    "@cinlan/clh-sandbox": "workspace:*",
+    "@cinlan/clh-sandbox-policy": "workspace:*",
+    "@cinlan/clh-sandbox-ssh": "workspace:*",
+    "@cinlan/clh-session-projection": "workspace:*",
+    "@cinlan/clh-ssh": "workspace:*",
+    "@cinlan/clh-ssh-config": "workspace:*",
+    "@cinlan/clh-subprocess-ssh": "workspace:*",
+    "@cinlan/schemastery": "workspace:~"
+  },
+  "peerDependencies": {
+    "@cinlan/clh-error": "workspace:*",
+    "@cinlan/clh-tools": "workspace:*",
+    "@cinlan/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@cinlan/clh-cinlan-security-egress": "workspace:*",
+    "@cinlan/clh-cinlan-security-toolkit": "workspace:*",
+    "@cinlan/clh-agent": "workspace:*",
+    "@cinlan/clh-agent-loop": "workspace:*",
+    "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/clh-error": "workspace:*",
+    "@cinlan/clh-llm": "workspace:*",
+    "@cinlan/clh-session": "workspace:*",
+    "@cinlan/clh-session-projection": "workspace:*",
+    "@cinlan/clh-subprocess": "workspace:*",
+    "@cinlan/clh-subprocess-local": "workspace:*",
+    "@cinlan/clh-system-prompt": "workspace:*",
+    "@cinlan/clh-tool-registry-native": "workspace:*",
+    "@cinlan/clh-tool-testkit": "workspace:*",
+    "@cinlan/clh-tools": "workspace:*",
+    "@cinlan/cordis": "workspace:~",
+    "@cinlan/cordis-plugin-include": "workspace:~",
+    "@cinlan/cordis-plugin-loader": "workspace:~"
+  }
+}

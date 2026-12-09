@@ -1,0 +1,34 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib/types",
+    "tsBuildInfoFile": "lib/tsconfig.tsbuildinfo"
+  },
+  "files": [
+    "src/index.ts",
+    "src/types.ts",
+    "src/errors.ts",
+    "src/probe.ts"
+  ],
+  "references": [
+    {
+      "path": "../../../vendor/cordis"
+    },
+    {
+      "path": "../../../vendor/schemastery"
+    },
+    {
+      "path": "../../util/error"
+    },
+    {
+      "path": "../cinlan-security-scope"
+    },
+    {
+      "path": "../cinlan-security-backend"
+    },
+    {
+      "path": "../cinlan-security-egress"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for security-ledger.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/security-ledger.md
+/:
+  en: 2bc802e7f678a17a
+  zh: a66675b9e405b966
+/security-research-ledger:
+  en: 3b9696e4176a20cf
+  zh: 87500823cf1743a9
+/security-research-ledger/ledger-store:
+  en: 9f08f4f860a52cc3
+  zh: 0a4f522afbdfb376
+/security-research-ledger/ledger-and-findings:
+  en: ae7a8da33b182148
+  zh: 5d61675e236a6fcc

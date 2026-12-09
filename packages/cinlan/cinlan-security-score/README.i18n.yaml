@@ -1,0 +1,94 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/cinlan/cinlan-security-score/README.md
+/:
+  en: 27389664de3ce83a
+  zh: 3fbba0bd79fc0886
+/cinlan-clh-cinlan-security-score:
+  en: b63de4f915808a11
+  zh: feeac2da4ee2c127
+/cinlan-clh-cinlan-security-score/summary:
+  en: 21ae5215f09f3cb0
+  zh: d4ae56c616dc7c9a
+/cinlan-clh-cinlan-security-score/table-of-contents:
+  en: 14547e3aad4e1c1e
+  zh: 14547e3aad4e1c1e
+/cinlan-clh-cinlan-security-score/use-this-package:
+  en: 194672f8478a8315
+  zh: 9f52c7ef076fe62e
+/cinlan-clh-cinlan-security-score/use-this-package/deployment-knobs:
+  en: 37d6971e947844ab
+  zh: 7a2065eebe3b03cd
+/cinlan-clh-cinlan-security-score/score-points:
+  en: a9bca8cc5bf42400
+  zh: 7011fd3c7730c19b
+/cinlan-clh-cinlan-security-score/score-points/a-rule-code-no-point-carries:
+  en: 3fae56d05cd54c78
+  zh: 879b03ec5c15bc0b
+/cinlan-clh-cinlan-security-score/the-engine:
+  en: ae5e5af2ddf3bdc3
+  zh: af4c159aa411d279
+/cinlan-clh-cinlan-security-score/the-engine/g2-and-g8:
+  en: 57396898b4b3ca10
+  zh: 5da1ee99ec7ccf64
+/cinlan-clh-cinlan-security-score/evidence-and-the-acceptance-wording:
+  en: a1dd8dc070b571e0
+  zh: 7413b4f9dcf84c4e
+/cinlan-clh-cinlan-security-score/the-board:
+  en: 747ae5435b379d4b
+  zh: 707b990204da0dbc
+/cinlan-clh-cinlan-security-score/the-human-score:
+  en: fe6e684de62fd45e
+  zh: 064aace63c2f9506
+/cinlan-clh-cinlan-security-score/session-entry:
+  en: 0e3ade97fc12c2ca
+  zh: c4076adc65e4fd72
+/cinlan-clh-cinlan-security-score/model-experience:
+  en: 215e7ba838619b7b
+  zh: 215e7ba838619b7b
+/cinlan-clh-cinlan-security-score/model-experience/the-score-tools:
+  en: 2204b337ff7ff6d9
+  zh: 2204b337ff7ff6d9
+/cinlan-clh-cinlan-security-score/model-experience/the-score-tools/what-the-model-sees:
+  en: 462b2dd184b8bc7c
+  zh: 29d0d9ab00f2e7ad
+/cinlan-clh-cinlan-security-score/model-experience/the-score-tools/token-effect:
+  en: 17906f1dfdfe5aac
+  zh: ae018492c31de97e
+/cinlan-clh-cinlan-security-score/model-experience/the-score-tools/kv-cache-effect:
+  en: f9464f376f0508c5
+  zh: 2d9251c4d80dc0a8
+/cinlan-clh-cinlan-security-score/model-experience/denied-score-recording:
+  en: f7ea4870b7f0c2e1
+  zh: f7ea4870b7f0c2e1
+/cinlan-clh-cinlan-security-score/model-experience/denied-score-recording/what-the-model-sees:
+  en: f8ad7f478559af46
+  zh: ddde4d67a2436b29
+/cinlan-clh-cinlan-security-score/model-experience/denied-score-recording/what-the-model-sees/denial-reason-for-an-unauthorized-score-recording:
+  en: e9d4bcbc28b77676
+  zh: e9d4bcbc28b77676
+/cinlan-clh-cinlan-security-score/model-experience/denied-score-recording/token-effect:
+  en: c485eacf5208fe37
+  zh: 1d7f61875d52b331
+/cinlan-clh-cinlan-security-score/model-experience/denied-score-recording/kv-cache-effect:
+  en: 930ac34a13f92c71
+  zh: 4e428bfd949596b7
+/cinlan-clh-cinlan-security-score/model-experience/a-refusal-the-scoring-rules-make:
+  en: 77508a0975bc05f2
+  zh: 77508a0975bc05f2
+/cinlan-clh-cinlan-security-score/model-experience/a-refusal-the-scoring-rules-make/what-the-model-sees:
+  en: 65983c647f4808f5
+  zh: ca7ace709603058a
+/cinlan-clh-cinlan-security-score/model-experience/a-refusal-the-scoring-rules-make/what-the-model-sees/refusal-of-a-tier-that-is-not-in-the-point:
+  en: 8169ab83472d2c74
+  zh: 8169ab83472d2c74
+/cinlan-clh-cinlan-security-score/model-experience/a-refusal-the-scoring-rules-make/token-effect:
+  en: 4134ec7574e717ed
+  zh: a0494275799e5eee
+/cinlan-clh-cinlan-security-score/model-experience/a-refusal-the-scoring-rules-make/kv-cache-effect:
+  en: a7144228922fee94
+  zh: 890e4d5c32a50658
+/cinlan-clh-cinlan-security-score/known-limitations-and-deferred-work:
+  en: a7a0c6fb45856cab
+  zh: 93aa88d6e85813ea

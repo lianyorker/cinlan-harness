@@ -128,6 +128,18 @@ describe('the agent-preset roster store', () => {
     ])
   })
 
+  it('carries the built-in mark a preset published', async () => {
+    const controller = derivedController(fakeApi([
+      { id: 'security-research', isDefault: false, builtIn: true, name: '安全研究·指挥' },
+    ] as never))
+
+    await controller.load()
+
+    expect(controller.store.getSnapshot().options).toEqual([
+      { id: 'security-research', name: '安全研究·指挥', builtIn: true },
+    ])
+  })
+
   it('reports an empty roster as unavailable, not as an error', async () => {
     const controller = derivedController(fakeApi([]))
 

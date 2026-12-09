@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/cinlan/cinlan-security-finding/README.md
+/:
+  en: b8341bccb302487b
+  zh: ffda5f0f134bdf20
+/cinlan-clh-cinlan-security-finding:
+  en: 68ce21f249e0e553
+  zh: 8df37eb7fc5b8774
+/cinlan-clh-cinlan-security-finding/summary:
+  en: ee6c488bbcd0c2ff
+  zh: 6db1ea58dbb57053
+/cinlan-clh-cinlan-security-finding/table-of-contents:
+  en: bf9c2aa7b8a9c466
+  zh: 1bc49fe90a9947b8
+/cinlan-clh-cinlan-security-finding/use-this-package:
+  en: 56d1b606096027bb
+  zh: cf3bc883e59b3745
+/cinlan-clh-cinlan-security-finding/finding-tool:
+  en: 6da9a89924adbecd
+  zh: 32011adb545b1269
+/cinlan-clh-cinlan-security-finding/session-entry:
+  en: dc0c3509a263973e
+  zh: 0d38738cdbdbf483
+/cinlan-clh-cinlan-security-finding/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/cinlan-clh-cinlan-security-finding/model-experience/the-finding-tool:
+  en: 1bac87dbe67bdad8
+  zh: c652d23746ac7a31
+/cinlan-clh-cinlan-security-finding/model-experience/the-finding-tool/what-the-model-sees:
+  en: 8df7cf62da162edf
+  zh: f39b3925b63081a1
+/cinlan-clh-cinlan-security-finding/model-experience/the-finding-tool/token-effect:
+  en: f176858bf0195f51
+  zh: 559f052bad52c9c5
+/cinlan-clh-cinlan-security-finding/model-experience/the-finding-tool/kv-cache-effect:
+  en: 32cafb4f1ae71917
+  zh: df50a509f234ff19
+/cinlan-clh-cinlan-security-finding/model-experience/denied-finding-recording:
+  en: c9dd44dce0b269f7
+  zh: e0aec63efead5d62
+/cinlan-clh-cinlan-security-finding/model-experience/denied-finding-recording/what-the-model-sees:
+  en: f536af63b97fcdc9
+  zh: 713e7312e2b18fc5
+/cinlan-clh-cinlan-security-finding/model-experience/denied-finding-recording/what-the-model-sees/denial-reason-for-an-unauthorized-finding-recording:
+  en: 462bda102aeba5d6
+  zh: 14abdc47a62b297f
+/cinlan-clh-cinlan-security-finding/model-experience/denied-finding-recording/token-effect:
+  en: c485eacf5208fe37
+  zh: 255f6e8a2b3f63a6
+/cinlan-clh-cinlan-security-finding/model-experience/denied-finding-recording/kv-cache-effect:
+  en: 930ac34a13f92c71
+  zh: 7de047ff85c2c766
+/cinlan-clh-cinlan-security-finding/known-limitations-and-deferred-work:
+  en: cfd8da89ed8f12a6
+  zh: 2a51a7fee20e6693

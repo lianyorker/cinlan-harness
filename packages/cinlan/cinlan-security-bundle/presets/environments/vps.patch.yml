@@ -1,0 +1,71 @@
+# 环境模板 vps —— 这是一份模板，不是出厂默认。
+#
+# 出厂 bundle 只插入 14 行插件、零 config；本文件声明一台通过 ssh 到达的执行主机、
+# 出口探针端点和三个通用工具。它不会改变任何现有部署，除非你复制进自己的 profile patch 层。
+#
+# 怎么启用（二选一）：
+#   1. 复制：$CLH_HOME/profiles/<profile>/cordis.patch.yml 是顶层 YAML 数组（初始内容是 `[]`）。
+#      把 `[]` 换成下面所有以 "- id:" 开头的条目；文件里已有条目时，在数组内继续追加同级条目。
+#   2. 单次启动叠加：clh --profile <profile> --patch <本文件的绝对路径>
+# 改完必须重启该 profile（后端、工具、出口都是普通 Config，非 volatile）。
+#
+# 必须替换的占位（留着会在加载时失败或连不上）：
+#   - ssh.target：ssh_config 里的别名，或 user@host[:port]。
+#   - ssh.user / ssh.identityFile：留空则交给 OpenSSH 自己决定；identityFile 必须是
+#     远端可用的私钥路径，且不能以 "-" 开头。
+#   - ssh.hostKeyPolicy：strict（默认，只认 known_hosts 里的记录）或 accept-new
+#     （首次连接记录公钥，之后变了就拒）。生产环境建议 strict。
+#   - ssh.pin：最终主机必须给出的 SHA256 指纹（"SHA256:" 加 43 个 base64 字符）。
+#     填法：ssh-keyscan -t ed25519 <host> 2>/dev/null | ssh-keygen -lf - ，取输出里的
+#     SHA256 那一段。不想钉指纹就整行删掉，此时只信任 known_hosts 记录。
+#   - egressProbeUrls：至少一个 http(s) 端点，回答体恰好是一个 IP 地址（本机与远端
+#     各自去问，比较两者是否相同）。没有端点时远端后端的出口永远是 need-config，
+#     security_exec 一律拒绝。
+#
+# 启用后能做什么：
+#   - 设置 → Security research → Execution hosts and egress 列出 vps-exec 及其解析后的
+#     连接事实；Execution hosts and egress 卡片上的动作会重跑出口探针。
+#   - 出口守卫通过（远端出口地址与本机不同）后，security_exec 可以在 vps-exec 上跑
+#     已声明的工具，前提是有一份 scope 为 external、backends 含 vps-exec 的 grant
+#     （同目录 grants/external-vps.json）。
+#
+# 还差什么：
+#   - 远端必须真的装了 node / git / curl，否则 preflight 的 toolchain 是 blocked；
+#     远端没有 node 时还要覆盖 cinlan-security-egress 的 probeCommand（默认探针是
+#     node -e <脚本> <url>），例如 program: curl，args: ['-sS', '--fail']。
+#   - 远端主机的 host key 必须先在 known_hosts 里，或者用 accept-new / pin 之一。
+#   - 工具清单与 lab-local 相同；装了什么就加哪一行，见同目录 tool-catalog.md。
+
+- id: cinlan-security-backend
+  config:
+    backends:
+      - id: vps-exec
+        kind: ssh-exec
+        label: "VPS 执行主机（vps-exec）"
+        ssh:
+          target: "REPLACE_WITH_SSH_ALIAS_OR_USER_AT_HOST"
+          user: "REPLACE_WITH_SSH_USER"
+          identityFile: "REPLACE_WITH_ABSOLUTE_IDENTITY_FILE_PATH"
+          hostKeyPolicy: strict
+          pin: "SHA256:REPLACE_WITH_THE_43_CHAR_BASE64_FINGERPRINT"
+
+- id: cinlan-security-egress
+  config:
+    egressProbeUrls:
+      - "https://REPLACE_WITH_YOUR_OWN_ECHO_ENDPOINT"
+
+- id: cinlan-security-toolkit
+  config:
+    tools:
+      - name: node
+        probeArgv: ['{locator}', 'node']
+        versionArgv: ['node', '--version']
+        requiredFor: [recon]
+      - name: git
+        probeArgv: ['{locator}', 'git']
+        versionArgv: ['git', '--version']
+        requiredFor: [recon]
+      - name: curl
+        probeArgv: ['{locator}', 'curl']
+        versionArgv: ['curl', '--version']
+        requiredFor: [recon, scan]

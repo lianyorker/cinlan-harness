@@ -14,7 +14,7 @@
 # brand value-only edits <= 40, paired tests/docs uncapped but same-commit.
 
 .gitignore  # Cinlan: ignore .clh-build/ output dir alongside legacy .dsh-build/
-apps/cli/package.json  # Cinlan: workspace dep on @cinlan/cinlan-account so installations carry the bundle
+apps/cli/package.json  # Cinlan: workspace deps on the Cinlan bundles (@cinlan/cinlan-account, @cinlan/cinlan-security-bundle) so installations carry them
 pnpm-lock.yaml  # Cinlan: lockfile follows workspace dep additions (recurring, inherent to fork deps)
 # Git sidebar and task sources (docs/dev/git与任务来源-设计方案.md)
 packages/api/workspace-git/  # Cinlan: Host of the workspaceGit Remote namespace, placed beside the upstream api/workspace-files package
@@ -51,3 +51,223 @@ docs/module-graph.md  # Cinlan: regenerated after the removal and the new packag
 docs/module-graph.zh.md  # Cinlan: Chinese pair of docs/module-graph.md
 docs/dependency-catalog.json  # Cinlan: regenerated after the removal and the new packages
 packages/preset/agent-preset/skills/clh-doc/references/packages.md  # Cinlan: regenerated group list after the removal
+# Security research sidebar entry and engagement panel (M1)
+tsconfig.host.json  # Cinlan: host project references for cinlan-security-range and cinlan-security-bundle
+scripts/gen-cordis-catalog.ts  # Cinlan: subsystem page and type-ownership entries of the securityRange service
+scripts/gen-doc-graphs.ts  # Cinlan: seam-graph entry of the securityRange service
+docs/subsystems/security-range.md  # Cinlan: subsystem page of the securityRange service (the mcp-ssh page pattern)
+docs/subsystems/security-range.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-range.md
+docs/subsystems/security-range.i18n.yaml  # Cinlan: bilingual-pair record of docs/subsystems/security-range.md
+# Security research authorization scope guard (M2)
+tsconfig.base.json  # Cinlan: path aliases of cinlan-security-scope and its /session entry
+tsconfig.host.json  # Cinlan: host project reference for cinlan-security-scope
+scripts/product-package-policy.ts  # Cinlan: optional role for cinlan-security-scope
+scripts/gen-cordis-catalog.ts  # Cinlan: subsystem page and type-ownership entries of the securityScope service
+scripts/gen-doc-graphs.ts  # Cinlan: seam-graph entry of the securityScope service
+docs/subsystems/security-scope.md  # Cinlan: subsystem page of the securityScope service (the mcp-ssh page pattern)
+docs/subsystems/security-scope.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-scope.md
+docs/subsystems/security-scope.i18n.yaml  # Cinlan: bilingual-pair record of docs/subsystems/security-scope.md
+docs/config-catalog.md  # Cinlan: regenerated with the cinlan-security-scope Config and the security packages
+docs/config-catalog.zh.md  # Cinlan: Chinese pair of the regenerated config catalog
+docs/module-graph.md  # Cinlan: regenerated with the cinlan-security-scope package
+docs/module-graph.zh.md  # Cinlan: Chinese pair of docs/module-graph.md
+# Security research execution backends and the guarded security_exec tool (M3a)
+tsconfig.base.json  # Cinlan: path aliases of cinlan-security-backend, its /session entry, and the cinlan-mcp-ssh ssh-command subpath
+tsconfig.host.json  # Cinlan: host project reference for cinlan-security-backend
+scripts/product-package-policy.ts  # Cinlan: optional role for cinlan-security-backend
+scripts/package-dependency-policy.ts  # Cinlan: classifies the cinlan-mcp-ssh ssh-command and cinlan-security-scope session exports the backend imports
+scripts/gen-cordis-catalog.ts  # Cinlan: subsystem page and type-ownership entries of the securityBackend service
+scripts/gen-doc-graphs.ts  # Cinlan: seam-graph entry of the securityBackend service
+docs/subsystems/security-backend.md  # Cinlan: subsystem page of the securityBackend service (the mcp-ssh page pattern)
+docs/subsystems/security-backend.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-backend.md
+docs/subsystems/security-backend.i18n.yaml  # Cinlan: bilingual-pair record of docs/subsystems/security-backend.md
+docs/config-catalog.md  # Cinlan: regenerated with the cinlan-security-backend Config and the security packages
+docs/config-catalog.zh.md  # Cinlan: Chinese pair of the regenerated config catalog
+docs/module-graph.md  # Cinlan: regenerated with the cinlan-security-backend package
+docs/module-graph.zh.md  # Cinlan: Chinese pair of docs/module-graph.md
+pnpm-lock.yaml  # Cinlan: lockfile follows the workspace dependency of the new cinlan-security-backend package
+# Security research egress policy and toolchain (M3b)
+tsconfig.base.json  # Cinlan: path aliases of cinlan-security-egress and cinlan-security-toolkit
+tsconfig.host.json  # Cinlan: host project references for cinlan-security-egress and cinlan-security-toolkit
+scripts/product-package-policy.ts  # Cinlan: optional roles for cinlan-security-egress and cinlan-security-toolkit
+scripts/gen-cordis-catalog.ts  # Cinlan: subsystem pages and type-ownership entries of the securityEgress and securityToolkit services
+scripts/gen-doc-graphs.ts  # Cinlan: seam-graph entries of the securityEgress and securityToolkit services
+docs/subsystems/security-egress.md  # Cinlan: subsystem page of the securityEgress service (the mcp-ssh page pattern)
+docs/subsystems/security-egress.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-egress.md
+docs/subsystems/security-egress.i18n.yaml  # Cinlan: bilingual-pair record of docs/subsystems/security-egress.md
+docs/subsystems/security-toolkit.md  # Cinlan: subsystem page of the securityToolkit service (the mcp-ssh page pattern)
+docs/subsystems/security-toolkit.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-toolkit.md
+docs/subsystems/security-toolkit.i18n.yaml  # Cinlan: bilingual-pair record of docs/subsystems/security-toolkit.md
+docs/config-catalog.md  # Cinlan: regenerated with the cinlan-security-egress and cinlan-security-toolkit Config
+docs/config-catalog.zh.md  # Cinlan: Chinese pair of the regenerated config catalog
+docs/module-graph.md  # Cinlan: regenerated with the cinlan-security-egress and cinlan-security-toolkit packages
+docs/module-graph.zh.md  # Cinlan: Chinese pair of docs/module-graph.md
+pnpm-lock.yaml  # Cinlan: lockfile follows the workspace dependencies of the two new M3b packages
+# Security research SSH jump chains, file channel, and reverse forward (M3.5a)
+scripts/gen-cordis-catalog.ts  # Cinlan: type-ownership entries of the securityBackend chain, file-channel, and forward types
+docs/config-catalog.md  # Cinlan: regenerated with the cinlan-security-backend file-channel Config fields and chain types
+docs/config-catalog.zh.md  # Cinlan: Chinese pair of the regenerated config catalog
+# Security research helper channel and persistent terminal channel (M3.5b)
+scripts/gen-cordis-catalog.ts  # Cinlan: type-ownership entries of the securityBackend helper and terminal types
+docs/config-catalog.md  # Cinlan: regenerated with the cinlan-security-backend helper and terminal Config fields
+docs/config-catalog.zh.md  # Cinlan: Chinese pair of the regenerated config catalog
+# Security research host-tunnel egress: local tool plus ssh -D dynamic forward (M3.5c)
+scripts/gen-cordis-catalog.ts  # Cinlan: type-ownership entries of the securityBackend tunnel and proxy-policy types
+docs/config-catalog.md  # Cinlan: regenerated with the cinlan-security-backend tunnelTimeoutMs Config field and the cinlan-security-toolkit proxyArgs declaration field
+docs/config-catalog.zh.md  # Cinlan: Chinese pair of the regenerated config catalog
+docs/subsystems/security-backend.md  # Cinlan: the dynamic-forward tunnel and the tunnelBackend path of security_exec
+docs/subsystems/security-backend.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-backend.md
+docs/subsystems/security-egress.md  # Cinlan: the host-tunnel decision of the egress gate
+docs/subsystems/security-egress.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-egress.md
+docs/subsystems/security-toolkit.md  # Cinlan: the proxy-argument policy the toolchain service registers
+docs/subsystems/security-toolkit.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-toolkit.md
+# Security research shared ledger store, ledger, and findings (M4)
+tsconfig.base.json  # Cinlan: path aliases of cinlan-security-store, cinlan-security-ledger, cinlan-security-finding and their session entries
+tsconfig.host.json  # Cinlan: host project references for the three M4 packages
+scripts/product-package-policy.ts  # Cinlan: optional roles for the three M4 packages
+scripts/package-dependency-policy.ts  # Cinlan: classifies the parseHost export the ledger tools import from cinlan-security-scope
+scripts/gen-cordis-catalog.ts  # Cinlan: subsystem page and type-ownership entries of the securityStore, securityLedger, and securityFinding services
+scripts/gen-doc-graphs.ts  # Cinlan: seam-graph entries of the securityStore, securityLedger, and securityFinding services
+docs/subsystems/security-ledger.md  # Cinlan: subsystem page of the three M4 services
+docs/subsystems/security-ledger.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-ledger.md
+docs/subsystems/security-ledger.i18n.yaml  # Cinlan: bilingual-pair record of docs/subsystems/security-ledger.md
+docs/subsystems/security-range.md  # Cinlan: the securityRange page now lists the ledger it reads
+docs/subsystems/security-range.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-range.md
+docs/config-catalog.md  # Cinlan: regenerated with the three M4 Configs
+docs/config-catalog.zh.md  # Cinlan: Chinese pair of the regenerated config catalog
+docs/module-graph.md  # Cinlan: regenerated with the three M4 packages
+docs/module-graph.zh.md  # Cinlan: Chinese pair of docs/module-graph.md
+docs/tool-catalog.md  # Cinlan: regenerated with the four ledger tools and the security_finding_record tool
+scripts/verify-package-readme-model-experience.ts  # Cinlan: audited short Model Experience entries of the ledger store, the range listings, the browser panel, and the security bundle
+pnpm-lock.yaml  # Cinlan: lockfile follows the workspace dependencies of the three M4 packages
+# Security research evidence ledger, residual unknowns, and redaction (M5a)
+tsconfig.base.json  # Cinlan: path aliases of cinlan-security-evidence, its /session and /redact entries
+tsconfig.host.json  # Cinlan: host project reference for cinlan-security-evidence
+scripts/product-package-policy.ts  # Cinlan: optional role for cinlan-security-evidence
+scripts/gen-cordis-catalog.ts  # Cinlan: subsystem page and type-ownership entries of the securityEvidence service and its records
+scripts/gen-doc-graphs.ts  # Cinlan: seam-graph entry of the securityEvidence service
+docs/subsystems/security-evidence.md  # Cinlan: subsystem page of the securityEvidence service (the mcp-ssh page pattern)
+docs/subsystems/security-evidence.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-evidence.md
+docs/subsystems/security-evidence.i18n.yaml  # Cinlan: bilingual-pair record of docs/subsystems/security-evidence.md
+docs/subsystems/security-ledger.md  # Cinlan: the ledger page now lists the evidence tables the same database holds
+docs/subsystems/security-ledger.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-ledger.md
+docs/config-catalog.md  # Cinlan: regenerated with the cinlan-security-evidence Config
+docs/config-catalog.zh.md  # Cinlan: Chinese pair of the regenerated config catalog
+docs/module-graph.md  # Cinlan: regenerated with the cinlan-security-evidence package
+docs/module-graph.zh.md  # Cinlan: Chinese pair of docs/module-graph.md
+pnpm-lock.yaml  # Cinlan: lockfile follows the workspace dependencies of the cinlan-security-evidence package
+# Security research machine score, human score, and report extension (M5b)
+tsconfig.base.json  # Cinlan: path aliases of cinlan-security-score and its /session and /types entries
+tsconfig.host.json  # Cinlan: host project reference for cinlan-security-score
+scripts/product-package-policy.ts  # Cinlan: optional role for cinlan-security-score
+scripts/gen-cordis-catalog.ts  # Cinlan: subsystem page and type-ownership entries of the securityScore service and the score records
+scripts/gen-doc-graphs.ts  # Cinlan: seam-graph entry of the securityScore service and the widened store, range, and ledger notes
+docs/subsystems/security-score.md  # Cinlan: subsystem page of the securityScore service (the mcp-ssh page pattern)
+docs/subsystems/security-score.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-score.md
+docs/subsystems/security-score.i18n.yaml  # Cinlan: bilingual-pair record of docs/subsystems/security-score.md
+docs/config-catalog.md  # Cinlan: regenerated with the cinlan-security-score Config and the ledger report Config fields
+docs/config-catalog.zh.md  # Cinlan: Chinese pair of the regenerated config catalog
+docs/module-graph.md  # Cinlan: regenerated with the cinlan-security-score package
+docs/module-graph.zh.md  # Cinlan: Chinese pair of docs/module-graph.md
+docs/tool-catalog.md  # Cinlan: regenerated; the catalog follows the current tool descriptions
+docs/dependency-catalog.json  # Cinlan: regenerated after the new cinlan-security-score package
+pnpm-lock.yaml  # Cinlan: lockfile follows the workspace dependencies of the cinlan-security-score package
+# Security research POC knowledge base (M6)
+tsconfig.base.json  # Cinlan: path aliases of cinlan-security-poc-kb and its /session and /types entries
+tsconfig.host.json  # Cinlan: host project reference for cinlan-security-poc-kb
+scripts/product-package-policy.ts  # Cinlan: optional role for cinlan-security-poc-kb
+scripts/package-dependency-policy.ts  # Cinlan: classifies the redaction exports the POC knowledge base imports from the evidence ledger's public /redact subpath
+scripts/gen-cordis-catalog.ts  # Cinlan: subsystem page and type-ownership entries of the securityPocKb service and the POC records
+scripts/gen-doc-graphs.ts  # Cinlan: seam-graph entry of the securityPocKb service and the widened store and range notes
+docs/subsystems/security-poc-kb.md  # Cinlan: subsystem page of the securityPocKb service (the mcp-ssh page pattern)
+docs/subsystems/security-poc-kb.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-poc-kb.md
+docs/subsystems/security-poc-kb.i18n.yaml  # Cinlan: bilingual-pair record of docs/subsystems/security-poc-kb.md
+docs/config-catalog.md  # Cinlan: regenerated with the cinlan-security-poc-kb Config and the store's maxBodyBytes
+docs/config-catalog.zh.md  # Cinlan: Chinese pair of the regenerated config catalog
+docs/module-graph.md  # Cinlan: regenerated with the cinlan-security-poc-kb package
+docs/module-graph.zh.md  # Cinlan: Chinese pair of docs/module-graph.md
+docs/dependency-catalog.json  # Cinlan: regenerated after the new cinlan-security-poc-kb package
+pnpm-lock.yaml  # Cinlan: lockfile follows the workspace dependencies of the cinlan-security-poc-kb package
+# Security research presets and the six-role orchestration (M7)
+tsconfig.base.json  # Cinlan: generated path alias of cinlan-security-preset
+tsconfig.host.json  # Cinlan: host project reference for cinlan-security-preset
+scripts/product-package-policy.ts  # Cinlan: optional role for cinlan-security-preset
+apps/cli/tests/security-research-presets.e2e.ts  # Cinlan: keyless composition test of the six security-research presets over the shipped Web Loader
+docs/subsystems/security-preset.md  # Cinlan: subsystem page of the six security-research presets and their tool-subset guard
+docs/subsystems/security-preset.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-preset.md
+docs/subsystems/security-preset.i18n.yaml  # Cinlan: bilingual-pair record of docs/subsystems/security-preset.md
+docs/config-catalog.md  # Cinlan: regenerated with the cinlan-security-preset Config
+docs/config-catalog.zh.md  # Cinlan: Chinese pair of the regenerated config catalog
+docs/module-graph.md  # Cinlan: regenerated with the cinlan-security-preset package
+docs/module-graph.zh.md  # Cinlan: Chinese pair of docs/module-graph.md
+docs/dependency-catalog.json  # Cinlan: regenerated after the new cinlan-security-preset package
+pnpm-lock.yaml  # Cinlan: lockfile follows the workspace dependencies of the cinlan-security-preset package and the preset rows of the security bundle
+# Security research panel with seven read-only tabs, the report read, and the new-session control (M8a)
+docs/subsystems/security-range.md  # Cinlan: the page now lists the nine Remote methods and the seven panel tabs
+docs/subsystems/security-range.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-range.md
+docs/subsystems/security-range.i18n.yaml  # Cinlan: re-recorded bilingual-pair record of docs/subsystems/security-range.md
+docs/config-catalog.md  # Cinlan: regenerated with the cinlan-security-range maxReportBytes Config field
+docs/config-catalog.zh.md  # Cinlan: Chinese pair of the regenerated config catalog
+pnpm-lock.yaml  # Cinlan: lockfile follows the client-ui-security-range dev dependency on client-ui-workspace
+# Security research settings Host: the grant write path and the securityAdmin namespace (M8b-1)
+tsconfig.base.json  # Cinlan: path aliases of cinlan-security-admin, its /types entry, and the /types entries of scope, backend, egress, and toolkit
+tsconfig.host.json  # Cinlan: host project reference for cinlan-security-admin
+tsconfig.client.json  # Cinlan: client project reference for the cinlan-security-admin types face
+scripts/product-package-policy.ts  # Cinlan: optional role for cinlan-security-admin
+scripts/gen-cordis-catalog.ts  # Cinlan: subsystem page and type-ownership entries of the securityAdmin service
+scripts/gen-doc-graphs.ts  # Cinlan: seam-graph entry of the securityAdmin service
+docs/subsystems/security-admin.md  # Cinlan: subsystem page of the securityAdmin service (the mcp-ssh page pattern)
+docs/subsystems/security-admin.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-admin.md
+docs/subsystems/security-admin.i18n.yaml  # Cinlan: bilingual-pair record of docs/subsystems/security-admin.md
+docs/subsystems/security-scope.md  # Cinlan: the scope page now lists the three grant-store methods
+docs/subsystems/security-scope.zh.md  # Cinlan: Chinese pair of docs/subsystems/security-scope.md
+docs/config-catalog.md  # Cinlan: regenerated with the cinlan-security-admin package and its maxPresetSelections Config field
+docs/config-catalog.zh.md  # Cinlan: Chinese pair of the regenerated config catalog
+docs/module-graph.md  # Cinlan: regenerated with the cinlan-security-admin package
+docs/module-graph.zh.md  # Cinlan: Chinese pair of docs/module-graph.md
+docs/dependency-catalog.json  # Cinlan: regenerated after the new cinlan-security-admin package
+pnpm-lock.yaml  # Cinlan: lockfile follows the workspace dependency of the new cinlan-security-admin package
+# Security research settings surfaces: the Security settings group, the Session panel section, and the Environment row (M8b-2)
+tsconfig.base.json  # Cinlan: path alias of client-ui-security-admin
+tsconfig.client.json  # Cinlan: client project reference for client-ui-security-admin
+scripts/product-package-policy.ts  # Cinlan: optional role for client-ui-security-admin
+docs/config-catalog.md  # Cinlan: regenerated with the client-ui-security-admin package
+docs/config-catalog.zh.md  # Cinlan: Chinese pair of the regenerated config catalog
+docs/module-graph.md  # Cinlan: regenerated with the client-ui-security-admin package
+docs/module-graph.zh.md  # Cinlan: Chinese pair of docs/module-graph.md
+pnpm-lock.yaml  # Cinlan: lockfile follows the workspace dependencies of the new client-ui-security-admin package
+# Preset name and description accept LocalizedText, so the six security presets follow the interface language in the official menu and settings page (plan A)
+packages/preset/agent-preset-registry/src/definition.ts  # Cinlan: PresetDefinition name/description accept LocalizedText so the security presets follow the interface language in the official menu and settings page
+packages/preset/agent-preset-registry/src/types.ts  # Cinlan: the client-safe PresetDisplaySource, AgentPresetRow and AgentPresetDocument carry the same LocalizedText fields
+packages/preset/agent-preset-registry/src/preset.ts  # Cinlan: the roster row AgentPreset carries the same LocalizedText fields
+packages/preset/agent-preset-registry/src/display.ts  # Cinlan: presetDisplayText resolves a declared translation map through the caller's locale; a declared string stays verbatim
+packages/preset/agent-preset-registry/src/index.ts  # Cinlan: compositionInventory publishes a localized declaration in its English entry, because a Host reader has no locale
+packages/preset/agent-preset-registry/src/composition-inventory.ts  # Cinlan: documents the English-entry contract of the inventory name
+packages/preset/agent-preset-registry/package.json  # Cinlan: dev dependency on the package-manifest types that own LocalizedText
+packages/preset/agent-preset-registry/tsconfig.json  # Cinlan: project reference of the package-manifest types
+packages/preset/agent-preset-registry/tests/display.spec.ts  # Cinlan: covers the declared-translation path of presetDisplayText
+packages/preset/agent-preset-registry/tests/registry.spec.ts  # Cinlan: covers a localized declaration through list, read and the inventory
+packages/preset/agent-preset/src/index.ts  # Cinlan: the preset row schema accepts a literal or a translation map with a required English entry
+packages/preset/agent-preset/README.md  # Cinlan: the Config table states the literal-or-translations form of name and description
+packages/preset/agent-preset/README.zh.md  # Cinlan: Chinese pair of the Config table
+packages/client/ui-agent-preset/src/client/settings-store.ts  # Cinlan: the picker options carry LocalizedText
+packages/client/ui-agent-preset/src/client/section-store.ts  # Cinlan: the composition viewer titles a localized declaration in the active language
+packages/client/ui-agent-preset/src/client/AgentPresetSeat.tsx  # Cinlan: the chip resolves a declared translation map through the injected locale resolver
+packages/client/ui-agent-preset/src/client/AgentPresetLabel.tsx  # Cinlan: the header label resolves a declared translation map through the injected locale resolver
+packages/client/ui-agent-preset/src/client/AgentPresetSection.tsx  # Cinlan: the settings roster resolves a declared translation map through the injected locale resolver
+packages/client/ui-agent-preset/src/client/index.ts  # Cinlan: supplies the locale resolver to the three preset surfaces
+packages/client/ui-agent-preset/package.json  # Cinlan: dev dependency on the package-manifest types that own LocalizedText
+packages/client/ui-agent-preset/tsconfig.json  # Cinlan: project reference of the package-manifest types
+packages/client/ui-agent-preset/tests/components.client.spec.tsx  # Cinlan: covers a localized declaration in the chip
+packages/client/ui-agent-preset/tests/section.client.spec.tsx  # Cinlan: covers a localized declaration in the settings roster
+packages/client/ui-agent-preset/tests/section-store.client.spec.ts  # Cinlan: covers a localized viewer title
+# New-machine install experience: environment templates, grant templates, tool catalog, and the first-run guide
+docs/cookbook/security-research-first-run.md  # Cinlan: first-run tutorial of the security-research bundle (mount, environment template, grant, probe, drill, report export)
+docs/cookbook/security-research-first-run.zh.md  # Cinlan: Chinese pair of docs/cookbook/security-research-first-run.md
+docs/cookbook/security-research-first-run.i18n.yaml  # Cinlan: bilingual-pair record of docs/cookbook/security-research-first-run.md
+# Factory defaults: the two Cinlan bundles ship in the Web profile template, the default model selection names the relay, and a preset declaration can mark itself built-in
+packages/util/official-bundles/src/bundles.ts  # Cinlan: the web profile template layers @cinlan/cinlan-account and @cinlan/cinlan-security-bundle over the base and web-app bundles, so a new installation carries the relay route and the six security presets
+packages/util/official-bundles/tests/official-bundles.spec.ts  # Cinlan: the shipped-template expectation follows the web template above
+packages/preset/agent-preset/README.i18n.yaml  # Cinlan: re-recorded bilingual-pair record of the builtIn Config row in packages/preset/agent-preset/README.md
+packages/client/ui-agent-preset/tests/settings-store.client.spec.ts  # Cinlan: covers the built-in mark a roster row carries into the picker options
+# The registry, preset row, and roster sources of the builtIn mark are registered in the plan-A block above (LocalizedText fields); this round widens them with the mark.

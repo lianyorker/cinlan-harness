@@ -12,6 +12,7 @@ import { bindSnapshotSelector, responsiveHooks, type ResponsiveHookOptions } fro
 import { createSnapshotStore } from '@cinlan/clh-client-store'
 import type { SessionRetainInfo } from '@cinlan/clh-api-session-controller/client'
 import type { SessionId } from '@cinlan/clh-session/types'
+import type { LocalizedText } from '@cinlan/clh-package-manifest'
 import { AgentPresetLabel } from '../src/client/AgentPresetLabel.tsx'
 import type { AgentPresetLabelProps } from '../src/client/AgentPresetLabel.tsx'
 import { AgentPresetSeat } from '../src/client/AgentPresetSeat.tsx'
@@ -41,6 +42,9 @@ const SEAT_READY: AgentPresetSeatState = {
 }
 
 const useSessionRetainInfo = <Selected,>(selector: (value: undefined) => Selected): Selected => selector(undefined)
+
+/** The locale seat this spec renders in: Chinese for a declared translation map. */
+const zhText = (text: LocalizedText): string => typeof text === 'string' ? text : text.zh ?? text.en
 
 /** The runtime's own `{name}` substitution, so a test reads the shown text. */
 function translate(key: keyof typeof en, params?: Record<string, unknown>): string {
@@ -77,6 +81,7 @@ function renderSeat(
       ? useSessionRetainInfo
       : <Selected,>(selector: (value: SessionRetainInfo | undefined) => Selected) => selector(session.retainInfo),
     t: translate,
+    resolveText: zhText,
   } as AgentPresetSeatProps
   render(<AgentPresetSeat {...props} />)
   return { ...actions, developerTools, store }
@@ -98,6 +103,7 @@ function renderLabel(
     useSessions: bindSnapshotSelector(sessions),
     useAgentPresets: bindSnapshotSelector(store),
     t: (key: keyof typeof en) => en[key],
+    resolveText: zhText,
   } as unknown as AgentPresetLabelProps)} />)
   return { load, view }
 }
@@ -116,6 +122,15 @@ describe('the new-session chip', () => {
     expect(screen.queryByRole('menuitem', { name: /^Minimal mode/ }) !== null).toBe(enabled)
     fireEvent.click(screen.getByRole('menuitem', { name: /^Creator mode/ }))
     expect(actions.select).toHaveBeenCalledWith('cordis')
+  })
+
+  it('names a preset that publishes translations in the active language', () => {
+    renderSeat({ options: [{ id: 'security-research', name: { en: 'Security research commander', zh: '安全研究·指挥' }, description: { en: 'Checks authorization.', zh: '核对授权。' } }] })
+
+    fireEvent.click(screen.getByRole('button'))
+
+    expect(screen.getByRole('menuitem', { name: /^安全研究·指挥/ })).toBeTruthy()
+    expect(screen.getByText('核对授权。')).toBeTruthy()
   })
 
   it('keeps a named custom preset that overrides a development preset id', () => {

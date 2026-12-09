@@ -1,0 +1,18 @@
+# 安全研究授权范围
+
+[English](security-scope.md) | 中文
+
+一个 Host 服务回答安全研究工具调用是否被授权，一个会话入口在挂载它的 context 里执行这个答案。两者都不添加 prompt、工具 schema 或会话事件；被拒绝的调用就是一条普通的失败工具结果。
+
+## 授权存储与决策
+
+[`clh-cinlan-security-scope`](../../packages/cinlan/cinlan-security-scope/README.zh.md) 拥有 `ctx.securityScope`、`$CLH_HOME/security/grants` 下的授权存储，以及受守卫工具注册表。一条授权是一个文件 `<id>.json`，声明它的 `scope`、`targets`、`actions` 与 `window`，并可选地声明透传给执行后端的 `backends`、`proxyEntries`、`egressPolicy` 与 `evidencePolicy`；`evaluate()` 每次调用都列目录、读取最新的 `maxGrants` 个文件并逐条校验，所以授权绝不会陈旧。只有当某条授权的窗口包含评估时刻、其 actions 含该工具的动作、且某个 targets 条目覆盖该工具调用指明的目标时，调用才被放行。其余结果都带一个指出缺失条件的稳定错误码，每次决策在 Host 日志里记一行。`listGrants()`、`saveGrant(grant)` 与 `removeGrant(id)` 管理存储本身：保存按评估器自己的规则校验记录、原子写入并把目录读回，每次调用记一行 Host 日志；三个方法都不是模型工具。该服务自身不注册任何 `tools/pre-execute` 监听。
+
+## 会话入口
+
+[`clh-cinlan-security-scope/session`](../../packages/cinlan/cinlan-security-scope/README.zh.md#session-entry) 是函数插件，注入 `securityScope` 并在挂载它的 context 里注册一个 `tools/pre-execute` 监听。`tools/pre-execute` 的分发按 scope 过滤，所以挂在某个 Agent scope 里的监听只会收到该 Agent 的调用：没有挂载该入口的会话，所有工具照常运行。监听对未受守卫的调用委派，对服务拒绝的受守卫调用返回带面向模型理由的 deny，并在读存储之后重新检查调用方取消。没有任何出厂 profile 或 bundle 挂载它；由预设挂载。
+
+决策、授权与注册表类型随服务方法一起记录在包 README 里。
+
+<!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
+<!-- END GENERATED cordis-surface -->

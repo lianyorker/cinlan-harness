@@ -38,7 +38,7 @@ export interface AgentPresetCompositionRow {
 export interface AgentPresetComposition {
   /** Stable preset id. */
   readonly id: string
-  /** Display name the preset published. */
+  /** Display name the preset published; a localized declaration answers its English entry, because a Host reader has no locale. */
   readonly name?: string
   /** Whether a session naming no preset composes this one. */
   readonly isDefault: boolean

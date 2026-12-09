@@ -1,0 +1,99 @@
+# 环境模板 proxy-pool —— 这是一份模板，不是出厂默认。
+#
+# 声明一个带代理池的执行后端：命令在该后端上运行，但流量从池里选中的 SOCKS 入口离开。
+# 池的三个部分：entries（后端上已经在监听的 loopback SOCKS 端点）、wrapper（让命令
+# 走该入口的程序，例如 proxychains4）、confPath（后端上已经存在的 wrapper 配置路径
+# 模板，可选）。本服务不在后端上写任何文件。
+#
+# 怎么启用（二选一）：
+#   1. 复制：$CLH_HOME/profiles/<profile>/cordis.patch.yml 是顶层 YAML 数组（初始内容是 `[]`）。
+#      把 `[]` 换成下面所有以 "- id:" 开头的条目；文件里已有条目时，在数组内继续追加同级条目。
+#   2. 单次启动叠加：clh --profile <profile> --patch <本文件的绝对路径>
+# 改完必须重启该 profile。
+#
+# 必须替换的占位：
+#   - ssh.*：见 vps.patch.yml 的填法（target / user / identityFile / hostKeyPolicy / pin）。
+#   - proxy.entries[].endpoint：后端自己的 loopback 地址与端口，形如 127.0.0.1:1080；
+#     不是 loopback 的端点会在加载时被拒。
+#   - proxy.confPath：后端上已存在的 wrapper 配置路径模板，字面量 {entryId} 与 {entry}
+#     会被替换成选中入口的 id 与端点；wrapper 参数里的 {conf} 展开成它。
+#   - proxy.stageEntries：每个动作类（recon / scan / exploit / lateral）的默认入口，
+#     只能引用上面声明过的入口，且两个动作不能共用同一个入口。
+#   - egressProbeUrls 与 egressDnsProbe.name：见下。
+#
+# 出口的两道证明（缺一道，security_exec 就拒绝）：
+#   1. 入口地址必须既不同于本机、也不同于后端自己的出口地址（egressProbeUrls）。
+#   2. 名字解析必须证明发生在入口那一侧：egressDnsProbe 解析一个你自己掌握的 canary
+#      域名（不是目标），带入口与不带入口的答案必须不同；相同就证明不了，会被判 local
+#      并拒绝。argv 里的字面量 {name} 会被替换成 name。
+#
+# 启用后能做什么：
+#   - Execution hosts and egress 列出 pool-exec 及其代理池；Environment check 的
+#     proxy-pool 一项检查 wrapper 程序与 DNS 探针程序是否已声明、是否已安装。
+#   - 出口与 DNS 两道证明都通过后，security_exec 的命令会按「grant 的 proxyEntries 优先，
+#     其次后端 stageEntries」选入口并包一层 wrapper。
+#
+# 还差什么：
+#   - wrapper 程序与 DNS 探针程序必须同时声明成工具（下面 tools 里已经声明了
+#     proxychains4 与 dig），否则 proxy-pool 一项是 need-config。
+#   - wrapper 不能是 env / sh / bash / cmd / powershell 这类会设环境变量或自己解释命令行的
+#     程序，加载时会被拒。
+#   - grant 侧见同目录 grants/proxy-pool.json：它把动作类映射到入口，覆盖后端默认值。
+
+- id: cinlan-security-backend
+  config:
+    backends:
+      - id: pool-exec
+        kind: ssh-exec
+        label: "带代理池的执行主机（pool-exec）"
+        ssh:
+          target: "REPLACE_WITH_SSH_ALIAS_OR_USER_AT_HOST"
+          user: "REPLACE_WITH_SSH_USER"
+          identityFile: "REPLACE_WITH_ABSOLUTE_IDENTITY_FILE_PATH"
+          hostKeyPolicy: strict
+          pin: "SHA256:REPLACE_WITH_THE_43_CHAR_BASE64_FINGERPRINT"
+        proxy:
+          entries:
+            - id: pool-a
+              endpoint: "127.0.0.1:1080"
+              label: "REPLACE_WITH_POOL_A_LABEL"
+            - id: pool-b
+              endpoint: "127.0.0.1:1081"
+              label: "REPLACE_WITH_POOL_B_LABEL"
+          wrapper:
+            program: proxychains4
+            args: ['-q', '-f', '{conf}']
+          confPath: "/etc/proxychains/{entryId}.conf"
+          stageEntries:
+            recon: pool-a
+            scan: pool-b
+
+- id: cinlan-security-egress
+  config:
+    egressProbeUrls:
+      - "https://REPLACE_WITH_YOUR_OWN_ECHO_ENDPOINT"
+    egressDnsProbe:
+      name: "REPLACE_WITH_YOUR_OWN_CANARY_DOMAIN"
+      argv: ['dig', '+short', '{name}']
+
+- id: cinlan-security-toolkit
+  config:
+    tools:
+      - name: node
+        probeArgv: ['{locator}', 'node']
+        versionArgv: ['node', '--version']
+        requiredFor: [recon]
+      - name: git
+        probeArgv: ['{locator}', 'git']
+        versionArgv: ['git', '--version']
+        requiredFor: [recon]
+      - name: curl
+        probeArgv: ['{locator}', 'curl']
+        versionArgv: ['curl', '--version']
+        requiredFor: [recon, scan]
+      - name: proxychains4
+        probeArgv: ['{locator}', 'proxychains4']
+        requiredFor: []
+      - name: dig
+        probeArgv: ['{locator}', 'dig']
+        requiredFor: []

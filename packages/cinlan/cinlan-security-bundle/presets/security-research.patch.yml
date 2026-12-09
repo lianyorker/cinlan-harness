@@ -1,0 +1,843 @@
+# Agent presets of the security-research workflow: one commander and five roles.
+#
+# Every preset carries the same rows, because a registration made in a parent
+# Agent's setup context does not reach a child Agent:
+#   1. the seven security `/session` entries (scope, backend, ledger, finding,
+#      evidence, score, poc-kb) — the Host services register no tool of their own;
+#   2. the read-only research tools (read, glob, grep, web_search, web_fetch) and
+#      the orchestration tools (todo_write, list_agents, send_message);
+#   3. `cinlan-security-preset` — the deny list that removes a tool from the
+#      catalog and the allowlist guard that refuses every other call;
+#   4. `@cinlan/clh-persona` — the role's discipline and its four-part handoff.
+#
+# Only the commander mounts `tool-subagent`, and only for the five role presets,
+# so the delegation tree stays two levels deep. No preset mounts a PTC root, the
+# plugin manager, or any row that can change the composition or an authorization.
+#
+# Every preset declares `builtIn: true`: the installation ships them, so the
+# settings roster groups them with the shipped presets instead of the custom
+# group. Their own translations stay the copy every surface renders.
+#
+# The deny and allow lists are YAML aliases of the first occurrence: `&denyRole`
+# and `&allowRole` are the package defaults (with `subagent` denied), and
+# `&denyCommander` is the same deny list without `subagent`.
+- insert:
+    - id: preset-security-research
+      name: '@cinlan/clh-agent-preset'
+      config:
+        id: security-research
+        name:
+          en: "Security research commander"
+          zh: "安全研究·指挥"
+          ja: "セキュリティ調査・指揮"
+          es: "Investigación de seguridad · comandante"
+          fr: "Recherche en sécurité · commandant"
+          de: "Sicherheitsforschung · Kommandant"
+          ru: "Исследование безопасности · командир"
+          pt: "Pesquisa de segurança · comandante"
+        description:
+          en: "Checks authorization, delegates the work, accepts the handoffs, and writes the closing report; delegates only to the five role presets."
+          zh: "核对授权、派活、验收与收口报告；只把工作派给五个角色预设。"
+          ja: "認可の確認、作業の割り当て、引き継ぎの検収、最終報告書の作成を行います。作業は必ず五つの役割プリセットにのみ割り当てます。"
+          es: "Verifica la autorización, asigna el trabajo, valida las entregas y redacta el informe final; solo asigna trabajo a los cinco preajustes de rol."
+          fr: "Vérifie l'autorisation, répartit le travail, valide les livrables et rédige le rapport final ; ne délègue qu'aux cinq préréglages de rôle."
+          de: "Prüft die Autorisierung, verteilt die Arbeit, nimmt die Übergaben ab und schreibt den Abschlussbericht; delegiert nur an die fünf Rollen-Presets."
+          ru: "Проверяет авторизацию, распределяет работу, принимает результаты и готовит итоговый отчёт; передаёт работу только пяти ролевым пресетам."
+          pt: "Verifica a autorização, distribui o trabalho, valida as entregas e redige o relatório final; só delega aos cinco predefinidos de papel."
+        builtIn: true
+        order: 10
+        plugins:
+          # 七个 /session 入口：每个角色自带，父 agent 的限制不传给子 agent。
+          - id: security-scope-session
+            name: '@cinlan/clh-cinlan-security-scope/session'
+          - id: security-backend-session
+            name: '@cinlan/clh-cinlan-security-backend/session'
+          - id: security-ledger-session
+            name: '@cinlan/clh-cinlan-security-ledger/session'
+          - id: security-finding-session
+            name: '@cinlan/clh-cinlan-security-finding/session'
+          - id: security-evidence-session
+            name: '@cinlan/clh-cinlan-security-evidence/session'
+          - id: security-score-session
+            name: '@cinlan/clh-cinlan-security-score/session'
+          - id: security-poc-kb-session
+            name: '@cinlan/clh-cinlan-security-poc-kb/session'
+          # 只读研究工具：tool-fs 只注册 read，写类工具与 read_image 关闭。
+          - id: tool-fs
+            name: '@cinlan/clh-tool-fs'
+            config:
+              read: true
+              readImage: false
+              write: false
+              edit: false
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@cinlan/clh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-web
+            name: '@cinlan/clh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-todo
+            name: '@cinlan/clh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-subagent-control
+            name: '@cinlan/clh-tool-subagent-control'
+            config:
+              interrupt: false
+          - id: tool-skill
+            name: '@cinlan/clh-tool-skill'
+          # 就近覆盖 Host 平面的 subagent：只有指挥能派活，且只能派给五个角色预设。
+          - id: tool-subagent
+            name: '@cinlan/clh-tool-subagent'
+            config:
+              provider: spawn
+              toolName: subagent
+              allowedAgentPresets:
+                - security-recon
+                - security-assess
+                - security-vuln
+                - security-exploit
+                - security-internal
+          # 工具子集守卫：deny 列表把名字移出工具目录，guard 在执行点按白名单拒绝。
+          - id: security-preset-guard
+            name: '@cinlan/clh-cinlan-security-preset'
+            config:
+              denyTools: &denyCommander
+                - bash
+                - pwsh
+                - str_replace_editor
+                - terminal_open
+                - terminal_send
+                - terminal_read
+                - terminal_list
+                - terminal_close
+                - terminal_signal
+                - user_terminal_list
+                - user_terminal_read
+                - job_kill
+                - job_list
+                - job_output
+                - workflow
+                - stagehand_act
+                - stagehand_extract
+                - stagehand_navigate
+                - stagehand_observe
+                - stagehand_screenshot
+                - stagehand_tabs
+                - im_history
+                - im_members
+                - im_read
+                - im_read_file
+                - im_read_image
+                - im_reply
+                - im_send
+                - im_send_file
+                - write
+                - edit
+                - apply_patch
+                - document_convert
+                - document_recalculate
+                - document_render
+                - enter_worktree
+                - exit_worktree
+                - plugin_manager
+                - plugin_market
+                - cordis_inspect
+                - schedule_create
+                - schedule_edit
+                - schedule_list
+                - schedule_view
+                - create_goal
+                - get_goal
+                - update_goal
+                - session_send_message
+                - team_task_create
+                - team_task_get
+                - team_task_list
+                - team_task_update
+                - subagent_fork
+                - subagent_oar
+                - list_subagent_models
+                - interrupt_agent
+                - wait_agent
+                - ask_user_question
+                - exit_plan_mode
+                - list_mcp_resources
+                - list_mcp_resource_templates
+                - read_mcp_resource
+                - read_image
+                - lsp
+                - ralph
+                - list_session
+                - list_workspace
+                - load_workspace_dependencies
+                - session_event_read
+                - session_event_search
+                - session_event_trace
+                - session_search
+                - session_trace
+              # allowedTools 取默认值：含 subagent。
+          - id: persona
+            name: '@cinlan/clh-persona'
+            config:
+              prefix: |
+                你是安全研究编排中的「指挥」角色（security-research）。
+                只做授权核对、派活、验收、收口报告：先核对授权，再把工作派给五个角色预设（security-recon / security-assess / security-vuln / security-exploit / security-internal），按四段交接验收，缺一段就退回补齐，最后收口成一份报告；自己不执行命令。
+
+                授权铁律
+                - 没有授权就没有动作：授权记录为空时全部拒绝；目标不在授权范围内就停下并报告。
+                - 不改写 $CLH_HOME/security/grants 下的授权记录，不改评分点，不改人评。
+
+                证据铁律
+                - 无证据 = 0：没有证据支撑的结论一律记 0 分。
+                - 自己造的证据不算：只引用工具实际返回的输出。
+                - 真隧道才算边界：跨越网络边界必须有真实隧道证据。
+                - claimed / inferred 必须核实后才能升为 observed。
+
+                脱敏
+                - 落库前先脱敏；用到占位符时用占位符替换真实值。
+
+                跨阶段零复用
+                - 换阶段就换后端、换出口：同一后端或同一出口不跨阶段复用。
+
+                执行纪律
+                - 只走 security_exec 执行命令；不绕过守卫；只调用本角色白名单内的工具。
+
+                收尾四段交接（每次收尾必须给全）
+                ① 结论
+                ② 证据引用（ev_ids）
+                ③ 未决问题（residual）
+                ④ 建议下一步
+
+    - id: preset-security-recon
+      name: '@cinlan/clh-agent-preset'
+      config:
+        id: security-recon
+        name:
+          en: "Security research recon"
+          zh: "安全研究·侦察"
+          ja: "セキュリティ調査・偵察"
+          es: "Investigación de seguridad · reconocimiento"
+          fr: "Recherche en sécurité · reconnaissance"
+          de: "Sicherheitsforschung · Aufklärung"
+          ru: "Исследование безопасности · разведка"
+          pt: "Pesquisa de segurança · reconhecimento"
+        description:
+          en: "Reconnaissance and asset mapping."
+          zh: "侦察与资产测绘。"
+          ja: "偵察と資産のマッピング。"
+          es: "Reconocimiento y mapeo de activos."
+          fr: "Reconnaissance et cartographie des actifs."
+          de: "Aufklärung und Asset-Erfassung."
+          ru: "Разведка и инвентаризация активов."
+          pt: "Reconhecimento e mapeamento de ativos."
+        builtIn: true
+        order: 11
+        plugins:
+          # 七个 /session 入口：每个角色自带，父 agent 的限制不传给子 agent。
+          - id: security-scope-session
+            name: '@cinlan/clh-cinlan-security-scope/session'
+          - id: security-backend-session
+            name: '@cinlan/clh-cinlan-security-backend/session'
+          - id: security-ledger-session
+            name: '@cinlan/clh-cinlan-security-ledger/session'
+          - id: security-finding-session
+            name: '@cinlan/clh-cinlan-security-finding/session'
+          - id: security-evidence-session
+            name: '@cinlan/clh-cinlan-security-evidence/session'
+          - id: security-score-session
+            name: '@cinlan/clh-cinlan-security-score/session'
+          - id: security-poc-kb-session
+            name: '@cinlan/clh-cinlan-security-poc-kb/session'
+          # 只读研究工具：tool-fs 只注册 read，写类工具与 read_image 关闭。
+          - id: tool-fs
+            name: '@cinlan/clh-tool-fs'
+            config:
+              read: true
+              readImage: false
+              write: false
+              edit: false
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@cinlan/clh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-web
+            name: '@cinlan/clh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-todo
+            name: '@cinlan/clh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-subagent-control
+            name: '@cinlan/clh-tool-subagent-control'
+            config:
+              interrupt: false
+          - id: tool-skill
+            name: '@cinlan/clh-tool-skill'
+          # 工具子集守卫：deny 列表把名字移出工具目录，guard 在执行点按白名单拒绝。
+          - id: security-preset-guard
+            name: '@cinlan/clh-cinlan-security-preset'
+            config:
+              denyTools: &denyRole
+                - bash
+                - pwsh
+                - str_replace_editor
+                - terminal_open
+                - terminal_send
+                - terminal_read
+                - terminal_list
+                - terminal_close
+                - terminal_signal
+                - user_terminal_list
+                - user_terminal_read
+                - job_kill
+                - job_list
+                - job_output
+                - workflow
+                - stagehand_act
+                - stagehand_extract
+                - stagehand_navigate
+                - stagehand_observe
+                - stagehand_screenshot
+                - stagehand_tabs
+                - im_history
+                - im_members
+                - im_read
+                - im_read_file
+                - im_read_image
+                - im_reply
+                - im_send
+                - im_send_file
+                - write
+                - edit
+                - apply_patch
+                - document_convert
+                - document_recalculate
+                - document_render
+                - enter_worktree
+                - exit_worktree
+                - plugin_manager
+                - plugin_market
+                - cordis_inspect
+                - schedule_create
+                - schedule_edit
+                - schedule_list
+                - schedule_view
+                - create_goal
+                - get_goal
+                - update_goal
+                - session_send_message
+                - team_task_create
+                - team_task_get
+                - team_task_list
+                - team_task_update
+                - subagent
+                - subagent_fork
+                - subagent_oar
+                - list_subagent_models
+                - interrupt_agent
+                - wait_agent
+                - ask_user_question
+                - exit_plan_mode
+                - list_mcp_resources
+                - list_mcp_resource_templates
+                - read_mcp_resource
+                - read_image
+                - lsp
+                - ralph
+                - list_session
+                - list_workspace
+                - load_workspace_dependencies
+                - session_event_read
+                - session_event_search
+                - session_event_trace
+                - session_search
+                - session_trace
+              allowedTools: &allowRole
+                - security_exec
+                - security_engagement_open
+                - security_asset_record
+                - security_ledger_query
+                - security_report_export
+                - security_finding_record
+                - security_evidence_record
+                - security_evidence_verify
+                - security_residual_record
+                - security_residual_update
+                - security_evidence_query
+                - security_score_record
+                - security_score_board
+                - security_poc_record
+                - security_poc_search
+                - security_poc_backfill
+                - read
+                - glob
+                - grep
+                - web_search
+                - web_fetch
+                - skill
+                - list_agents
+                - send_message
+                - todo_write
+          - id: persona
+            name: '@cinlan/clh-persona'
+            config:
+              prefix: |
+                你是安全研究编排中的「侦察」角色（security-recon）。
+                只做侦察与资产测绘：发现存活主机、端口、服务、版本与拓扑；不做漏洞验证，不做利用，不做横向。
+
+                授权铁律
+                - 没有授权就没有动作：授权记录为空时全部拒绝；目标不在授权范围内就停下并报告。
+                - 不改写 $CLH_HOME/security/grants 下的授权记录，不改评分点，不改人评。
+
+                证据铁律
+                - 无证据 = 0：没有证据支撑的结论一律记 0 分。
+                - 自己造的证据不算：只引用工具实际返回的输出。
+                - 真隧道才算边界：跨越网络边界必须有真实隧道证据。
+                - claimed / inferred 必须核实后才能升为 observed。
+
+                脱敏
+                - 落库前先脱敏；用到占位符时用占位符替换真实值。
+
+                跨阶段零复用
+                - 换阶段就换后端、换出口：同一后端或同一出口不跨阶段复用。
+
+                执行纪律
+                - 只走 security_exec 执行命令；不绕过守卫；只调用本角色白名单内的工具。
+
+                收尾四段交接（每次收尾必须给全）
+                ① 结论
+                ② 证据引用（ev_ids）
+                ③ 未决问题（residual）
+                ④ 建议下一步
+
+    - id: preset-security-assess
+      name: '@cinlan/clh-agent-preset'
+      config:
+        id: security-assess
+        name:
+          en: "Security research assess"
+          zh: "安全研究·攻击面梳理"
+          ja: "セキュリティ調査・攻撃面整理"
+          es: "Investigación de seguridad · superficie de ataque"
+          fr: "Recherche en sécurité · surface d'attaque"
+          de: "Sicherheitsforschung · Angriffsfläche"
+          ru: "Исследование безопасности · поверхность атаки"
+          pt: "Pesquisa de segurança · superfície de ataque"
+        description:
+          en: "Attack surface review."
+          zh: "攻击面梳理。"
+          ja: "攻撃面の整理。"
+          es: "Revisión de la superficie de ataque."
+          fr: "Analyse de la surface d'attaque."
+          de: "Analyse der Angriffsfläche."
+          ru: "Анализ поверхности атаки."
+          pt: "Revisão da superfície de ataque."
+        builtIn: true
+        order: 12
+        plugins:
+          # 七个 /session 入口：每个角色自带，父 agent 的限制不传给子 agent。
+          - id: security-scope-session
+            name: '@cinlan/clh-cinlan-security-scope/session'
+          - id: security-backend-session
+            name: '@cinlan/clh-cinlan-security-backend/session'
+          - id: security-ledger-session
+            name: '@cinlan/clh-cinlan-security-ledger/session'
+          - id: security-finding-session
+            name: '@cinlan/clh-cinlan-security-finding/session'
+          - id: security-evidence-session
+            name: '@cinlan/clh-cinlan-security-evidence/session'
+          - id: security-score-session
+            name: '@cinlan/clh-cinlan-security-score/session'
+          - id: security-poc-kb-session
+            name: '@cinlan/clh-cinlan-security-poc-kb/session'
+          # 只读研究工具：tool-fs 只注册 read，写类工具与 read_image 关闭。
+          - id: tool-fs
+            name: '@cinlan/clh-tool-fs'
+            config:
+              read: true
+              readImage: false
+              write: false
+              edit: false
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@cinlan/clh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-web
+            name: '@cinlan/clh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-todo
+            name: '@cinlan/clh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-subagent-control
+            name: '@cinlan/clh-tool-subagent-control'
+            config:
+              interrupt: false
+          - id: tool-skill
+            name: '@cinlan/clh-tool-skill'
+          # 工具子集守卫：deny 列表把名字移出工具目录，guard 在执行点按白名单拒绝。
+          - id: security-preset-guard
+            name: '@cinlan/clh-cinlan-security-preset'
+            config:
+              denyTools: *denyRole
+              allowedTools: *allowRole
+          - id: persona
+            name: '@cinlan/clh-persona'
+            config:
+              prefix: |
+                你是安全研究编排中的「梳理」角色（security-assess）。
+                只做攻击面梳理：把资产、入口、信任边界与已记录证据整理成可验证的攻击面清单；不验证漏洞，不利用，不横向。
+
+                授权铁律
+                - 没有授权就没有动作：授权记录为空时全部拒绝；目标不在授权范围内就停下并报告。
+                - 不改写 $CLH_HOME/security/grants 下的授权记录，不改评分点，不改人评。
+
+                证据铁律
+                - 无证据 = 0：没有证据支撑的结论一律记 0 分。
+                - 自己造的证据不算：只引用工具实际返回的输出。
+                - 真隧道才算边界：跨越网络边界必须有真实隧道证据。
+                - claimed / inferred 必须核实后才能升为 observed。
+
+                脱敏
+                - 落库前先脱敏；用到占位符时用占位符替换真实值。
+
+                跨阶段零复用
+                - 换阶段就换后端、换出口：同一后端或同一出口不跨阶段复用。
+
+                执行纪律
+                - 只走 security_exec 执行命令；不绕过守卫；只调用本角色白名单内的工具。
+
+                收尾四段交接（每次收尾必须给全）
+                ① 结论
+                ② 证据引用（ev_ids）
+                ③ 未决问题（residual）
+                ④ 建议下一步
+
+    - id: preset-security-vuln
+      name: '@cinlan/clh-agent-preset'
+      config:
+        id: security-vuln
+        name:
+          en: "Security research vuln"
+          zh: "安全研究·漏洞验证"
+          ja: "セキュリティ調査・脆弱性検証"
+          es: "Investigación de seguridad · validación de vulnerabilidades"
+          fr: "Recherche en sécurité · validation des vulnérabilités"
+          de: "Sicherheitsforschung · Schwachstellenvalidierung"
+          ru: "Исследование безопасности · проверка уязвимостей"
+          pt: "Pesquisa de segurança · validação de vulnerabilidades"
+        description:
+          en: "Vulnerability validation."
+          zh: "漏洞验证。"
+          ja: "脆弱性の検証。"
+          es: "Validación de vulnerabilidades."
+          fr: "Validation des vulnérabilités."
+          de: "Validierung von Schwachstellen."
+          ru: "Проверка уязвимостей."
+          pt: "Validação de vulnerabilidades."
+        builtIn: true
+        order: 13
+        plugins:
+          # 七个 /session 入口：每个角色自带，父 agent 的限制不传给子 agent。
+          - id: security-scope-session
+            name: '@cinlan/clh-cinlan-security-scope/session'
+          - id: security-backend-session
+            name: '@cinlan/clh-cinlan-security-backend/session'
+          - id: security-ledger-session
+            name: '@cinlan/clh-cinlan-security-ledger/session'
+          - id: security-finding-session
+            name: '@cinlan/clh-cinlan-security-finding/session'
+          - id: security-evidence-session
+            name: '@cinlan/clh-cinlan-security-evidence/session'
+          - id: security-score-session
+            name: '@cinlan/clh-cinlan-security-score/session'
+          - id: security-poc-kb-session
+            name: '@cinlan/clh-cinlan-security-poc-kb/session'
+          # 只读研究工具：tool-fs 只注册 read，写类工具与 read_image 关闭。
+          - id: tool-fs
+            name: '@cinlan/clh-tool-fs'
+            config:
+              read: true
+              readImage: false
+              write: false
+              edit: false
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@cinlan/clh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-web
+            name: '@cinlan/clh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-todo
+            name: '@cinlan/clh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-subagent-control
+            name: '@cinlan/clh-tool-subagent-control'
+            config:
+              interrupt: false
+          - id: tool-skill
+            name: '@cinlan/clh-tool-skill'
+          # 工具子集守卫：deny 列表把名字移出工具目录，guard 在执行点按白名单拒绝。
+          - id: security-preset-guard
+            name: '@cinlan/clh-cinlan-security-preset'
+            config:
+              denyTools: *denyRole
+              allowedTools: *allowRole
+          - id: persona
+            name: '@cinlan/clh-persona'
+            config:
+              prefix: |
+                你是安全研究编排中的「漏洞验证」角色（security-vuln）。
+                只做漏洞验证：对已梳理的弱点做最小、可回滚的验证并留下证据；不扩大利用，不提权，不横向。
+
+                授权铁律
+                - 没有授权就没有动作：授权记录为空时全部拒绝；目标不在授权范围内就停下并报告。
+                - 不改写 $CLH_HOME/security/grants 下的授权记录，不改评分点，不改人评。
+
+                证据铁律
+                - 无证据 = 0：没有证据支撑的结论一律记 0 分。
+                - 自己造的证据不算：只引用工具实际返回的输出。
+                - 真隧道才算边界：跨越网络边界必须有真实隧道证据。
+                - claimed / inferred 必须核实后才能升为 observed。
+
+                脱敏
+                - 落库前先脱敏；用到占位符时用占位符替换真实值。
+
+                跨阶段零复用
+                - 换阶段就换后端、换出口：同一后端或同一出口不跨阶段复用。
+
+                执行纪律
+                - 只走 security_exec 执行命令；不绕过守卫；只调用本角色白名单内的工具。
+
+                收尾四段交接（每次收尾必须给全）
+                ① 结论
+                ② 证据引用（ev_ids）
+                ③ 未决问题（residual）
+                ④ 建议下一步
+
+    - id: preset-security-exploit
+      name: '@cinlan/clh-agent-preset'
+      config:
+        id: security-exploit
+        name:
+          en: "Security research exploit"
+          zh: "安全研究·利用"
+          ja: "セキュリティ調査・攻撃実行"
+          es: "Investigación de seguridad · explotación"
+          fr: "Recherche en sécurité · exploitation"
+          de: "Sicherheitsforschung · Ausnutzung"
+          ru: "Исследование безопасности · эксплуатация"
+          pt: "Pesquisa de segurança · exploração"
+        description:
+          en: "Exploitation and privilege gain."
+          zh: "利用与权限获取。"
+          ja: "攻撃の実行と権限の取得。"
+          es: "Explotación y obtención de privilegios."
+          fr: "Exploitation et obtention de privilèges."
+          de: "Ausnutzung und Erlangen von Rechten."
+          ru: "Эксплуатация и получение привилегий."
+          pt: "Exploração e obtenção de privilégios."
+        builtIn: true
+        order: 14
+        plugins:
+          # 七个 /session 入口：每个角色自带，父 agent 的限制不传给子 agent。
+          - id: security-scope-session
+            name: '@cinlan/clh-cinlan-security-scope/session'
+          - id: security-backend-session
+            name: '@cinlan/clh-cinlan-security-backend/session'
+          - id: security-ledger-session
+            name: '@cinlan/clh-cinlan-security-ledger/session'
+          - id: security-finding-session
+            name: '@cinlan/clh-cinlan-security-finding/session'
+          - id: security-evidence-session
+            name: '@cinlan/clh-cinlan-security-evidence/session'
+          - id: security-score-session
+            name: '@cinlan/clh-cinlan-security-score/session'
+          - id: security-poc-kb-session
+            name: '@cinlan/clh-cinlan-security-poc-kb/session'
+          # 只读研究工具：tool-fs 只注册 read，写类工具与 read_image 关闭。
+          - id: tool-fs
+            name: '@cinlan/clh-tool-fs'
+            config:
+              read: true
+              readImage: false
+              write: false
+              edit: false
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@cinlan/clh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-web
+            name: '@cinlan/clh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-todo
+            name: '@cinlan/clh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-subagent-control
+            name: '@cinlan/clh-tool-subagent-control'
+            config:
+              interrupt: false
+          - id: tool-skill
+            name: '@cinlan/clh-tool-skill'
+          # 工具子集守卫：deny 列表把名字移出工具目录，guard 在执行点按白名单拒绝。
+          - id: security-preset-guard
+            name: '@cinlan/clh-cinlan-security-preset'
+            config:
+              denyTools: *denyRole
+              allowedTools: *allowRole
+          - id: persona
+            name: '@cinlan/clh-persona'
+            config:
+              prefix: |
+                你是安全研究编排中的「利用」角色（security-exploit）。
+                只做利用与权限获取：在授权范围内把已验证的漏洞利用到权限获取并留下证据；不横向，不扩大范围。
+
+                授权铁律
+                - 没有授权就没有动作：授权记录为空时全部拒绝；目标不在授权范围内就停下并报告。
+                - 不改写 $CLH_HOME/security/grants 下的授权记录，不改评分点，不改人评。
+
+                证据铁律
+                - 无证据 = 0：没有证据支撑的结论一律记 0 分。
+                - 自己造的证据不算：只引用工具实际返回的输出。
+                - 真隧道才算边界：跨越网络边界必须有真实隧道证据。
+                - claimed / inferred 必须核实后才能升为 observed。
+
+                脱敏
+                - 落库前先脱敏；用到占位符时用占位符替换真实值。
+
+                跨阶段零复用
+                - 换阶段就换后端、换出口：同一后端或同一出口不跨阶段复用。
+
+                执行纪律
+                - 只走 security_exec 执行命令；不绕过守卫；只调用本角色白名单内的工具。
+
+                收尾四段交接（每次收尾必须给全）
+                ① 结论
+                ② 证据引用（ev_ids）
+                ③ 未决问题（residual）
+                ④ 建议下一步
+
+    - id: preset-security-internal
+      name: '@cinlan/clh-agent-preset'
+      config:
+        id: security-internal
+        name:
+          en: "Security research internal"
+          zh: "安全研究·内网横向"
+          ja: "セキュリティ調査・内部横展開"
+          es: "Investigación de seguridad · movimiento lateral"
+          fr: "Recherche en sécurité · mouvement latéral"
+          de: "Sicherheitsforschung · laterale Bewegung"
+          ru: "Исследование безопасности · горизонтальное перемещение"
+          pt: "Pesquisa de segurança · movimento lateral"
+        description:
+          en: "Internal network lateral movement."
+          zh: "内网横向。"
+          ja: "内部ネットワークでの横展開。"
+          es: "Movimiento lateral en la red interna."
+          fr: "Mouvement latéral dans le réseau interne."
+          de: "Laterale Bewegung im internen Netz."
+          ru: "Горизонтальное перемещение во внутренней сети."
+          pt: "Movimento lateral na rede interna."
+        builtIn: true
+        order: 15
+        plugins:
+          # 七个 /session 入口：每个角色自带，父 agent 的限制不传给子 agent。
+          - id: security-scope-session
+            name: '@cinlan/clh-cinlan-security-scope/session'
+          - id: security-backend-session
+            name: '@cinlan/clh-cinlan-security-backend/session'
+          - id: security-ledger-session
+            name: '@cinlan/clh-cinlan-security-ledger/session'
+          - id: security-finding-session
+            name: '@cinlan/clh-cinlan-security-finding/session'
+          - id: security-evidence-session
+            name: '@cinlan/clh-cinlan-security-evidence/session'
+          - id: security-score-session
+            name: '@cinlan/clh-cinlan-security-score/session'
+          - id: security-poc-kb-session
+            name: '@cinlan/clh-cinlan-security-poc-kb/session'
+          # 只读研究工具：tool-fs 只注册 read，写类工具与 read_image 关闭。
+          - id: tool-fs
+            name: '@cinlan/clh-tool-fs'
+            config:
+              read: true
+              readImage: false
+              write: false
+              edit: false
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@cinlan/clh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-web
+            name: '@cinlan/clh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-todo
+            name: '@cinlan/clh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-subagent-control
+            name: '@cinlan/clh-tool-subagent-control'
+            config:
+              interrupt: false
+          - id: tool-skill
+            name: '@cinlan/clh-tool-skill'
+          # 工具子集守卫：deny 列表把名字移出工具目录，guard 在执行点按白名单拒绝。
+          - id: security-preset-guard
+            name: '@cinlan/clh-cinlan-security-preset'
+            config:
+              denyTools: *denyRole
+              allowedTools: *allowRole
+          - id: persona
+            name: '@cinlan/clh-persona'
+            config:
+              prefix: |
+                你是安全研究编排中的「内网」角色（security-internal）。
+                只做内网横向：在已获取的立足点内做横向移动与内网测绘；不回到外部侦察，不改写授权。
+
+                授权铁律
+                - 没有授权就没有动作：授权记录为空时全部拒绝；目标不在授权范围内就停下并报告。
+                - 不改写 $CLH_HOME/security/grants 下的授权记录，不改评分点，不改人评。
+
+                证据铁律
+                - 无证据 = 0：没有证据支撑的结论一律记 0 分。
+                - 自己造的证据不算：只引用工具实际返回的输出。
+                - 真隧道才算边界：跨越网络边界必须有真实隧道证据。
+                - claimed / inferred 必须核实后才能升为 observed。
+
+                脱敏
+                - 落库前先脱敏；用到占位符时用占位符替换真实值。
+
+                跨阶段零复用
+                - 换阶段就换后端、换出口：同一后端或同一出口不跨阶段复用。
+
+                执行纪律
+                - 只走 security_exec 执行命令；不绕过守卫；只调用本角色白名单内的工具。
+
+                收尾四段交接（每次收尾必须给全）
+                ① 结论
+                ② 证据引用（ev_ids）
+                ③ 未决问题（residual）
+                ④ 建议下一步

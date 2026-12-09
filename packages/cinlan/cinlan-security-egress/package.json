@@ -1,0 +1,54 @@
+{
+  "name": "@cinlan/clh-cinlan-security-egress",
+  "description": "Security research egress policy: the host-direct and backend-direct rules behind ctx.securityEgress and the gate the security_exec tool consults",
+  "version": "0.2.3-alpha.2",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lianyorker/cinlan-harness.git",
+    "directory": "packages/cinlan/cinlan-security-egress"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "dependencies": {
+    "@cinlan/schemastery": "workspace:~"
+  },
+  "peerDependencies": {
+    "@cinlan/clh-error": "workspace:*",
+    "@cinlan/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@cinlan/clh-cinlan-security-backend": "workspace:*",
+    "@cinlan/clh-cinlan-security-scope": "workspace:*",
+    "@cinlan/clh-error": "workspace:*",
+    "@cinlan/clh-subprocess": "workspace:*",
+    "@cinlan/clh-subprocess-local": "workspace:*",
+    "@cinlan/cordis": "workspace:~"
+  }
+}

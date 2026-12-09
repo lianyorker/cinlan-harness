@@ -25,6 +25,7 @@ flowchart TD
     pkg_package_manifest["package-manifest"]
     pkg_plugin_detail["plugin-detail"]
     pkg_plugin_market_index["plugin-market-index"]
+    pkg_ssh_config["ssh-config"]
     pkg_timeout["timeout"]
     pkg_util_code_language["util-code-language"]
     pkg_util_crypto["util-crypto"]
@@ -159,7 +160,23 @@ flowchart TD
     pkg_web_app["web-app"]
   end
   subgraph group_cinlan["packages/cinlan"]
+    pkg_cinlan_mcp_ssh["cinlan-mcp-ssh"]
+    pkg_cinlan_security_admin["cinlan-security-admin"]
+    pkg_cinlan_security_backend["cinlan-security-backend"]
+    pkg_cinlan_security_egress["cinlan-security-egress"]
+    pkg_cinlan_security_evidence["cinlan-security-evidence"]
+    pkg_cinlan_security_finding["cinlan-security-finding"]
+    pkg_cinlan_security_ledger["cinlan-security-ledger"]
+    pkg_cinlan_security_poc_kb["cinlan-security-poc-kb"]
+    pkg_cinlan_security_preset["cinlan-security-preset"]
+    pkg_cinlan_security_range["cinlan-security-range"]
+    pkg_cinlan_security_scope["cinlan-security-scope"]
+    pkg_cinlan_security_score["cinlan-security-score"]
+    pkg_cinlan_security_store["cinlan-security-store"]
+    pkg_cinlan_security_toolkit["cinlan-security-toolkit"]
     pkg_cinlan_tasks["cinlan-tasks"]
+    pkg_client_ui_security_admin["client-ui-security-admin"]
+    pkg_client_ui_security_range["client-ui-security-range"]
     pkg_client_ui_tasks["client-ui-tasks"]
   end
   subgraph group_client["packages/client"]
@@ -553,6 +570,9 @@ flowchart TD
   pkg_attachment --> pkg_error
   pkg_app_boot --> pkg_home_paths
   pkg_app_boot --> pkg_launch_environment
+  pkg_cinlan_security_egress --> pkg_error
+  pkg_cinlan_security_store --> pkg_error
+  pkg_cinlan_security_toolkit --> pkg_error
   pkg_client_connection --> pkg_scope
   pkg_credentials --> pkg_launch_environment
   pkg_experimental_computer_use_cua_driver_mcp --> pkg_computer_use
@@ -1019,6 +1039,21 @@ flowchart TD
   pkg_plan_mode --> pkg_system_prompt
   pkg_plan_mode --> pkg_tools
   pkg_plan_mode --> pkg_user_questions
+  pkg_cinlan_security_backend --> pkg_error
+  pkg_cinlan_security_backend --> pkg_tools
+  pkg_cinlan_security_evidence --> pkg_error
+  pkg_cinlan_security_evidence --> pkg_tools
+  pkg_cinlan_security_finding --> pkg_error
+  pkg_cinlan_security_finding --> pkg_tools
+  pkg_cinlan_security_ledger --> pkg_error
+  pkg_cinlan_security_ledger --> pkg_tools
+  pkg_cinlan_security_poc_kb --> pkg_error
+  pkg_cinlan_security_poc_kb --> pkg_tools
+  pkg_cinlan_security_preset --> pkg_tools
+  pkg_cinlan_security_scope --> pkg_error
+  pkg_cinlan_security_scope --> pkg_tools
+  pkg_cinlan_security_score --> pkg_error
+  pkg_cinlan_security_score --> pkg_tools
   pkg_command_compact --> pkg_commands
   pkg_command_compact --> pkg_compaction
   pkg_compaction_image_offload --> pkg_agent
@@ -1741,6 +1776,7 @@ flowchart TD
 | [`package-manifest`](../packages/util/package-manifest) | `util` | — |
 | [`plugin-detail`](../packages/util/plugin-detail) | `util` | — |
 | [`plugin-market-index`](../packages/util/plugin-market-index) | `util` | — |
+| [`ssh-config`](../packages/util/ssh-config) | `util` | — |
 | [`timeout`](../packages/util/timeout) | `util` | — |
 | [`util-code-language`](../packages/util/code-language) | `util` | — |
 | [`util-crypto`](../packages/util/crypto) | `util` | — |
@@ -1763,7 +1799,12 @@ flowchart TD
 | [`base`](../packages/bundle/base) | `bundle` | — |
 | [`sdk-app`](../packages/bundle/sdk-app) | `bundle` | — |
 | [`sdk-minimal`](../packages/bundle/sdk-minimal) | `bundle` | — |
+| [`cinlan-mcp-ssh`](../packages/cinlan/cinlan-mcp-ssh) | `cinlan` | — |
+| [`cinlan-security-admin`](../packages/cinlan/cinlan-security-admin) | `cinlan` | — |
+| [`cinlan-security-range`](../packages/cinlan/cinlan-security-range) | `cinlan` | — |
 | [`cinlan-tasks`](../packages/cinlan/cinlan-tasks) | `cinlan` | — |
+| [`client-ui-security-admin`](../packages/cinlan/client-ui-security-admin) | `cinlan` | — |
+| [`client-ui-security-range`](../packages/cinlan/client-ui-security-range) | `cinlan` | — |
 | [`client-ui-tasks`](../packages/cinlan/client-ui-tasks) | `cinlan` | — |
 | [`client-config`](../packages/client/config) | `client` | — |
 | [`client-file-upload`](../packages/client/file-upload) | `client` | — |
@@ -1901,6 +1942,9 @@ flowchart TD
 | [`api-remotes`](../packages/api/remotes) | `api` | [`scope`](../packages/core/scope) |
 | [`attachment`](../packages/attachment/attachment) | `attachment` | [`error`](../packages/util/error) |
 | [`app-boot`](../packages/boot/app-boot) | `boot` | [`home-paths`](../packages/util/home-paths), [`launch-environment`](../packages/util/launch-environment) |
+| [`cinlan-security-egress`](../packages/cinlan/cinlan-security-egress) | `cinlan` | [`error`](../packages/util/error) |
+| [`cinlan-security-store`](../packages/cinlan/cinlan-security-store) | `cinlan` | [`error`](../packages/util/error) |
+| [`cinlan-security-toolkit`](../packages/cinlan/cinlan-security-toolkit) | `cinlan` | [`error`](../packages/util/error) |
 | [`client-connection`](../packages/client/connection) | `client` | [`scope`](../packages/core/scope) |
 | [`credentials`](../packages/credentials/credentials) | `credentials` | [`launch-environment`](../packages/util/launch-environment) |
 | [`experimental-computer-use-cua-driver-mcp`](../packages/experimental/computer-use-cua-driver-mcp) | `experimental` | [`computer-use`](../packages/computer-use/computer-use) |
@@ -2042,6 +2086,14 @@ flowchart TD
 | [`tool-web`](../packages/web/tool-web) | `web` | [`agent`](../packages/core/agent), [`llm`](../packages/llm/llm), [`system-prompt`](../packages/core/system-prompt), [`tools`](../packages/core/tools), [`web`](../packages/web/web) |
 | [`tool-todo`](../packages/todo/tool-todo) | `todo` | [`agent`](../packages/core/agent), [`llm`](../packages/llm/llm), [`session`](../packages/core/session), [`session-projection`](../packages/session/session-projection), [`tools`](../packages/core/tools) |
 | [`plan-mode`](../packages/plan/plan-mode) | `plan` | [`agent`](../packages/core/agent), [`commands`](../packages/interaction/commands), [`error`](../packages/util/error), [`llm`](../packages/llm/llm), [`session`](../packages/core/session), [`session-projection`](../packages/session/session-projection), [`system-prompt`](../packages/core/system-prompt), [`tools`](../packages/core/tools), [`user-questions`](../packages/interaction/user-questions) |
+| [`cinlan-security-backend`](../packages/cinlan/cinlan-security-backend) | `cinlan` | [`error`](../packages/util/error), [`tools`](../packages/core/tools) |
+| [`cinlan-security-evidence`](../packages/cinlan/cinlan-security-evidence) | `cinlan` | [`error`](../packages/util/error), [`tools`](../packages/core/tools) |
+| [`cinlan-security-finding`](../packages/cinlan/cinlan-security-finding) | `cinlan` | [`error`](../packages/util/error), [`tools`](../packages/core/tools) |
+| [`cinlan-security-ledger`](../packages/cinlan/cinlan-security-ledger) | `cinlan` | [`error`](../packages/util/error), [`tools`](../packages/core/tools) |
+| [`cinlan-security-poc-kb`](../packages/cinlan/cinlan-security-poc-kb) | `cinlan` | [`error`](../packages/util/error), [`tools`](../packages/core/tools) |
+| [`cinlan-security-preset`](../packages/cinlan/cinlan-security-preset) | `cinlan` | [`tools`](../packages/core/tools) |
+| [`cinlan-security-scope`](../packages/cinlan/cinlan-security-scope) | `cinlan` | [`error`](../packages/util/error), [`tools`](../packages/core/tools) |
+| [`cinlan-security-score`](../packages/cinlan/cinlan-security-score) | `cinlan` | [`error`](../packages/util/error), [`tools`](../packages/core/tools) |
 | [`command-compact`](../packages/compaction/command-compact) | `compaction` | [`commands`](../packages/interaction/commands), [`compaction`](../packages/compaction/compaction) |
 | [`compaction-image-offload`](../packages/compaction/compaction-image-offload) | `compaction` | [`agent`](../packages/core/agent), [`compaction`](../packages/compaction/compaction), [`llm`](../packages/llm/llm), [`session`](../packages/core/session) |
 | [`agent-instructions`](../packages/context/agent-instructions) | `context` | [`agent`](../packages/core/agent), [`fs`](../packages/fs/fs), [`home-paths`](../packages/util/home-paths), [`llm`](../packages/llm/llm), [`session`](../packages/core/session), [`tools`](../packages/core/tools), [`working-directory`](../packages/session/working-directory) |

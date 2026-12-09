@@ -207,6 +207,7 @@ export class AgentPresetRegistry extends TypertRemoteService {
         id: record.config.id,
         ...(record.config.name === undefined ? {} : { name: record.config.name }),
         ...(record.config.description === undefined ? {} : { description: record.config.description }),
+        ...(record.config.builtIn === undefined ? {} : { builtIn: record.config.builtIn }),
         ...(record.config.order === undefined ? {} : { order: record.config.order }),
         ...(broken === undefined ? {} : { broken }),
       }
@@ -416,7 +417,10 @@ export class AgentPresetRegistry extends TypertRemoteService {
       const { id, name, description } = record.config
       const broken = await this.diagnostic(record)
       const read = definitionComposition(record.config.plugins, () => { throw new Error('Inactive definition') })
-      return { id, ...(name === undefined ? {} : { name }), ...(description === undefined ? {} : { description }),
+      // The inventory is a Host-side diagnostic with no active locale, so a
+      // localized declaration is published in its required English entry.
+      return { id, ...(name === undefined ? {} : { name: typeof name === 'string' ? name : name.en }),
+        ...(description === undefined ? {} : { description: typeof description === 'string' ? description : description.en }),
         isDefault: id === this.defaultId,
         ...(broken === undefined ? {} : { broken }),
         rows: record.generation === undefined ? ('rows' in read ? read.rows : []) : mountedCompositionRows(record.generation.mount.tree) }

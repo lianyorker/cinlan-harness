@@ -15,6 +15,7 @@ import { IconAgentPresetOutlineRegular } from '@cinlan/clh-client-ui-primitives/
 // Type-only: pulls the ui-conversation SlotMap merge (the header actions).
 import type {} from '@cinlan/clh-client-ui-conversation/client'
 import type {} from '@cinlan/clh-agent-preset-registry/types'
+import type { LocalizedText } from '@cinlan/clh-package-manifest'
 import type { AgentPresetSettingsState } from './settings-store.ts'
 import { presetDisplayText } from './locales.ts'
 import css from './AgentPresetLabel.module.css'
@@ -27,6 +28,8 @@ export interface AgentPresetLabelInjected {
   }
   /** Read the roster, so the label can show a name rather than an id. */
   load: () => Promise<void>
+  /** Active-language resolution of a declaration that publishes translations. */
+  resolveText: (text: LocalizedText) => string
 }
 
 /** Full component props. */
@@ -41,7 +44,7 @@ export type AgentPresetLabelProps =
  * @returns the label, or null when the session records no preset.
  */
 export function AgentPresetLabel({
-  sessionId, useSessions, useAgentPresets, load, t,
+  sessionId, useSessions, useAgentPresets, load, t, resolveText,
 }: AgentPresetLabelProps) {
   const preset = useSessions((state) => {
     const value = state.byId[sessionId]?.projectionValues?.agentPreset
@@ -58,7 +61,7 @@ export function AgentPresetLabel({
   if (preset === undefined) return null
 
   const option = options.find(entry => entry.id === preset)
-  const text = option === undefined ? undefined : presetDisplayText(option, t)
+  const text = option === undefined ? undefined : presetDisplayText(option, t, resolveText)
   return (
     <span className={css.label} title={text?.description ?? t('headerHint')}>
       <IconAgentPresetOutlineRegular size={14} className={css.icon} />

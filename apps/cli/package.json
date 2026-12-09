@@ -41,6 +41,7 @@
     "@cinlan/cinlan-account": "workspace:*",
     "@cinlan/cinlan-tasks-bundle": "workspace:*",
     "@cinlan/cinlan-mcp-ssh-bundle": "workspace:*",
+    "@cinlan/cinlan-security-bundle": "workspace:*",
     "@cinlan/clh-client-ui-agent-preset": "workspace:*",
     "@cinlan/clh-client-ui-cordis": "workspace:*",
     "@cinlan/clh-cmdline": "workspace:*",

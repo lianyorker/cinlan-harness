@@ -1,0 +1,13 @@
+# Bilingual-pair consistency record for security-backend.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/security-backend.md
+/security-research-execution-backends:
+  en: 669cec029aaa69bf
+  zh: 1da7249807023544
+/security-research-execution-backends/backends-and-runs:
+  en: 43f6109a356f5265
+  zh: 72d9793590b74a6d
+/security-research-execution-backends/session-entry:
+  en: 8e2fa627abeb8998
+  zh: 4c1a31c0cdd546e5

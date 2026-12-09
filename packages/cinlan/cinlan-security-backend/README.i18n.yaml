@@ -1,0 +1,112 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/cinlan/cinlan-security-backend/README.md
+/:
+  en: 4d0fa4f3b2d7ea70
+  zh: a60bd9e81839ffbb
+/cinlan-clh-cinlan-security-backend:
+  en: b72867cb4e2b1af4
+  zh: 9be3226670553973
+/cinlan-clh-cinlan-security-backend/summary:
+  en: 7210f894e9605d34
+  zh: 829dd0a54b0c80ad
+/cinlan-clh-cinlan-security-backend/table-of-contents:
+  en: e625a9b6c888ebfc
+  zh: acaa0e04a1496fcf
+/cinlan-clh-cinlan-security-backend/use-this-package:
+  en: e663421470d0992e
+  zh: 5f681c2acb7d989c
+/cinlan-clh-cinlan-security-backend/use-this-package/deployment-knobs:
+  en: fa4485ba50c21ee5
+  zh: 2611e647161f20e7
+/cinlan-clh-cinlan-security-backend/backends:
+  en: e955955c8a8c4835
+  zh: e5a800ae9caff22d
+/cinlan-clh-cinlan-security-backend/backends/local:
+  en: 06dfa7ab9197ce8f
+  zh: 9203bbb17454c828
+/cinlan-clh-cinlan-security-backend/backends/ssh-exec:
+  en: 0eeab5dffbe6c8f4
+  zh: c45ffb0258152852
+/cinlan-clh-cinlan-security-backend/backends/ssh-helper:
+  en: 651acdaf380e905a
+  zh: bbc6d0e582d78b91
+/cinlan-clh-cinlan-security-backend/backends/jump-chains:
+  en: bd626430edd535f6
+  zh: 918c4a6adee80ba5
+/cinlan-clh-cinlan-security-backend/backends/probing:
+  en: 1ca3a1c7225258f0
+  zh: 78b8c60b1f7b33fe
+/cinlan-clh-cinlan-security-backend/backends/proxy-pool:
+  en: 0adc556c91f2e0e3
+  zh: ecdec11a6a51683f
+/cinlan-clh-cinlan-security-backend/runs:
+  en: 2febdba7c40949d6
+  zh: 0cd78a33595978ae
+/cinlan-clh-cinlan-security-backend/runs/file-channel:
+  en: b49214802ea14013
+  zh: 1ebd687b82a244c2
+/cinlan-clh-cinlan-security-backend/runs/persistent-terminal-channel:
+  en: 7803fde488c44ad6
+  zh: 3056b37bfca4a855
+/cinlan-clh-cinlan-security-backend/runs/dynamic-forward-tunnel:
+  en: c6200eb4fc11987c
+  zh: 5c0e3d75a2bd1793
+/cinlan-clh-cinlan-security-backend/runs/reverse-forward:
+  en: d722a05dd3fba1b2
+  zh: 096a177d3b1468ae
+/cinlan-clh-cinlan-security-backend/session-entry:
+  en: 305355002836b6e5
+  zh: 94e2ee426907f6b4
+/cinlan-clh-cinlan-security-backend/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/cinlan-clh-cinlan-security-backend/model-experience/the-security-exec-tool:
+  en: 1ecda397c63f6da2
+  zh: 2566d17148382701
+/cinlan-clh-cinlan-security-backend/model-experience/the-security-exec-tool/what-the-model-sees:
+  en: 54eab07ce7136a68
+  zh: 700f874713253245
+/cinlan-clh-cinlan-security-backend/model-experience/the-security-exec-tool/what-the-model-sees/tool-description:
+  en: 163f477a7dd52e3f
+  zh: 489ef7ec88dee135
+/cinlan-clh-cinlan-security-backend/model-experience/the-security-exec-tool/what-the-model-sees/result-of-an-authorized-run:
+  en: ad97afc47a256d0e
+  zh: 6c0afd95d103e211
+/cinlan-clh-cinlan-security-backend/model-experience/the-security-exec-tool/token-effect:
+  en: e42232c58f63b3f8
+  zh: bd054706ea6a3ae4
+/cinlan-clh-cinlan-security-backend/model-experience/the-security-exec-tool/kv-cache-effect:
+  en: b76ed06319650ef2
+  zh: bfceb95b9f945698
+/cinlan-clh-cinlan-security-backend/model-experience/a-refused-call:
+  en: 27f0ed055d5106af
+  zh: 235aefcf3593b061
+/cinlan-clh-cinlan-security-backend/model-experience/a-refused-call/what-the-model-sees:
+  en: 6ddaa8eb1c469606
+  zh: 09dbbe70107275b5
+/cinlan-clh-cinlan-security-backend/model-experience/a-refused-call/what-the-model-sees/refusal-of-a-local-run-whose-grant-scope-does-not-permit-this-machine-s-egress:
+  en: f0a3b2dfae7a11d7
+  zh: f07430900c14bf79
+/cinlan-clh-cinlan-security-backend/model-experience/a-refused-call/what-the-model-sees/refusal-of-a-command-whose-jump-host-key-is-not-trusted:
+  en: f0082f72bce41d9d
+  zh: 678bc08a1576cecf
+/cinlan-clh-cinlan-security-backend/model-experience/a-refused-call/what-the-model-sees/refusal-of-a-tunnel-call-that-asks-for-more-than-reconnaissance:
+  en: 827d6bae449309a6
+  zh: a9fdf48c08311303
+/cinlan-clh-cinlan-security-backend/model-experience/a-refused-call/what-the-model-sees/refusal-of-a-tunnel-call-whose-tool-states-no-proxy-arguments:
+  en: 26137250926e689f
+  zh: eb76a1adf604c834
+/cinlan-clh-cinlan-security-backend/model-experience/a-refused-call/what-the-model-sees/refusal-of-a-backend-the-grant-does-not-authorize:
+  en: 3a1e8d3ca3be4ca6
+  zh: 73db81e9784f882c
+/cinlan-clh-cinlan-security-backend/model-experience/a-refused-call/token-effect:
+  en: 0621cace2eeea60c
+  zh: f79dcf9431e98ff7
+/cinlan-clh-cinlan-security-backend/model-experience/a-refused-call/kv-cache-effect:
+  en: fa31f7e3e160dd29
+  zh: 3b65ab4668a2197f
+/cinlan-clh-cinlan-security-backend/known-limitations-and-deferred-work:
+  en: 828e2a39c5b72c84
+  zh: 41346ea7524f84a5

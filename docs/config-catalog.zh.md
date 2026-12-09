@@ -167,7 +167,7 @@ export type Config = PresetDefinition
 
 - `inject`: `loader` · `sessionProjections` · `agents`
 - `refs`: `Volatile` (`@cinlan/cordis`)
-- `source`: [`packages/preset/agent-preset-registry/src/preset.ts:13`](../packages/preset/agent-preset-registry/src/preset.ts)
+- `source`: [`packages/preset/agent-preset-registry/src/preset.ts:18`](../packages/preset/agent-preset-registry/src/preset.ts)
 
 ```ts config-catalog
 /** Registry selection policy. */
@@ -704,6 +704,548 @@ export interface SshMcpServer {
 }
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-cinlan-mcp-ssh -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-security-admin -->
+<a id="cinlanclh-cinlan-security-admin"></a>
+
+## `@cinlan/clh-cinlan-security-admin`
+
+- `inject`: `securityScope`
+- `source`: [`packages/cinlan/cinlan-security-admin/src/index.ts:83`](../packages/cinlan/cinlan-security-admin/src/index.ts)
+
+```ts config-catalog
+/** Limits this package applies while reading. */
+export interface Config {
+  /** Maximum number of preset selections one `describeSessionPreset()` answer carries; the most recent ones win. */
+  readonly maxPresetSelections: number
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-security-admin -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-security-backend -->
+<a id="cinlanclh-cinlan-security-backend"></a>
+
+## `@cinlan/clh-cinlan-security-backend`
+
+- `inject`: `subprocess`
+- `refs`: [`GrantAction`](../packages/cinlan/cinlan-security-scope/src/index.ts)
+- `source`: [`packages/cinlan/cinlan-security-backend/src/index.ts:56`](../packages/cinlan/cinlan-security-backend/src/index.ts)
+
+```ts config-catalog
+/** Limits and deployment facts this service applies to every run. */
+export interface Config {
+  /** Backends registered when the service loads; a deployment adds more through `register()`. */
+  readonly backends: readonly BackendDeclaration[]
+  /** Longest wall-clock budget one run may ask for, in milliseconds. */
+  readonly maxTimeoutMs: number
+  /** Bytes retained per output stream of one run. */
+  readonly maxOutputBytes: number
+  /** Commands one backend admits at once, unless its declaration states its own limit. */
+  readonly maxConcurrentPerBackend: number
+  /** ssh executable name or path, resolved by the active subprocess provider. */
+  readonly sshExecutable: string
+  /** OpenSSH client configuration the ssh-exec provider resolves aliases from. */
+  readonly sshConfigFile: string
+  /** Seconds ssh waits for a TCP connection. */
+  readonly connectTimeoutSec: number
+  /** Milliseconds the subprocess provider may spend terminating a command. */
+  readonly graceMs: number
+  /** Longest file, in bytes, one file-channel call may move. */
+  readonly maxFileBytes: number
+  /** scp executable name or path, resolved by the active subprocess provider. */
+  readonly scpExecutable: string
+  /** Deadline of one request to an installed helper, in milliseconds. */
+  readonly helperRequestTimeoutMs: number
+  /** Milliseconds a dynamic-forward tunnel may take to accept connections on its local port. */
+  readonly tunnelTimeoutMs: number
+}
+
+/** One declared backend. */
+export interface BackendDeclaration {
+  /** Identity the registry and the grants name; unique and non-empty. */
+  readonly id: string
+  /** Where the backend runs a command. */
+  readonly kind: BackendKind
+  /** Display name. */
+  readonly label: string
+  /** Connection facts; required for `ssh-exec` and refused for `local`. */
+  readonly ssh?: SshBackendTarget
+  /** Commands admitted at once; absent uses the service's per-backend limit. */
+  readonly concurrency?: number
+  /** The proxy pool the backend offers; absent leaves every command unwrapped. */
+  readonly proxy?: ProxyPool
+}
+
+/**
+ * Where one backend runs a command: this machine, a host reached with the plain
+ * ssh client, or a host reached through the official ssh service and its
+ * installed helper.
+ */
+export type BackendKind = 'local' | 'ssh-exec' | 'ssh-helper'
+
+/** Connection facts of one ssh-exec backend. */
+export interface SshBackendTarget {
+  /** An alias of the OpenSSH configuration, or `user@host[:port]` when no alias names the host. */
+  readonly target: string
+  /** Port override; absent lets OpenSSH decide. */
+  readonly port?: number
+  /** User override; absent lets OpenSSH decide. */
+  readonly user?: string
+  /** Identity file passed as `-i`; absent lets OpenSSH decide. */
+  readonly identityFile?: string
+  /** Host-key policy; absent means `strict`. */
+  readonly hostKeyPolicy?: SshHostKeyPolicy
+  /** SHA256 fingerprint the final host must offer; absent trusts the recorded host key alone. */
+  readonly pin?: string
+  /**
+   * One jump host in front of the final host. It replaces the alias's own
+   * `ProxyJump`: a declaration that states both is refused, so one chain is
+   * always the whole chain.
+   */
+  readonly jump?: SshJumpDeclaration
+  /**
+   * Reach the final host by logging in to the jump host and starting a second
+   * ssh there, for a jump host that refuses `-J`. Requires `jump`.
+   */
+  readonly nested?: boolean
+  /** Installed helper the `ssh-helper` channel launches; required for that kind and refused for `ssh-exec`. */
+  readonly helper?: SshHelperDeclaration
+}
+
+/** The proxy pool one backend declares: the entries it offers, the wrapper that reaches them, and the stage defaults. */
+export interface ProxyPool {
+  /** Every entry the backend offers; at least one, each with its own id. */
+  readonly entries: readonly ProxyEntry[]
+  /** The wrapper that makes a command leave through the selected entry. */
+  readonly wrapper: ProxyWrapper
+  /**
+   * Path template of the wrapper configuration that already exists on the
+   * backend, in which the literal words `{entry}` and `{entryId}` name the
+   * selected entry's endpoint and id. The literal word `{conf}` in a wrapper
+   * argument expands to this path; declaring `{conf}` without it is refused.
+   */
+  readonly confPath?: string
+  /**
+   * Default entry of each action class. An action this mapping does not name
+   * runs without a proxy, and two actions never name the same entry.
+   */
+  readonly stageEntries?: Partial<Record<GrantAction, string>>
+}
+
+/**
+ * How an ssh-exec backend treats a host key it has no record of. `strict`
+ * refuses the connection; `accept-new` records the key on first use and
+ * refuses a key that later differs from the record.
+ */
+export type SshHostKeyPolicy = 'strict' | 'accept-new'
+
+/** Connection facts of one jump host that stands in front of the final host. */
+export interface SshJumpDeclaration {
+  /** An alias of the OpenSSH configuration, or `user@host[:port]` when no alias names the host. */
+  readonly target: string
+  /** User override; absent lets OpenSSH decide. */
+  readonly user?: string
+  /** Port override; absent lets OpenSSH decide. */
+  readonly port?: number
+  /** Identity file; it must be the one the jump alias's own configuration states, because `-J` cannot carry `-i`. */
+  readonly identityFile?: string
+  /** Host-key policy of the explicit probe of this hop; absent means `strict`. */
+  readonly hostKeyPolicy?: SshHostKeyPolicy
+  /** SHA256 fingerprint this hop must offer; absent trusts the recorded host key alone. */
+  readonly pin?: string
+}
+
+/** The installed helper one `ssh-helper` backend runs its commands, files, and terminals through. */
+export interface SshHelperDeclaration {
+  /** Absolute path of the installed helper entry on the final host. */
+  readonly path: string
+  /** Lowercase SHA-256 of that entry; the connection refuses a helper whose digest differs. */
+  readonly helperHash: string
+  /** How the installed helper is started. */
+  readonly launch: SshHelperLaunch
+  /** Absolute remote directory commands run in and the file channel resolves relative paths against. */
+  readonly workspace: string
+  /** Confinement the remote sandbox applies to a command; absent runs the command unconfined. */
+  readonly sandbox?: SshHelperSandbox
+}
+
+/** One SOCKS endpoint a backend offers for the commands that must leave through a proxy. */
+export interface ProxyEntry {
+  /** Identity of the entry inside its pool; unique, non-empty, and a word of letters, digits, dots, underscores, and hyphens. */
+  readonly id: string
+  /** The endpoint as the backend itself offers it: a loopback address and a port, such as `127.0.0.1:1080`. */
+  readonly endpoint: string
+  /** Display name. */
+  readonly label?: string
+}
+
+/**
+ * The program that makes a command use one pool entry. The literal word
+ * `{entry}` inside an argument is replaced by the selected entry's endpoint;
+ * every other word is passed as it stands, and no shell reads the result.
+ */
+export interface ProxyWrapper {
+  /** Program name or path, resolved on the backend. */
+  readonly program: string
+  /** Arguments that precede the command; `{entry}` names the selected entry's endpoint. */
+  readonly args: readonly string[]
+}
+
+/** How the installed helper of an `ssh-helper` backend is started on its host. */
+export type SshHelperLaunch =
+  | {
+    /** Run the installed script with a separately installed Node executable. */
+    readonly kind: 'node-script'
+    /** Absolute remote Node executable. */
+    readonly node: string
+    /** Absolute remote PTC bootstrap; requires `bootstrapHash`. */
+    readonly bootstrapPath?: string
+    /** Lowercase SHA-256 of `bootstrapPath`; requires that path. */
+    readonly bootstrapHash?: string
+  }
+  | {
+    /** Run the helper executable with its embedded Node. */
+    readonly kind: 'executable'
+  }
+
+/** The confinement one `ssh-helper` backend asks the remote sandbox for. */
+export interface SshHelperSandbox {
+  /** File-effect mode the remote sandbox applies: no write at all, or writes under the declared workspace. */
+  readonly mode: 'read-only' | 'workspace-write'
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-security-backend -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-security-egress -->
+<a id="cinlanclh-cinlan-security-egress"></a>
+
+## `@cinlan/clh-cinlan-security-egress`
+
+- `inject`: `subprocess` · `securityBackend`
+- `source`: [`packages/cinlan/cinlan-security-egress/src/index.ts:44`](../packages/cinlan/cinlan-security-egress/src/index.ts)
+
+```ts config-catalog
+/** Endpoints and limits this service applies to every verification. */
+export interface Config {
+  /** Endpoints that answer with the address the asking machine leaves from; empty means no backend can be verified. */
+  readonly egressProbeUrls: readonly string[]
+  /** Command that reads one machine's egress address; the endpoint is appended as its last argument. */
+  readonly probeCommand: ProbeCommand
+  /** Milliseconds a verification stays fresh. */
+  readonly verifyTtlMs: number
+  /** Milliseconds one probe may take. */
+  readonly verifyTimeoutMs: number
+  /** Milliseconds the subprocess provider may spend terminating a probe. */
+  readonly graceMs: number
+  /**
+   * Command that proves a pool entry resolves names through the proxy; absent
+   * leaves every entry unproved. The name it resolves must be one whose answer
+   * discriminates — a name that resolves only on the proxy side, or whose
+   * answers necessarily differ with and without the entry — because a name
+   * that resolves the same way both ways proves nothing and is refused.
+   */
+  readonly egressDnsProbe?: DnsProbeCommand
+}
+
+/** The probe command a deployment runs on a machine to learn the address its traffic leaves from. */
+export interface ProbeCommand {
+  /** Program name or path; the active subprocess provider resolves it. */
+  readonly program: string
+  /** Arguments before the endpoint, which the service appends as the last argument. */
+  readonly args: readonly string[]
+}
+
+/** The command a deployment runs to learn where one name resolves. */
+export interface DnsProbeCommand {
+  /** The name the probe resolves; it is the deployment's own canary, never a target. */
+  readonly name: string
+  /** Program and arguments; the literal word `{name}` is replaced by `name`. */
+  readonly argv: readonly string[]
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-security-egress -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-security-evidence -->
+<a id="cinlanclh-cinlan-security-evidence"></a>
+
+## `@cinlan/clh-cinlan-security-evidence`
+
+- `inject`: `securityStore`
+- `source`: [`packages/cinlan/cinlan-security-evidence/src/index.ts:49`](../packages/cinlan/cinlan-security-evidence/src/index.ts)
+
+```ts config-catalog
+/** The bounds and the extra redaction rules this package applies to every write. */
+export interface Config {
+  /** Maximum size of one text field in bytes; a longer field is refused. */
+  readonly maxFieldBytes: number
+  /** Maximum number of supporting evidence ids one record may name. */
+  readonly maxSupportingEvIds: number
+  /** Extra redaction rules the deployment declares; the built-in rules always run. */
+  readonly redactPatterns: readonly RedactRule[]
+}
+
+/** One deployment-declared rule: a regular expression source and the placeholder that replaces every match. */
+export interface RedactRule {
+  /** Regular expression source, compiled with the global and unicode flags. */
+  readonly pattern: string
+  /** Text that replaces every match; it is inserted literally. */
+  readonly placeholder: string
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-security-evidence -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-security-ledger -->
+<a id="cinlanclh-cinlan-security-ledger"></a>
+
+## `@cinlan/clh-cinlan-security-ledger`
+
+- `inject`: `securityStore`
+- `source`: [`packages/cinlan/cinlan-security-ledger/src/index.ts:43`](../packages/cinlan/cinlan-security-ledger/src/index.ts)
+
+```ts config-catalog
+/** Limits this package applies while writing a report. */
+export interface Config {
+  /** Maximum size of one exported report in bytes; a longer report is cut and marked. */
+  readonly maxReportBytes: number
+  /** Longest one free-text cell a report renders; a longer value is cut and marked. */
+  readonly maxCellChars: number
+  /** Largest number of evidence rows one report lists; the rest are counted, not listed. */
+  readonly maxEvidenceRows: number
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-security-ledger -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-security-poc-kb -->
+<a id="cinlanclh-cinlan-security-poc-kb"></a>
+
+## `@cinlan/clh-cinlan-security-poc-kb`
+
+- `inject`: `securityStore`
+- `refs`: [`RedactRule`](subsystems/../../packages/cinlan/cinlan-security-evidence/README.zh.md#use-this-package)
+- `source`: [`packages/cinlan/cinlan-security-poc-kb/src/index.ts:63`](../packages/cinlan/cinlan-security-poc-kb/src/index.ts)
+
+```ts config-catalog
+/** The corpora, the bounds, and the full-text capability this package runs with. */
+export interface Config {
+  /** Playbook files or directories to index, read only; every path must be absolute. */
+  readonly playbookPaths: readonly string[]
+  /** Nuclei template directory or file to index, read only; it must be absolute when it is set. */
+  readonly nucleiTemplatesPath?: string
+  /** Most files one corpus scan reads, and most directories it enters. */
+  readonly maxPlaybookFiles: number
+  /** Most bytes one corpus scan reads from one file. */
+  readonly maxCorpusFileBytes: number
+  /** Most hits one search returns, and the most each layer may contribute. */
+  readonly maxResults: number
+  /** Milliseconds a corpus index is reused before it is rebuilt. */
+  readonly corpusTtlMs: number
+  /** How the FTS5 capability is decided: `probe` asks the driver, `unavailable` declares it missing; any other text is refused at load. */
+  readonly fts5: string
+  /** Extra redaction rules the deployment declares; the built-in rules always run and cannot be switched off. */
+  readonly redactPatterns: readonly RedactRule[]
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-security-poc-kb -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-security-preset -->
+<a id="cinlanclh-cinlan-security-preset"></a>
+
+## `@cinlan/clh-cinlan-security-preset`
+
+- `inject`: `tools`
+- `source`: [`packages/cinlan/cinlan-security-preset/src/index.ts:38`](../packages/cinlan/cinlan-security-preset/src/index.ts)
+
+```ts config-catalog
+/** The row configuration after the schema resolved its defaults. */
+export interface Config {
+  /**
+   * Tool names removed from every Agent of the preset, whether the Host plane
+   * or a row of the preset itself offers them. The list feeds
+   * `ctx.tools.restrict({ deny })`, so a denied name leaves the tool catalog
+   * and the system prompt entirely. Defaults to {@link DEFAULT_DENY_TOOLS}.
+   */
+  readonly denyTools?: readonly string[]
+  /**
+   * The only tool names the guard admits. An empty list admits nothing, and a
+   * name both lists hold stays denied. Defaults to
+   * {@link DEFAULT_ALLOWED_TOOLS}.
+   */
+  readonly allowedTools?: readonly string[]
+  /**
+   * Whether `present` joins the allowlist. `present` declares any existing
+   * file as a deliverable, which would copy a private file of this machine into
+   * the Session log; it stays denied unless a deployment opts in. Defaults to
+   * `false`.
+   */
+  readonly allowPresent?: boolean
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-security-preset -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-security-range -->
+<a id="cinlanclh-cinlan-security-range"></a>
+
+## `@cinlan/clh-cinlan-security-range`
+
+- `inject`: `securityStore`
+- `source`: [`packages/cinlan/cinlan-security-range/src/index.ts:38`](../packages/cinlan/cinlan-security-range/src/index.ts)
+
+```ts config-catalog
+/** Limits this package applies while reading the ledger. */
+export interface Config {
+  /** Maximum number of engagement summaries one listing returns; the newest ones win. */
+  readonly maxEngagements: number
+  /** Maximum size in bytes one report read returns; a larger file is cut at that size and marked truncated. */
+  readonly maxReportBytes: number
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-security-range -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-security-scope -->
+<a id="cinlanclh-cinlan-security-scope"></a>
+
+## `@cinlan/clh-cinlan-security-scope`
+
+- `source`: [`packages/cinlan/cinlan-security-scope/src/index.ts:38`](../packages/cinlan/cinlan-security-scope/src/index.ts)
+
+```ts config-catalog
+/** Limits this package applies while reading the grant store. */
+export interface Config {
+  /** Maximum number of grants one evaluation reads; the files modified most recently win. */
+  readonly maxGrants: number
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-security-scope -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-security-score -->
+<a id="cinlanclh-cinlan-security-score"></a>
+
+## `@cinlan/clh-cinlan-security-score`
+
+- `inject`: `securityStore`
+- `refs`: [`ScoreConfirm`](subsystems/../../packages/cinlan/cinlan-security-store/README.zh.md#use-this-package) · [`ScoreDedupScope`](subsystems/../../packages/cinlan/cinlan-security-store/README.zh.md#use-this-package)
+- `source`: [`packages/cinlan/cinlan-security-score/src/index.ts:59`](../packages/cinlan/cinlan-security-score/src/index.ts)
+
+```ts config-catalog
+/** The bounds, the score-point entries, and the human-score data this package runs with. */
+export interface Config {
+  /** Largest number of hits one board may cover; a larger engagement is refused rather than cut. */
+  readonly maxBoardHits: number
+  /** Largest size of one board in bytes of JSON; a larger board is refused rather than cut. */
+  readonly maxBoardBytes: number
+  /** Entries that override, disable, or add to the factory score points. */
+  readonly scorePoints: readonly ScorePointOverride[]
+  /** The five human-score stages and the most each can earn. */
+  readonly humanWeights: readonly HumanStageWeight[]
+  /** The OPSEC violations the human score deducts. */
+  readonly opsecDeductions: readonly OpsecDeductionRule[]
+}
+
+/** One deployment override of the score points: a field the override omits keeps the point's own value. */
+export interface ScorePointOverride {
+  /** Rule code of the point the override names; a code no point carries adds a new point. */
+  readonly ruleCode: string
+  /** Display name of the point. */
+  readonly name?: string
+  /** Interface group the point belongs to. */
+  readonly groupName?: string
+  /** Tier values a hit may record. */
+  readonly tiers?: readonly number[]
+  /** Cumulative cap of the point. */
+  readonly cap?: number
+  /** How hits of this point deduplicate. */
+  readonly dedupScope?: ScoreDedupScope
+  /** Acceptance wording a hit must answer. */
+  readonly confirm?: ScoreConfirm
+  /** Whether hits of this point count. */
+  readonly enabled?: boolean
+}
+
+/** One stage of the human score: its code and the most it can earn. */
+export interface HumanStageWeight {
+  /** Stage code: `r`, `s`, `e`, `p`, or `o`. */
+  readonly stage: 'r' | 's' | 'e' | 'p' | 'o'
+  /** Most the stage can earn. */
+  readonly max: number
+}
+
+/** One OPSEC violation the human score deducts. */
+export interface OpsecDeductionRule {
+  /** Stable code of the violation. */
+  readonly code: string
+  /** Points one occurrence deducts; the deduction has no floor. */
+  readonly points: number
+  /** What the violation is. */
+  readonly description: string
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-security-score -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-security-store -->
+<a id="cinlanclh-cinlan-security-store"></a>
+
+## `@cinlan/clh-cinlan-security-store`
+
+- `source`: [`packages/cinlan/cinlan-security-store/src/index.ts:48`](../packages/cinlan/cinlan-security-store/src/index.ts)
+
+```ts config-catalog
+/** Limits this package applies while opening the database and bounding a listing. */
+export interface Config {
+  /** Milliseconds SQLite waits for a lock held by another process before the open fails. */
+  readonly busyTimeoutMs: number
+  /** Maximum number of items one listing page returns, whatever the caller asks for. */
+  readonly maxPageSize: number
+  /** Largest body one POC record may hold, in bytes of UTF-8. */
+  readonly maxBodyBytes: number
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-security-store -->
+
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-security-toolkit -->
+<a id="cinlanclh-cinlan-security-toolkit"></a>
+
+## `@cinlan/clh-cinlan-security-toolkit`
+
+- `inject`: `securityBackend` · `securityEgress`
+- `refs`: [`GrantAction`](../packages/cinlan/cinlan-security-scope/src/index.ts)
+- `source`: [`packages/cinlan/cinlan-security-toolkit/src/index.ts:47`](../packages/cinlan/cinlan-security-toolkit/src/index.ts)
+
+```ts config-catalog
+/** The tool manifest and the limits this service applies to every probe. */
+export interface Config {
+  /** Tools a command may run through the security execution tool; nothing is declared by default. */
+  readonly tools: readonly ToolDeclaration[]
+  /** Milliseconds a probe's findings stay fresh. */
+  readonly probeTtlMs: number
+  /** Milliseconds one probe command may take. */
+  readonly probeTimeoutMs: number
+}
+
+/** One tool a deployment declares as runnable through the security execution tool. */
+export interface ToolDeclaration {
+  /** Tool name; the first `argv` entry of a command must equal it. */
+  readonly name: string
+  /**
+   * Command that proves the tool is usable on a backend: exit zero means present, any other exit means missing.
+   * The literal word `{locator}` is replaced by `where.exe` on Windows and `which` on POSIX.
+   */
+  readonly probeArgv: readonly string[]
+  /** Command that prints the tool's version; when declared, a version that cannot be read makes the tool `unknown`. */
+  readonly versionArgv?: readonly string[]
+  /** Action classes the tool serves; used to name an equivalent tool when this one is unavailable. */
+  readonly requiredFor: readonly GrantAction[]
+  /**
+   * Words appended to a command that runs on this machine while its traffic
+   * leaves through a dynamic-forward tunnel; the literal word `{socks}` in a
+   * word is replaced by the tunnel's SOCKS endpoint, and every other word is
+   * passed as it stands. Declaring these words asserts that the tool sends its
+   * traffic through the proxy they name; nothing can enforce that, so a
+   * declaration that is wrong is a best-effort risk of the tunnel call.
+   */
+  readonly proxyArgs?: readonly string[]
+}
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-security-toolkit -->
 
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-tasks -->
 <a id="cinlanclh-cinlan-tasks"></a>
@@ -6364,6 +6906,7 @@ export interface Config {
 | --- | --- | --- |
 | `@cinlan/cinlan-account` | — | [`packages/cinlan/cinlan-account/src/index.ts`](../packages/cinlan/cinlan-account/src/index.ts) |
 | `@cinlan/cinlan-mcp-ssh-bundle` | — | [`packages/cinlan/cinlan-mcp-ssh-bundle/src/index.ts`](../packages/cinlan/cinlan-mcp-ssh-bundle/src/index.ts) |
+| `@cinlan/cinlan-security-bundle` | — | [`packages/cinlan/cinlan-security-bundle/src/index.ts`](../packages/cinlan/cinlan-security-bundle/src/index.ts) |
 | `@cinlan/cinlan-tasks-bundle` | — | [`packages/cinlan/cinlan-tasks-bundle/src/index.ts`](../packages/cinlan/cinlan-tasks-bundle/src/index.ts) |
 | `@cinlan/clh-acp-app` | `cmdlineArgs` | [`packages/bundle/acp-app/src/index.ts`](../packages/bundle/acp-app/src/index.ts) |
 | `@cinlan/clh-agent` | `sessionProjections` | [`packages/core/agent/src/index.ts`](../packages/core/agent/src/index.ts) |
@@ -6373,6 +6916,7 @@ export interface Config {
 | `@cinlan/clh-browser-use` | — | [`packages/browser-use/browser-use/src/index.ts`](../packages/browser-use/browser-use/src/index.ts) |
 | `@cinlan/clh-cinlan-auth` | — | [`packages/account/cinlan-auth/src/index.ts`](../packages/account/cinlan-auth/src/index.ts) |
 | `@cinlan/clh-cinlan-llm-api-extensions` | — | [`packages/llm/cinlan-llm-api-extensions/src/index.ts`](../packages/llm/cinlan-llm-api-extensions/src/index.ts) |
+| `@cinlan/clh-cinlan-security-finding` | `securityStore` | [`packages/cinlan/cinlan-security-finding/src/index.ts`](../packages/cinlan/cinlan-security-finding/src/index.ts) |
 | `@cinlan/clh-client-config` | — | [`packages/client/config/src/index.ts`](../packages/client/config/src/index.ts) |
 | `@cinlan/clh-client-file-upload` | `agents` · `attachments` · `commands` · `connection` | [`packages/client/file-upload/src/index.ts`](../packages/client/file-upload/src/index.ts) |
 | `@cinlan/clh-client-locale` | — | [`packages/client/locale/src/index.ts`](../packages/client/locale/src/index.ts) |
@@ -6418,6 +6962,8 @@ export interface Config {
 | `@cinlan/clh-client-ui-responsive` | — | [`packages/client/ui-responsive/src/index.ts`](../packages/client/ui-responsive/src/index.ts) |
 | `@cinlan/clh-client-ui-schedule` | — | [`packages/client/ui-schedule/src/index.ts`](../packages/client/ui-schedule/src/index.ts) |
 | `@cinlan/clh-client-ui-secret-mask` | — | [`packages/client/ui-secret-mask/src/index.ts`](../packages/client/ui-secret-mask/src/index.ts) |
+| `@cinlan/clh-client-ui-security-admin` | — | [`packages/cinlan/client-ui-security-admin/src/index.ts`](../packages/cinlan/client-ui-security-admin/src/index.ts) |
+| `@cinlan/clh-client-ui-security-range` | — | [`packages/cinlan/client-ui-security-range/src/index.ts`](../packages/cinlan/client-ui-security-range/src/index.ts) |
 | `@cinlan/clh-client-ui-session` | — | [`packages/client/ui-session/src/index.ts`](../packages/client/ui-session/src/index.ts) |
 | `@cinlan/clh-client-ui-session-panel` | — | [`packages/client/ui-session-panel/src/index.ts`](../packages/client/ui-session-panel/src/index.ts) |
 | `@cinlan/clh-client-ui-session-status` | `remoteAccess` · `sessions` · `sessionPersistence` · `typert` | [`packages/client/ui-session-status/src/index.ts`](../packages/client/ui-session-status/src/index.ts) |

@@ -1,0 +1,79 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/cinlan/cinlan-security-evidence/README.md
+/:
+  en: e374c9b35e91b2b9
+  zh: dde91ad9a47c9724
+/cinlan-clh-cinlan-security-evidence:
+  en: 6c9e3cf2ccfab469
+  zh: 8cf82c0a3dbf2958
+/cinlan-clh-cinlan-security-evidence/summary:
+  en: 1bf5dac9cd80928b
+  zh: 25c895ee29bc5a2c
+/cinlan-clh-cinlan-security-evidence/table-of-contents:
+  en: 1c670f01e19c5e35
+  zh: 1c670f01e19c5e35
+/cinlan-clh-cinlan-security-evidence/use-this-package:
+  en: 3a2c7fe410ac7b70
+  zh: 6b79ecde79ba9cf6
+/cinlan-clh-cinlan-security-evidence/use-this-package/deployment-knobs:
+  en: a7e19ecedae60ae4
+  zh: abfed5ca3e72b4fe
+/cinlan-clh-cinlan-security-evidence/evidence:
+  en: 87429d6fe20a3e8d
+  zh: f207c1a2a86fbf82
+/cinlan-clh-cinlan-security-evidence/residual-unknowns:
+  en: 7e818545258d2e50
+  zh: 4694f48be7749d0c
+/cinlan-clh-cinlan-security-evidence/redaction:
+  en: 5cbc86b772bb9fe2
+  zh: 365b8331f586d17c
+/cinlan-clh-cinlan-security-evidence/session-entry:
+  en: aa2073e3fa511d89
+  zh: c66d9abfc983ed38
+/cinlan-clh-cinlan-security-evidence/model-experience:
+  en: 215e7ba838619b7b
+  zh: 215e7ba838619b7b
+/cinlan-clh-cinlan-security-evidence/model-experience/the-evidence-tools:
+  en: c5a87bb72a0be74c
+  zh: c5a87bb72a0be74c
+/cinlan-clh-cinlan-security-evidence/model-experience/the-evidence-tools/what-the-model-sees:
+  en: 4b4987d1f72dc66b
+  zh: 8a071f352566b901
+/cinlan-clh-cinlan-security-evidence/model-experience/the-evidence-tools/token-effect:
+  en: ebd07f41e5e26e7e
+  zh: 04314355ac141caa
+/cinlan-clh-cinlan-security-evidence/model-experience/the-evidence-tools/kv-cache-effect:
+  en: f9464f376f0508c5
+  zh: f97b2f1712b2d4a1
+/cinlan-clh-cinlan-security-evidence/model-experience/denied-evidence-recording:
+  en: 2422cb2bc04def44
+  zh: 2422cb2bc04def44
+/cinlan-clh-cinlan-security-evidence/model-experience/denied-evidence-recording/what-the-model-sees:
+  en: d6446d89a0fea847
+  zh: 180b098d98e39d1a
+/cinlan-clh-cinlan-security-evidence/model-experience/denied-evidence-recording/what-the-model-sees/denial-reason-for-an-unauthorized-evidence-recording:
+  en: 56ca63448e8a2866
+  zh: 56ca63448e8a2866
+/cinlan-clh-cinlan-security-evidence/model-experience/denied-evidence-recording/token-effect:
+  en: c485eacf5208fe37
+  zh: 1d7f61875d52b331
+/cinlan-clh-cinlan-security-evidence/model-experience/denied-evidence-recording/kv-cache-effect:
+  en: 930ac34a13f92c71
+  zh: 4e428bfd949596b7
+/cinlan-clh-cinlan-security-evidence/model-experience/a-withheld-value:
+  en: 4810f72373b01400
+  zh: 4810f72373b01400
+/cinlan-clh-cinlan-security-evidence/model-experience/a-withheld-value/what-the-model-sees:
+  en: a6bfb2bd4076fd75
+  zh: 2f0f70847b97073c
+/cinlan-clh-cinlan-security-evidence/model-experience/a-withheld-value/token-effect:
+  en: 246ef0007ccfc210
+  zh: 0e136071f80fcaae
+/cinlan-clh-cinlan-security-evidence/model-experience/a-withheld-value/kv-cache-effect:
+  en: a7144228922fee94
+  zh: 113f162a97463f16
+/cinlan-clh-cinlan-security-evidence/known-limitations-and-deferred-work:
+  en: e6eb11ded8616bb5
+  zh: a673d13ca09b7bd9

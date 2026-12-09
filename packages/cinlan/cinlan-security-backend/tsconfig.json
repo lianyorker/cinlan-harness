@@ -1,0 +1,39 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib/types",
+    "tsBuildInfoFile": "lib/tsconfig.tsbuildinfo"
+  },
+  "files": [
+    "src/index.ts",
+    "src/session.ts",
+    "src/tool.ts",
+    "src/ssh.ts",
+    "src/helper.ts",
+    "src/terminal.ts",
+    "src/tunnel.ts",
+    "src/proxy.ts",
+    "src/host.ts",
+    "src/output.ts",
+    "src/errors.ts",
+    "src/types.ts"
+  ],
+  "references": [
+    { "path": "../../../vendor/cordis" },
+    { "path": "../../../vendor/schemastery" },
+    { "path": "../../core/tools" },
+    { "path": "../../subprocess/subprocess" },
+    { "path": "../../util/error" },
+    { "path": "../../util/ssh-config" },
+    { "path": "../../ssh/ssh" },
+    { "path": "../../ssh/subprocess-ssh" },
+    { "path": "../../ssh/fs-ssh" },
+    { "path": "../../ssh/sandbox-ssh" },
+    { "path": "../../sandbox/sandbox" },
+    { "path": "../../sandbox/sandbox-policy" },
+    { "path": "../../session/session-projection" },
+    { "path": "../cinlan-mcp-ssh/tsconfig.host.json" },
+    { "path": "../cinlan-security-scope" }
+  ]
+}

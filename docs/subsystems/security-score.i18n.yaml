@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for security-score.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/security-score.md
+/:
+  en: 2f9b0e4ba38c9105
+  zh: 672394aba4ef9818
+/security-research-score:
+  en: 0e60b91c101509af
+  zh: 613222222c2a648e
+/security-research-score/machine-score:
+  en: cb8dce64e36df6b0
+  zh: ca52224e5d85115f
+/security-research-score/human-score:
+  en: 61008cf4fe555341
+  zh: 8ab176127b591a39

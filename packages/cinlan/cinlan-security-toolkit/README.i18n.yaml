@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/cinlan/cinlan-security-toolkit/README.md
+/:
+  en: 9db150509cbd8515
+  zh: 45f16f9d753fd230
+/cinlan-clh-cinlan-security-toolkit:
+  en: 0dee0acbf98325ee
+  zh: 973d0cfa174d4a0c
+/cinlan-clh-cinlan-security-toolkit/summary:
+  en: 94f0035ca3b7e5bb
+  zh: 2e39636cb28f449a
+/cinlan-clh-cinlan-security-toolkit/table-of-contents:
+  en: f8383814087ef878
+  zh: f8383814087ef878
+/cinlan-clh-cinlan-security-toolkit/use-this-package:
+  en: 8b2d6a4c5b3a2a4b
+  zh: 89405d8fc707901f
+/cinlan-clh-cinlan-security-toolkit/use-this-package/deployment-knobs:
+  en: 03dcbeddb2c84bb3
+  zh: 84b3cc9646df54eb
+/cinlan-clh-cinlan-security-toolkit/use-this-package/declared-tools:
+  en: 1748c40f92dcfb72
+  zh: a0b5fe0f8f2dca09
+/cinlan-clh-cinlan-security-toolkit/probing:
+  en: 4aa3c020ca954992
+  zh: 7f1b3997be36f25f
+/cinlan-clh-cinlan-security-toolkit/preflight:
+  en: 3b65dc6878fd083e
+  zh: 2d0a7ef9c8aeffce
+/cinlan-clh-cinlan-security-toolkit/decisions:
+  en: bf0ba9077de7dde6
+  zh: ebb38f8dae01a06d
+/cinlan-clh-cinlan-security-toolkit/model-experience:
+  en: 215e7ba838619b7b
+  zh: 215e7ba838619b7b
+/cinlan-clh-cinlan-security-toolkit/model-experience/a-refused-security-exec-call:
+  en: ce1b3f72a5ad37a5
+  zh: ce1b3f72a5ad37a5
+/cinlan-clh-cinlan-security-toolkit/model-experience/a-refused-security-exec-call/what-the-model-sees:
+  en: 7551afd7e0edfbe1
+  zh: ff181a2005da24c5
+/cinlan-clh-cinlan-security-toolkit/model-experience/a-refused-security-exec-call/what-the-model-sees/refusal-of-a-tool-the-selected-backend-does-not-have:
+  en: dda1b23b08dc56be
+  zh: dda1b23b08dc56be
+/cinlan-clh-cinlan-security-toolkit/model-experience/a-refused-security-exec-call/what-the-model-sees/refusal-of-a-program-this-deployment-does-not-declare:
+  en: 94df58fd3462e73d
+  zh: 94df58fd3462e73d
+/cinlan-clh-cinlan-security-toolkit/model-experience/a-refused-security-exec-call/token-effect:
+  en: 624c5ed213aaf36d
+  zh: 87ae328598a7d7c0
+/cinlan-clh-cinlan-security-toolkit/model-experience/a-refused-security-exec-call/kv-cache-effect:
+  en: 218d4ce72abe2d7c
+  zh: 48b75cd1b5022c40
+/cinlan-clh-cinlan-security-toolkit/known-limitations-and-deferred-work:
+  en: d8c97604ef04de9c
+  zh: 915236fd4e00abb5

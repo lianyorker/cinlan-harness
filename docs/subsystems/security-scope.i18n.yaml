@@ -1,0 +1,13 @@
+# Bilingual-pair consistency record for security-scope.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/security-scope.md
+/security-research-authorization-scope:
+  en: da458cdc8fbc0392
+  zh: 71c34511c1d99629
+/security-research-authorization-scope/grant-store-and-decision:
+  en: 558c5c003cad11ab
+  zh: 8945f14da6735f89
+/security-research-authorization-scope/session-entry:
+  en: 538ce0aa9138c7e2
+  zh: 25204a78b84a2e99

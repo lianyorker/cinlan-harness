@@ -1,0 +1,27 @@
+{
+  "id": "lab-local",
+  "name": "本机实验环境（模板，复制后请改 targets 与 window）",
+  "scope": "lab",
+  "targets": [
+    "192.0.2.0/24",
+    "lab.example.com",
+    "*.lab.example.com"
+  ],
+  "actions": [
+    "recon",
+    "scan",
+    "exploit",
+    "lateral"
+  ],
+  "window": {
+    "from": "2026-01-01T00:00:00Z",
+    "to": "2027-01-01T00:00:00Z"
+  },
+  "backends": [
+    "local-lab"
+  ],
+  "egressPolicy": {
+    "requireNonHostEgress": false
+  },
+  "evidencePolicy": "full"
+}

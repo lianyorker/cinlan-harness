@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/cinlan/cinlan-security-preset/README.md
+/:
+  en: 8b418ee822c7854f
+  zh: 213579dfa40c3e1e
+/cinlan-clh-cinlan-security-preset:
+  en: 91b5a03fd954b00a
+  zh: 9af748cd6073f28e
+/cinlan-clh-cinlan-security-preset/summary:
+  en: 93f7cf43e82c0677
+  zh: 3335d6834289333e
+/cinlan-clh-cinlan-security-preset/table-of-contents:
+  en: 9be6b671c323b313
+  zh: 9be6b671c323b313
+/cinlan-clh-cinlan-security-preset/use-this-package:
+  en: 110129a3fa3c8271
+  zh: ad59fe7959ab4c30
+/cinlan-clh-cinlan-security-preset/the-two-layers:
+  en: 6179a3d3060b2f63
+  zh: 9f4f6c3885c69b82
+/cinlan-clh-cinlan-security-preset/model-experience:
+  en: 215e7ba838619b7b
+  zh: 215e7ba838619b7b
+/cinlan-clh-cinlan-security-preset/model-experience/denied-tool-call:
+  en: c7dc43e4927be191
+  zh: c7dc43e4927be191
+/cinlan-clh-cinlan-security-preset/model-experience/denied-tool-call/what-the-model-sees:
+  en: 45eb652401dbe1b3
+  zh: b43a7f7a6bc56226
+/cinlan-clh-cinlan-security-preset/model-experience/denied-tool-call/what-the-model-sees/denial-reason-for-a-tool-outside-the-role-s-allowlist:
+  en: a260525f2b5d2856
+  zh: a260525f2b5d2856
+/cinlan-clh-cinlan-security-preset/model-experience/denied-tool-call/token-effect:
+  en: 4a44bb68d8791db4
+  zh: a51ea5adc78fbc14
+/cinlan-clh-cinlan-security-preset/model-experience/denied-tool-call/kv-cache-effect:
+  en: 9b08b244ab89b40d
+  zh: 1a329e4f55a281b3
+/cinlan-clh-cinlan-security-preset/known-limitations-and-deferred-work:
+  en: 444c632165be55a2
+  zh: 17186c61fc370a5d

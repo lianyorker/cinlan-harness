@@ -3,6 +3,7 @@ import { AgentPresetSectionController } from '../src/client/section-store.ts'
 import { createSnapshotStore } from '@cinlan/clh-client-store'
 import type { ConfigFormSnapshot } from '@cinlan/clh-client-ui-settings/client'
 import type { AgentPresetRow } from '@cinlan/clh-agent-preset-registry/types'
+import type { LocalizedText } from '@cinlan/clh-package-manifest'
 import { en } from '../src/client/locales.ts'
 
 function fixture() {
@@ -18,7 +19,10 @@ function fixture() {
     update: vi.fn(async (_ns: string, _patch: { selectedDefault: string }, _revision?: number) => ({ ok: true as const, value: {} })),
   } }
   const controller = new AgentPresetSectionController({ remote, configForms: { get: () => form },
-    locale: { bind: () => (key: keyof typeof en) => en[key] },
+    locale: {
+      bind: () => (key: keyof typeof en) => en[key],
+      resolveText: (text: LocalizedText) => typeof text === 'string' ? text : text.zh ?? text.en,
+    },
   } as never)
   return { remote, controller, form, state: () => controller.store.getSnapshot() }
 }
@@ -56,6 +60,15 @@ describe('the preset roster', () => {
     remote.agentPresets.read.mockRejectedValueOnce(new Error('offline'))
     await controller.view('standard')
     expect(state()).toMatchObject({ view: null, error: 'offline' })
+  })
+
+  it('titles the viewer with the declared name in the active language', async () => {
+    const { controller, remote, state } = fixture()
+    remote.agentPresets.read.mockResolvedValueOnce({ ok: true, value: {
+      agentPreset: 'security-research', name: { en: 'Security research commander', zh: '安全研究·指挥' }, content: '[]\n',
+    } } as never)
+    await controller.view('security-research')
+    expect(state().view).toEqual({ id: 'security-research', title: '安全研究·指挥', content: '[]\n' })
   })
 
   it('ignores a read that settles after the viewer closes or a newer read opens', async () => {

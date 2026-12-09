@@ -1,0 +1,13 @@
+# Bilingual-pair consistency record for security-egress.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/security-egress.md
+/security-research-egress-policy:
+  en: 7bf6787bfb6b4073
+  zh: a2054874d5631739
+/security-research-egress-policy/verification:
+  en: 25e263da2560098e
+  zh: 479758b80ad228c6
+/security-research-egress-policy/decisions:
+  en: 0ded5110ff1ba9a5
+  zh: d80ad1fece052842

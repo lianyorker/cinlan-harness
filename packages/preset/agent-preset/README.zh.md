@@ -41,8 +41,9 @@ kind: "package-reference"
 |---|---|---|
 | `id` | 必填 | 稳定的 preset 标识符 |
 | `plugins` | 必填 | 子插件行列表 |
-| `name` | 未设置 | 展示名称 |
-| `description` | 未设置 | 展示说明 |
+| `name` | 未设置 | 展示名称：一段字符串，或以小写语言 id 为键、必须含 `en` 的翻译表 |
+| `description` | 未设置 | 展示说明，形式同上：字符串或翻译表 |
+| `builtIn` | 未设置 | 标记该 preset 由安装自带；各界面把它归入自带预设分组 |
 | `order` | 未设置 | 列表排序 |
 
 声明行的 `id` 是 Loader 编辑地址；`config.id` 是会话保存的 preset 标识符。子插件可省略行 ID，由 Loader 分配。

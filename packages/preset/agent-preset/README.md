@@ -41,8 +41,9 @@ Define an Agent’s child plugins in ordinary Cordis YAML. Declare several prese
 |---|---|---|
 | `id` | required | Stable preset identifier |
 | `plugins` | required | Child plugin entry list |
-| `name` | unset | Display name |
-| `description` | unset | Display description |
+| `name` | unset | Display name: one string, or translations keyed by lowercase language id with a required `en` |
+| `description` | unset | Display description, in the same literal-or-translations form |
+| `builtIn` | unset | Marks the preset as one the installation ships; surfaces group it with the shipped presets |
 | `order` | unset | Roster order |
 
 The declaration row’s `id` addresses Loader edits; `config.id` is the preset identity saved by sessions. Child entry IDs may be omitted and assigned by Loader.

@@ -1,0 +1,82 @@
+# 环境模板 jump —— 这是一份模板，不是出厂默认。
+#
+# 声明一条跳板链：最终主机前面站一台跳板机。两种链模式：
+#   - jump（默认）：OpenSSH 自己开跳板连接（-J），跳板只转发字节，命令与输出不过
+#     跳板的 shell（trust: high）。
+#   - nested：先登录跳板机，在跳板机的 login shell 里再起第二个 ssh；命令与输出会经过
+#     跳板 shell（trust: low）。跳板机拒绝 -J 时用它。
+#
+# 怎么启用（二选一）：
+#   1. 复制：$CLH_HOME/profiles/<profile>/cordis.patch.yml 是顶层 YAML 数组（初始内容是 `[]`）。
+#      把 `[]` 换成下面所有以 "- id:" 开头的条目；文件里已有条目时，在数组内继续追加同级条目。
+#   2. 单次启动叠加：clh --profile <profile> --patch <本文件的绝对路径>
+# 改完必须重启该 profile。
+#
+# 必须替换的占位：
+#   - ssh.target / ssh.jump.target：ssh_config 别名，或 user@host[:port]。
+#   - ssh.jump.user / port / identityFile：按需覆盖；留空交给 OpenSSH。
+#   - ssh.jump.hostKeyPolicy / pin：与最终主机同样的填法；pin 是 "SHA256:" 加 43 个
+#     base64 字符，填法见 vps.patch.yml 的说明。不想钉就整行删掉。
+#   - egressProbeUrls：见 vps.patch.yml。
+#
+# 与 ssh_config 别名自带的 ProxyJump 同时声明会被拒：
+#   后端在解析链时，如果声明里写了 ssh.jump，而最终主机的别名在 ssh_config 里自己带
+#   ProxyJump（且不是 "none"），加载/解析会抛 SECURITY_BACKEND_INVALID，要求只声明
+#   一条链（packages/cinlan/cinlan-security-backend/src/ssh.ts:225-242）。要么删掉
+#   别名里的 ProxyJump，要么不写 ssh.jump、让别名自己的 ProxyJump 列表生效。
+#   另外：jump 模式下 ssh.jump.identityFile 必须正好是跳板别名自己的 IdentityFile，
+#   因为 -J 带不过 -i；否则同样被拒，此时改用 "nested": true
+#   （packages/cinlan/cinlan-security-backend/src/ssh.ts:233-243）。
+#
+# 启用后能做什么：
+#   - Execution hosts and egress 列出 jump-exec、每一跳的角色与来源（config / manual）、
+#     链模式与 trust；Environment check 的 jump-chain 与 hop-trust 两项逐跳取证。
+#   - 出口守卫通过后，security_exec 可以在 jump-exec 上跑已声明的工具，前提是有一份
+#     scope 为 external、backends 含 jump-exec 的 grant。
+#
+# 还差什么：
+#   - 每一跳的 host key 都要在 known_hosts 里，或者用 accept-new / pin。
+#   - 远端工具与出口探针的要求同 vps.patch.yml；工具清单见 tool-catalog.md。
+
+- id: cinlan-security-backend
+  config:
+    backends:
+      - id: jump-exec
+        kind: ssh-exec
+        label: "跳板后的执行主机（jump-exec）"
+        ssh:
+          target: "REPLACE_WITH_FINAL_SSH_ALIAS_OR_USER_AT_HOST"
+          user: "REPLACE_WITH_SSH_USER"
+          identityFile: "REPLACE_WITH_ABSOLUTE_IDENTITY_FILE_PATH"
+          hostKeyPolicy: strict
+          pin: "SHA256:REPLACE_WITH_THE_43_CHAR_BASE64_FINGERPRINT"
+          jump:
+            target: "REPLACE_WITH_JUMP_SSH_ALIAS_OR_USER_AT_HOST"
+            user: "REPLACE_WITH_JUMP_SSH_USER"
+            port: 22
+            identityFile: "REPLACE_WITH_JUMP_IDENTITY_FILE_DECLARED_IN_SSH_CONFIG"
+            hostKeyPolicy: strict
+            pin: "SHA256:REPLACE_WITH_THE_43_CHAR_BASE64_FINGERPRINT"
+          # 跳板机拒绝 -J 时取消下一行注释（需要同时声明上面的 jump）。
+          # nested: true
+
+- id: cinlan-security-egress
+  config:
+    egressProbeUrls:
+      - "https://REPLACE_WITH_YOUR_OWN_ECHO_ENDPOINT"
+
+- id: cinlan-security-toolkit
+  config:
+    tools:
+      - name: node
+        probeArgv: ['{locator}', 'node']
+        versionArgv: ['node', '--version']
+        requiredFor: [recon]
+      - name: git
+        probeArgv: ['{locator}', 'git']
+        versionArgv: ['git', '--version']
+        requiredFor: [recon]
+      - name: curl
+        probeArgv: ['{locator}', 'curl']
+        versionArgv: ['curl', '--version']
+        requiredFor: [recon, scan]

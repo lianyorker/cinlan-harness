@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for security-poc-kb.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/security-poc-kb.md
+/:
+  en: bc2e82c2f992d94a
+  zh: 00eb3973eed79ac3
+/security-research-poc-knowledge-base:
+  en: d5724507fb38cf63
+  zh: c26a319d2b086732
+/security-research-poc-knowledge-base/the-library:
+  en: 87e8e1dc05e1ced1
+  zh: d03351c3fb998aed
+/security-research-poc-knowledge-base/three-read-only-layers:
+  en: 0c925e9e0e50c51b
+  zh: 6b1585f38e084349
+/security-research-poc-knowledge-base/session-entry:
+  en: 7cf9a8f5cfdbec38
+  zh: 8206da5bdeab3052

@@ -5,6 +5,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { allowAllAccess, bindSnapshotSelector } from '@cinlan/clh-client-test-runtime'
 import { createSnapshotStore } from '@cinlan/clh-client-store'
 import { Modal } from '@cinlan/clh-client-ui-primitives/client'
+import type { LocalizedText } from '@cinlan/clh-package-manifest'
 import { AgentPresetSection, type AgentPresetSectionProps } from '../src/client/AgentPresetSection.tsx'
 import type { AgentPresetSectionState } from '../src/client/section-store.ts'
 import { en } from '../src/client/locales.ts'
@@ -29,7 +30,8 @@ function view(partial: Partial<AgentPresetSectionState> = {}, startCreatorDraft?
     ...responsiveHooks(), ...themeHooks(),
     useAgentPresetSection: bindSnapshotSelector(store),
     useDeveloperTools: bindSnapshotSelector(developerTools),
-    t: key => translations.get(key) ?? key }
+    t: key => translations.get(key) ?? key,
+    resolveText: (text: LocalizedText) => typeof text === 'string' ? text : text.zh ?? text.en }
   render(outerClose === undefined ? <AgentPresetSection {...props} />
     : <Modal open onClose={outerClose} title="Settings" closeLabel="Close"><AgentPresetSection {...props} /></Modal>)
   return { ...actions, store, developerTools }
@@ -85,6 +87,13 @@ it('reads the roster once and sets a default from the card body', async () => {
   await waitFor(() =>{  expect(actions.load).toHaveBeenCalledOnce() })
   expect(screen.queryByRole('button', { name: /^Edit plugins/ })).toBeNull()
 })
+it('names a preset that publishes translations in the active language', () => {
+  view({ rows: [{ id: 'security-research', isDefault: false, name: { en: 'Security research commander', zh: '安全研究·指挥' }, description: { en: 'Checks authorization.', zh: '核对授权。' } }] })
+  const card = rowFor('security-research')
+  expect(within(card).getByText('安全研究·指挥')).toBeTruthy()
+  expect(within(card).getByText('核对授权。')).toBeTruthy()
+  expect(screen.getByRole('button', { name: `${en.setDefault}: 安全研究·指挥` })).toBeTruthy()
+})
 it('replaces the default preset group tag with its new-task default status', () => {
   view()
   const standard = rowFor('standard')
@@ -92,6 +101,16 @@ it('replaces the default preset group tag with its new-task default status', () 
   expect(within(standard).getByText(en.inUse)).toBeTruthy()
   expect(within(standard).queryByText(en.setDefault)).toBeNull()
   expect(within(rowFor('mine')).getByText(en.customGroup)).toBeTruthy()
+})
+it('groups a marked preset with the built-in presets and keeps its own name', () => {
+  view({ rows: [
+    { id: 'standard', isDefault: true },
+    { id: 'security-research', isDefault: false, builtIn: true, name: { en: 'Security research commander', zh: '安全研究·指挥' } },
+  ] })
+  const group = screen.getByRole('heading', { name: en.builtInGroup }).closest('section')
+  expect(within(group!).getByText('安全研究·指挥')).toBeTruthy()
+  expect(within(rowFor('security-research')).getByText(en.builtInGroup)).toBeTruthy()
+  expect(screen.queryByRole('heading', { name: en.customGroup })).toBeNull()
 })
 it('omits an empty group instead of leaving a heading behind', () => {
   view({ rows: [{ id: 'standard', isDefault: true }] })

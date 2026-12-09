@@ -1,4 +1,5 @@
 /** Client-safe payloads and event declarations owned by the agent-preset domain. */
+import type { LocalizedText } from '@cinlan/clh-package-manifest'
 import type { SessionId } from '@cinlan/clh-session/types'
 
 /** Dictionary keys carrying one shipped preset's display copy. */
@@ -12,10 +13,12 @@ export type BuiltInPresetCopyKey =
 export interface PresetDisplaySource {
   /** Stable preset id. */
   readonly id: string
-  /** Unlocalized name published by the preset. */
-  readonly name?: string
-  /** Unlocalized description published by the preset. */
-  readonly description?: string
+  /** Name published by the preset, in one language or as translations. */
+  readonly name?: LocalizedText
+  /** Description published by the preset, in one language or as translations. */
+  readonly description?: LocalizedText
+  /** Whether the installation ships this preset; a declaration that omits it is a preset of one's own. */
+  readonly builtIn?: boolean
 }
 
 /** Display copy resolved for the active locale. */
@@ -34,10 +37,12 @@ export interface AgentPresetRow {
   readonly id: string
   /** Whether a session naming no preset composes this one. */
   readonly isDefault: boolean
-  /** Display name the preset published. */
-  readonly name?: string
-  /** One sentence on what this preset is for. */
-  readonly description?: string
+  /** Display name the preset published, in one language or as translations. */
+  readonly name?: LocalizedText
+  /** One sentence on what this preset is for, in one language or as translations. */
+  readonly description?: LocalizedText
+  /** Whether the installation ships this preset. */
+  readonly builtIn?: boolean
   /** Why this preset cannot compose a session; absent when it can. */
   readonly broken?: string
 }
@@ -54,10 +59,10 @@ export interface AgentPresetDocument {
   readonly agentPreset: string
   /** The declared child plugin list as entry-list YAML, `!!js` expressions included. */
   readonly content: string
-  /** Display name the preset published. */
-  readonly name?: string
-  /** One sentence on what this preset is for. */
-  readonly description?: string
+  /** Display name the preset published, in one language or as translations. */
+  readonly name?: LocalizedText
+  /** One sentence on what this preset is for, in one language or as translations. */
+  readonly description?: LocalizedText
 }
 
 declare module '@cinlan/clh-typert-protocol' {

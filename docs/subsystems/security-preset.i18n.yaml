@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for security-preset.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/security-preset.md
+/:
+  en: 7c9476c459ce1252
+  zh: daf041cf6eeccd27
+/security-research-presets:
+  en: 7c0f6e5befa77a0d
+  zh: 3981957ab4bc156b
+/security-research-presets/summary:
+  en: e45208b443687b31
+  zh: 70e66bbfe08a9f8a
+/security-research-presets/the-presets:
+  en: 67814e70467f409d
+  zh: 0f176b25f58f3c82
+/security-research-presets/the-tool-subset:
+  en: 2d3c3bbed4aaa457
+  zh: 1e4d2300c69926bc
+/security-research-presets/the-concurrency-gate:
+  en: 22db5d46591d8002
+  zh: b9f5fe5a3f85bac1
+/security-research-presets/further-exploration:
+  en: a1b6dd0257325fe2
+  zh: e61a94652271b488

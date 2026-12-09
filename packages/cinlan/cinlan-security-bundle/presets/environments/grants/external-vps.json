@@ -1,0 +1,25 @@
+{
+  "id": "external-vps",
+  "name": "外部 VPS 演练（模板，复制后请改 targets 与 window）",
+  "scope": "external",
+  "targets": [
+    "198.51.100.0/24",
+    "target.example.com"
+  ],
+  "actions": [
+    "recon",
+    "scan",
+    "exploit"
+  ],
+  "window": {
+    "from": "2026-01-01T00:00:00Z",
+    "to": "2027-01-01T00:00:00Z"
+  },
+  "backends": [
+    "vps-exec"
+  ],
+  "egressPolicy": {
+    "requireNonHostEgress": true
+  },
+  "evidencePolicy": "full"
+}

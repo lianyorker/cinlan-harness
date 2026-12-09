@@ -1,0 +1,61 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/cinlan/cinlan-security-ledger/README.md
+/:
+  en: b6724dbd1eed6c46
+  zh: 8f159f9132c0a003
+/cinlan-clh-cinlan-security-ledger:
+  en: ffb55cc612ee391d
+  zh: c2a48ff840c7048c
+/cinlan-clh-cinlan-security-ledger/summary:
+  en: 2a3965278ad18f5f
+  zh: bdcd3cfa4e7911ce
+/cinlan-clh-cinlan-security-ledger/table-of-contents:
+  en: 8b75148e932c17b1
+  zh: 1900320e0b241fdd
+/cinlan-clh-cinlan-security-ledger/use-this-package:
+  en: 1223007972a6f706
+  zh: 98afacc7b2a033fc
+/cinlan-clh-cinlan-security-ledger/use-this-package/deployment-knobs:
+  en: 4a4d48ed2023e2bd
+  zh: 22155e4976a5e8e2
+/cinlan-clh-cinlan-security-ledger/ledger-tools:
+  en: 4facc11e9ba7cb4e
+  zh: 8c2d2a74ed66ddfe
+/cinlan-clh-cinlan-security-ledger/session-entry:
+  en: 2683c16b5e38651f
+  zh: aca34972a6d6d8d5
+/cinlan-clh-cinlan-security-ledger/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/cinlan-clh-cinlan-security-ledger/model-experience/the-four-ledger-tools:
+  en: 0be0e147533a7580
+  zh: e2efb6167978f171
+/cinlan-clh-cinlan-security-ledger/model-experience/the-four-ledger-tools/what-the-model-sees:
+  en: dfedfe59d713403f
+  zh: 01c9530c9c68c5e8
+/cinlan-clh-cinlan-security-ledger/model-experience/the-four-ledger-tools/token-effect:
+  en: 10cddbd476d445d1
+  zh: a6b3aa0283812072
+/cinlan-clh-cinlan-security-ledger/model-experience/the-four-ledger-tools/kv-cache-effect:
+  en: f9464f376f0508c5
+  zh: df50a509f234ff19
+/cinlan-clh-cinlan-security-ledger/model-experience/denied-asset-recording:
+  en: 979b72cfebdf06c2
+  zh: db36f9c805396889
+/cinlan-clh-cinlan-security-ledger/model-experience/denied-asset-recording/what-the-model-sees:
+  en: 2e23c0710f981dde
+  zh: e59ad98831d1844c
+/cinlan-clh-cinlan-security-ledger/model-experience/denied-asset-recording/what-the-model-sees/denial-reason-for-an-unauthorized-asset-recording:
+  en: 82b2e45451db0869
+  zh: 4b60986a982d7ea2
+/cinlan-clh-cinlan-security-ledger/model-experience/denied-asset-recording/token-effect:
+  en: c485eacf5208fe37
+  zh: 255f6e8a2b3f63a6
+/cinlan-clh-cinlan-security-ledger/model-experience/denied-asset-recording/kv-cache-effect:
+  en: 930ac34a13f92c71
+  zh: 7de047ff85c2c766
+/cinlan-clh-cinlan-security-ledger/known-limitations-and-deferred-work:
+  en: 06792d71d2bcb6f3
+  zh: fd643021e59b96fd

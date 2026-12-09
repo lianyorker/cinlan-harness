@@ -11,6 +11,7 @@ import type { Context as ClientContext } from '@cinlan/cordis'
 import type {} from '@cinlan/clh-api-remotes/client'
 import { createSnapshotStore, type SnapshotStore } from '@cinlan/clh-client-store'
 import type { AgentPresetRoster } from '@cinlan/clh-agent-preset-registry/types'
+import type { LocalizedText } from '@cinlan/clh-package-manifest'
 import { isBuiltInPreset } from './locales.ts'
 
 /** The agent-preset settings namespace on the host wire. */
@@ -41,9 +42,11 @@ export interface AgentPresetOption {
   /** Preset id, written to Settings and the label's fallback. */
   id: string
   /** Display name the preset published, absent when it published none. */
-  name?: string
+  name?: LocalizedText
   /** One sentence on what the preset is for. */
-  description?: string
+  description?: LocalizedText
+  /** Whether the installation ships this preset. */
+  builtIn?: boolean
 }
 
 /** Whether a shipped preset requires the Coding Tools preference.
@@ -117,12 +120,13 @@ export async function beginRosterRead<S extends { status: string; error: string 
  * @returns one option per selectable preset, in roster order.
  */
 export function presetOptions(
-  presets: readonly { id: string; name?: string; description?: string; broken?: string }[],
+  presets: readonly { id: string; name?: LocalizedText; description?: LocalizedText; builtIn?: boolean; broken?: string }[],
 ): AgentPresetOption[] {
   return presets.filter(preset => preset.broken === undefined).map(preset => ({
     id: preset.id,
     ...preset.name === undefined ? {} : { name: preset.name },
     ...preset.description === undefined ? {} : { description: preset.description },
+    ...preset.builtIn === undefined ? {} : { builtIn: preset.builtIn },
   }))
 }
 

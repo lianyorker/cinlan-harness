@@ -73,6 +73,7 @@
   },
   "devDependencies": {
     "@cinlan/clh-brand": "workspace:*",
+    "@cinlan/clh-package-manifest": "workspace:*",
     "@cinlan/cordis-plugin-group": "workspace:~",
     "@cinlan/cordis-plugin-include": "workspace:~",
     "@cinlan/cordis-plugin-loader": "workspace:~",

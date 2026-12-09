@@ -1,0 +1,58 @@
+{
+  "name": "@cinlan/cinlan-security-bundle",
+  "description": "Cinlan security-research composition layer: mounts the securityRange host service, the Security research sidebar panel, and the six security-research Agent presets as a patch-only profile bundle",
+  "version": "0.2.3-alpha.2",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lianyorker/cinlan-harness.git",
+    "directory": "packages/cinlan/cinlan-security-bundle"
+  },
+  "type": "module",
+  "exports": {
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./presets/*.patch.yml": "./presets/*.patch.yml",
+    "./presets/environments/*.patch.yml": "./presets/environments/*.patch.yml",
+    "./presets/environments/grants/*.json": "./presets/environments/grants/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "presets/security-research.patch.yml",
+    "presets/environments"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@cinlan/clh-agent-preset": "workspace:*",
+    "@cinlan/clh-cinlan-security-preset": "workspace:*",
+    "@cinlan/clh-cinlan-security-range": "workspace:*",
+    "@cinlan/clh-cinlan-security-admin": "workspace:*",
+    "@cinlan/clh-cinlan-security-store": "workspace:*",
+    "@cinlan/clh-cinlan-security-ledger": "workspace:*",
+    "@cinlan/clh-cinlan-security-finding": "workspace:*",
+    "@cinlan/clh-cinlan-security-evidence": "workspace:*",
+    "@cinlan/clh-cinlan-security-score": "workspace:*",
+    "@cinlan/clh-cinlan-security-poc-kb": "workspace:*",
+    "@cinlan/clh-cinlan-security-scope": "workspace:*",
+    "@cinlan/clh-cinlan-security-backend": "workspace:*",
+    "@cinlan/clh-cinlan-security-egress": "workspace:*",
+    "@cinlan/clh-cinlan-security-toolkit": "workspace:*",
+    "@cinlan/clh-client-ui-security-admin": "workspace:*",
+    "@cinlan/clh-client-ui-security-range": "workspace:*",
+    "@cinlan/clh-persona": "workspace:*",
+    "@cinlan/clh-tool-fs": "workspace:*",
+    "@cinlan/clh-tool-fs-search": "workspace:*",
+    "@cinlan/clh-tool-subagent": "workspace:*",
+    "@cinlan/clh-tool-subagent-control": "workspace:*",
+    "@cinlan/clh-tool-todo": "workspace:*",
+    "@cinlan/clh-tool-web": "workspace:*"
+  },
+  "clh": {
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml",
+        "./presets/security-research.patch.yml"
+      ]
+    }
+  }
+}

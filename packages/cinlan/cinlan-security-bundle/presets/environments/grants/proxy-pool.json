@@ -1,0 +1,28 @@
+{
+  "id": "proxy-pool",
+  "name": "代理池演练（模板，复制后请改 targets 与 window）",
+  "scope": "external",
+  "targets": [
+    "198.51.100.0/24",
+    "target.example.com"
+  ],
+  "actions": [
+    "recon",
+    "scan"
+  ],
+  "window": {
+    "from": "2026-01-01T00:00:00Z",
+    "to": "2027-01-01T00:00:00Z"
+  },
+  "backends": [
+    "pool-exec"
+  ],
+  "proxyEntries": {
+    "recon": "pool-a",
+    "scan": "pool-b"
+  },
+  "egressPolicy": {
+    "requireNonHostEgress": true
+  },
+  "evidencePolicy": "full"
+}

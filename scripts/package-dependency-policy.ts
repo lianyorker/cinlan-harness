@@ -70,8 +70,16 @@ const SAFE_HOST_DEPENDENCY_EXPORTS = {
   '@cinlan/clh-storage-domain': ['defineDomain'],
   '@cinlan/clh-timeout': ['MAX_TIMER_DELAY_MS'],
   // Both only resolve paths under the caller's Harness home or read a caller-named OpenSSH file; neither keeps state.
-  '@cinlan/clh-home-paths': ['clhPath'],
+  '@cinlan/clh-home-paths': ['clhHomePath', 'clhPath'],
   '@cinlan/clh-ssh-config': ['discoverSshHosts'],
+  // Pure text helpers over the caller's own arguments: ssh probe classification and remote-shell quoting.
+  '@cinlan/clh-cinlan-mcp-ssh/ssh-command': ['classifyProbe', 'quoteRemote'],
+  // The guard's model-facing denial text, shared so every enforcement point reports the same reason.
+  '@cinlan/clh-cinlan-security-scope/session': ['denialReason'],
+  // The guard's own target vocabulary: a pure parse of one host text, shared so the ledger tools accept exactly what a grant can match.
+  '@cinlan/clh-cinlan-security-scope': ['parseHost'],
+  // The evidence ledger's redaction: pure functions over the caller's text and rules, shared so every ledger write redacts the same way.
+  '@cinlan/clh-cinlan-security-evidence/redact': ['compileRedactRules', 'redactValue'],
   // Both operate only on the caller's subprocess service and handle; the module memoizes only the binary path.
   '@cinlan/clh-util-ripgrep': ['readRipgrepLines', 'spawnRipgrep'],
   '@cinlan/schemastery': ['default'],

@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/cinlan/cinlan-security-admin/README.md
+/:
+  en: c06f6c32ece45a20
+  zh: ca48ae8d8d67939a
+/cinlan-clh-cinlan-security-admin:
+  en: 943e169ad5731eba
+  zh: 8653c5508574b6b2
+/cinlan-clh-cinlan-security-admin/summary:
+  en: 3e2cab1e5eb018d1
+  zh: 1f701e708f99fc72
+/cinlan-clh-cinlan-security-admin/table-of-contents:
+  en: b53de363bb032c70
+  zh: 7ead88cc6b6ef5ee
+/cinlan-clh-cinlan-security-admin/use-this-package:
+  en: d89a3f50e08c36d1
+  zh: 9ce756de7bd9a17c
+/cinlan-clh-cinlan-security-admin/use-this-package/deployment-knobs:
+  en: 6967c6c1b80f135b
+  zh: f72ad2fa4083a4d8
+/cinlan-clh-cinlan-security-admin/grants:
+  en: a409f56019e7b80f
+  zh: eb8e18afa48f6c06
+/cinlan-clh-cinlan-security-admin/execution-facts:
+  en: f9a648bc53d44b22
+  zh: eaea0f6b2be0192c
+/cinlan-clh-cinlan-security-admin/score-points-and-human-score:
+  en: 758c909ab7197a7a
+  zh: 02a26cd688c15ae3
+/cinlan-clh-cinlan-security-admin/session-preset:
+  en: beac26427eb8d221
+  zh: 2cd9f3eb3d8dfe55
+/cinlan-clh-cinlan-security-admin/model-experience:
+  en: 3eaae1dcdac9cee1
+  zh: 954f4b4f1b5c7af1
+/cinlan-clh-cinlan-security-admin/model-experience/kv-cache-effect:
+  en: 47f982e326fe77fd
+  zh: 1f599ee3f6fd1ecb
+/cinlan-clh-cinlan-security-admin/known-limitations-and-deferred-work:
+  en: fbcc21571c8f7b05
+  zh: b3b516bf07f280f8

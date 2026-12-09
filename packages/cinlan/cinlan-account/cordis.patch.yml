@@ -9,9 +9,11 @@
 #      fixed: when the key later fronts Claude or other upstreams, adopt the
 #      endpoint-discovered candidates on the Models settings page — discovery
 #      asks `GET {baseURL}/models` live, this list stays the fallback truth.
-#   2. `reasoningEffort: high` default for the official Cinlan route
-#      (`cinlan-official`, row id `llm-cinlan`, already mounted by the base
-#      bundle with key reference DEEPSEEK_API_KEY).
+#   2. The default model selection (`agent-default-model`, declared by the
+#      base bundle on the official route) overridden to this relay, because
+#      the official route ships no usable model.
+#   3. The official direct route (`cinlan-official`, row id `llm-cinlan`)
+#      disabled.
 #
 # Credentials never live in this file. `apiKeyEnv` is a credential reference
 # resolved per request through the harness credential seam; store the key once
@@ -73,6 +75,15 @@
             low: low
             medium: medium
             high: high
+
+# The shipped default selection names the official route and one of its phantom
+# catalog models. A new installation composes the relay above, so the default
+# selection follows: provider `cinlan-api` with a model the relay serves.
+# Settings still save another selection over this row.
+- id: agent-default-model
+  config:
+    provider: cinlan-api
+    model: gpt-6.2-sol
 
 # The upstream-official direct route (cinlan-official, row llm-cinlan) stays
 # disabled: its endpoint https://api.cinlan.com/anthropic fails TLS today, its

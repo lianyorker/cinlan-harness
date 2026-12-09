@@ -1,0 +1,13 @@
+# Bilingual-pair consistency record for security-range.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/security-range.md
+/:
+  en: a453383133611e0f
+  zh: 909056c5d0451fbe
+/security-research-engagements:
+  en: ff94b83f757d4ea4
+  zh: e081220dca95334f
+/security-research-engagements/engagement-listings:
+  en: e2cb2cfc00ba0193
+  zh: 798e15bb3dd527fe

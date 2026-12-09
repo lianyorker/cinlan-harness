@@ -1,0 +1,18 @@
+# Security research authorization scope
+
+English | [中文](security-scope.zh.md)
+
+One Host service answers whether a security-research tool call is authorized, and one session entry enforces that answer in the context that mounts it. Neither adds a prompt, tool schema, or session event; a denied call becomes an ordinary failed tool result.
+
+## Grant store and decision
+
+[`clh-cinlan-security-scope`](../../packages/cinlan/cinlan-security-scope/README.md) owns `ctx.securityScope`, the grant store under `$CLH_HOME/security/grants`, and the registry of guarded tools. A grant is one file `<id>.json` declaring its `scope`, `targets`, `actions`, and `window`, and optionally the `backends`, `proxyEntries`, `egressPolicy`, and `evidencePolicy` it passes through to the execution backend; `evaluate()` lists the directory, reads the newest `maxGrants` files, and validates every record on every call, so an authorization never goes stale. A call is allowed only when one grant's window contains the evaluation instant, its actions list the tool's action, and one of its targets covers the target the tool call named. Every other outcome carries a stable code naming the missing condition, and every decision is one Host log line. `listGrants()`, `saveGrant(grant)`, and `removeGrant(id)` manage the store itself: a save validates the record with the evaluator's own rule, writes it atomically, and reads the directory back, and each call logs one Host line; none of the three is a model tool. The service itself registers no `tools/pre-execute` listener.
+
+## Session entry
+
+[`clh-cinlan-security-scope/session`](../../packages/cinlan/cinlan-security-scope/README.md#session-entry) is a function plugin that injects `securityScope` and registers one `tools/pre-execute` listener in the context that mounts it. `tools/pre-execute` dispatch is scope-filtered, so a listener mounted in one Agent's scope receives only that Agent's calls: a session that does not mount the entry runs every tool unchanged. The listener delegates unguarded calls, denies a guarded call the service refuses with a model-facing reason, and rechecks caller cancellation after the store read. No shipped profile or bundle mounts it; a preset does.
+
+The decision, grant, and registry types are documented with the service methods in the package README.
+
+<!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
+<!-- END GENERATED cordis-surface -->

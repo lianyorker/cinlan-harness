@@ -205,12 +205,14 @@ export function apply(ctx: ClientContext): void {
         },
         dismissRefusal: (error) => { seat.dismissRefusal(error) },
         introduced: () => { seat.introduced() },
+        resolveText: text => ctx.locale.resolveText(text),
       }
     }
 
     const labelInjected = (): AgentPresetLabelInjected => ({
       hooks: { agentPresets: controller.store },
       load: () => controller.load(),
+      resolveText: text => ctx.locale.resolveText(text),
     })
 
     const startCreatorDraft = () => {
@@ -276,6 +278,7 @@ export function apply(ctx: ClientContext): void {
     closeView: () => { section.closeView() },
     ...creatorDraft === undefined ? {} : { startCreatorDraft: creatorDraft },
     makeDefault: (id: string) => section.makeDefault(id, captureBlankSessionSync()),
+    resolveText: text => ctx.locale.resolveText(text),
   })
 
   // Ordered after Models: choosing a model is routine, and composing an

@@ -126,6 +126,31 @@ describe('declarative preset revisions', () => {
     ]))
   })
 
+  it('publishes a localized declaration verbatim and inventories it in English', async () => {
+    const ctx = await setup()
+    const name = { en: 'Standard', zh: '标准模式' }
+    const description = { en: 'General', zh: '通用' }
+    await declare(ctx, { ...contribution('standard'), name, description })
+    expect(await ctx.agentPresets.list()).toEqual([{ id: 'standard', name, description }])
+    expect(await ctx.agentPresets.readDocument('standard')).toMatchObject({ agentPreset: 'standard', name, description })
+    expect((await ctx.agentPresets.remoteExportList()).presets).toEqual([{ id: 'standard', isDefault: true, name, description }])
+    // The Host inventory has no active locale, so it answers the English entry.
+    expect(await ctx.agentPresets.compositionInventory()).toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: 'standard', name: 'Standard', description: 'General' }),
+    ]))
+  })
+
+  it('publishes a declared built-in mark through the roster', async () => {
+    const ctx = await setup()
+    await declare(ctx, { ...contribution('standard'), name: 'Standard', builtIn: true })
+    await declare(ctx, contribution('minimal'))
+    expect(await ctx.agentPresets.list()).toEqual([
+      { id: 'minimal' },
+      { id: 'standard', name: 'Standard', builtIn: true },
+    ])
+    expect((await ctx.agentPresets.remoteExportList()).presets.find(row => row.id === 'standard')?.builtIn).toBe(true)
+  })
+
   it('renders a declaration as entry-list YAML for reading, conditions included', async () => {
     const ctx = await setup()
     await declare(ctx, {

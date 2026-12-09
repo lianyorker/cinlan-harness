@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for security-evidence.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/security-evidence.md
+/:
+  en: fb0880cf004f1633
+  zh: a35f3b534fe36af3
+/security-research-evidence:
+  en: ecbe2b7a4d11e768
+  zh: 27889d6568d3fc0a
+/security-research-evidence/evidence-ledger:
+  en: 98f33a03c66f6ece
+  zh: de4dad8ccd0acb68
+/security-research-evidence/redaction:
+  en: c4197a2175d42a90
+  zh: e4fca946e51cc619

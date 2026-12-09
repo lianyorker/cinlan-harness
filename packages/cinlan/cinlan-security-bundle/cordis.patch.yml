@@ -1,0 +1,104 @@
+# Cinlan security-research composition layer (bundle patch).
+#
+# What this layer ships:
+#   1. `cinlan-security-range` — the Host service behind the securityRange
+#      Remote namespace. It lists the engagements, assets, and findings the
+#      ledger store holds and exposes no mutation.
+#   2. `cinlan-security-scope` — the Host service behind the authorization
+#      scope guard. It owns the grant store under $CLH_HOME/security/grants
+#      and the guarded-tool registry. It registers no tool policy of its own:
+#      a session is gated only where the preset mounts its session entry.
+#   3. `cinlan-security-backend` — the Host service behind the execution
+#      backends. It owns the declared local and ssh-exec backends and runs one
+#      command on one of them under a time, output, and concurrency bound. It
+#      registers no tool: a session gains `security_exec` only where a preset
+#      mounts its session entry.
+#   4. `cinlan-security-egress` — the Host service behind the egress policy.
+#      It verifies that a backend on another host leaves from an address this
+#      machine does not use, and registers the gate `security_exec` consults
+#      before it runs anything.
+#   5. `cinlan-security-toolkit` — the Host service behind the security
+#      toolchain. It owns the declared tools, probes each backend for them,
+#      reports one preflight status per backend, and registers the toolchain
+#      gate `security_exec` consults.
+#   6. `cinlan-security-store` — the Host service that owns the SQLite ledger
+#      database under $CLH_HOME/security/ledger.db: the engagement, asset, and
+#      finding tables every other security package reads and writes.
+#   7. `cinlan-security-ledger` — the Host service behind engagement and asset
+#      bookkeeping, the bounded ledger queries, and the engagement report. It
+#      registers no tool: a session gains the ledger tools only where a preset
+#      mounts its session entry.
+#   8. `cinlan-security-finding` — the Host service behind the finding records.
+#      It registers no tool: a session gains security_finding_record only where
+#      a preset mounts its session entry.
+#   9. `cinlan-security-evidence` — the Host service behind the evidence ledger
+#      and the residual unknowns. It redacts every free-text field before the
+#      ledger stores it and registers no tool: a session gains the evidence
+#      tools only where a preset mounts its session entry.
+#   10. `cinlan-security-score` — the Host service behind the machine score.
+#      It owns the score points, the score hits, and the board, and registers no
+#      tool: a session gains the score tools only where a preset mounts its
+#      session entry.
+#   11. `cinlan-security-poc-kb` — the Host service behind the POC knowledge
+#      base. It owns the three-layer read-only search over the library, the
+#      configured playbook corpus, and this machine's nuclei templates, and the
+#      evidence-gated backfill. It registers no tool: a session gains the POC
+#      tools only where a preset mounts its session entry.
+#   12. `client-ui-security-range` — the browser half: the Security research
+#      sidebar entry and the read-only ledger panel it opens.
+#   13. `cinlan-security-admin` — the Host service behind the securityAdmin
+#      Remote namespace. It forwards the settings page's reads and writes to
+#      the services that own the data and registers no tool.
+#   14. `client-ui-security-admin` — the browser half: the Security research
+#      settings page, the Session panel's security-research section with its
+#      preset-fallback alert, and the Environment row of a security-research
+#      Session. It mounts the securityAdmin namespace itself and reads the
+#      securityRange and agentPresets namespaces the other packages mount.
+#
+# Nothing here replaces base rows; every entry is an additive insert, except
+# the `subagent` override below. An absent engagements directory lists nothing
+# and an absent grants directory holds no grant, so mounting this bundle never
+# breaks a profile.
+#
+# `presets/security-research.patch.yml` declares the six Agent presets. It is a
+# patch file of this bundle, listed after this one in `package.json`
+# `clh.bundle.patch`.
+
+# Concurrency gate of the security-research tree: the subagent registry is a
+# Host service, so a preset cannot carry its own limit (a service a preset
+# provides must live in an `isolate` realm, and the registry must stay shared by
+# the whole tree). A profile that stacks this bundle therefore runs every
+# subagent tree with at most three active children.
+- id: subagent
+  config:
+    maxActiveSubagents: 3
+
+- insert:
+  - id: cinlan-security-range
+    name: '@cinlan/clh-cinlan-security-range'
+  - id: cinlan-security-store
+    name: '@cinlan/clh-cinlan-security-store'
+  - id: cinlan-security-ledger
+    name: '@cinlan/clh-cinlan-security-ledger'
+  - id: cinlan-security-finding
+    name: '@cinlan/clh-cinlan-security-finding'
+  - id: cinlan-security-evidence
+    name: '@cinlan/clh-cinlan-security-evidence'
+  - id: cinlan-security-score
+    name: '@cinlan/clh-cinlan-security-score'
+  - id: cinlan-security-poc-kb
+    name: '@cinlan/clh-cinlan-security-poc-kb'
+  - id: cinlan-security-scope
+    name: '@cinlan/clh-cinlan-security-scope'
+  - id: cinlan-security-backend
+    name: '@cinlan/clh-cinlan-security-backend'
+  - id: cinlan-security-egress
+    name: '@cinlan/clh-cinlan-security-egress'
+  - id: cinlan-security-toolkit
+    name: '@cinlan/clh-cinlan-security-toolkit'
+  - id: cinlan-security-admin
+    name: '@cinlan/clh-cinlan-security-admin'
+  - id: client-ui-security-range
+    name: '@cinlan/clh-client-ui-security-range'
+  - id: client-ui-security-admin
+    name: '@cinlan/clh-client-ui-security-admin'

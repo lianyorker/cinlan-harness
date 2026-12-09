@@ -1,0 +1,64 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/cinlan/cinlan-security-egress/README.md
+/:
+  en: 9f6ea3c4b6e4e2af
+  zh: c40005625fb114c2
+/cinlan-clh-cinlan-security-egress:
+  en: b967c5d0c9869ea9
+  zh: ec8e7e4f4c0096fe
+/cinlan-clh-cinlan-security-egress/summary:
+  en: a025aec743b76625
+  zh: 6f4c9823dfc6cc9d
+/cinlan-clh-cinlan-security-egress/table-of-contents:
+  en: db89ba61f70d72b2
+  zh: db89ba61f70d72b2
+/cinlan-clh-cinlan-security-egress/use-this-package:
+  en: 0a220025a53e21b3
+  zh: e147d6fc8fba2bfa
+/cinlan-clh-cinlan-security-egress/use-this-package/deployment-knobs:
+  en: dc138d50cf8be256
+  zh: 733b670349870e46
+/cinlan-clh-cinlan-security-egress/verification:
+  en: ce490d6476a4f08a
+  zh: 2849d1f27084df6a
+/cinlan-clh-cinlan-security-egress/verification/statuses:
+  en: fc1a96db83cf208b
+  zh: 6aa3abeba6bcb9f7
+/cinlan-clh-cinlan-security-egress/verification/pool-entries:
+  en: 252e200158fec5ff
+  zh: b78a620d76add5ad
+/cinlan-clh-cinlan-security-egress/decisions:
+  en: 3876dae2372415b9
+  zh: 11a79efeef068a72
+/cinlan-clh-cinlan-security-egress/model-experience:
+  en: 215e7ba838619b7b
+  zh: 215e7ba838619b7b
+/cinlan-clh-cinlan-security-egress/model-experience/a-refused-security-exec-call:
+  en: ce1b3f72a5ad37a5
+  zh: ce1b3f72a5ad37a5
+/cinlan-clh-cinlan-security-egress/model-experience/a-refused-security-exec-call/what-the-model-sees:
+  en: 626976c38b39c23c
+  zh: 233b0e706d3c0120
+/cinlan-clh-cinlan-security-egress/model-experience/a-refused-security-exec-call/what-the-model-sees/refusal-of-a-backend-that-leaves-from-an-address-this-machine-also-uses:
+  en: fab2c4955b63398a
+  zh: fab2c4955b63398a
+/cinlan-clh-cinlan-security-egress/model-experience/a-refused-security-exec-call/what-the-model-sees/refusal-of-a-tunnel-whose-backend-leaves-from-an-address-this-machine-also-uses:
+  en: be8fee54698c69ad
+  zh: be8fee54698c69ad
+/cinlan-clh-cinlan-security-egress/model-experience/a-refused-security-exec-call/what-the-model-sees/refusal-of-a-pool-entry-whose-name-resolution-is-not-proved-to-be-remote:
+  en: f549bd48467f7fad
+  zh: f549bd48467f7fad
+/cinlan-clh-cinlan-security-egress/model-experience/a-refused-security-exec-call/what-the-model-sees/refusal-of-a-local-run-whose-grant-scope-does-not-permit-this-machine-s-egress:
+  en: f0a3b2dfae7a11d7
+  zh: f0a3b2dfae7a11d7
+/cinlan-clh-cinlan-security-egress/model-experience/a-refused-security-exec-call/token-effect:
+  en: 61c5005490a0d434
+  zh: 1f979169e581f259
+/cinlan-clh-cinlan-security-egress/model-experience/a-refused-security-exec-call/kv-cache-effect:
+  en: 218d4ce72abe2d7c
+  zh: 48b75cd1b5022c40
+/cinlan-clh-cinlan-security-egress/known-limitations-and-deferred-work:
+  en: a53a51f65e068b17
+  zh: 732aa9072cce1b60

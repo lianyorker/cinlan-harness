@@ -23,6 +23,7 @@ import type {} from '@cinlan/clh-client-ui-conversation/client'
 // Type-only: the `useMediaQuery` standard prop merge.
 import type {} from '@cinlan/clh-client-ui-responsive/client'
 import type { AgentPresetSeatState } from './seat-store.ts'
+import type { LocalizedText } from '@cinlan/clh-package-manifest'
 import { presetDisplayText } from './locales.ts'
 import { requiresCodingTools } from './settings-store.ts'
 import css from './AgentPresetSeat.module.css'
@@ -39,6 +40,8 @@ export interface AgentPresetSeatInjected {
   load: () => Promise<void>
   /** Stage one preset for the next session; resolves to a refusal, or undefined. */
   select: (id: string) => Promise<string | undefined>
+  /** Active-language resolution of a declaration that publishes translations. */
+  resolveText: (text: LocalizedText) => string
   /** Acknowledge the refusal whose Toast finished. */
   dismissRefusal: (error: AgentPresetSeatState['error']) => void
   /** Clear the one-shot introduce cue once the chip has played it. */
@@ -82,6 +85,7 @@ export type AgentPresetSeatProps =
  */
 export function AgentPresetSeat({
   sessionId, useSessionRetainInfo, load, select, dismissRefusal, introduced, useAgentPresetSeat, useDeveloperTools, useMediaQuery, t,
+  resolveText,
 }: AgentPresetSeatProps) {
   const developerTools = useDeveloperTools(value => value)
   const state = useAgentPresetSeat(snapshot => snapshot)
@@ -115,7 +119,7 @@ export function AgentPresetSeat({
   }, [developerTools, options.length])
 
   const chosen = state.options.find(option => option.id === state.current)
-  const chosenText = chosen === undefined ? undefined : presetDisplayText(chosen, t)
+  const chosenText = chosen === undefined ? undefined : presetDisplayText(chosen, t, resolveText)
   const label = chosenText?.name ?? state.current
   const ready = state.options.length > 0 && state.current !== ''
 
@@ -168,7 +172,7 @@ export function AgentPresetSeat({
         open={open && options.length > 0}
         onClose={() => { setOpen(false) }}
         items={options.map((option) => {
-          const text = presetDisplayText(option, t)
+          const text = presetDisplayText(option, t, resolveText)
           return {
             id: option.id,
             // Name and description together: the id alone never says what a
@@ -208,7 +212,7 @@ export function AgentPresetSeat({
       {toast !== null && (
         <Toast
           key={toast.seq}
-          text={t('switchRefused', { name: presetDisplayText(toast.error.preset, t).name, reason: toast.error.reason })}
+          text={t('switchRefused', { name: presetDisplayText(toast.error.preset, t, resolveText).name, reason: toast.error.reason })}
           icon={<IconWarningOutlineRegular />}
           holdMs={REFUSAL_HOLD_MS}
           // The composer card, which is the content column this chip sits
