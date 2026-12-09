@@ -23,7 +23,7 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { acceptsNpmPlatform } from '../npm-platform.ts'
-import { releaseFamily } from './families.ts'
+import { publishableReleaseFamily } from './families.ts'
 import { capture, isEntry } from './process.ts'
 import { packedManifest } from './tarball.ts'
 import { verifyInstalledProductIsolation } from './installed-product-isolation.ts'
@@ -82,7 +82,7 @@ function main(): void {
     throw new Error('usage: verify-packed-install.ts --family <clh|vendor> --from <packed directory> [--from ...]')
   }
 
-  const family = releaseFamily(values.family)
+  const family = publishableReleaseFamily(values.family)
   const entry = family.installedEntry
   if (entry === undefined) {
     console.log(`release verify-packed-install: family ${family.id} publishes no executable, nothing to drive`)

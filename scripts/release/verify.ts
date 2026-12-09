@@ -9,7 +9,7 @@
 
 import { parseArgs } from 'node:util'
 import { isEntry } from './process.ts'
-import { releaseFamily, type PublishPlan, type ReleaseFamily, type ReleaseMember } from './families.ts'
+import { publishableReleaseFamily, type PublishPlan, type ReleaseFamily, type ReleaseMember } from './families.ts'
 
 /**
  * Print the publish order the release will follow, and the peer declarations it
@@ -81,7 +81,7 @@ function main(): void {
   })
   if (values.family === undefined) throw new Error('usage: verify.ts --family <clh|vendor>')
 
-  const family = releaseFamily(values.family)
+  const family = publishableReleaseFamily(values.family)
   const members = family.members(process.cwd())
   family.verifyVersions(members)
   // Resolve the publish order here, before the build: an install-edge cycle

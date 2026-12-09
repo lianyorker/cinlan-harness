@@ -270,4 +270,18 @@ packages/util/official-bundles/src/bundles.ts  # Cinlan: the web profile templat
 packages/util/official-bundles/tests/official-bundles.spec.ts  # Cinlan: the shipped-template expectation follows the web template above
 packages/preset/agent-preset/README.i18n.yaml  # Cinlan: re-recorded bilingual-pair record of the builtIn Config row in packages/preset/agent-preset/README.md
 packages/client/ui-agent-preset/tests/settings-store.client.spec.ts  # Cinlan: covers the built-in mark a roster row carries into the picker options
+# Desktop installer: the fork's private packages/cinlan/* packages reach the installer through a pack-only release family
+scripts/release/families.ts  # Cinlan: the pack-only cinlan family (private members, independent versions, no clh exact-range rule) and the publishableReleaseFamily refusal
+scripts/release/pack.ts  # Cinlan: the pack usage line names the cinlan family
+scripts/release/publish.ts  # Cinlan: publishing resolves a publishable family, so the pack-only cinlan family is refused
+scripts/release/bump.ts  # Cinlan: version bumping resolves a publishable family, so the pack-only cinlan family is refused
+scripts/release/verify.ts  # Cinlan: release verification resolves a publishable family, so the pack-only cinlan family is refused
+scripts/release/verify-packed-install.ts  # Cinlan: the installed-entry probe resolves a publishable family, so the pack-only cinlan family is refused
+scripts/release/families.spec.ts  # Cinlan: covers the pack-only cinlan family selection, version, payload, build-artifact, and publish-refusal behaviour
+scripts/release/pack.spec.ts  # Cinlan: covers real-pnpm packing of the private cinlan family and its two refusals
+apps/desktop/scripts/desktop-build-paths.mjs  # Cinlan: the packedCinlan tarball directory of the pack-only family
+apps/desktop/scripts/desktop-build-paths.d.mts  # Cinlan: the packedCinlan declaration of the target build paths
+apps/desktop/scripts/package-target.ts  # Cinlan: packs the cinlan family into its own directory after the landlock tarball
+apps/desktop/scripts/prepare-package-set.ts  # Cinlan: the cinlan tarball directory joins the Desktop package-set inputs
+apps/desktop/tests/desktop-build-paths.spec.ts  # Cinlan: the per-target isolation list covers packedCinlan
 # The registry, preset row, and roster sources of the builtIn mark are registered in the plan-A block above (LocalizedText fields); this round widens them with the mark.

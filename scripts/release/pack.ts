@@ -107,7 +107,7 @@ async function main(): Promise<void> {
     options: { family: { type: 'string' }, out: { type: 'string' }, concurrency: { type: 'string' } },
     allowPositionals: false,
   })
-  if (values.family === undefined) throw new Error('usage: pack.ts --family <clh|vendor> [--out dist/npm] [--concurrency 1]')
+  if (values.family === undefined) throw new Error('usage: pack.ts --family <clh|vendor|cinlan> [--out dist/npm] [--concurrency 1]')
   const concurrency = parsePackConcurrency(values.concurrency)
 
   const family = releaseFamily(values.family)

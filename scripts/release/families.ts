@@ -1,16 +1,17 @@
 /**
  * The three independent publish sequences this repository releases from
- * (`packages/` + `apps/`, `vendor/`, and `native/`) and the two this module
- * owns: `clh` and `vendor`. Each family carries its own version baseline, tag
- * naming, and publish set, so releasing one never republishes another
+ * (`packages/` + `apps/`, `vendor/`, and `native/`) and the three this module
+ * owns: `clh`, `vendor`, and the pack-only `cinlan`. Each family carries its own
+ * version baseline, tag naming, and publish set, so releasing one never
+ * republishes another
  * ([rationale](../../.agents/notes/implemented/process/2026-08-10-npm-release-sequences.md)).
  *
  * The family dimension lives here only. A new sequence adds a subclass and a
  * `releaseFamilies()` entry; nothing else in the release scripts branches on it.
  */
 
-import { globSync, readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { existsSync, globSync, readFileSync, statSync } from 'node:fs'
+import { join, resolve } from 'node:path'
 import {
   officialClientBuildEnvironment,
   readClientBuildRecord,
@@ -108,11 +109,27 @@ export abstract class ReleaseFamily {
   abstract readonly tagPrefix: string
 
   /**
+   * Whether the registry may receive this family's members. A pack-only family
+   * supplies installer tarballs and is refused by every publishing path.
+   */
+  readonly publishable: boolean = true
+
+  /**
    * Assert that built artifacts match this release family's required profile.
    * Families without environment-selected artifacts accept every build tree.
    * @param _root - repository root containing generated artifacts.
    */
   verifyBuildArtifacts(_root: string): void {}
+
+  /**
+   * Whether a manifest this family's patterns match belongs to the family.
+   * @param _path - repository-relative manifest path.
+   * @param manifest - parsed manifest.
+   * @returns True when the manifest becomes a member.
+   */
+  protected selects(_path: string, manifest: Readonly<Record<string, unknown>>): boolean {
+    return manifest.private !== true
+  }
 
   /**
    * Discover this family's members.
@@ -128,7 +145,7 @@ export abstract class ReleaseFamily {
     for (const manifestPath of manifestPaths) {
       const normalized = manifestPath.replaceAll('\\', '/')
       const manifest = readManifest(resolve(root, manifestPath))
-      if (manifest.private === true) continue
+      if (!this.selects(normalized, manifest)) continue
       const name = requireString(manifest, 'name', normalized)
       const version = requireString(manifest, 'version', normalized)
       if (name === WORKSPACE_ROOT_PACKAGE) throw new Error(`${normalized} selected the workspace root`)
@@ -474,9 +491,93 @@ class VendorFamily extends ReleaseFamily {
   readonly installedEntry = undefined
 }
 
+/**
+ * `packages/cinlan/*`: this fork's private packages, which the Desktop installer
+ * needs as tarballs and the registry must never receive.
+ *
+ * The family is pack-only: `publishable` is false, so every publishing path
+ * refuses it. It keeps the `clh` family's rules off its members — they carry
+ * independent versions and depend on `@cinlan/clh-*` packages through ordinary
+ * ranges — and it accepts only private manifests, because a public one would
+ * also belong to the `clh` family and reach one Desktop package set twice.
+ */
+class CinlanFamily extends ReleaseFamily {
+  readonly id = 'cinlan'
+  readonly patterns = ['packages/cinlan/*/package.json'] as const
+  readonly tagPrefix = 'cinlan-'
+  override readonly publishable = false
+
+  /**
+   * Admit private manifests only, and refuse a public one loudly.
+   * @param path - repository-relative manifest path.
+   * @param manifest - parsed manifest.
+   * @returns True, because every selected manifest is private.
+   */
+  protected override selects(path: string, manifest: Readonly<Record<string, unknown>>): boolean {
+    if (manifest.private !== true) {
+      throw new Error(
+        `release family ${this.id}: ${path} must stay private;`
+        + ' a public package also belongs to the clh family and would be packed twice into one Desktop package set',
+      )
+    }
+    return true
+  }
+
+  /** Require the built `lib/` directory the repository build leaves in every member. */
+  override verifyBuildArtifacts(root: string): void {
+    for (const member of this.members(root)) {
+      const lib = join(root, member.directory, 'lib')
+      if (!existsSync(lib) || !statSync(lib).isDirectory()) {
+        throw new Error(`release family ${this.id}: ${member.directory} has no built lib directory; build the repository before packing`)
+      }
+    }
+  }
+
+  /**
+   * Accept independent versions: these packages follow their own release cadence.
+   * @param members - this family's members.
+   */
+  verifyVersions(members: readonly ReleaseMember[]): void {
+    for (const member of members) {
+      if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(member.version)) {
+        throw new Error(`${member.directory} has an unpackable version: ${member.version}`)
+      }
+    }
+  }
+
+  /**
+   * A prefix per member; nothing tags it, because this family never publishes.
+   * @param member - the member being published.
+   * @returns `cinlan-<unscoped name>-v`.
+   */
+  tagPrefixFor(member: ReleaseMember): string {
+    return `${this.tagPrefix}${member.name.replace('@cinlan/', '')}-v`
+  }
+
+  /**
+   * Require a nonempty tarball, and the entry point a member's manifest declares.
+   *
+   * A member that declares no `main` ships composition files alone, so it has
+   * no entry point to require.
+   * @param member - the packed member.
+   * @param files - every path inside its tarball.
+   */
+  validatePayload(member: ReleaseMember, files: readonly string[]): void {
+    if (files.length === 0) throw new Error(`${member.name} packed an empty tarball`)
+    const main = member.manifest.main
+    if (typeof main !== 'string') return
+    if (!files.includes(`package/${main.replace(/^\.\//u, '')}`)) {
+      throw new Error(`${member.name} packed no entry point ${main}`)
+    }
+  }
+
+  /** No installed-entry probe: these packages are private composition and libraries. */
+  readonly installedEntry = undefined
+}
+
 /** Every release family this module owns, in workflow order. */
 function releaseFamilies(): readonly ReleaseFamily[] {
-  return [new ClhFamily(), new VendorFamily()]
+  return [new ClhFamily(), new VendorFamily(), new CinlanFamily()]
 }
 
 /**
@@ -490,6 +591,18 @@ export function releaseFamily(id: string): ReleaseFamily {
     const known = releaseFamilies().map(candidate => candidate.id).join(', ')
     throw new Error(`unknown release family ${id}; expected one of ${known}`)
   }
+  return family
+}
+
+/**
+ * Resolve a family whose members may reach the registry.
+ * @param id - family identifier.
+ * @returns The family.
+ * @throws If the identifier names a pack-only family.
+ */
+export function publishableReleaseFamily(id: string): ReleaseFamily {
+  const family = releaseFamily(id)
+  if (!family.publishable) throw new Error(`release family ${family.id} is pack-only and never publishes`)
   return family
 }
 

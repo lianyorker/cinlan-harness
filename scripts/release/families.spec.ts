@@ -7,7 +7,7 @@ import { dirname, join, resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { officialClientBuildEnvironment, writeClientBuildRecord } from '../client-build-environment.ts'
 import { ON_DEMAND_BUNDLES } from '../../packages/util/official-bundles/src/bundles.ts'
-import { releaseFamily, type ReleaseMember } from './families.ts'
+import { publishableReleaseFamily, releaseFamily, type ReleaseMember } from './families.ts'
 import { compareVersions, nextVendorVersion, planPerPackage, planShared, reachesPayload } from './bump.ts'
 
 /**
@@ -450,6 +450,81 @@ describe('release families', () => {
 
   it('rejects an unknown family identifier', () => {
     expect(() => { releaseFamily('native') }).toThrow(/unknown release family/)
+  })
+})
+
+describe('pack-only cinlan family', () => {
+  it('selects every private fork package and none of the published members', () => {
+    const root = resolve(import.meta.dirname, '../..')
+    const cinlan = releaseFamily('cinlan').members(root)
+    const published = new Set(releaseFamily('clh').members(root).map(entry => entry.name))
+
+    expect(cinlan.every(entry => entry.manifest.private === true)).toBe(true)
+    expect(cinlan.filter(entry => published.has(entry.name))).toEqual([])
+    for (const bundle of ['@cinlan/cinlan-account', '@cinlan/cinlan-tasks-bundle',
+      '@cinlan/cinlan-mcp-ssh-bundle', '@cinlan/cinlan-security-bundle']) {
+      expect(cinlan.map(entry => entry.name)).toContain(bundle)
+    }
+  })
+
+  it('refuses a public package the clh family already packs', () => {
+    const root = mkdtempSync(join(tmpdir(), 'clh-release-cinlan-public-'))
+    roots.push(root)
+    write(join(root, 'packages/cinlan/public/package.json'), '{"name":"@cinlan/cinlan-public","version":"0.0.1"}\n')
+
+    expect(() => { releaseFamily('cinlan').members(root) }).toThrow(/must stay private/)
+  })
+
+  it('accepts independent versions and rejects an unpackable one', () => {
+    const cinlan = releaseFamily('cinlan')
+    const members = [
+      { ...member('packages/cinlan/account', '@cinlan/cinlan-account'), version: '0.2.3-alpha.3' },
+      { ...member('packages/cinlan/tasks', '@cinlan/clh-cinlan-tasks'), version: '0.2.3-alpha.2' },
+    ]
+
+    expect(() => { cinlan.verifyVersions(members) }).not.toThrow()
+    expect(() => { cinlan.verifyVersions([{ ...members[0]!, version: 'latest' }]) }).toThrow(/unpackable version/)
+  })
+
+  it('keeps ordinary dependency ranges the clh family would reject', () => {
+    const pkg = member('packages/cinlan/tasks', '@cinlan/clh-cinlan-tasks')
+    const cinlan = releaseFamily('cinlan')
+
+    expect(() => { cinlan.validatePackedManifest(pkg, {
+      name: pkg.name,
+      version: pkg.version,
+      dependencies: { '@cinlan/clh-tools': '^0.2.3-alpha.2', '@cinlan/cordis': 'workspace:*' },
+    }) }).not.toThrow()
+    expect(() => { cinlan.validatePackedManifest(pkg, { name: '@cinlan/other', version: pkg.version }) }).toThrow('packed identity')
+  })
+
+  it('requires a built lib directory before packing', () => {
+    const root = mkdtempSync(join(tmpdir(), 'clh-release-cinlan-build-'))
+    roots.push(root)
+    write(join(root, 'packages/cinlan/tasks/package.json'), '{"name":"@cinlan/clh-cinlan-tasks","version":"0.0.1","private":true}\n')
+    const cinlan = releaseFamily('cinlan')
+
+    expect(() => { cinlan.verifyBuildArtifacts(root) }).toThrow(/has no built lib directory/)
+    write(join(root, 'packages/cinlan/tasks/lib/index.js'), 'export const value = 1\n')
+    expect(() => { cinlan.verifyBuildArtifacts(root) }).not.toThrow()
+  })
+
+  it('requires a nonempty tarball carrying the declared entry point', () => {
+    const cinlan = releaseFamily('cinlan')
+    const library = member('packages/cinlan/tasks', '@cinlan/clh-cinlan-tasks', { main: 'lib/index.js' })
+    const composition = member('packages/cinlan/account', '@cinlan/cinlan-account')
+
+    expect(() => { cinlan.validatePayload(library, ['package/lib/index.js', 'package/src/index.ts']) }).not.toThrow()
+    expect(() => { cinlan.validatePayload(library, ['package/src/index.ts']) }).toThrow(/packed no entry point lib\/index\.js/)
+    expect(() => { cinlan.validatePayload(library, []) }).toThrow(/empty tarball/)
+    expect(() => { cinlan.validatePayload(composition, ['package/cordis.patch.yml']) }).not.toThrow()
+  })
+
+  it('is refused by every publishing path', () => {
+    expect(publishableReleaseFamily('clh').id).toBe('clh')
+    expect(publishableReleaseFamily('vendor').id).toBe('vendor')
+    expect(() => { publishableReleaseFamily('cinlan') }).toThrow(/pack-only/)
+    expect(() => { publishableReleaseFamily('native') }).toThrow(/unknown release family/)
   })
 })
 

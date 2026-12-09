@@ -20,7 +20,7 @@ import { join, resolve } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { parseArgs } from 'node:util'
 import { valid, validRange } from 'semver'
-import { releaseFamily } from './families.ts'
+import { publishableReleaseFamily } from './families.ts'
 import { attempt, attemptEchoed, isEntry } from './process.ts'
 import { packedIdentity, readPublishOrder, type PackedIdentity } from './tarball.ts'
 
@@ -177,7 +177,7 @@ async function publishTarball(
  */
 export async function publishRelease(familyId: string, directory: string, distTag?: string): Promise<void> {
   if (distTag !== undefined) validateDistTag(distTag)
-  const family = releaseFamily(familyId)
+  const family = publishableReleaseFamily(familyId)
 
   // Every entry in the order settles as either published or already present, so
   // one counter answers "how far along is this run" for whoever is watching a

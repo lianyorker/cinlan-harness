@@ -335,6 +335,52 @@ describe('release pack CLI', () => {
     },
   )
 
+  it('packs a private pack-only family whose members carry independent versions', async () => {
+    const root = fixture()
+    packageFixture(root, 'packages/cinlan/alpha', '@cinlan/cinlan-alpha', { private: true })
+    packageFixture(root, 'packages/cinlan/bravo', '@cinlan/clh-cinlan-bravo', {
+      private: true, version: '2.0.0', dependencies: { '@cinlan/cinlan-alpha': '1.2.3' },
+    })
+    packageFixture(root, 'packages/util/public', '@cinlan/clh-public')
+    const family = releaseFamily('cinlan')
+    const members = family.publishOrder(family.members(root)).order
+    const expectedOrder = members.map(tarballName)
+
+    const result = await runPack(root, ['--family', 'cinlan'])
+
+    expect(result.status, result.stderr).toBe(0)
+    expect(readPublishOrder(join(root, 'packed'))).toEqual(expectedOrder)
+    expect(readdirSync(join(root, 'packed')).sort()).toEqual([...expectedOrder, PUBLISH_ORDER_FILE].sort())
+    for (const member of members) {
+      expect(packedIdentity(join(root, 'packed', tarballName(member))))
+        .toEqual({ name: member.name, version: member.version })
+    }
+  }, 120_000)
+
+  it('refuses a public package in the pack-only family', async () => {
+    const root = fixture()
+    packageFixture(root, 'packages/cinlan/public', '@cinlan/cinlan-public')
+
+    const result = await runPack(root, ['--family', 'cinlan'])
+
+    expect(result.status).not.toBe(0)
+    expect(result.stderr).toContain('must stay private')
+    expect(existsSync(join(root, 'packed'))).toBe(false)
+  }, 120_000)
+
+  it('rejects a packed member whose manifest names an entry point the build never produced', async () => {
+    const root = fixture()
+    packageFixture(root, 'packages/cinlan/alpha', '@cinlan/cinlan-alpha', {
+      private: true, main: 'lib/missing.js',
+    })
+
+    const result = await runPack(root, ['--family', 'cinlan'])
+
+    expect(result.status).not.toBe(0)
+    expect(result.stderr).toContain('@cinlan/cinlan-alpha packed no entry point lib/missing.js')
+    expect(existsSync(join(root, 'packed', PUBLISH_ORDER_FILE))).toBe(false)
+  }, 120_000)
+
   it('stops the ready pack hook and its stalled descendant before fixture cleanup', async () => {
     const root = fixture()
     packageFixture(root, 'vendor/stalled', '@cinlan/stalled', { scripts: { prepack: 'node stalled.cjs' } })

@@ -26,6 +26,7 @@ describe('desktop build paths', () => {
       'packedDsh',
       'packedVendor',
       'packedLandlock',
+      'packedCinlan',
     ] as const
 
     for (const key of mutableKeys) {

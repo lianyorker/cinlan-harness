@@ -18,7 +18,7 @@
 import { globSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, matchesGlob } from 'node:path'
 import { parseArgs } from 'node:util'
-import { releaseFamily, type ReleaseFamily, type ReleaseMember } from './families.ts'
+import { publishableReleaseFamily, type ReleaseFamily, type ReleaseMember } from './families.ts'
 import { capture, isEntry, pnpmCommand } from './process.ts'
 
 /** Files npm publishes whether or not `files` lists them. */
@@ -392,7 +392,7 @@ function main(): void {
   })
   if (values.family === undefined) throw new Error('usage: bump.ts --family <clh|vendor> [version]')
 
-  const family = releaseFamily(values.family)
+  const family = publishableReleaseFamily(values.family)
   const root = process.cwd()
   const members = family.members(root)
   family.verifyVersions(members)
