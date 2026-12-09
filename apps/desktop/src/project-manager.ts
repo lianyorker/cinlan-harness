@@ -29,6 +29,15 @@ const PROJECT_NAME = '@cinlan/clh-desktop-runtime'
 const CLH_PACKAGE = '@cinlan/clh'
 const CORE_BUILD_PACKAGE = '@cinlan/clh-subprocess-local'
 const WEB_PROFILE = PROFILE_TEMPLATES.web as ProfileTemplate
+/**
+ * Built-in bundles of the Electron-owned `desktop` profile: the Web composition plus the fork's
+ * MCP-SSH and tasks bundles, which the installation carries in its runtime package set.
+ */
+const DESKTOP_PROFILE_BUNDLES: readonly string[] = [
+  ...WEB_PROFILE.bundles,
+  '@cinlan/cinlan-mcp-ssh-bundle',
+  '@cinlan/cinlan-tasks-bundle',
+]
 const WORKSPACE_SETTINGS = 'nodeLinker: hoisted\nautoInstallPeers: false\n'
 function writeJson(path: string, value: unknown): void {
   writeFileSync(path, `${JSON.stringify(value, undefined, 2)}\n`, { mode: 0o600 })
@@ -73,7 +82,7 @@ export class DesktopProjectManager {
    * @returns Backup path after the locked profile write, or undefined if the patch was absent.
    */
   async disableAllPlugins(): Promise<string | undefined> {
-    return this.withLock(() => sanitizeProfile('clh', this.paths.profile, WEB_PROFILE.bundles))
+    return this.withLock(() => sanitizeProfile('clh', this.paths.profile, DESKTOP_PROFILE_BUNDLES))
   }
 
   /**
@@ -171,5 +180,5 @@ export function createDevelopmentProjectMetadata(projectDir: string, release: De
 
 /** Create the first external plugin profile without running a package manager. */
 export function createPluginProfile(projectDir: string): void {
-  initProfile(projectDir, WEB_PROFILE.bundles)
+  initProfile(projectDir, DESKTOP_PROFILE_BUNDLES)
 }

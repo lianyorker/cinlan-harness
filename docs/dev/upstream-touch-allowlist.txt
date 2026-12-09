@@ -285,3 +285,6 @@ apps/desktop/scripts/package-target.ts  # Cinlan: packs the cinlan family into i
 apps/desktop/scripts/prepare-package-set.ts  # Cinlan: the cinlan tarball directory joins the Desktop package-set inputs
 apps/desktop/tests/desktop-build-paths.spec.ts  # Cinlan: the per-target isolation list covers packedCinlan
 # The registry, preset row, and roster sources of the builtIn mark are registered in the plan-A block above (LocalizedText fields); this round widens them with the mark.
+# Desktop bootstrap: the Electron-owned `desktop` profile carries the fork's bundles on a new machine
+apps/desktop/src/project-manager.ts  # Cinlan: the desktop profile initializes and recovers with the Web composition plus @cinlan/cinlan-mcp-ssh-bundle and @cinlan/cinlan-tasks-bundle, so a new installation mounts the SSH-MCP settings area and the task panel
+apps/desktop/tests/project-manager.spec.ts  # Cinlan: covers the fork bundles a new desktop profile initializes with and keeps through recovery

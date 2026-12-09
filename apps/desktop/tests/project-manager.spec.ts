@@ -75,6 +75,40 @@ describe('desktop external plugin profile', () => {
     expect(lstatSync(path).isDirectory()).toBe(true)
     expect(lstatSync(join(profile, 'node_modules/plugin')).isDirectory()).toBe(true)
   })
+  it('initializes a desktop profile with the fork bundles over the Web composition', async () => {
+    const { manager } = setup()
+    await manager.applyRelease()
+    const manifest = JSON.parse(readFileSync(join(manager.paths.profile, 'package.json'), 'utf8')) as {
+      clh: { profile: { bundles: string[] } }
+    }
+    expect(manifest.clh.profile.bundles).toEqual([
+      '@cinlan/clh-base',
+      '@cinlan/clh-web-app',
+      '@cinlan/cinlan-account',
+      '@cinlan/cinlan-security-bundle',
+      '@cinlan/cinlan-mcp-ssh-bundle',
+      '@cinlan/cinlan-tasks-bundle',
+    ])
+  })
+
+  it('keeps the fork bundles when recovery disables third-party plugins', async () => {
+    const { manager } = setup()
+    await manager.applyRelease()
+    seedPlugin(manager)
+    await manager.disableAllPlugins()
+    const manifest = JSON.parse(readFileSync(join(manager.paths.profile, 'package.json'), 'utf8')) as {
+      clh: { profile: { bundles: string[] } }
+    }
+    expect(manifest.clh.profile.bundles).toEqual([
+      '@cinlan/clh-base',
+      '@cinlan/clh-web-app',
+      '@cinlan/cinlan-account',
+      '@cinlan/cinlan-security-bundle',
+      '@cinlan/cinlan-mcp-ssh-bundle',
+      '@cinlan/cinlan-tasks-bundle',
+    ])
+  })
+
   it('reuses plugin files without scanning manifests and can disable them', async () => {
     const { manager } = setup()
     await manager.applyRelease()
