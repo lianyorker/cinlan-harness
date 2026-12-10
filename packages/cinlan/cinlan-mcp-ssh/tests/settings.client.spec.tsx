@@ -235,6 +235,37 @@ describe('the SSH section', () => {
     expect(scope.mutate).not.toHaveBeenCalled()
     controller.dispose()
   })
+
+  it('folds the advanced settings by default, keeps the pinned keys outside the fold, and keeps a draft across a fold', () => {
+    const scope = scopeOf<SshSettingsSection>({
+      connectTimeoutSec: 10, keepaliveSec: 30, defaultHost: '', extraSshOptions: [], unknownKeyPolicy: 'confirm', changedKeyPolicy: 'reject',
+      hostKeyPins: { web: 'SHA256:' + 'b'.repeat(43) }, manualHosts: [], sshServers: {},
+    })
+    const controller = new SshSettingsController(scope, { loadHosts: vi.fn(async () => [host('web')]), probe: vi.fn(async () => reachable) })
+    render(<SshSettingsCard {...bindSsh(controller.inject())} />)
+    const panelOf = (toggle: HTMLElement): HTMLElement => document.getElementById(toggle.getAttribute('aria-controls') ?? '')!
+    const timeout = screen.getByLabelText(text('ssh.connectTimeout')) as HTMLInputElement
+
+    const show = screen.getByRole('button', { name: text('ssh.advanced.show') })
+    expect(show.getAttribute('aria-expanded')).toBe('false')
+    expect(panelOf(show).hidden).toBe(true)
+    // The folded fields stay mounted, and the pinned fingerprints stay outside the folded panel.
+    expect(panelOf(show).contains(timeout)).toBe(true)
+    expect(screen.getByText(text('ssh.pinsTitle'))).toBeTruthy()
+
+    fireEvent.click(show)
+    const hide = screen.getByRole('button', { name: text('ssh.advanced.hide') })
+    expect(hide.getAttribute('aria-expanded')).toBe('true')
+    expect(panelOf(hide).hidden).toBe(false)
+    fireEvent.change(timeout, { target: { value: '20' } })
+
+    fireEvent.click(hide)
+    const folded = screen.getByRole('button', { name: text('ssh.advanced.show') })
+    expect(folded.getAttribute('aria-expanded')).toBe('false')
+    expect(panelOf(folded).hidden).toBe(true)
+    expect(timeout.value).toBe('20')
+    controller.dispose()
+  })
 })
 
 describe('the MCP section', () => {

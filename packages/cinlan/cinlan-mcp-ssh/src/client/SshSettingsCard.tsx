@@ -1,12 +1,14 @@
 /**
  * The SSH settings section: the host list in two groups (the OpenSSH configuration and the hosts added by hand) with a
- * connection test and a row menu, the add and edit host dialog, and the advanced settings as one staged form.
+ * connection test and a row menu, the add and edit host dialog, and the advanced settings as one staged form that starts
+ * folded behind a disclosure while the pinned fingerprints stay visible.
  */
 
 import { useEffect, useId, useState, type ReactNode } from 'react'
 import {
-  Button, IconChevronDownOutlineRegular, IconEllipsisOutlineRegular, Menu, Modal, SegmentedControl, SettingsForm, SettingsValueField,
-  StateDot, Tag, type SettingsFieldState, type SettingsFormLabels, type StateDotState,
+  Button, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular, IconEllipsisOutlineRegular, Menu, Modal,
+  SegmentedControl, SettingsForm, SettingsValueField, StateDot, Tag, type SettingsFieldState, type SettingsFormLabels,
+  type StateDotState,
 } from '@cinlan/clh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@cinlan/clh-client-ui-slots/client'
 // Type-only: the `settings.section` list this entry registers into.
@@ -103,7 +105,9 @@ export function SshSettingsCard({
   const probes = useProbes(snapshot => snapshot)
   const headingId = useId()
   const [dialog, setDialog] = useState<{ readonly text: HostText; readonly editing: string | undefined } | undefined>(undefined)
+  // `advanced` folds the host dialog's own fields; `showAdvanced` folds the section's advanced settings.
   const [advanced, setAdvanced] = useState(false)
+  const [showAdvanced, setShowAdvanced] = useState(false)
   const [formError, setFormError] = useState<string | undefined>(undefined)
   const [writeFailed, setWriteFailed] = useState(false)
   useEffect(() => { refreshHosts() }, [refreshHosts])
@@ -219,7 +223,13 @@ export function SshSettingsCard({
           </section>
           <section className={css.settingsGroup} aria-labelledby={headingId + '-advanced'}>
             <h3 className={css.settingsHeading} id={headingId + '-advanced'}>{t('ssh.advancedTitle')}</h3>
-            <div className={css.settingsCard}>
+            <button type="button" className={css.settingsDisclosure} aria-expanded={showAdvanced}
+              aria-controls={headingId + '-advanced-panel'} onClick={() => { setShowAdvanced(!showAdvanced) }}>
+              {showAdvanced ? t('ssh.advanced.hide') : t('ssh.advanced.show')}
+              {showAdvanced ? <IconChevronUpOutlineRegular size={12} /> : <IconChevronDownOutlineRegular size={12} />}
+            </button>
+            {/* The fields stay mounted while folded, so a staged draft survives a fold. */}
+            <div className={css.settingsCard} id={headingId + '-advanced-panel'} hidden={!showAdvanced}>
               <div className={css.settingsRowStack}>
                 <div className={css.settingsFields}>
                   {field(headingId + '-timeout', t('ssh.connectTimeout'), t('ssh.connectTimeoutHint'), t('common.invalidNumber'), state.connectTimeoutSec, 'connectTimeoutSec')}
@@ -252,24 +262,26 @@ export function SshSettingsCard({
                 <LinesField id={headingId + '-extra-options'} label={t('ssh.extraOptions')} value={state.extraSshOptions.text} placeholder={t('ssh.extraOptionsExample')} disabled={disabled}
                   onChange={(text) => { edit('extraSshOptions', text) }} />
               </div>
-              {Object.keys(hosts.pins).length > 0 && (
-                <>
-                  <div className={css.settingsGroupHeader}>{t('ssh.pinsTitle')}</div>
-                  {Object.entries(hosts.pins).map(([pinned, fingerprint]) => (
-                    <div key={pinned} className={css.settingsRow}>
-                      <div className={css.settingsRowText}>
-                        <div className={css.settingsRowTitle}>{pinned}</div>
-                        <div className={css.settingsMono}>{fingerprint}</div>
-                      </div>
-                      <div className={css.settingsRowControl}>
-                        <button type="button" className={css.settingsTextButton} disabled={!state.writable} onClick={() => { void unpinHost(pinned).then(setWriteFailed) }}>{t('ssh.unpin')}</button>
-                      </div>
-                    </div>
-                  ))}
-                </>
-              )}
             </div>
           </section>
+          {Object.keys(hosts.pins).length > 0 && (
+            <section className={css.settingsGroup} aria-labelledby={headingId + '-pins'}>
+              <h3 className={css.settingsHeading} id={headingId + '-pins'}>{t('ssh.pinsTitle')}</h3>
+              <div className={css.settingsCard}>
+                {Object.entries(hosts.pins).map(([pinned, fingerprint]) => (
+                  <div key={pinned} className={css.settingsRow}>
+                    <div className={css.settingsRowText}>
+                      <div className={css.settingsRowTitle}>{pinned}</div>
+                      <div className={css.settingsMono}>{fingerprint}</div>
+                    </div>
+                    <div className={css.settingsRowControl}>
+                      <button type="button" className={css.settingsTextButton} disabled={!state.writable} onClick={() => { void unpinHost(pinned).then(setWriteFailed) }}>{t('ssh.unpin')}</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
         </SettingsForm>
       )}
       <Modal open={dialog !== undefined} onClose={() => { setDialog(undefined) }} title={dialog?.editing === undefined ? t('ssh.form.titleAdd') : t('ssh.form.titleEdit')}
