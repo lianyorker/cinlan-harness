@@ -288,3 +288,9 @@ apps/desktop/tests/desktop-build-paths.spec.ts  # Cinlan: the per-target isolati
 # Desktop bootstrap: the Electron-owned `desktop` profile carries the fork's bundles on a new machine
 apps/desktop/src/project-manager.ts  # Cinlan: the desktop profile initializes and recovers with the Web composition plus @cinlan/cinlan-mcp-ssh-bundle and @cinlan/cinlan-tasks-bundle, so a new installation mounts the SSH-MCP settings area and the task panel
 apps/desktop/tests/project-manager.spec.ts  # Cinlan: covers the fork bundles a new desktop profile initializes with and keeps through recovery
+# Models page: the fork's relay route sorts first and wears the official tag
+packages/client/ui-settings-models/src/client/store.ts  # Cinlan: the relay route cinlan-api joins the account route in the first sort tier, ahead of the official route
+packages/client/ui-settings-models/src/client/ModelsSection.tsx  # Cinlan: the relay route cinlan-api wears the official tag instead of the custom tag the adapter's catalog would give it
+packages/client/ui-settings-models/src/client/locales.ts  # Cinlan: the official tag wording of the relay route, in every UI language
+packages/client/ui-settings-models/tests/store.client.spec.ts  # Cinlan: covers the relay route sorting first and the other routes keeping their order
+packages/client/ui-settings-models/tests/provider-form.client.spec.tsx  # Cinlan: covers the relay route's official tag and the custom tag of the other declared routes

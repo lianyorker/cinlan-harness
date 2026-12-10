@@ -68,10 +68,23 @@ export interface ProviderDirectoryEntry {
 }
 
 /**
+ * The tier a route id sorts in: the relay route, then the account route, then
+ * the official route, and every other route keeps its directory order behind
+ * them.
+ * @param provider - provider route id.
+ * @returns the tier the route sorts in.
+ */
+function directoryTier(provider: string): number {
+  if (provider === 'cinlan-api') return 0
+  if (provider === 'cinlan-account') return 1
+  return provider === 'cinlan-official' ? 2 : 3
+}
+
+/**
  * Join declared configurable providers with the currently registered routes.
  * @param registered - live provider routes in registration order.
  * @param directory - declared configurable providers in declaration order.
- * @returns account and official routes first, then other routes in their original order.
+ * @returns the relay route, the account route, and the official route first, then other routes in their original order.
  */
 export function joinProviderDirectory(
   registered: readonly LlmProviderInfo[],
@@ -101,9 +114,7 @@ export function joinProviderDirectory(
       active: true,
     })
   }
-  return rows.toSorted((left, right) =>
-    (left.provider === 'cinlan-account' ? 0 : left.provider === 'cinlan-official' ? 1 : 2)
-      - (right.provider === 'cinlan-account' ? 0 : right.provider === 'cinlan-official' ? 1 : 2))
+  return rows.toSorted((left, right) => directoryTier(left.provider) - directoryTier(right.provider))
 }
 
 /** One provider row the page renders. */

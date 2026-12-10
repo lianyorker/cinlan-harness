@@ -39,13 +39,26 @@ it.each([false, true])('retains configuration diagnostics when the route is acti
   }])
 })
 
-it('places account and official before third-party providers', () => {
-  const providers = ['custom', 'cinlan-official', 'cinlan-account', 'openai']
+it('places the relay, account, and official routes before third-party providers', () => {
+  const providers = ['custom', 'cinlan-official', 'cinlan-account', 'cinlan-api', 'openai']
   const directory = providers.map(provider => ({
     provider, displayName: provider, settingsNs: 'fixture', settingsPath: [],
   }))
   expect(joinProviderDirectory([], directory).map(row => row.provider))
-    .toEqual(['cinlan-account', 'cinlan-official', 'custom', 'openai'])
+    .toEqual(['cinlan-api', 'cinlan-account', 'cinlan-official', 'custom', 'openai'])
+  expect(directory.map(row => row.provider)).toEqual(providers)
+})
+
+it('places the relay route first whatever the directory order', () => {
+  const providers = ['openai', 'cinlan-official', 'cinlan-api', 'cinlan-account', 'custom']
+  const directory = providers.map(provider => ({
+    provider, displayName: provider, settingsNs: 'fixture', settingsPath: [],
+  }))
+  // The relay route sorts ahead of the account route although the directory
+  // declares it later; the official route follows, and every other route keeps
+  // its original order behind them.
+  expect(joinProviderDirectory([], directory).map(row => row.provider))
+    .toEqual(['cinlan-api', 'cinlan-account', 'cinlan-official', 'openai', 'custom'])
   expect(directory.map(row => row.provider)).toEqual(providers)
 })
 

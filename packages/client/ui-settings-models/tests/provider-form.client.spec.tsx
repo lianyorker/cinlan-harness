@@ -1187,6 +1187,12 @@ describe('endpoint interrogation', () => {
 })
 
 describe('provider rows', () => {
+  const rowOf = (provider: string): HTMLElement => {
+    const row = screen.getByText(provider).closest('li')
+    if (row === null) throw new Error(`no row for ${provider}`)
+    return row
+  }
+
   it('tags the routes the adapter declared, and only those', async () => {
     await mountSection({
       providers: {
@@ -1196,15 +1202,36 @@ describe('provider rows', () => {
       declaredRoutes: ['acme-gateway'],
     })
 
-    const rowOf = (provider: string): HTMLElement => {
-      const row = screen.getByText(provider).closest('li')
-      if (row === null) throw new Error(`no row for ${provider}`)
-      return row
-    }
     expect(rowOf('acme-gateway').textContent).toContain(en.customTag)
     // `openai` carries a stored profile too — the tag follows the adapter's
     // catalog, not the presence of settings, so it stays off here.
     expect(rowOf('openai').textContent).not.toContain(en.customTag)
+  })
+
+  it('tags the relay route as official instead of custom, and leaves every other route alone', async () => {
+    await mountSection({
+      providers: {
+        openai: { apiKeyEnv: 'OPENAI_API_KEY' },
+        'acme-gateway': { apiKeyEnv: 'ACME_GATEWAY_API_KEY', baseURL: 'https://acme.test/v1' },
+        'cinlan-api': { apiKeyEnv: 'CINLAN_API_KEY', baseURL: 'https://api.cinlan.online/v1' },
+      },
+      declaredRoutes: ['acme-gateway', 'cinlan-api'],
+    })
+
+    // The adapter reports the relay as hand-declared, and the official tag
+    // still wins: the route is ours whatever its catalog membership is.
+    expect(rowOf('cinlan-api').textContent).toContain(en.officialTag)
+    expect(rowOf('cinlan-api').textContent).not.toContain(en.customTag)
+    expect(rowOf('acme-gateway').textContent).toContain(en.customTag)
+    expect(rowOf('acme-gateway').textContent).not.toContain(en.officialTag)
+    expect(rowOf('openai').textContent).not.toContain(en.customTag)
+    expect(rowOf('openai').textContent).not.toContain(en.officialTag)
+    // The relay sorts first although the directory declares it last; the two
+    // third-party routes keep the directory's own order behind it.
+    const names = ['cinlan-api', 'openai', 'acme-gateway']
+    const rendered = [...rowOf('cinlan-api').parentElement!.children]
+      .map(item => names.find(name => item.textContent?.includes(name)))
+    expect(rendered).toEqual(names)
   })
 
   it('shows no tag when the adapter draws no catalog distinction', async () => {

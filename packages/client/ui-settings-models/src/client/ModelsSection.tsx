@@ -1,7 +1,7 @@
 /**
  * Models settings section: the provider rows joined from the configurable
  * directory, settings namespaces, and credential states, with one editor
- * card at a time. Rows retain the account-first order supplied by the store
+ * card at a time. Rows retain the Cinlan-first order supplied by the store
  * and expose only confirmed API-key state: a solid dot when the key is
  * configured, and a dot beside its wording when it is missing. A row whose
  * editor is open becomes the editing surface itself, under its own name, and
@@ -485,12 +485,16 @@ function Loaded({ injected, renderSlot }: { injected: ModelsSectionFace; renderS
                   {open && row.entry.provider !== row.entry.displayName
                     ? <span className={styles['editorRoute']}>{row.entry.provider}</span>
                     : null}
-                  {/* Only the adapter can tell a hand-declared route from a
-                      shipped one it also has a stored profile for, so the tag
-                      follows its answer and stays off when it gives none. */}
-                  {row.entry.declared === true
-                    ? <span className={styles['rowTag']}>{t('customTag')}</span>
-                    : null}
+                  {/* The relay route is ours whatever the adapter's catalog
+                      says about it. Every other route's tag follows the adapter,
+                      which alone can tell a hand-declared route from a shipped one
+                      it also has a stored profile for, and stays off when it gives
+                      no answer. */}
+                  {row.entry.provider === 'cinlan-api'
+                    ? <span className={styles['rowTag']}>{t('officialTag')}</span>
+                    : row.entry.declared === true
+                      ? <span className={styles['rowTag']}>{t('customTag')}</span>
+                      : null}
                   {/* The store keeps the account row only while the account lists models. */}
                   {row.entry.provider === 'cinlan-account'
                     ? (
