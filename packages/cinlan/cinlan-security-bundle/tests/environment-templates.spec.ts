@@ -5,12 +5,15 @@
  * every fragment overrides a row the bundle itself inserts, the tool catalog
  * rows carry the probe vocabulary the toolchain requires, and no template is
  * listed as a bundle patch layer, so enabling one is always a deployment's own
- * choice.
+ * choice. The bundle's own patch declares the execution host and the tool a new
+ * machine needs for its first run.
  */
 import { readdir, readFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { load } from 'js-yaml'
 import { describe, expect, it } from 'vitest'
+import { applyEntryPatches, type PatchOptions } from '@cinlan/cordis-plugin-include'
 import { validateGrant } from '@cinlan/clh-cinlan-security-scope/src/grants.ts'
 
 /** Directory of the shipped environment templates. */
@@ -98,6 +101,60 @@ describe('environment patch fragments', () => {
     for (const fragment of await patchFragments()) {
       expect(patch.some(entry => entry.includes(fragment.file)), fragment.file).toBe(false)
     }
+  })
+})
+
+/** The fields of one row the bundle patch inserts that the factory configuration states. */
+interface BundleRow {
+  readonly id: string
+  readonly config?: {
+    readonly authorization?: string
+    readonly backends?: { readonly id: string; readonly kind: string }[]
+    readonly tools?: { readonly name: string; readonly probeArgv: readonly string[] }[]
+  }
+}
+
+/**
+ * One row the bundle patch inserts.
+ * @param id - the row id to read.
+ * @returns the row, or undefined when the patch inserts no such id.
+ */
+async function bundleRow(id: string): Promise<BundleRow | undefined> {
+  // The patch is a list of operations; the rows it adds sit in its one `insert` operation.
+  const patch = load(await readFile(join(bundleRoot, 'cordis.patch.yml'), 'utf8')) as { insert?: BundleRow[] }[]
+  return patch.flatMap(operation => operation.insert ?? []).find(row => row.id === id)
+}
+
+describe('factory configuration', () => {
+  it('declares one execution host on this machine, so a profile that mounts nothing else can run a command', async () => {
+    const row = await bundleRow('cinlan-security-backend')
+    expect(row?.config?.backends).toEqual([{ id: 'local-lab', kind: 'local', label: 'local-lab' }])
+  })
+
+  it('declares only the tools a supported platform ships by default, so the toolchain check is ready on a clean machine', async () => {
+    const tools = (await bundleRow('cinlan-security-toolkit'))?.config?.tools ?? []
+    expect(tools.map(tool => tool.name)).toEqual(['curl'])
+    for (const tool of tools) expect(tool.probeArgv).toContain('{locator}')
+  })
+
+  it('lets a profile patch replace the whole config of a row it names, so an existing tool list is neither lost nor merged with the factory one', async () => {
+    // The layers stack in order: the bundle patch inserts the rows, then the profile's own patch targets one of them.
+    const bundle = load(await readFile(join(bundleRoot, 'cordis.patch.yml'), 'utf8')) as PatchOptions[]
+    const profile: PatchOptions[] = [{
+      id: 'cinlan-security-toolkit',
+      config: { tools: [{ name: 'python', probeArgv: ['{locator}', 'python'], requiredFor: ['recon'] }] },
+    }]
+    const { data } = applyEntryPatches([], [...bundle, ...profile])
+
+    expect(data.find(entry => entry.id === 'cinlan-security-toolkit')?.config).toEqual(profile[0]?.config)
+    // A row the profile does not name keeps the configuration the bundle declares.
+    expect(data.find(entry => entry.id === 'cinlan-security-backend')?.config)
+      .toEqual({ backends: [{ id: 'local-lab', kind: 'local', label: 'local-lab' }] })
+  })
+
+  it('leaves the grant store optional: the scope row it inserts sets no strict authorization', async () => {
+    const row = await bundleRow('cinlan-security-scope')
+    expect(row?.config?.authorization).not.toBe('strict')
   })
 })
 

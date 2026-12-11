@@ -1,13 +1,13 @@
 /**
  * The configuration checkup model: what the settings page read, folded into
- * the four steps an operator walks, the checklist items, their four states,
+ * the steps an operator walks, the checklist items, their four states,
  * the place each item is configured, and the per-backend matrix. The module
  * owns no copy and no seat: every line it produces is a dictionary key with
  * the values its placeholders take.
  */
 
 import type {
-  BackendConfigView, BackendView, EgressConfigView, EgressVerification, GrantListing, PreflightReport, ToolkitConfigView,
+  BackendConfigView, BackendView, EgressConfigView, EgressVerification, GrantListingView, PreflightReport, ToolkitConfigView,
 } from '@cinlan/clh-cinlan-security-admin/types'
 import type { CinlanSecurityAdminKey } from './locales.ts'
 
@@ -82,8 +82,8 @@ export interface CheckupReads {
   readonly reports: Maybe<readonly PreflightReport[]>
   /** Every declared execution backend. */
   readonly backends: Maybe<readonly BackendView[]>
-  /** The grant records and every file that carries none. */
-  readonly grants: Maybe<GrantListing>
+  /** The grant records, every file that carries none, and the authorization mode in force. */
+  readonly grants: Maybe<GrantListingView>
   /** The egress record of every backend, without probing. */
   readonly egress: Maybe<readonly EgressVerification[]>
   /** The declared tools and the probe limits. */
@@ -95,7 +95,10 @@ export interface CheckupReads {
 }
 
 /** The one action a checkup step offers. */
-export type CheckupStepAction = 'copy-backends' | 'copy-tools' | 'open-grants' | 'reprobe'
+export type CheckupStepAction = 'copy-backends' | 'copy-tools' | 'open-grants' | 'probe'
+
+/** Whether the last step of the checkup starts a first probe or repeats an earlier one; the label of its button depends on it. */
+export type ProbeStepKind = 'start' | 'again'
 
 /** One step of the checkup wizard: what it is about, what the reads say about it, and the one action it offers. */
 export interface CheckupStep {
@@ -109,12 +112,22 @@ export interface CheckupStep {
   readonly state: CheckupState
   /** The step's one action. */
   readonly action: CheckupStepAction
+  /** Whether the probe step starts a first probe or repeats an earlier one; absent for a step that does not probe. */
+  readonly probe?: ProbeStepKind
 }
 
-/** The whole checkup: the four steps, the declaration items, the authorization items, the probe items, and the matrix. */
+/** The whole checkup: the steps, the declaration items, the authorization items, the probe items, and the matrix. */
 export interface CheckupModel {
-  /** The four steps an operator walks to bring the deployment into order. */
+  /**
+   * The steps an operator walks to bring the deployment into order: four under `strict` authorization, where a grant is
+   * required, and three under `open`, where it is not.
+   */
   readonly steps: readonly CheckupStep[]
+  /**
+   * Whether authorization is `open`, so a grant only marks a scope and every authorization item is shown as it stands.
+   * False when the mode could not be read, so an unreadable answer never weakens what the checklist reports.
+   */
+  readonly openAuthorization: boolean
   /** What cordis.yml declares. */
   readonly declarations: readonly CheckupItem[]
   /** What the grant store authorizes, and where it names a backend the deployment does not declare. */
@@ -249,6 +262,18 @@ function cellOf(
 }
 
 /**
+ * The title of the probe step: under `strict` authorization it is the fourth step and always repeats a probe;
+ * under `open` it is the third and last one, and it starts the first probe of a machine that has none.
+ * @param openAuthorization - whether authorization is `open`.
+ * @param probed - whether at least one report of an earlier probe exists.
+ * @returns the dictionary key of the step's name.
+ */
+function probeStepTitle(openAuthorization: boolean, probed: boolean): CinlanSecurityAdminKey {
+  if (!openAuthorization) return 'checkup.step.probe.title'
+  return probed ? 'checkup.step.reprobe.title.open' : 'checkup.step.probe.title.open'
+}
+
+/**
  * Fold the reads into the checklist items and the matrix.
  * @param reads - every read the card performed.
  * @returns the model the card renders.
@@ -348,6 +373,7 @@ export function buildCheckup(reads: CheckupReads): CheckupModel {
 
   const grants: CheckupItem[] = []
   const grantsProblem = unread(reads.grants)
+  const openAuthorization = valueOf(reads.grants)?.authorization === 'open'
   const records = valueOf(reads.grants)?.grants ?? []
   if (grantsProblem !== undefined) {
     grants.push({
@@ -357,6 +383,15 @@ export function buildCheckup(reads: CheckupReads): CheckupModel {
       details: [grantsProblem],
       where: { key: 'checkup.where.grants' },
       next: { key: 'checkup.next.unread' },
+      writable: true,
+    })
+  } else if (records.length === 0 && openAuthorization) {
+    grants.push({
+      id: 'grants',
+      title: { key: 'checkup.item.grants' },
+      state: 'not-applicable',
+      details: [{ key: 'checkup.detail.grants.none.open' }],
+      where: { key: 'checkup.where.grants' },
       writable: true,
     })
   } else if (records.length === 0) {
@@ -375,7 +410,9 @@ export function buildCheckup(reads: CheckupReads): CheckupModel {
       const unknown = named.filter(id => !declared.includes(id))
       // A record without a window stays valid until it is removed, so it asks for an expiry.
       const longLived = grant.window === undefined
-      const state: CheckupState = unknown.length > 0 || named.length === 0 || longLived ? 'attention' : 'configured'
+      const needsAttention = unknown.length > 0 || named.length === 0 || longLived
+      // Under open authorization a grant marks a scope and stops nothing, so its facts are shown without a next step.
+      const state: CheckupState = openAuthorization || !needsAttention ? 'configured' : 'attention'
       grants.push({
         id: `grant-${grant.id}`,
         title: { key: 'checkup.item.grant', params: { id: grant.id, name: grant.name } },
@@ -383,19 +420,22 @@ export function buildCheckup(reads: CheckupReads): CheckupModel {
         details: [
           { key: 'checkup.detail.grant', params: { actions: grant.actions.join(', '), targets: grant.targets.join(', ') } },
           named.length === 0
-            ? { key: 'checkup.detail.grant.backends.none' as const }
+            ? { key: openAuthorization ? 'checkup.detail.grant.backends.none.open' as const : 'checkup.detail.grant.backends.none' as const }
             : { key: 'checkup.detail.grant.backends' as const, params: { backends: named.join(', ') } },
           ...unknown.length === 0
             ? []
-            : [{ key: 'checkup.detail.grant.unknownBackend' as const, params: { ids: unknown.join(', ') } }],
+            : [{
+              key: openAuthorization ? 'checkup.detail.grant.unknownBackend.open' as const : 'checkup.detail.grant.unknownBackend' as const,
+              params: { ids: unknown.join(', ') },
+            }],
           ...longLived ? [{ key: 'checkup.detail.grant.longLived' as const }] : [],
         ],
         where: { key: 'checkup.where.grants' },
-        ...unknown.length > 0
-          ? { next: { key: 'checkup.next.grant.unknownBackend' } }
-          : named.length === 0
-            ? { next: { key: 'checkup.next.grant.backends' } }
-            : longLived ? { next: { key: 'checkup.next.grant.longLived' } } : {},
+        ...(openAuthorization ? {} : {
+          next: { key: unknown.length > 0
+            ? 'checkup.next.grant.unknownBackend'
+            : named.length === 0 ? 'checkup.next.grant.backends' : 'checkup.next.grant.longLived' },
+        }),
         writable: true,
       })
     }
@@ -447,6 +487,7 @@ export function buildCheckup(reads: CheckupReads): CheckupModel {
     : []
 
   const declarationOf = (id: string): CheckupState => declarations.find(item => item.id === id)?.state ?? 'attention'
+  // Under open authorization a grant is no step at all, so the probe is the third step instead of the fourth.
   const steps: readonly CheckupStep[] = [
     {
       id: 'backends',
@@ -462,22 +503,23 @@ export function buildCheckup(reads: CheckupReads): CheckupModel {
       state: declarationOf('tools'),
       action: 'copy-tools',
     },
-    {
+    ...openAuthorization ? [] : [{
       id: 'grants',
       title: { key: 'checkup.step.grants.title' },
       body: { key: 'checkup.step.grants.body', params: { count: records.length } },
       state: worstOf(grants.map(item => item.state)),
       action: 'open-grants',
-    },
+    } satisfies CheckupStep],
     {
       id: 'probe',
-      title: { key: 'checkup.step.probe.title' },
+      title: { key: probeStepTitle(openAuthorization, reports.length > 0) },
       body: { key: 'checkup.step.probe.body' },
       // A deployment that was never probed has no report to judge.
       state: probes.length === 0 ? 'missing' : worstOf(probes.map(item => item.state)),
-      action: 'reprobe',
+      action: 'probe',
+      probe: openAuthorization && reports.length === 0 ? 'start' : 'again',
     },
   ]
 
-  return { steps, declarations, grants, probes, matrix }
+  return { steps, openAuthorization, declarations, grants, probes, matrix }
 }

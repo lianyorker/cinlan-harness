@@ -46,6 +46,7 @@ async function harness(
   services: readonly string[] = [],
   adminConfig: { maxPresetSelections?: number } = {},
   egressConfig: { egressProbeUrls?: string[]; egressDnsProbe?: { name: string; argv: string[] } } = {},
+  scopeConfig: { authorization?: 'open' | 'strict' } = {},
 ): Promise<{ home: string; ctx: Context; admin: CinlanSecurityAdmin }> {
   const home = await mkdtemp(join(tmpdir(), 'clh-security-admin-home-'))
   roots.push(home)
@@ -73,7 +74,7 @@ async function harness(
     await ctx.plugin(SessionStore)
     await ctx.plugin(JsonlSessionPersistence, { root: join(home, 'sessions'), compression: 'none' })
   }
-  await ctx.plugin(CinlanSecurityScope, { maxGrants: 200 })
+  await ctx.plugin(CinlanSecurityScope, { maxGrants: 200, authorization: scopeConfig.authorization ?? 'open' })
   await ctx.plugin(CinlanSecurityAdmin, { maxPresetSelections: adminConfig.maxPresetSelections ?? 16 })
   const admin = ctx.get('securityAdmin')
   if (admin === undefined) throw new Error('the service did not register')
@@ -150,11 +151,18 @@ afterEach(async () => {
 describe('the grant store', () => {
   it('lists the records and the files the store skipped', async () => {
     const { admin } = await harness()
-    expect(await admin.listGrants()).toEqual({ grants: [], skipped: [] })
+    expect(await admin.listGrants()).toEqual({ grants: [], skipped: [], authorization: 'open' })
     await admin.saveGrant(grant())
     const listing = await admin.listGrants()
     expect(listing.grants.map(stored => stored.id)).toEqual(['engagement-1'])
     expect(listing.skipped).toEqual([])
+  })
+
+  it('reports the authorization mode the grant store runs with', async () => {
+    const open = (await harness()).admin
+    expect((await open.listGrants()).authorization).toBe('open')
+    const strict = (await harness([], {}, {}, { authorization: 'strict' })).admin
+    expect((await strict.listGrants()).authorization).toBe('strict')
   })
 
   it('saves a record to disk and refuses an invalid one with its reason', async () => {
@@ -391,6 +399,6 @@ describe('a composition without an owner', () => {
       })
     }
     // The grant store the composition does mount still answers.
-    expect(await admin.listGrants()).toEqual({ grants: [], skipped: [] })
+    expect(await admin.listGrants()).toEqual({ grants: [], skipped: [], authorization: 'open' })
   })
 })

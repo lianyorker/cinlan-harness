@@ -156,6 +156,8 @@ export function GrantsCard({
   const listing = useRead(listGrants, refreshToken)
   const grants = listing.value?.grants ?? []
   const skipped = listing.value?.skipped ?? []
+  // Under open authorization a record marks a scope and stops nothing; an unreadable answer keeps the strict wording.
+  const openAuthorization = listing.value?.authorization === 'open'
   const loadBackends = useCallback(
     async (): Promise<readonly BackendView[]> => canListBackends ? listBackends() : [],
     [canListBackends, listBackends],
@@ -211,7 +213,7 @@ export function GrantsCard({
       scope: draft.scope,
       targets: readTargetLines(draft.targets).map(line => line.entry),
       actions: draft.actions,
-      // An empty selection is a record that authorizes no backend; the execution tool refuses every call under it.
+      // An empty selection names no backend: under strict authorization the execution tool refuses every call under the record.
       backends: draft.backends,
       ...window === undefined ? {} : { window },
     }
@@ -264,8 +266,8 @@ export function GrantsCard({
 
   return (
     <Card
-      title={t('grants.title')}
-      hint={t('grants.hint')}
+      title={t(openAuthorization ? 'grants.title.optional' : 'grants.title')}
+      hint={t(openAuthorization ? 'grants.hint.open' : 'grants.hint')}
       actions={(
         <Button size="sm" variant="ghost" disabled={listing.phase === 'loading'} onClick={() => { setRefreshToken(token => token + 1) }}>
           {t('card.refresh')}
@@ -287,7 +289,7 @@ export function GrantsCard({
                 <span className={css.meta}>{t('grants.row.actions', { actions: grant.actions.map(action => t(ACTION_KEY[action])).join(', ') })}</span>
                 <span className={css.meta}>
                   {grant.backends === undefined || grant.backends.length === 0
-                    ? t('grants.row.backends.none')
+                    ? t(openAuthorization ? 'grants.row.backends.none.open' : 'grants.row.backends.none')
                     : t('grants.row.backends', { backends: grant.backends.join(', ') })}
                 </span>
                 <span className={css.meta}>
@@ -430,7 +432,7 @@ export function GrantsCard({
             </div>
             <div className={css.field}>
               <span className={css.label}>{t('grants.form.backends')}</span>
-              <p className={css.hint}>{t('grants.form.backendsHint')}</p>
+              <p className={css.hint}>{t(openAuthorization ? 'grants.form.backendsHint.open' : 'grants.form.backendsHint')}</p>
               {!canListBackends && <p className={css.denied}>{t('grants.form.backendsDenied')}</p>}
               {canListBackends && backendsState.phase === 'error' && (
                 <p className={css.error} role="alert">{t('card.error', { message: backendsState.error ?? '' })}</p>

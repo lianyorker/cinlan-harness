@@ -282,6 +282,18 @@ describe('security research page', () => {
     expect(alert.textContent).toContain('denied')
   })
 
+  it('opens with a prompt that leaves authorization to the tools instead of asking for a grant record', () => {
+    for (const dictionary of [zh, en, ja, es, fr, de, ru, pt]) {
+      const lines = dictionary['session.prompt.initial'].split('\n')
+      // The first line states how a refusal is handled; a target and a phase follow, and no grant record is asked for.
+      expect(lines, 'first line').toHaveLength(3)
+      expect(lines[0]).toContain('security_*')
+    }
+    expect(en['session.prompt.initial']).not.toMatch(/scope|grant record/i)
+    expect(zh['session.prompt.initial']).not.toContain('授权范围')
+    expect(zh['session.prompt.hint']).not.toContain('授权')
+  })
+
   it('starts a security-research Session with the opening prompt the operator edited', async () => {
     const startSecuritySession = vi.fn()
     mount({ listEngagements: async () => oneEngagement, startSecuritySession })

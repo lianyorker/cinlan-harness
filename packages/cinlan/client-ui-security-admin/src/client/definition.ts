@@ -6,7 +6,7 @@
  */
 
 import type {
-  BackendConfigView, BackendView, EgressConfigView, EgressVerification, Grant, GrantListing, HumanScoreView, HumanScoreWrite,
+  BackendConfigView, BackendView, EgressConfigView, EgressVerification, Grant, GrantListingView, HumanScoreView, HumanScoreWrite,
   PreflightReport, ScorePointSave, ScoreRule, SessionPresetView, ToolkitConfigView, ToolkitView,
 } from '@cinlan/clh-cinlan-security-admin/types'
 import type { EngagementSummary, LedgerPage, PocRecord } from '@cinlan/clh-cinlan-security-range/types'
@@ -34,8 +34,10 @@ export interface GrantsCardInjected {
     /** The requests the checkup card raises; a new sequence opens the dialog. */
     grantDialogRequest: ObservableSnapshot<GrantDialogRequest>
   }
-  /** Read the grant records and every file that carries none. */
-  readonly listGrants: () => Promise<GrantListing>
+  /**
+   * Read the grant records, every file that carries none, and the authorization mode in force.
+   */
+  readonly listGrants: () => Promise<GrantListingView>
   /** Read every declared execution backend, whose ids a grant may name. */
   readonly listBackends: () => Promise<readonly BackendView[]>
   /** Save one grant record, replacing the record of the same id. */
@@ -61,7 +63,7 @@ export interface PreflightCardInjected {
   /** Read every declared execution backend. */
   readonly listBackends: () => Promise<readonly BackendView[]>
   /** Read the grant records and every file that carries none. */
-  readonly listGrants: () => Promise<GrantListing>
+  readonly listGrants: () => Promise<GrantListingView>
   /** Read the egress record of every backend without probing. */
   readonly describeEgress: () => Promise<readonly EgressVerification[]>
   /** Read the declared tools and the probe limits, without the commands that prove a tool. */
@@ -129,7 +131,7 @@ export interface SecurityRowInjected {
   /** Read the egress record of every backend without probing. */
   readonly describeEgress: () => Promise<readonly EgressVerification[]>
   /** Read the grant records and every file that carries none. */
-  readonly listGrants: () => Promise<GrantListing>
+  readonly listGrants: () => Promise<GrantListingView>
   /** Read the cached toolchain findings of every declared backend. */
   readonly describeToolkit: () => Promise<readonly ToolkitView[]>
 }

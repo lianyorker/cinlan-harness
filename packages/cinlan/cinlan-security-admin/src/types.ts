@@ -10,13 +10,23 @@
 
 import type {} from '@cinlan/clh-typert-protocol'
 import type { BackendToolchain } from '@cinlan/clh-cinlan-security-toolkit/types'
-import type { GrantAction } from '@cinlan/clh-cinlan-security-scope/types'
+import type { AuthorizationMode, GrantAction, GrantListing } from '@cinlan/clh-cinlan-security-scope/types'
 
-export type { Grant, GrantAction, GrantListing, GrantSkip } from '@cinlan/clh-cinlan-security-scope/types'
+export type { AuthorizationMode, Grant, GrantAction, GrantListing, GrantSkip } from '@cinlan/clh-cinlan-security-scope/types'
 export type { BackendView } from '@cinlan/clh-cinlan-security-backend/types'
 export type { EgressVerification } from '@cinlan/clh-cinlan-security-egress/types'
 export type { BackendToolchain, PreflightReport } from '@cinlan/clh-cinlan-security-toolkit/types'
 export type { HumanScoreView, HumanScoreWrite, ScorePointSave, ScoreRule } from '@cinlan/clh-cinlan-security-score/types'
+
+/**
+ * The grant store as the settings page reads it: the records, every file that carries none, and the
+ * authorization mode in force. Under `open` the records only mark a range of targets and never stop a
+ * call; under `strict` a call no valid record covers is denied.
+ */
+export type GrantListingView = GrantListing & {
+  /** How the guard treats a call no valid grant covers. */
+  readonly authorization: AuthorizationMode
+}
 
 /** One recorded preset selection of one session. */
 export interface PresetSelection {

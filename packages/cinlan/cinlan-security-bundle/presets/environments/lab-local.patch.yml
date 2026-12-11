@@ -1,8 +1,8 @@
 # 环境模板 lab-local —— 这是一份模板，不是出厂默认。
 #
-# 出厂 bundle（cordis.patch.yml）只插入 14 行插件、零 config：backends=[]、tools=[]、
-# egressProbeUrls=[]、playbookPaths=[]。本文件给出一段可以直接启用的 patch 片段，
-# 它不会改变任何现有部署，除非你把它复制进自己的 profile patch 层。
+# 出厂 bundle（cordis.patch.yml）已经声明本机后端 local-lab 和一个工具 curl，
+# 不写任何配置就能在本机执行命令。本文件是把它扩成三个工具（node / git / curl）的 patch 片段；
+# patch 对同一行的 config 是整体替换，它不会改变任何现有部署，除非你把它复制进自己的 profile patch 层。
 #
 # 怎么启用（二选一）：
 #   1. 复制：$CLH_HOME/profiles/<profile>/cordis.patch.yml 是顶层 YAML 数组（初始内容是 `[]`）。
@@ -17,16 +17,17 @@
 #   - 设置 → Security research → Execution hosts and egress 列出 local-lab（本机）。
 #   - Environment check（preflight）对 local-lab 逐项报 ok；toolchain 一项取决于本机
 #     是否真的装了 node / git / curl。
-#   - security_exec 可以在 local-lab 上运行已声明的工具，前提是有一份 scope 为 lab、
-#     self-owned 或 loopback、且 backends 含 local-lab 的 grant（同目录 grants/lab-local.json）。
+#   - security_exec 可以在 local-lab 上运行。默认是开放模式（authorization: open）：不写授权
+#     也能执行，所有已注册的后端都可用。把 cinlan-security-scope 的 config.authorization 设为
+#     'strict' 才恢复逐项授权：那时必须有一份 scope 为 lab、self-owned 或 loopback、
+#     且 backends 含 local-lab 的 grant（样例见同目录 grants/lab-local.json）。
 #
 # 还差什么：
 #   - 出口：本机后端按 grant scope 放行，所以不需要 egressProbeUrls；scope 为 external
 #     的 grant 在本机上会被出口守卫拒绝。
-#   - 工具：只声明 node / git / curl。装了什么工具就往 tools 里加哪一行，见同目录
-#     tool-catalog.md；未声明的程序一律拒绝执行。
-#   - 不要默认声明 nmap / nuclei 这类多半没装的工具：声明了却没装，preflight 的
-#     toolchain 会直接变成 blocked。
+#   - 工具：工具声明只用于体检显示。装了别的工具就往 tools 里加一行，见同目录 tool-catalog.md；
+#     开放模式下未声明的已安装程序同样可以运行。
+#   - 不要声明没装的工具：声明了却没装，preflight 的 toolchain 会直接变成 blocked。
 
 - id: cinlan-security-backend
   config:

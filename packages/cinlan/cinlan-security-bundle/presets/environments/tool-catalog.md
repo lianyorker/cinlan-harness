@@ -1,6 +1,6 @@
 # 工具目录数据（tool-catalog）
 
-这份表只是数据与文档：`cinlan-security-toolkit` 的默认 `tools` 仍然是空数组，出厂 bundle 也不声明任何工具。装哪个工具，就从下表抄哪一行，加进你启用的环境模板的 `cinlan-security-toolkit` `config.tools` 里（见同目录的 `lab-local.patch.yml` 等四份模板）。
+这份表只是数据与文档：出厂 bundle 只声明一个工具 `curl`。装了别的工具，就从下表抄哪一行，加进你启用的环境模板的 `cinlan-security-toolkit` `config.tools` 里（见同目录的 `lab-local.patch.yml` 等四份模板）；这一行只用于配置体检的显示，开放模式下未声明的已安装程序同样可以运行。
 
 字段含义以 [toolkit 包 README](../../../cinlan-security-toolkit/README.md) 为准；这里只给常见工具的取值。
 

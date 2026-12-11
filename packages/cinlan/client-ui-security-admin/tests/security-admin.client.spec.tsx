@@ -17,7 +17,7 @@ import type {} from '@cinlan/clh-cinlan-security-admin/remote'
 import type {} from '@cinlan/clh-cinlan-security-range/remote'
 import type {} from '@cinlan/clh-agent-preset-registry/remote'
 import type {
-  BackendConfigView, BackendView, EgressConfigView, EgressVerification, Grant, GrantListing, HumanScoreView, HumanScoreWrite,
+  BackendConfigView, BackendView, EgressConfigView, EgressVerification, Grant, GrantListingView, HumanScoreView, HumanScoreWrite,
   PreflightReport, ScorePointSave, ScoreRule, SessionPresetView, ToolkitConfigView, ToolkitView,
 } from '@cinlan/clh-cinlan-security-admin/types'
 import type { EngagementSummary, LedgerPage, PocRecord } from '@cinlan/clh-cinlan-security-range/types'
@@ -95,7 +95,11 @@ const grant = (id: string, overrides: Partial<Grant> = {}): Grant => ({
   ...overrides,
 })
 
-const listing = (grants: readonly Grant[], skipped: GrantListing['skipped'] = []): GrantListing => ({ grants, skipped })
+/** The grant store as one read answers it; a listing states `strict` unless a case says otherwise, so the strict copy stays covered. */
+const listing = (grants: readonly Grant[], skipped: GrantListingView['skipped'] = []): GrantListingView => ({ grants, skipped, authorization: 'strict' })
+
+/** The same listing under open authorization. */
+const openListing = (grants: readonly Grant[] = []): GrantListingView => ({ ...listing(grants), authorization: 'open' })
 
 /** One record that declares no window, so it stays valid until it is removed. */
 const longLivedGrant = (id: string, overrides: Partial<Grant> = {}): Grant => {
@@ -536,6 +540,29 @@ describe('authorization scope card', () => {
     expect(await screen.findByText(en['grants.row.window.none'])).toBeTruthy()
   })
 
+  it('calls the records optional under open authorization and drops the warnings a grant carries under strict', async () => {
+    render(<Grants
+      useGrantDialogRequest={dialogRequest(0)}
+      {...rootSeats(['securityAdmin/saveGrant', 'securityAdmin/listBackends'])}
+      listGrants={async () => openListing([grant('lab-1', { backends: [] })])}
+      listBackends={async () => [backend('lab-local')]}
+      saveGrant={async () => {}}
+      removeGrant={async () => {}}
+      t={t}
+    />)
+    await screen.findByText('Grant lab-1 (lab-1)')
+
+    expect(screen.getByText(en['grants.title.optional'])).toBeTruthy()
+    expect(screen.getByText(en['grants.hint.open'])).toBeTruthy()
+    expect(screen.queryByText(en['grants.hint'])).toBeNull()
+    expect(screen.getByText(en['grants.row.backends.none.open'])).toBeTruthy()
+    expect(screen.queryByText(en['grants.row.backends.none'])).toBeNull()
+
+    fireEvent.click(screen.getByRole('button', { name: en['grants.new'] }))
+    expect(screen.getByText(en['grants.form.backendsHint.open'])).toBeTruthy()
+    expect(screen.queryByText(en['grants.form.backendsHint'])).toBeNull()
+  })
+
   it('opens a new record when the checkup card raises a request', async () => {
     const props = {
       ...rootSeats(['securityAdmin/saveGrant']),
@@ -614,8 +641,10 @@ describe('configuration checkup card', () => {
     readonly allowed?: readonly RemoteEndpoint[]
     readonly reports?: readonly PreflightReport[]
     readonly backends?: readonly BackendView[]
-    readonly grants?: GrantListing
+    readonly grants?: GrantListingView
     readonly forceFails?: boolean
+    /** Answer the grant store under open authorization. */
+    readonly open?: boolean
   } = {}): {
     readonly preflight: ReturnType<typeof vi.fn>
     readonly invalidateEgress: ReturnType<typeof vi.fn>
@@ -641,7 +670,7 @@ describe('configuration checkup card', () => {
           stageEntries: { recon: 'airport-1' },
         },
       })]}
-      listGrants={async () => options.grants ?? listing([grant('lab-1', { backends: ['jump-1'] })])}
+      listGrants={async () => options.open === true ? openListing(options.grants?.grants) : options.grants ?? listing([grant('lab-1', { backends: ['jump-1'] })])}
       describeEgress={async () => [egress('jump-1', 'verified')]}
       describeToolkitConfig={async () => toolkitConfig()}
       describeEgressConfig={async () => egressConfig()}
@@ -759,6 +788,53 @@ describe('configuration checkup card', () => {
     fireEvent.click(screen.getByRole('button', { name: en['checkup.step.openGrants'] }))
 
     expect(reads.requestGrantDialog).toHaveBeenCalledTimes(1)
+  })
+
+  it('walks three steps under open authorization and starts the first probe of a machine that has none', async () => {
+    mount({ open: true, reports: [] })
+    await screen.findByText(en['checkup.hint.open'])
+
+    expect(screen.getByText(en['checkup.step.backends.title'])).toBeTruthy()
+    expect(screen.getByText(en['checkup.step.tools.title'])).toBeTruthy()
+    expect(screen.getByText(en['checkup.step.probe.title.open'])).toBeTruthy()
+    expect(screen.queryByText(en['checkup.step.grants.title'])).toBeNull()
+    expect(screen.queryByText(en['checkup.step.probe.title'])).toBeNull()
+    expect(screen.getByRole('button', { name: en['checkup.startProbe'] })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: en['checkup.reprobe'] })).toBeNull()
+    expect(screen.queryByRole('button', { name: en['checkup.step.openGrants'] })).toBeNull()
+  })
+
+  it('offers to probe again under open authorization once a report exists', async () => {
+    mount({ open: true })
+    await screen.findByText(en['checkup.step.reprobe.title.open'])
+    expect(screen.queryByText(en['checkup.step.probe.title.open'])).toBeNull()
+    expect(screen.getByRole('button', { name: en['checkup.reprobe'] })).toBeTruthy()
+  })
+
+  it('shows the records under open authorization as they stand, without a next step or a call for attention', async () => {
+    mount({ open: true, grants: listing([grant('lab-1', { backends: ['ghost'] }), longLivedGrant('lab-2', { backends: [] })]) })
+    await openDetails()
+
+    expect(await screen.findByText(en['checkup.detail.grant.unknownBackend.open'].replace('{ids}', 'ghost'))).toBeTruthy()
+    expect(screen.getByText(en['checkup.detail.grant.backends.none.open'])).toBeTruthy()
+    expect(screen.queryByText(en['checkup.detail.grant.unknownBackend'].replace('{ids}', 'ghost'))).toBeNull()
+    expect(screen.queryByText(en['checkup.detail.grant.backends.none'])).toBeNull()
+    expect(screen.queryByText(en['checkup.next'].replace('{next}', en['checkup.next.grant.unknownBackend']))).toBeNull()
+    expect(screen.queryByText(en['checkup.next'].replace('{next}', en['checkup.next.grant.longLived']))).toBeNull()
+    // Each record's own row states its verdict; the probe step may still ask for attention on its own.
+    for (const id of ['lab-1', 'lab-2']) {
+      expect(screen.getByText(en['checkup.item.grant'].replace('{id}', id).replace('{name}', `Grant ${id}`)).closest('li')?.getAttribute('data-state')).toBe('configured')
+    }
+  })
+
+  it('needs no record under open authorization and reports the empty store as not applicable', async () => {
+    mount({ open: true, grants: listing([]) })
+    await openDetails()
+
+    // The empty store is one item that applies to nothing, not a missing configuration.
+    expect((await screen.findByText(en['checkup.detail.grants.none.open'])).closest('li')?.getAttribute('data-state')).toBe('not-applicable')
+    expect(screen.queryByText(en['checkup.detail.grants.none'])).toBeNull()
+    expect(screen.queryByText(en['checkup.next.grants'])).toBeNull()
   })
 
   it('says the authorization step cannot be opened when the session may not write grants', async () => {
@@ -1245,7 +1321,7 @@ describe('environment row', () => {
     readonly allowed?: readonly RemoteEndpoint[]
     readonly backends?: readonly BackendView[]
     readonly egress?: readonly EgressVerification[]
-    readonly grants?: GrantListing
+    readonly grants?: GrantListingView
     readonly toolkit?: readonly ToolkitView[]
     readonly fail?: boolean
   }): void => {
@@ -1268,6 +1344,13 @@ describe('environment row', () => {
     expect(row.parentElement?.textContent).toContain(en['row.egress'].replace('{status}', en['egress.verified']))
     expect(row.parentElement?.textContent).toContain(en['row.grants'].replace('{count}', '1'))
     expect(row.parentElement?.textContent).toContain(en['row.tools'].replace('{present}', '1').replace('{total}', '2'))
+  })
+
+  it('names open authorization instead of counting the records', async () => {
+    mount({ backends: [backend('jump-1')], egress: [egress('jump-1', 'verified')], grants: openListing([grant('lab-1')]), toolkit: [toolchain('jump-1')] })
+    const row = await screen.findByText(en['row.label'])
+    await waitFor(() => { expect(row.parentElement?.textContent).toContain(en['row.grants.open']) })
+    expect(row.parentElement?.textContent).not.toContain(en['row.grants'].replace('{count}', '1'))
   })
 
   it('shows the unconfigured state for a deployment that declares nothing', async () => {

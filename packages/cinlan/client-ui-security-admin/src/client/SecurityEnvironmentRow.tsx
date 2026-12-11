@@ -1,7 +1,7 @@
 /**
  * The Environment row of a security-research Session: how many execution hosts
- * are declared, what their egress records prove, how many grants the store
- * holds, and how many of the declared tools the last probe found. A fact the
+ * are declared, what their egress records prove, what the grant store holds
+ * and which authorization mode is in force, and how many of the declared tools the last probe found. A fact the
  * session may not read, a read that failed, and a deployment that declares
  * nothing each show their own state; no fact is ever guessed.
  */
@@ -9,7 +9,7 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import type {
-  BackendView, EgressVerification, GrantListing, ToolkitView,
+  BackendView, EgressVerification, GrantListingView, ToolkitView,
 } from '@cinlan/clh-cinlan-security-admin/types'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@cinlan/clh-client-ui-slots/client'
 // Type-only: the global `useRemoteAccess` seat this row gates its reads with.
@@ -34,7 +34,7 @@ type Outcome<T> =
 interface RowFacts {
   readonly backends: Outcome<readonly BackendView[]>
   readonly egress: Outcome<readonly EgressVerification[]>
-  readonly grants: Outcome<GrantListing>
+  readonly grants: Outcome<GrantListingView>
   readonly toolkit: Outcome<readonly ToolkitView[]>
 }
 
@@ -103,6 +103,8 @@ export function SecurityEnvironmentRow({
 
   if (facts.grants.kind === 'denied') factsText.push(t('row.denied'))
   else if (facts.grants.kind === 'failed') factsText.push(t('row.failed'))
+  // Under open authorization no grant stops a call, so the row names the mode instead of counting records.
+  else if (facts.grants.value.authorization === 'open') factsText.push(t('row.grants.open'))
   else factsText.push(t('row.grants', { count: facts.grants.value.grants.length }))
 
   if (facts.toolkit.kind === 'denied') factsText.push(t('row.denied'))

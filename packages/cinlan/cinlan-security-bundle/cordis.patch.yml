@@ -55,10 +55,18 @@
 #      Session. It mounts the securityAdmin namespace itself and reads the
 #      securityRange and agentPresets namespaces the other packages mount.
 #
+# The `cinlan-security-backend` and `cinlan-security-toolkit` rows carry the
+# factory configuration, so a profile that mounts this bundle and nothing else
+# runs commands on this machine at once: one `local` backend named `local-lab`,
+# and the one tool every supported platform ships, `curl`. A patch layer of the
+# profile that targets one of these rows replaces its whole config. A tool that
+# is installed but not declared here still runs; a declaration only feeds the
+# environment check, so add a row per installed tool to list it there.
+#
 # Nothing here replaces base rows; every entry is an additive insert, except
-# the `subagent` override below. An absent engagements directory lists nothing
-# and an absent grants directory holds no grant, so mounting this bundle never
-# breaks a profile.
+# the `subagent` override below. An absent engagements directory lists nothing,
+# an absent grants directory holds no grant, and no grant is needed to run, so
+# mounting this bundle never breaks a profile.
 #
 # `presets/security-research.patch.yml` declares the six Agent presets. It is a
 # patch file of this bundle, listed after this one in `package.json`
@@ -92,10 +100,21 @@
     name: '@cinlan/clh-cinlan-security-scope'
   - id: cinlan-security-backend
     name: '@cinlan/clh-cinlan-security-backend'
+    config:
+      backends:
+        - id: local-lab
+          kind: local
+          label: local-lab
   - id: cinlan-security-egress
     name: '@cinlan/clh-cinlan-security-egress'
   - id: cinlan-security-toolkit
     name: '@cinlan/clh-cinlan-security-toolkit'
+    config:
+      tools:
+        - name: curl
+          probeArgv: ['{locator}', 'curl']
+          versionArgv: ['curl', '--version']
+          requiredFor: [recon, scan]
   - id: cinlan-security-admin
     name: '@cinlan/clh-cinlan-security-admin'
   - id: client-ui-security-range

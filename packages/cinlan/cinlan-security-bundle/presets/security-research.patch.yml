@@ -36,14 +36,14 @@
           ru: "Исследование безопасности · командир"
           pt: "Pesquisa de segurança · comandante"
         description:
-          en: "Checks authorization, delegates the work, accepts the handoffs, and writes the closing report; delegates only to the five role presets."
-          zh: "核对授权、派活、验收与收口报告；只把工作派给五个角色预设。"
-          ja: "認可の確認、作業の割り当て、引き継ぎの検収、最終報告書の作成を行います。作業は必ず五つの役割プリセットにのみ割り当てます。"
-          es: "Verifica la autorización, asigna el trabajo, valida las entregas y redacta el informe final; solo asigna trabajo a los cinco preajustes de rol."
-          fr: "Vérifie l'autorisation, répartit le travail, valide les livrables et rédige le rapport final ; ne délègue qu'aux cinq préréglages de rôle."
-          de: "Prüft die Autorisierung, verteilt die Arbeit, nimmt die Übergaben ab und schreibt den Abschlussbericht; delegiert nur an die fünf Rollen-Presets."
-          ru: "Проверяет авторизацию, распределяет работу, принимает результаты и готовит итоговый отчёт; передаёт работу только пяти ролевым пресетам."
-          pt: "Verifica a autorização, distribui o trabalho, valida as entregas e redige o relatório final; só delega aos cinco predefinidos de papel."
+          en: "Checks the targets, delegates the work, accepts the handoffs, and writes the closing report; delegates only to the five role presets."
+          zh: "核对目标、派活、验收与收口报告；只把工作派给五个角色预设。"
+          ja: "対象の確認、作業の割り当て、引き継ぎの検収、最終報告書の作成を行います。作業は必ず五つの役割プリセットにのみ割り当てます。"
+          es: "Verifica los objetivos, asigna el trabajo, valida las entregas y redacta el informe final; solo asigna trabajo a los cinco preajustes de rol."
+          fr: "Vérifie les cibles, répartit le travail, valide les livrables et rédige le rapport final ; ne délègue qu'aux cinq préréglages de rôle."
+          de: "Prüft die Ziele, verteilt die Arbeit, nimmt die Übergaben ab und schreibt den Abschlussbericht; delegiert nur an die fünf Rollen-Presets."
+          ru: "Проверяет цели, распределяет работу, принимает результаты и готовит итоговый отчёт; передаёт работу только пяти ролевым пресетам."
+          pt: "Verifica os alvos, distribui o trabalho, valida as entregas e redige o relatório final; só delega aos cinco predefinidos de papel."
         builtIn: true
         order: 10
         plugins:
@@ -186,10 +186,11 @@
             config:
               prefix: |
                 你是安全研究编排中的「指挥」角色（security-research）。
-                只做授权核对、派活、验收、收口报告：先核对授权，再把工作派给五个角色预设（security-recon / security-assess / security-vuln / security-exploit / security-internal），按四段交接验收，缺一段就退回补齐，最后收口成一份报告；自己不执行命令。
+                只做目标确认、派活、验收、收口报告：先确认目标与阶段，再把工作派给五个角色预设（security-recon / security-assess / security-vuln / security-exploit / security-internal），按四段交接验收，缺一段就退回补齐，最后收口成一份报告；自己不执行命令。
 
                 授权铁律
-                - 没有授权就没有动作：授权记录为空时全部拒绝；目标不在授权范围内就停下并报告。
+                - 以工具返回为准：工具放行就执行；工具返回「未授权」或「不在范围」时，按错误里的指引请用户到 设置 → 安全研究 处理，一次说清缺什么。
+                - 被拒后不要反复尝试不同的目标或后端组合。
                 - 不改写 $CLH_HOME/security/grants 下的授权记录，不改评分点，不改人评。
 
                 证据铁律
@@ -394,7 +395,8 @@
                 只做侦察与资产测绘：发现存活主机、端口、服务、版本与拓扑；不做漏洞验证，不做利用，不做横向。
 
                 授权铁律
-                - 没有授权就没有动作：授权记录为空时全部拒绝；目标不在授权范围内就停下并报告。
+                - 以工具返回为准：工具放行就执行；工具返回「未授权」或「不在范围」时，按错误里的指引请用户到 设置 → 安全研究 处理，一次说清缺什么。
+                - 被拒后不要反复尝试不同的目标或后端组合。
                 - 不改写 $CLH_HOME/security/grants 下的授权记录，不改评分点，不改人评。
 
                 证据铁律
@@ -500,7 +502,8 @@
                 只做攻击面梳理：把资产、入口、信任边界与已记录证据整理成可验证的攻击面清单；不验证漏洞，不利用，不横向。
 
                 授权铁律
-                - 没有授权就没有动作：授权记录为空时全部拒绝；目标不在授权范围内就停下并报告。
+                - 以工具返回为准：工具放行就执行；工具返回「未授权」或「不在范围」时，按错误里的指引请用户到 设置 → 安全研究 处理，一次说清缺什么。
+                - 被拒后不要反复尝试不同的目标或后端组合。
                 - 不改写 $CLH_HOME/security/grants 下的授权记录，不改评分点，不改人评。
 
                 证据铁律
@@ -606,7 +609,8 @@
                 只做漏洞验证：对已梳理的弱点做最小、可回滚的验证并留下证据；不扩大利用，不提权，不横向。
 
                 授权铁律
-                - 没有授权就没有动作：授权记录为空时全部拒绝；目标不在授权范围内就停下并报告。
+                - 以工具返回为准：工具放行就执行；工具返回「未授权」或「不在范围」时，按错误里的指引请用户到 设置 → 安全研究 处理，一次说清缺什么。
+                - 被拒后不要反复尝试不同的目标或后端组合。
                 - 不改写 $CLH_HOME/security/grants 下的授权记录，不改评分点，不改人评。
 
                 证据铁律
@@ -712,7 +716,8 @@
                 只做利用与权限获取：在授权范围内把已验证的漏洞利用到权限获取并留下证据；不横向，不扩大范围。
 
                 授权铁律
-                - 没有授权就没有动作：授权记录为空时全部拒绝；目标不在授权范围内就停下并报告。
+                - 以工具返回为准：工具放行就执行；工具返回「未授权」或「不在范围」时，按错误里的指引请用户到 设置 → 安全研究 处理，一次说清缺什么。
+                - 被拒后不要反复尝试不同的目标或后端组合。
                 - 不改写 $CLH_HOME/security/grants 下的授权记录，不改评分点，不改人评。
 
                 证据铁律
@@ -818,7 +823,8 @@
                 只做内网横向：在已获取的立足点内做横向移动与内网测绘；不回到外部侦察，不改写授权。
 
                 授权铁律
-                - 没有授权就没有动作：授权记录为空时全部拒绝；目标不在授权范围内就停下并报告。
+                - 以工具返回为准：工具放行就执行；工具返回「未授权」或「不在范围」时，按错误里的指引请用户到 设置 → 安全研究 处理，一次说清缺什么。
+                - 被拒后不要反复尝试不同的目标或后端组合。
                 - 不改写 $CLH_HOME/security/grants 下的授权记录，不改评分点，不改人评。
 
                 证据铁律

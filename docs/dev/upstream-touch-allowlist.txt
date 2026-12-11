@@ -294,3 +294,7 @@ packages/client/ui-settings-models/src/client/ModelsSection.tsx  # Cinlan: the r
 packages/client/ui-settings-models/src/client/locales.ts  # Cinlan: the official tag wording of the relay route, in every UI language
 packages/client/ui-settings-models/tests/store.client.spec.ts  # Cinlan: covers the relay route sorting first and the other routes keeping their order
 packages/client/ui-settings-models/tests/provider-form.client.spec.tsx  # Cinlan: covers the relay route's official tag and the custom tag of the other declared routes
+# Upgrade guide: security research no longer requires a grant by default
+docs/upgrade-guide/v0.2.3-alpha.3/security-authorization-open-by-default/guide.md  # Cinlan: the guide that states the open-by-default authorization and how to restore strict authorization
+docs/upgrade-guide/v0.2.3-alpha.3/security-authorization-open-by-default/guide.zh.md  # Cinlan: the Chinese counterpart of that guide
+docs/upgrade-guide/v0.2.3-alpha.3/security-authorization-open-by-default/guide.i18n.yaml  # Cinlan: the pairing record of that guide

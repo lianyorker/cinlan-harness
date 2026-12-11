@@ -23,7 +23,7 @@ Use this package to read and write the security-research settings from a browser
 Mount the package beside `@cinlan/clh-cinlan-security-scope`, the only service it injects, and beside any composition that serves browser Remotes. Every other service is read with `ctx.get()` at call time, so a composition that mounts the grant store alone still loads this service and answers `security-admin/service-unavailable` for the methods whose owner is absent. The browser half calls `remote.securityAdmin.listGrants()`, `saveGrant(grant)`, `removeGrant(id)`, `listBackends()`, `describeBackendConfig()`, `describeEgress()`, `describeEgressConfig()`, `verifyEgress(backendId?)`, `invalidateEgress(backendId?)`, `describeToolkit()`, `describeToolkitConfig()`, `preflight(backendId?, options?)`, `invalidateToolkit()`, `listScorePoints()`, `saveScorePoint(point)`, `getHumanScore(engagementId)`, `recordHumanScore(engagementId, input)`, and `describeSessionPreset(sessionId)`.
 | Method | Returns | Purpose |
 |---|---|---|
-| `listGrants()` | `GrantListing` | The validated grant records and every file the store skipped with its reason |
+| `listGrants()` | `GrantListingView` | The validated grant records, every file the store skipped with its reason, and the authorization mode in force |
 | `saveGrant(grant)` | `void` | Validates, writes, and reads back one grant record |
 | `removeGrant(id)` | `void` | Removes one grant record |
 | `listBackends()` | `readonly BackendView[]` | Every declared backend with its resolved connection facts |
@@ -48,7 +48,7 @@ A refusal of the owning service becomes one of the namespace's own Remote errors
 
 <a id="grants"></a>
 ## Grants
-`listGrants()` returns the read the authorization guard performs: the validated records, newest file first, and every file the store left out with the reason it carries no grant. `saveGrant(grant)` and `removeGrant(id)` are the repository's only write path to `$CLH_HOME/security/grants`; the guard validates every record with its own rule before the directory is touched, writes it atomically, and reads its directory back. A removed grant stops authorizing at the next call, because every evaluation reads the directory again.
+`listGrants()` returns the read the authorization guard performs and the authorization mode the grant store runs with: the validated records, newest file first, every file the store left out with the reason it carries no grant, and `authorization`, which is `open` or `strict`. Under `open` a grant only marks a scope and stops no call; under `strict` a call no valid grant covers is denied. `saveGrant(grant)` and `removeGrant(id)` are the repository's only write path to `$CLH_HOME/security/grants`; the guard validates every record with its own rule before the directory is touched, writes it atomically, and reads its directory back. A removed grant stops authorizing at the next call, because every evaluation reads the directory again.
 
 <a id="execution-facts"></a>
 ## Execution facts

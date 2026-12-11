@@ -1,7 +1,7 @@
 /**
- * The configuration checkup card: the four steps that bring a deployment into
+ * The configuration checkup card: the steps that bring a deployment into
  * order, and behind them the full evidence — what cordis.yml declares, what
- * the grant store authorizes, what the last probe proved about every backend,
+ * the grant store holds, what the last probe proved about every backend,
  * and the place each item is configured. The card changes no configuration
  * itself: its steps copy a cordis.yml fragment, ask the authorization-scope
  * card to open its dialog, and force a new probe.
@@ -310,11 +310,11 @@ export function PreflightCard({
             </Button>
           )
           : <p className={css.denied}>{t('checkup.step.grantsDenied')}</p>
-      case 'reprobe':
+      case 'probe':
         return canPreflight
           ? (
             <Button size="sm" variant="primary" disabled={probing || verifying} onClick={reprobe}>
-              {probing ? t('checkup.reprobing') : t('checkup.reprobe')}
+              {probing ? t('checkup.reprobing') : t(step.probe === 'start' ? 'checkup.startProbe' : 'checkup.reprobe')}
             </Button>
           )
           : <p className={css.denied}>{t('checkup.step.probeDenied')}</p>
@@ -324,7 +324,7 @@ export function PreflightCard({
   return (
     <Card
       title={t('checkup.title')}
-      hint={t('checkup.hint')}
+      hint={t(model?.openAuthorization === true ? 'checkup.hint.open' : 'checkup.hint')}
       actions={(
         <>
           {canInvalidateEgress && canVerifyEgress && (

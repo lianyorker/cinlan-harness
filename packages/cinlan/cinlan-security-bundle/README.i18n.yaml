@@ -11,9 +11,12 @@
 /cinlan-clh-cinlan-security-bundle/summary:
   en: 62eb7ee875182ffc
   zh: 67d2399acb8b6721
+/cinlan-clh-cinlan-security-bundle/factory-configuration:
+  en: 187c12ff6ca62a26
+  zh: 87c0939b40bf574d
 /cinlan-clh-cinlan-security-bundle/environment-templates:
-  en: be2c945802008815
-  zh: d05d125b7a785b97
+  en: 0bc6d05f2ea36498
+  zh: 3431076ce9dd0862
 /cinlan-clh-cinlan-security-bundle/dev-note:
   en: 3da5377f5c15735e
   zh: d767a45544289f8c
@@ -24,5 +27,5 @@
   en: 5c37efaa2d0a993f
   zh: ad70f137224a6a3b
 /cinlan-clh-cinlan-security-bundle/known-limitations-and-deferred-work:
-  en: 3d7189ccd3a945ca
-  zh: 88ffefb86bb2d447
+  en: 0871ff900ff5f78d
+  zh: ab60e4ce5159f3cf

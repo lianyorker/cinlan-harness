@@ -23,7 +23,7 @@ kind: "package-reference"
 把本包与 `@cinlan/clh-cinlan-security-scope`（它唯一注入的服务）并列挂载，并挂在任何为浏览器提供 Remote 的组合旁边。其余服务都在调用时用 `ctx.get()` 读取，所以只挂了授权存储的组合照样能加载本服务，并对缺少所有者的方法回答 `security-admin/service-unavailable`。浏览器半边调用 `remote.securityAdmin.listGrants()`、`saveGrant(grant)`、`removeGrant(id)`、`listBackends()`、`describeBackendConfig()`、`describeEgress()`、`describeEgressConfig()`、`verifyEgress(backendId?)`、`invalidateEgress(backendId?)`、`describeToolkit()`、`describeToolkitConfig()`、`preflight(backendId?, options?)`、`invalidateToolkit()`、`listScorePoints()`、`saveScorePoint(point)`、`getHumanScore(engagementId)`、`recordHumanScore(engagementId, input)` 与 `describeSessionPreset(sessionId)`。
 | 方法 | 返回 | 用途 |
 |---|---|---|
-| `listGrants()` | `GrantListing` | 通过校验的授权记录，以及存储排除的每个文件及其原因 |
+| `listGrants()` | `GrantListingView` | 通过校验的授权记录、存储排除的每个文件及其原因，以及当前的授权模式 |
 | `saveGrant(grant)` | `void` | 校验、写入并读回一条授权记录 |
 | `removeGrant(id)` | `void` | 删除一条授权记录 |
 | `listBackends()` | `readonly BackendView[]` | 每个已声明后端及其解析后的连接事实 |
@@ -48,7 +48,7 @@ kind: "package-reference"
 
 <a id="grants"></a>
 ## 授权
-`listGrants()` 返回授权守卫所执行的那次读取：通过校验的记录（文件从新到旧），以及存储排除的每个文件及其不构成授权的原因。`saveGrant(grant)` 与 `removeGrant(id)` 是全仓对 `$CLH_HOME/security/grants` 唯一的写路径；守卫先按自己的规则校验每条记录再触碰目录，原子写入，并把目录读回。被删除的授权从下一次调用起不再放行，因为每次评估都重新读目录。
+`listGrants()` 返回授权守卫所执行的那次读取和授权存储运行的授权模式：通过校验的记录（文件从新到旧）、存储排除的每个文件及其不构成授权的原因，以及取值为 `open` 或 `strict` 的 `authorization`。在 `open` 下，授权记录只标注范围，不拦截任何调用；在 `strict` 下，没有有效授权记录覆盖的调用被拒绝。`saveGrant(grant)` 与 `removeGrant(id)` 是全仓对 `$CLH_HOME/security/grants` 唯一的写路径；守卫先按自己的规则校验每条记录再触碰目录，原子写入，并把目录读回。被删除的授权从下一次调用起不再放行，因为每次评估都重新读目录。
 
 <a id="execution-facts"></a>
 ## 执行事实

@@ -3,32 +3,32 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/cookbook/security-research-first-run.md
 /run-a-first-security-research-drill-on-a-new-machine:
-  en: 08f1334c15d9f24e
-  zh: c1dbfa6d910db8e7
+  en: 355cfce01f4bf789
+  zh: ddf0ddd6e0ef12ae
 /run-a-first-security-research-drill-on-a-new-machine/before-you-start:
-  en: 1c991d20b7f04589
-  zh: 4eb1444c15bfa805
+  en: 377c426a1b65e431
+  zh: 3ecccb3c12e733d2
 /run-a-first-security-research-drill-on-a-new-machine/1-mount-the-bundle:
-  en: b5683f9cf039ed92
-  zh: ab3effc67868d64c
-/run-a-first-security-research-drill-on-a-new-machine/2-enable-an-environment-template:
-  en: b4ab819335ffec44
-  zh: c79cd753f349c68b
-/run-a-first-security-research-drill-on-a-new-machine/3-write-the-grant:
-  en: 67df605de6ff9803
-  zh: 7d0906df8f74212d
-/run-a-first-security-research-drill-on-a-new-machine/4-probe-the-environment:
-  en: a0e06b51f8b2da3e
-  zh: 07eb2aa95430deb4
-/run-a-first-security-research-drill-on-a-new-machine/5-run-the-first-drill:
-  en: 9931eddce336a78e
-  zh: 4e2212a5c94dd9b3
-/run-a-first-security-research-drill-on-a-new-machine/6-export-the-report:
-  en: 36879a388354bf9b
-  zh: f69f7b7e124fc162
+  en: eb4b50bf735858b5
+  zh: 5018cf1ca5d9ee24
+/run-a-first-security-research-drill-on-a-new-machine/2-select-the-commander-and-paste-the-target:
+  en: 956b380696fee794
+  zh: b5b51620041690c9
+/run-a-first-security-research-drill-on-a-new-machine/3-check-the-environment:
+  en: cb8d57c9d7649210
+  zh: d1eed6fbda56ac4e
+/run-a-first-security-research-drill-on-a-new-machine/4-export-the-report:
+  en: e8bb9c393eec9666
+  zh: a29899de932fce12
+/run-a-first-security-research-drill-on-a-new-machine/optional-restore-per-record-authorization:
+  en: edcbf69a8feb154c
+  zh: 5d214cd4b5198131
+/run-a-first-security-research-drill-on-a-new-machine/optional-more-tools-a-remote-execution-host-and-egress:
+  en: 31c69de07883886a
+  zh: 192eaccc0cf92b4d
 /run-a-first-security-research-drill-on-a-new-machine/where-the-data-lives:
-  en: b0a7ae0d94609f48
-  zh: efb7a542755fdf51
+  en: b7180fa20563c28f
+  zh: 741f05368cdca94a
 /run-a-first-security-research-drill-on-a-new-machine/further-reading:
-  en: 15b2034b2a5cf3f4
-  zh: 2372aef12d8a6c26
+  en: a1eed70287022298
+  zh: 6089b5841f282c3b

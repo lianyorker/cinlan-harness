@@ -37,14 +37,14 @@ import type {} from '@cinlan/clh-cinlan-security-backend'
 import type {} from '@cinlan/clh-cinlan-security-egress'
 import type {} from '@cinlan/clh-cinlan-security-toolkit'
 import type {} from '@cinlan/clh-cinlan-security-score'
-import type { Grant, GrantListing } from '@cinlan/clh-cinlan-security-scope/types'
+import type { Grant } from '@cinlan/clh-cinlan-security-scope/types'
 import type { BackendView } from '@cinlan/clh-cinlan-security-backend/types'
 import type { EgressVerification } from '@cinlan/clh-cinlan-security-egress/types'
 import type { PreflightReport } from '@cinlan/clh-cinlan-security-toolkit/types'
 import type { HumanScoreView, HumanScoreWrite, ScorePointSave, ScoreRule } from '@cinlan/clh-cinlan-security-score/types'
 import type {
-  BackendConfigView, EgressConfigView, PreflightOptions, PresetSelection, SessionPresetView, ToolkitConfigView,
-  ToolkitView,
+  BackendConfigView, EgressConfigView, GrantListingView, PreflightOptions, PresetSelection, SessionPresetView,
+  ToolkitConfigView, ToolkitView,
 } from './types.ts'
 
 export type * from './types.ts'
@@ -107,14 +107,14 @@ export class CinlanSecurityAdmin extends TypertRemoteService {
   }
 
   /**
-   * List the grants the store holds and the files that carry none.
-   * @returns the validated records and every file the read skipped with its reason.
+   * List the grants the store holds, the files that carry none, and the authorization mode in force.
+   * @returns the validated records, every file the read skipped with its reason, and the authorization mode.
    * @throws {RemoteError} `security-admin/failed` when the store could not be listed.
    */
   @Remote
-  async listGrants(): Promise<GrantListing> {
+  async listGrants(): Promise<GrantListingView> {
     try {
-      return await this.ctx.securityScope.listGrants()
+      return { ...await this.ctx.securityScope.listGrants(), authorization: this.ctx.securityScope.authorization }
     } catch (error) {
       throw this.failure(error)
     }

@@ -114,7 +114,7 @@ describe('the securityAdmin namespace on a booted composition', () => {
     expect((await admin.listGrants()).grants).toEqual([record])
 
     await admin.removeGrant('engagement-1')
-    expect(await admin.listGrants()).toEqual({ grants: [], skipped: [] })
+    expect(await admin.listGrants()).toEqual({ grants: [], skipped: [], authorization: 'open' })
   })
 
   it('answers service-unavailable for an owner the composition does not mount', async () => {
