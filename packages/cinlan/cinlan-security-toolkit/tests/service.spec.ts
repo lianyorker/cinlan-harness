@@ -3,6 +3,10 @@
  * registry, the real egress service, and a stand-in ssh client: the probe of
  * every declared tool, the fail-closed decisions of the gate, and the preflight
  * report that never reports an unreadable item as green.
+ *
+ * The toolchain service reads the authorization mode from the `securityScope`
+ * service only for the preflight, and only a harness that mounts one reports
+ * `open`; the other harnesses keep the strict rule.
  */
 import { chmod, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { createServer, type Server } from 'node:http'
@@ -15,6 +19,7 @@ import LocalSubprocessRuntime from '@cinlan/clh-subprocess-local'
 import CinlanSecurityBackend from '@cinlan/clh-cinlan-security-backend'
 import type { ProxyPool, SecurityExecGateRequest } from '@cinlan/clh-cinlan-security-backend'
 import CinlanSecurityEgress from '@cinlan/clh-cinlan-security-egress'
+import CinlanSecurityScope from '@cinlan/clh-cinlan-security-scope'
 import CinlanSecurityToolkit from '../src/index.ts'
 import type { ToolDeclaration } from '../src/types.ts'
 
@@ -85,11 +90,19 @@ async function startEndpoints(): Promise<void> {
   origin = `http://127.0.0.1:${String(port)}`
 }
 
-/** One Host with a local backend, a stand-in remote backend, and both policy services. */
+/**
+ * One Host with a local backend, a stand-in remote backend, and the policy services.
+ * @param toolkit - the declared tools and the probe limits.
+ * @param backends - the stand-in remote backends; the default is one reachable host.
+ * @param helperBackends - the `ssh-helper` backends.
+ * @param authorization - mounts the authorization service with this mode; the default mounts none.
+ * @returns the toolchain service and its Host context.
+ */
 async function harness(
   toolkit: { tools?: ToolDeclaration[]; probeTtlMs?: number; probeTimeoutMs?: number } = {},
   backends?: { id: string; target: string; jump?: { target: string }; pool?: ProxyPool }[],
   helperBackends?: { id: string; target: string; jump?: { target: string } }[],
+  authorization?: 'open' | 'strict',
 ): Promise<{ service: CinlanSecurityToolkit; ctx: Context }> {
   const root = await mkdtemp(join(tmpdir(), 'clh-security-toolkit-'))
   roots.push(root)
@@ -140,6 +153,7 @@ async function harness(
     ],
   })
   await ctx.plugin(CinlanSecurityEgress, { egressProbeUrls: [origin + '/host'] })
+  if (authorization !== undefined) await ctx.plugin(CinlanSecurityScope, { authorization })
   await ctx.plugin(CinlanSecurityToolkit, { tools: [NODE_TOOL], ...toolkit })
   const service = ctx.get('securityToolkit')
   if (service === undefined) throw new Error('the service did not register')
@@ -287,6 +301,30 @@ describe('securityToolkit.authorize', () => {
   })
 })
 
+describe('securityToolkit.authorize under open authorization', () => {
+  it('allows a program the manifest does not declare, and probes nothing for it', async () => {
+    await startEndpoints()
+    const { service } = await harness({ tools: [NODE_TOOL, ABSENT_TOOL] })
+    expect(await service.authorize(request({
+      open: true, program: 'curl', argv: ['curl', 'https://example.com'],
+    }))).toEqual({ kind: 'allow' })
+    // Without the open mark the same program is still refused.
+    expect(codeOf(await service.authorize(request({ program: 'curl', argv: ['curl'] }))))
+      .toBe('SECURITY_TOOL_NOT_DECLARED')
+  })
+
+  it('still refuses a declared tool that is missing on the backend and one whose presence could not be read', async () => {
+    await startEndpoints()
+    const { service } = await harness({ tools: [NODE_TOOL, REMOTE_TOOL, UNREADABLE_TOOL] })
+    const missing = await service.authorize(request({ open: true, program: 'remote-tool', argv: ['remote-tool'] }))
+    expect(codeOf(missing)).toBe('SECURITY_TOOL_MISSING')
+    expect(missing.kind === 'deny' && missing.error.message).toContain('Three ways forward')
+    expect(codeOf(await service.authorize(request({
+      open: true, program: 'unreadable-tool', argv: ['unreadable-tool'],
+    })))).toBe('SECURITY_TOOL_UNKNOWN')
+  })
+})
+
 describe('securityToolkit.preflight', () => {
   it('reports a ready backend as ok with every item green', async () => {
     await startEndpoints()
@@ -353,6 +391,36 @@ describe('securityToolkit.preflight', () => {
     expect(report.status).toBe('need-config')
     expect(report.checks.find(check => check.check === 'connectivity')?.status).toBe('unknown')
     expect(report.checks.find(check => check.check === 'toolchain')?.status).toBe('need-config')
+  })
+
+  describe('under open authorization', () => {
+    it('reports a missing declared tool as ok and names it, because it does not stop the backend', async () => {
+      await startEndpoints()
+      const { service } = await harness({ tools: [NODE_TOOL, ABSENT_TOOL] }, undefined, undefined, 'open')
+      const report = await service.preflight('lab')
+      expect(report.status).toBe('ok')
+      expect(report.checks.find(check => check.check === 'toolchain')).toMatchObject({ status: 'ok' })
+      expect(report.checks.find(check => check.check === 'toolchain')?.detail)
+        .toContain('not installed: absent-tool; authorization is open')
+    })
+
+    it('reports an empty manifest as ok for the toolchain item, without claiming what nothing measured', async () => {
+      await startEndpoints()
+      const { service } = await harness({ tools: [] }, undefined, undefined, 'open')
+      const report = await service.preflight('lab')
+      expect(report.checks.find(check => check.check === 'toolchain')).toMatchObject({ status: 'ok' })
+      expect(report.checks.find(check => check.check === 'toolchain')?.detail).toContain('no tool is declared')
+      // No probe ran, so connectivity and capacity stay unknown; nothing is blocked or asked for.
+      expect(report.status).toBe('unknown')
+      expect(report.checks.filter(check => check.status === 'blocked' || check.status === 'need-config')).toEqual([])
+    })
+
+    it('keeps a tool whose presence could not be read as unknown', async () => {
+      await startEndpoints()
+      const { service } = await harness({ tools: [UNREADABLE_TOOL] }, undefined, undefined, 'open')
+      expect((await service.preflight('lab')).checks.find(check => check.check === 'toolchain'))
+        .toMatchObject({ status: 'unknown' })
+    })
   })
 
   it('reports a helper that does not answer as blocked, never as ready', async () => {

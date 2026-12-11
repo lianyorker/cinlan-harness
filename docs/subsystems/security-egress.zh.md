@@ -12,7 +12,7 @@
 
 ## Decisions
 
-该服务在 `ctx.securityBackend` 上注册一个闸门，由 `security_exec` 工具体在真正执行前咨询。`host-direct` 后端只有在授权 scope 是 `lab`、`self-owned` 或 `loopback` 时放行；这条规则只在本包实现。`backend-direct` 后端必须是 `verified`：`mismatch`、`unknown` 与 `need-config` 对四个 action 类别一律拒绝，因为读不到的探测什么都没证明。点名 `proxyEntryId` 的调用经该口池条目离开，所以授权 scope 不管辖它：该条目必须是 `verified` 且 DNS 状态必须是 `remote`，其余状态一律拒绝——已验证但名字解析未被证明为远端的条目以 `SECURITY_EGRESS_DNS_NOT_REMOTE` 拒绝。点名 `tunnelBackendId` 的调用在本机运行、经隧道从那个后端离开，所以授权 scope 不管辖它：那个后端自己的记录必须是 `verified`，其余状态同样一律拒绝。每次裁决是一行 Host 日志，记后端、action、target、grant、模式、状态与哈希——从不记地址。
+该服务在 `ctx.securityBackend` 上注册一个闸门，由 `security_exec` 工具体在真正执行前咨询。`host-direct` 后端只有在授权 scope 是 `lab`、`self-owned` 或 `loopback` 时放行；这条规则只在本包实现。`backend-direct` 后端必须是 `verified`：`mismatch`、`unknown` 与 `need-config` 对四个 action 类别一律拒绝，因为读不到的探测什么都没证明。点名 `proxyEntryId` 的调用经该口池条目离开，所以授权 scope 不管辖它：该条目必须是 `verified` 且 DNS 状态必须是 `remote`，其余状态一律拒绝——已验证但名字解析未被证明为远端的条目以 `SECURITY_EGRESS_DNS_NOT_REMOTE` 拒绝。点名 `tunnelBackendId` 的调用在本机运行、经隧道从那个后端离开，所以授权 scope 不管辖它：那个后端自己的记录必须是 `verified`，其余状态同样一律拒绝。带 `open: true` 的请求在本机上一律允许，不论覆盖它的授权 scope 是什么；该标记只放宽这一条规则，另一台主机上的后端、隧道后端与口池条目仍然必须通过校验。每次裁决是一行 Host 日志，记后端、action、target、grant、模式、状态与哈希——从不记地址。
 
 验证、模式与状态类型随服务方法一起记录在包 README 里。
 

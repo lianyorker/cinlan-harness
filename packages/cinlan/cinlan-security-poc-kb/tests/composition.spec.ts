@@ -46,7 +46,7 @@ import * as pocSession from '../src/session.ts'
 vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 })
 
 /** The cordis.yml rows one boot mounts. */
-function configLines(): string[] {
+function configLines(authorization: 'strict' | 'open'): string[] {
   return [
     "- name: '@cinlan/clh-llm'",
     "- name: '@cinlan/clh-session'",
@@ -59,6 +59,7 @@ function configLines(): string[] {
     '  config:',
     '    agents: []',
     "- name: '@cinlan/clh-cinlan-security-scope'",
+    ...authorization === 'open' ? [] : ['  config:', "    authorization: 'strict'"],
     "- name: '@cinlan/clh-cinlan-security-store'",
     '  config:',
     '    maxBodyBytes: 64',
@@ -74,14 +75,18 @@ let context: Context | undefined
 let savedHome: string | undefined
 let calls = 0
 
-/** Boot the composition and return the Host context with its scratch home. */
-async function boot(): Promise<{ ctx: Context; home: string }> {
+/**
+ * Boot the composition and return the Host context with its scratch home.
+ * @param authorization - how the authorization service is configured; the default keeps the denial cases meaningful.
+ * @returns the Host context and its scratch home.
+ */
+async function boot(authorization: 'strict' | 'open' = 'strict'): Promise<{ ctx: Context; home: string }> {
   const directory = await mkdtemp(join(tmpdir(), 'clh-security-poc-loader-'))
   root = directory
   savedHome ??= process.env.CLH_HOME
   process.env.CLH_HOME = directory
   const configPath = join(directory, 'cordis.yml')
-  await writeFile(configPath, [...configLines(), ''].join('\n'))
+  await writeFile(configPath, [...configLines(authorization), ''].join('\n'))
   const ctx = new Context()
   context = ctx
   ctx.baseUrl = pathToFileURL(directory).href + '/'
@@ -300,6 +305,17 @@ describe('the POC tools on the tool executor', () => {
     expect(page.items.map(row => [row.id, row.kind, row.workedCount])).toEqual([[pocId, 'exp', 0]])
     await expect(ctx.securityRange.listPocs({ engagementId: 'ghost' }))
       .rejects.toMatchObject({ code: 'security-range/unknown-engagement' })
+  })
+
+  it('stores a record under the open authorization while the store holds no grant', async () => {
+    const { ctx } = await boot('open')
+    const { agent } = await mount(ctx, 'guarded', { listener: true })
+    await open(ctx, agent, 'lab')
+
+    expect((await call(ctx, agent, 'security_poc_record', recordCall())).isError).toBe(false)
+    const found = await call(ctx, agent, 'security_poc_search', { fingerprint: 'openssh 8.2 banner', query: 'banner' })
+    expect(found.isError).toBe(false)
+    expect(text(found)).toContain('1 hit(s) from library')
   })
 
   it('records a use only with observed evidence of the same engagement', async () => {

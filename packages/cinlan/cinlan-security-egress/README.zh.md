@@ -60,6 +60,8 @@ kind: "package-reference"
 ## Decisions
 闸门在真正执行的那个操作里、`ctx.securityBackend.run()` 之前被询问。`host-direct` 后端只有在授权的 `scope` 是 `lab`、`self-owned` 或 `loopback` 时放行；其他范围一律以 `SECURITY_EGRESS_HOST_DIRECT_DENIED` 拒绝。`backend-direct` 后端必须是 `verified`：`mismatch`、`unknown`、`need-config` 对四个 action 类别一律拒绝，因为读不到的探测什么都没证明。宿主直出规则只在本包实现；`security_exec` 工具体里没有第二份。每次裁决写一行 Host 日志，记后端、action、target、grant、模式、状态与哈希。
 
+带 `open: true` 的请求——在 `open` 授权下放行、没有授权记录约束的调用——在本机上一律允许，不论覆盖它的授权 scope 是什么。该标记只放宽本机直出这一条规则：另一台主机上的后端、隧道后端与口池条目仍然必须通过校验。
+
 点名 `proxyEntryId` 的调用经该口池条目离开，而不是从本机自己的连接离开，所以授权范围不管辖它。该条目的记录必须是 `verified`，且 DNS 状态必须是 `remote`；`mismatch`、`unknown`、`need-config` 以上述稳定码拒绝，而已验证但 DNS 状态为 `local`、`unknown` 或 `not-configured` 的条目以 `SECURITY_EGRESS_DNS_NOT_REMOTE` 拒绝。
 
 点名 `tunnelBackendId` 的调用在本机运行、却经隧道从那个后端离开，所以授权范围不管辖它：决定的是那个后端自身的验证。它的记录必须是 `verified`；`mismatch`、`unknown`、`need-config`，以及后端就是本机时的 `not-applicable` 记录，分别以 `SECURITY_EGRESS_MISMATCH`、`SECURITY_EGRESS_UNVERIFIED` 与 `SECURITY_EGRESS_NEED_CONFIG` 被拒。该裁决的模式是 `host-tunnel`；没有任何缓存记录带这个模式，因为一条记录描述的是一个后端。

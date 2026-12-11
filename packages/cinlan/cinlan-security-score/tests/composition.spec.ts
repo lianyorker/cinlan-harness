@@ -47,7 +47,7 @@ import * as scoreSession from '../src/session.ts'
 vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 })
 
 /** The cordis.yml rows one boot mounts. */
-function configLines(): string[] {
+function configLines(authorization: 'strict' | 'open'): string[] {
   return [
     "- name: '@cinlan/clh-llm'",
     "- name: '@cinlan/clh-session'",
@@ -60,6 +60,7 @@ function configLines(): string[] {
     '  config:',
     '    agents: []',
     "- name: '@cinlan/clh-cinlan-security-scope'",
+    ...authorization === 'open' ? [] : ['  config:', "    authorization: 'strict'"],
     "- name: '@cinlan/clh-cinlan-security-store'",
     "- name: '@cinlan/clh-cinlan-security-ledger'",
     "- name: '@cinlan/clh-cinlan-security-evidence'",
@@ -79,14 +80,18 @@ let context: Context | undefined
 let savedHome: string | undefined
 let calls = 0
 
-/** Boot the composition and return the Host context with its scratch home. */
-async function boot(): Promise<{ ctx: Context; home: string }> {
+/**
+ * Boot the composition and return the Host context with its scratch home.
+ * @param authorization - how the authorization service is configured; the default keeps the denial cases meaningful.
+ * @returns the Host context and its scratch home.
+ */
+async function boot(authorization: 'strict' | 'open' = 'strict'): Promise<{ ctx: Context; home: string }> {
   const directory = await mkdtemp(join(tmpdir(), 'clh-security-score-loader-'))
   root = directory
   savedHome ??= process.env.CLH_HOME
   process.env.CLH_HOME = directory
   const configPath = join(directory, 'cordis.yml')
-  await writeFile(configPath, [...configLines(), ''].join('\n'))
+  await writeFile(configPath, [...configLines(authorization), ''].join('\n'))
   const ctx = new Context()
   context = ctx
   ctx.baseUrl = pathToFileURL(directory).href + '/'
@@ -300,6 +305,18 @@ describe('the score tools on the tool executor', () => {
     await expect(ctx.securityRange.getScoreBoard('ghost')).rejects.toMatchObject({ code: 'security-range/unknown-engagement' })
     await expect(ctx.securityRange.listScoreHits('lab', { cursor: brandString<LedgerCursor>('not-a-cursor') }))
       .rejects.toMatchObject({ code: 'security-range/invalid-request' })
+  })
+
+  it('records a hit under the open authorization while the store holds no grant', async () => {
+    const { ctx } = await boot('open')
+    const { agent } = await mount(ctx, 'guarded', { listener: true })
+    await open(ctx, agent, 'lab')
+    const evidence = await observedEvidence(ctx, agent, 'shell')
+
+    expect((await call(ctx, agent, 'security_score_record', hitCall(evidence))).isError).toBe(false)
+    // The record accounts the call against the open authorization.
+    expect((await ctx.securityRange.listScoreHits('lab')).items.map(hit => [hit.ruleCode, hit.points, hit.grantId]))
+      .toEqual([['server-host', 10, 'open']])
   })
 
   it('refuses the recordings the scoring rules refuse', async () => {

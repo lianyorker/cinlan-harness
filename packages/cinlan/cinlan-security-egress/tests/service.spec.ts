@@ -283,6 +283,20 @@ describe('securityEgress.authorize', () => {
     }
   })
 
+  it('allows this machine for an open call whatever the scope, and keeps the rule for a backend on another host', async () => {
+    await startEndpoints()
+    const { service } = await harness()
+    for (const action of ACTIONS) {
+      expect(await service.authorize(request({
+        backendId: 'lab', backendKind: 'local', scope: 'external', action, open: true, grantId: 'open',
+      }))).toEqual({ kind: 'allow' })
+    }
+    // No grant record binds an open call, but a backend on another host must still be verified to differ from this machine.
+    service.invalidate('ops')
+    process.env.FAKE_SSH_EGRESS_URL = origin + '/host'
+    expect(codeOf(await service.authorize(request({ open: true, grantId: 'open' })))).toBe('SECURITY_EGRESS_MISMATCH')
+  })
+
   it('allows a verified backend and refuses every other status for every action class', async () => {
     await startEndpoints()
     const { service } = await harness()

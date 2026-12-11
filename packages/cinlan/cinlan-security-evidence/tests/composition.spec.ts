@@ -52,6 +52,8 @@ interface BootOptions {
   readonly maxFieldBytes?: number
   /** Maximum number of supporting evidence ids one record may name. */
   readonly maxSupportingEvIds?: number
+  /** How the authorization service is configured; the default is `strict`, so the denial cases keep their meaning. */
+  readonly authorization?: 'strict' | 'open'
 }
 
 /** The cordis.yml rows one boot mounts. */
@@ -68,6 +70,7 @@ function configLines(options: BootOptions): string[] {
     '  config:',
     '    agents: []',
     "- name: '@cinlan/clh-cinlan-security-scope'",
+    ...options.authorization === 'open' ? [] : ['  config:', "    authorization: 'strict'"],
     "- name: '@cinlan/clh-cinlan-security-store'",
     '  config:',
     `    maxPageSize: ${String(options.maxPageSize ?? 200)}`,
@@ -290,6 +293,18 @@ describe('the evidence tools on the tool executor', () => {
     expect(evidence?.confidence).toBe('claimed')
     expect(text(first)).toContain(evidence?.id ?? '')
     expect(text(again)).toContain(evidence?.id ?? '')
+  })
+
+  it('records an evidence under the open authorization while the store holds no grant', async () => {
+    const { ctx } = await boot({ authorization: 'open' })
+    const { agent } = await mount(ctx, 'guarded', { listener: true })
+    await open(ctx, agent, 'lab')
+
+    const recorded = await call(ctx, agent, 'security_evidence_record', recordCall())
+    expect(recorded.isError).toBe(false)
+    // The record accounts the call against the open authorization.
+    const page = await ctx.securityRange.listEvidence('lab')
+    expect(page.items.map(row => [row.target, row.grantId])).toEqual([['10.0.0.5', 'open']])
   })
 
   it('refuses the recordings the ledger invariants and the argument rules refuse', async () => {

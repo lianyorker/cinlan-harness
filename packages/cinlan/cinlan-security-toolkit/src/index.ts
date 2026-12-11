@@ -10,6 +10,11 @@
  * it runs anything, so the whitelist and the presence check are enforced in the
  * operation that executes.
  *
+ * Under `open` authorization (`open: true` on a gate request, and the
+ * `securityScope` service reporting `open` for the preflight) the manifest is
+ * a declaration and not a whitelist: a program it does not declare may run, and
+ * a declared tool that is missing on a backend does not block that backend.
+ *
  * Service package (default-exports the service class).
  *
  * @module @cinlan/clh-cinlan-security-toolkit
@@ -24,6 +29,7 @@ import type {
 } from '@cinlan/clh-cinlan-security-backend'
 import type {} from '@cinlan/clh-cinlan-security-backend'
 import type {} from '@cinlan/clh-cinlan-security-egress'
+import type {} from '@cinlan/clh-cinlan-security-scope'
 import { SecurityToolkitError } from './errors.ts'
 import { declarationError, probeCandidates, readVersion } from './probe.ts'
 import type {
@@ -148,6 +154,17 @@ export class CinlanSecurityToolkit extends Service {
   }
 
   /**
+   * Whether authorization is open, read from the authorization service when the composition mounts one.
+   *
+   * The gate reads the mode from each request and never from the service; only the preflight, which has no
+   * request, reads it here. A composition without the authorization service keeps the strict rule.
+   * @returns true when the authorization service reports `open`.
+   */
+  private get openAuthorization(): boolean {
+    return this.ctx.get('securityScope')?.authorization === 'open'
+  }
+
+  /**
    * Probe one backend for every declared tool.
    * @param backendId - the declared backend id.
    * @param options - `force` to probe again although fresh findings are cached, and `signal` to stop probing.
@@ -186,7 +203,11 @@ export class CinlanSecurityToolkit extends Service {
    * Report one backend's readiness: connectivity, host key, egress identity, the proxy pool it declares, toolchain, and resources.
    *
    * The report installs and repairs nothing. An item that could not be read is
-   * `unknown`, never `ok`, and the overall status is the worst item.
+   * `unknown`, never `ok`, and the overall status is the worst item. Under
+   * `open` authorization the toolchain item is not `blocked` or `need-config`
+   * for a tool that is missing or for an empty manifest: the missing tools are
+   * named in the item, and a tool whose presence could not be read stays
+   * `unknown`.
    * @param backendId - the declared backend id.
    * @param options - `force` to probe again although fresh findings are cached, and `signal` to stop probing.
    * @returns the overall status and every item that produced it.
@@ -235,13 +256,24 @@ export class CinlanSecurityToolkit extends Service {
    * The command's program must be a declared tool, and that tool must be
    * `present` on the selected backend. `missing` and `unknown` are refused,
    * and the reason names the three ways forward: install it there, run it on a
-   * backend that has it, or use an equivalent declared tool.
+   * backend that has it, or use an equivalent declared tool. A program the
+   * manifest does not declare is allowed when the request carries `open: true`,
+   * because no grant record binds that call; a declared tool keeps the presence
+   * check in both modes.
    * @param request - the authorized call, the backend it selected, and the command about to run.
    * @returns `allow`, or `deny` with the structured failure the tool body throws.
    */
   async authorize(request: SecurityExecGateRequest): Promise<SecurityExecGateDecision> {
     const declaration = this.config.tools.find(tool => tool.name === request.program)
     if (declaration === undefined) {
+      if (request.open === true) {
+        this.ctx.logger.info(
+          'cinlan-security-toolkit: backend="%s" action=%s target="%s" grant="%s" tool="%s" state=undeclared; '
+          + 'authorization is open',
+          request.backendId, request.action, request.target, request.grantId, request.program,
+        )
+        return { kind: 'allow' }
+      }
       const declared = this.config.tools.map(tool => tool.name)
       return {
         kind: 'deny',
@@ -484,12 +516,31 @@ export class CinlanSecurityToolkit extends Service {
     }
   }
 
-  /** What the probes proved about the declared tools. */
+  /**
+   * What the probes proved about the declared tools.
+   *
+   * Under `open` authorization a missing declared tool does not stop the backend from running commands,
+   * so it is named in the item and the item is `ok`; under `strict` authorization it blocks the backend.
+   * A tool whose presence could not be read is `unknown` in both modes.
+   * @param chain - the tool findings of this backend.
+   * @returns the item's status and the sentence that explains it.
+   */
   private toolchainCheck(chain: BackendToolchain): { status: PreflightStatus; detail: string } {
-    if (chain.tools.length === 0) return { status: 'need-config', detail: 'no tool is declared' }
+    if (chain.tools.length === 0) {
+      return this.openAuthorization
+        ? { status: 'ok', detail: 'no tool is declared; authorization is open, so any program on the backend may be run' }
+        : { status: 'need-config', detail: 'no tool is declared' }
+    }
     const missing = chain.tools.filter(tool => tool.state === 'missing').map(tool => tool.name)
     const unknown = chain.tools.filter(tool => tool.state === 'unknown').map(tool => tool.name)
-    if (missing.length > 0) return { status: 'blocked', detail: 'not installed: ' + missing.join(', ') }
+    if (missing.length > 0) {
+      return this.openAuthorization
+        ? {
+          status: 'ok',
+          detail: 'not installed: ' + missing.join(', ') + '; authorization is open, so a missing declared tool does not block the backend',
+        }
+        : { status: 'blocked', detail: 'not installed: ' + missing.join(', ') }
+    }
     if (unknown.length > 0) return { status: 'unknown', detail: 'could not be read: ' + unknown.join(', ') }
     return { status: 'ok', detail: 'every declared tool is present' }
   }

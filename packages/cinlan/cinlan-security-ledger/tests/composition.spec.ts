@@ -71,6 +71,8 @@ interface BootOptions {
   readonly maxPageSize?: number
   /** Maximum report size the ledger enforces. */
   readonly maxReportBytes?: number
+  /** How the authorization service is configured; the default is `strict`, so the denial cases keep their meaning. */
+  readonly authorization?: 'strict' | 'open'
 }
 
 /** The cordis.yml rows one boot mounts. */
@@ -87,6 +89,7 @@ function configLines(options: BootOptions): string[] {
     '  config:',
     '    agents: []',
     "- name: '@cinlan/clh-cinlan-security-scope'",
+    ...options.authorization === 'open' ? [] : ['  config:', "    authorization: 'strict'"],
     "- name: '@cinlan/clh-cinlan-security-store'",
     '  config:',
     `    maxPageSize: ${String(options.maxPageSize ?? 200)}`,
@@ -274,6 +277,16 @@ describe('the ledger tools on the tool executor', () => {
     const findings = await ctx.securityRange.listFindings('lab')
     expect(findings.items.map(row => [row.title, row.severity, row.evidenceRefs])).toEqual([['Open port', 'low', ['e-1']]])
     expect((await ctx.securityRange.listEngagements()).map(summary => summary.id)).toEqual(['lab'])
+  })
+
+  it('records an asset under the open authorization while the store holds no grant', async () => {
+    const { ctx } = await boot({ authorization: 'open' })
+    const { agent } = await mount(ctx, 'guarded', { listener: true })
+
+    expect(await call(ctx, agent, 'security_engagement_open', { id: 'lab', name: 'Internal lab', scope: 'lab' })).toMatchObject({ isError: false })
+    expect((await call(ctx, agent, 'security_asset_record', assetCall({ ports: ['443/tcp'] }))).isError).toBe(false)
+    // The record accounts the call against the open authorization.
+    expect((await ctx.securityRange.listAssets('lab')).items.map(row => [row.target, row.grantId])).toEqual([['10.0.0.5', 'open']])
   })
 
   it('refuses an unknown engagement, a second engagement id, and every unusable argument', async () => {

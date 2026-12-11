@@ -32,7 +32,7 @@ async function harness(): Promise<{ home: string; service: CinlanSecurityScope }
   process.env.CLH_HOME = home
   const ctx = new Context()
   contexts.push(ctx)
-  await ctx.plugin(CinlanSecurityScope, { maxGrants: 200 })
+  await ctx.plugin(CinlanSecurityScope, { maxGrants: 200, authorization: 'strict' })
   const service = ctx.get('securityScope')
   if (service === undefined) throw new Error('the service did not register')
   return { home, service }

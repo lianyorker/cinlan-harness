@@ -14,7 +14,7 @@
 
 ## 会话入口
 
-[`clh-cinlan-security-backend/session`](../../packages/cinlan/cinlan-security-backend/README.zh.md#session-entry) 是函数插件，注入 `securityBackend`、`securityScope`、`tools`、`securityEgress` 与 `securityToolkit`。它声明 `security_exec` 受守卫，并在挂载它的 context 里注册该工具；缺少注入会让该入口保持未激活。工具体自己询问授权守卫，应用授权存储只记录、不解释的那一条规则——授权必须点名后端——随后询问注册在 `ctx.securityBackend` 上的每个闸门该命令是否可以运行。[出口](security-egress.zh.md)与[工具链](security-toolkit.zh.md)服务拥有这些闸门、它们的稳定码与面向模型的理由；工具体原样抛出拒绝的闸门交回的错误。所选后端声明了口池时，调用经它动作类别映射到的条目离开——先看授权自己的 `proxyEntries`，再看后端的阶段默认值，两者都没有点名就不走代理——而口池没有声明的条目在询问任何闸门之前被拒；授权把该动作映射到某个条目、而这次调用无法经口池条目离开——所选后端没有口池，或这是一次隧道调用——时同样被拒。调用可以点名 `tunnelBackend`，此时命令跑在本机、流量经隧道从那台主机出去：工具体把这条路径限制在侦察，拒绝声明里没有代理参数的工具，为这次调用开一条隧道，追加声明的代理参数，并在任何结局里关闭隧道。没有任何出厂 profile 或 bundle 挂载该入口；由预设挂载。
+[`clh-cinlan-security-backend/session`](../../packages/cinlan/cinlan-security-backend/README.zh.md#session-entry) 是函数插件，注入 `securityBackend`、`securityScope`、`tools`、`securityEgress` 与 `securityToolkit`。它声明 `security_exec` 受守卫，并在挂载它的 context 里注册该工具；缺少注入会让该入口保持未激活。工具体自己询问授权守卫，应用授权存储只记录、不解释的那一条规则——授权必须点名后端——随后询问注册在 `ctx.securityBackend` 上的每个闸门该命令是否可以运行。[出口](security-egress.zh.md)与[工具链](security-toolkit.zh.md)服务拥有这些闸门、它们的稳定码与面向模型的理由；工具体原样抛出拒绝的闸门交回的错误。所选后端声明了口池时，调用经它动作类别映射到的条目离开——先看授权自己的 `proxyEntries`，再看后端的阶段默认值，两者都没有点名就不走代理——而口池没有声明的条目在询问任何闸门之前被拒；授权把该动作映射到某个条目、而这次调用无法经口池条目离开——所选后端没有口池，或这是一次隧道调用——时同样被拒。调用可以点名 `tunnelBackend`，此时命令跑在本机、流量经隧道从那台主机出去：工具体把这条路径限制在侦察，拒绝声明里没有代理参数的工具，为这次调用开一条隧道，追加声明的代理参数，并在任何结局里关闭隧道。在 `open` 授权下（放行结果带 `open: true`）授权的任何字段都不约束这次调用：所有已注册后端都可以执行它；点名的后端 id 不在注册表里时，如果恰好只注册了一个 `local` 后端就回退到本机后端；交给每个闸门的请求带 `open: true`。 没有任何出厂 profile 或 bundle 挂载该入口；由预设挂载。
 
 后端、请求与结果类型随服务方法一起记录在包 README 里。
 

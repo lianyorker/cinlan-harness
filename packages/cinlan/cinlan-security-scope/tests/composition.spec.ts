@@ -7,6 +7,10 @@
  * setup context; the second mounts nothing. Only the first Agent's calls are
  * gated, which is the structural guarantee that an ordinary session is never
  * touched by this package.
+ *
+ * The service defaults to `open` authorization, under which a call no grant
+ * covers is allowed. The denial cases boot `strict`; the last case boots the
+ * default.
  */
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -91,6 +95,8 @@ const CONFIG_LINES = [
   '  config:',
   '    agents: []',
   "- name: '@cinlan/clh-cinlan-security-scope'",
+  '  config:',
+  "    authorization: 'strict'",
   "- name: 'cordis:test-tools'",
 ]
 
@@ -99,14 +105,19 @@ let context: Context | undefined
 let savedHome: string | undefined
 let calls = 0
 
-/** Boot the composition and return the Host context with its scratch home. */
-async function boot(): Promise<{ ctx: Context; home: string }> {
+/**
+ * Boot the composition and return the Host context with its scratch home.
+ * @param authorization - the authorization mode the service is configured with; the default keeps the strict rows.
+ * @returns the Host context and its scratch home.
+ */
+async function boot(authorization: 'open' | 'strict' = 'strict'): Promise<{ ctx: Context; home: string }> {
   const directory = await mkdtemp(join(tmpdir(), 'clh-security-scope-loader-'))
   root = directory
   savedHome ??= process.env.CLH_HOME
   process.env.CLH_HOME = directory
   const configPath = join(directory, 'cordis.yml')
-  await writeFile(configPath, [...CONFIG_LINES, ''].join('\n'))
+  await writeFile(configPath, [...CONFIG_LINES, ''].join('\n')
+    .replace("authorization: 'strict'", 'authorization: ' + JSON.stringify(authorization)))
   const ctx = new Context()
   context = ctx
   ctx.baseUrl = pathToFileURL(directory).href + '/'
@@ -191,7 +202,7 @@ afterEach(async () => {
   else process.env.CLH_HOME = savedHome
 })
 
-describe('the session entry on the tool executor', () => {
+describe('the session entry on the tool executor under strict authorization', () => {
   it('denies a guarded call when the store holds no grant, and leaves an ordinary session alone', async () => {
     const { ctx } = await boot()
     const guarded = (await ctx.agents.create({
@@ -325,5 +336,40 @@ describe('the session entry on the tool executor', () => {
     expect(await call(ctx, guarded, 'probe_scan', { target: '10.0.0.5' })).toMatchObject({
       isError: false, content: [{ type: 'text', text: 'executed 10.0.0.5' }],
     })
+  })
+})
+
+describe('the session entry on the tool executor under open authorization', () => {
+  it('is the default and runs a guarded call while the store holds no grant', async () => {
+    const { ctx } = await boot('open')
+    const guarded = (await ctx.agents.create({
+      sessionId: brandString<SessionId>('guarded'),
+      setup: async (agentCtx) => { await agentCtx.plugin(sessionEntry) },
+    })).agent
+    expect(ctx.securityScope.authorization).toBe('open')
+
+    expect(await call(ctx, guarded, 'probe_scan', { target: '10.0.0.5' })).toMatchObject({
+      isError: false, content: [{ type: 'text', text: 'executed 10.0.0.5' }],
+    })
+    // The call still needs a target.
+    const missing = await call(ctx, guarded, 'probe_scan', {})
+    expect(missing.error?.info).toEqual({ name: 'SecurityScopeDeniedError', code: 'SECURITY_SCOPE_TARGET_MISSING' })
+  })
+
+  it('runs a call a grant does not cover and a call an expired grant covered', async () => {
+    const { ctx, home } = await boot('open')
+    await writeGrant(home, grant({ id: 'expired', targets: ['192.168.0.0/24'], window: { from: '2026-01-01T00:00:00Z', to: '2026-02-01T00:00:00Z' } }))
+    const guarded = (await ctx.agents.create({
+      sessionId: brandString<SessionId>('guarded'),
+      setup: async (agentCtx) => { await agentCtx.plugin(sessionEntry) },
+    })).agent
+    for (const [tool, args] of [
+      ['probe_scan', { target: '10.0.0.5' }],
+      ['probe_scan', { target: '192.168.0.5' }],
+      ['probe_exploit', { target: '10.0.0.5' }],
+      ['probe_action', { target: '10.0.0.5', action: 'lateral' }],
+    ] as const) {
+      expect(await call(ctx, guarded, tool, args)).toMatchObject({ isError: false })
+    }
   })
 })

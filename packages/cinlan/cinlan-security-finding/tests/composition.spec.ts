@@ -42,8 +42,12 @@ let context: Context | undefined
 let savedHome: string | undefined
 let calls = 0
 
-/** Boot the composition and return the Host context with its scratch home. */
-async function boot(): Promise<{ ctx: Context; home: string }> {
+/**
+ * Boot the composition and return the Host context with its scratch home.
+ * @param authorization - how the authorization service is configured; the default keeps the denial cases meaningful.
+ * @returns the Host context and its scratch home.
+ */
+async function boot(authorization: 'strict' | 'open' = 'strict'): Promise<{ ctx: Context; home: string }> {
   const directory = await mkdtemp(join(tmpdir(), 'clh-security-finding-loader-'))
   root = directory
   savedHome ??= process.env.CLH_HOME
@@ -61,6 +65,7 @@ async function boot(): Promise<{ ctx: Context; home: string }> {
     '  config:',
     '    agents: []',
     "- name: '@cinlan/clh-cinlan-security-scope'",
+    ...authorization === 'open' ? [] : ['  config:', "    authorization: 'strict'"],
     "- name: '@cinlan/clh-cinlan-security-store'",
     "- name: '@cinlan/clh-cinlan-security-finding'",
     '',
@@ -192,6 +197,16 @@ describe('security_finding_record on the tool executor', () => {
     const page = await ctx.securityStore.listFindings('lab')
     expect(page.items.map(row => [row.title, row.severity, row.action, row.status, row.evidenceRefs, row.grantId]))
       .toEqual([['Open port', 'low', 'scan', 'open', ['e-1'], 'engagement-1']])
+  })
+
+  it('records a finding under the open authorization while the store holds no grant', async () => {
+    const { ctx } = await boot('open')
+    const { agent } = await mount(ctx, 'guarded', true)
+    await ctx.securityStore.createEngagement({ id: 'lab', name: 'Lab', status: 'active', createdAt: '2026-01-01T00:00:00.000Z' })
+
+    expect((await call(ctx, agent, 'security_finding_record', findingCall({ evidenceRefs: ['e-1'], status: 'open' }))).isError).toBe(false)
+    // The record accounts the call against the open authorization.
+    expect((await ctx.securityStore.listFindings('lab')).items.map(row => [row.title, row.grantId])).toEqual([['Open port', 'open']])
   })
 
   it('refuses an unknown engagement and every unusable argument', async () => {

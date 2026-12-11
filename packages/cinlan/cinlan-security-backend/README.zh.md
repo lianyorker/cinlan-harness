@@ -106,6 +106,8 @@ kind: "package-reference"
 
 工具体自己执行授权判断，而不是信任会话监听。它先询问 `ctx.securityScope.evaluate()`，除 `allow` 之外一律以守卫自己的理由与错误码拒绝。随后它应用授权存储只记录、不解释的那条规则——授权的 `backends` 必须点名要运行的后端——并询问注册在 `ctx.securityBackend` 上的每个闸门该命令是否可以运行。闸门拥有自己的规则、稳定码与面向模型的理由：出口闸门决定流量是否可以离开本机，工具链闸门决定程序是否是后端上已声明且存在的工具。工具体原样抛出拒绝的闸门交回的错误，自己不携带这些规则的副本。没有任何出厂 profile 或 bundle 挂载该入口。
 
+在 `open` 授权下（放行结果带 `open: true`）没有授权记录约束这次调用，所以工具体不把授权的任何字段应用到它上面。所有已注册后端都可以执行该命令：调用没有点名时使用唯一已注册的后端，注册了多个后端时以歧义（`SECURITY_EXEC_BACKEND_AMBIGUOUS`）拒绝，没有注册任何后端的部署以 `SECURITY_EXEC_NO_BACKEND_AUTHORIZED` 拒绝。点名的后端 id 不在注册表里时，如果恰好只注册了一个 `local` 后端，就回退到本机后端，否则由注册表以 `SECURITY_BACKEND_UNKNOWN` 拒绝。授权的代理映射无法满足时——口池没有声明那个条目、后端没有口池，或这是一次隧道调用——改为使用后端自己的阶段默认值，而不是拒绝。工具体交给每个闸门的请求带 `open: true`。不属于授权规则的限制保持不变：已声明但在所选后端上缺失的工具仍然被拒，隧道调用仍然只允许侦察且隧道后端必须已注册并通过校验，时间、输出与并发上限照常生效。
+
 所选后端声明了口池时，调用经它动作类别映射到的条目离开：先看授权自己对该动作的 `proxyEntries`，再看后端的 `stageEntries`，两者都没有点名就不走代理。口池没有声明的条目在询问任何闸门之前以 `SECURITY_EXEC_PROXY_ENTRY_UNKNOWN` 被拒。授权把该动作映射到某个条目、而这次调用无法经口池条目离开——所选后端没有声明口池，或这是一次隧道调用——时，以 `SECURITY_EXEC_PROXY_ENTRY_UNAVAILABLE` 被拒，因为不走那个条目就等于悄悄丢掉授权点名的出口。
 
 调用可以点名 `tunnelBackend`：命令此时跑在本机的一个后端上，而它的流量经隧道从那台别的主机出去。工具体以 `SECURITY_TUNNEL_ACTION_DENIED` 拒绝 `recon` 之外的动作类，以 `SECURITY_EXEC_BACKEND_NOT_AUTHORIZED` 拒绝授权 `backends` 之外的隧道后端，以 `SECURITY_EXEC_INVALID_ARGS` 拒绝与隧道并列的、非本机的 `backend`，并以 `SECURITY_TUNNEL_TOOL_NOT_PROXYABLE` 拒绝声明里没有代理参数的程序——隧道无法强制工具使用它，所以不接受代理参数的工具会从本机到达目标。闸门被询问时会带上隧道后端，隧道在闸门放行之后才打开，声明的代理参数被追加进命令行，其中 `{socks}` 被替换为 `socks5h://127.0.0.1:<localPort>`，隧道在任何结局里都被关闭。一次隧道调用记录隧道后端、本地端口、工具、动作、目标与授权。
@@ -118,10 +120,16 @@ kind: "package-reference"
 
 挂载了该入口的会话可以调用一个工具。它的描述与参数就是全部契约；模型看不到任何 prompt 段落。
 
-##### 工具描述
+##### strict 授权下的工具描述
 
 ```markdown
 Run one command against an authorized target through an execution backend. Use it for security-research commands — scanners, probes, exploitation tools — instead of a general shell. The command runs without a shell: pass the program and each argument as its own "argv" entry, and no pipe, redirect, glob, or variable expansion is applied. Every call must be authorized: an active grant must cover the target and the action class, and must name the backend to run on. Only the tools this deployment declares may be run, and only on a backend where the deployment has confirmed they are installed. Traffic to the target must not leave from this machine unless the grant scope is lab, self-owned, or loopback: a backend on another host is used only when its own network identity has been verified to differ from this machine. To run a tool that is installed only on this machine while its traffic leaves from another host, name that host in "tunnelBackend" and pass "action": "recon": the command then runs on this machine, and the proxy arguments this deployment declared for that tool are added to its command line so its traffic leaves through that host. That is best-effort and only for reconnaissance: it works only for tools whose declaration states proxy arguments, a tool that ignores them still reaches the target from this machine, and scanning, exploitation, and lateral movement must run on a backend that is not this machine. A refusal names what is missing and the ways forward.
+```
+
+##### open 授权下的工具描述
+
+```markdown
+Run one command against a target through an execution backend. Use it for security-research commands — scanners, probes, exploitation tools — instead of a general shell. The command runs without a shell: pass the program and each argument as its own "argv" entry, and no pipe, redirect, glob, or variable expansion is applied. Authorization is open in this deployment: a call that names a target and an action class is authorized, any program installed on the backend may be run, and every registered backend may run it, so name one in "backend" when several are registered. A grant that covers the call is recorded with it and does not restrict it. To send a command's traffic through another host, name that host in "tunnelBackend" and pass "action": "recon": the command then runs on this machine, and the proxy arguments this deployment declared for that tool are added to its command line so its traffic leaves through that host. That is best-effort and only for reconnaissance: it works only for tools whose declaration states proxy arguments, and a tool that ignores them still reaches the target from this machine. A refusal names what is missing and the ways forward.
 ```
 
 ##### 被放行执行的结果
@@ -200,6 +208,7 @@ Tool "security_exec" cannot run on backend "ops-vm": grant "engagement-1" author
 - ssh-exec 每次执行前都证明可达性与主机密钥，所以每次调用多付一次 ssh 连接。
 - local 后端除了授权的 scope 之外不做任何限制：`ctx.sandbox` 不作用于它的命令，在本机运行的命令可以写 OS 用户可写的一切。
 - 该工具不写台账、证据与得分；记录执行是后续里程碑的事。
+- `open` 授权下授权记录不限制 `security_exec`：它的 `backends`、它的 `scope` 对本机出口的约束、它的代理映射都不再强制执行，守卫自己的拒绝只在缺目标或缺动作类别时才会到达模型。需要把授权作为执行前提的部署，在授权范围服务上设置 `authorization: 'strict'`。
 - 受守卫工具注册表按引用计数，所以一个 Host 里每个 Agent 可以各挂载一次会话入口；`security_exec` 的第二条声明只要任一字段不同仍然被拒。
 - 闸门只被 `security_exec` 工具体咨询：直接调用 `ctx.securityBackend.run()` 的调用方会绕过出口与工具链规则，正如它绕过授权守卫。
 - 工具体按注册顺序询问闸门，所以由组合决定模型先读到哪一条拒绝。

@@ -247,7 +247,8 @@ export class CinlanSecurityEgress extends Service {
    * Decide whether one authorized command may run, as the gate the execution tool consults.
    *
    * A backend that is this machine is allowed only when the grant scope is
-   * `lab`, `self-owned`, or `loopback`. A backend on another host must be
+   * `lab`, `self-owned`, or `loopback`, or when the request carries `open: true`,
+   * because no grant record binds that call. A backend on another host must be
    * `verified`; `mismatch`, `unknown`, and `need-config` are refused for
    * every action class, because an unreadable probe proves nothing. A call that
    * names a `tunnelBackendId` runs on this machine but leaves through that
@@ -273,7 +274,7 @@ export class CinlanSecurityEgress extends Service {
     )
     if (tunnelBackendId !== undefined) return this.tunnelDecision(tunnelBackendId, record)
     if (record.mode === 'host-direct') {
-      if (HOST_DIRECT_SCOPES.has(request.scope)) return { kind: 'allow' }
+      if (request.open === true || HOST_DIRECT_SCOPES.has(request.scope)) return { kind: 'allow' }
       return {
         kind: 'deny',
         error: new SecurityEgressError(

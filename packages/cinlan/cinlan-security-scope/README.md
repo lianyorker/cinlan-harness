@@ -1,5 +1,5 @@
 ---
-description: "Authorization-scope guard for security research: the grant store under $CLH_HOME/security/grants, the guarded-tool registry, and the per-session tool gate."
+description: "Authorization-scope guard for security research: the grant store under $CLH_HOME/security/grants, the guarded-tool registry, the per-session tool gate, and the open and strict authorization modes."
 kind: "package-reference"
 ---
 # @cinlan/clh-cinlan-security-scope
@@ -7,7 +7,7 @@ kind: "package-reference"
 English | [中文](README.zh.md)
 
 ## Summary
-Use this package to keep a security-research session inside the targets its user authorized. The Host service owns the grant store under `$CLH_HOME/security/grants` and a registry of guarded tools; the session entry denies a guarded call in the context that mounts it unless a grant covers the action, the target, and the current time. The Host service registers no tool policy of its own, so a composition that mounts it without the session entry leaves every session unchanged.
+Use this package to record which targets a security-research session works on and, under `strict` authorization, to keep the session inside them. The Host service owns the grant store under `$CLH_HOME/security/grants` and a registry of guarded tools, and answers whether one guarded call is authorized. Authorization is `open` by default: a call that names a target and an action class is allowed even when no grant covers it, and a grant that covers the call is recorded with it without restricting it. Under `strict` authorization the session entry denies a guarded call in the context that mounts it unless a grant covers the action, the target, and the current time. The Host service registers no tool policy of its own, so a composition that mounts it without the session entry leaves every session unchanged.
 ## Table of Contents
 - [Use this package](#use-this-package)
 - [Grant store](#grant-store)
@@ -26,10 +26,14 @@ Mount the Host service wherever the security-research composition lives, and mou
 | `listGrants()` | `GrantListing` | Lists the validated records and every file the read skipped with its reason |
 | `saveGrant(grant)` | `Promise<void>` | Validates, writes, and reads back one grant record, replacing the record of the same id |
 | `removeGrant(id)` | `Promise<void>` | Removes one grant record |
+| `authorization` (getter) | `'open' | 'strict'` | The authorization mode in force, for a Host plugin or settings service that shows it |
 
-An `EvaluationDecision` is `{ kind: 'unguarded' }` for a tool the registry does not hold, `{ kind: 'allow', grantId, scope, … }` with the authorizing grant's identity, scope, and passed-through fields, or `{ kind: 'deny', code, action?, actionArg?, targetArg, target? }` with one of the stable codes `SECURITY_SCOPE_NO_GRANT`, `SECURITY_SCOPE_GRANTS_UNREADABLE`, `SECURITY_SCOPE_TARGET_MISSING`, `SECURITY_SCOPE_ACTION_MISSING`, `SECURITY_SCOPE_ACTION_NOT_AUTHORIZED`, `SECURITY_SCOPE_TARGET_NOT_AUTHORIZED`, and `SECURITY_SCOPE_WINDOW_CLOSED`. A denial carries `actionArg` when the tool reads its action class from an argument, and `action` whenever the call named one.
+An `EvaluationDecision` is `{ kind: 'unguarded' }` for a tool the registry does not hold, `{ kind: 'allow', grantId, scope, … }` with the authorizing grant's identity, scope, and passed-through fields and, under `open` authorization, `open: true`, or `{ kind: 'deny', code, action?, actionArg?, targetArg, target? }` with one of the stable codes `SECURITY_SCOPE_NO_GRANT`, `SECURITY_SCOPE_GRANTS_UNREADABLE`, `SECURITY_SCOPE_TARGET_MISSING`, `SECURITY_SCOPE_ACTION_MISSING`, `SECURITY_SCOPE_ACTION_NOT_AUTHORIZED`, `SECURITY_SCOPE_TARGET_NOT_AUTHORIZED`, and `SECURITY_SCOPE_WINDOW_CLOSED`; under `open` authorization only `SECURITY_SCOPE_TARGET_MISSING` and `SECURITY_SCOPE_ACTION_MISSING` are returned. A denial carries `actionArg` when the tool reads its action class from an argument, and `action` whenever the call named one.
 ### Deployment knobs
-`maxGrants` is the package's `Config`: the maximum number of grants one evaluation reads, defaulting to 200. A store holding more is capped at the files modified most recently, and the cap is reported in the Host log.
+`Config` has two fields. `authorization` selects the authorization mode: `open` (the default) or `strict`. `maxGrants` is the maximum number of grants one evaluation reads, defaulting to 200; a store holding more is capped at the files modified most recently, and the cap is reported in the Host log.
+### Authorization modes
+`authorization: 'open'` (the default) makes the package usable without a grant record. A guarded call must still name a target and an action class. The service reads the grant store on every call: a grant that covers the action, the target, and the current time authorizes the call with its own identity, scope, and passed-through fields; when the store is empty, no record covers the call, the covering record is expired, or the store cannot be read, the built-in open authorization authorizes the call with `grantId: 'open'` and `scope: 'self-owned'`. Every allowed call under `open` authorization carries `open: true`, which tells the execution backend, the egress gate, and the toolchain gate that no grant record binds the call: every registered backend may run it, this machine's egress is allowed whatever the scope of a covering grant, and a program the toolchain manifest does not declare may run. A grant record is an annotation that is recorded with the call and never restricts it. The Host log writes `allowed: authorization is open` for a call allowed under `open` authorization.
+`authorization: 'strict'` denies a guarded call that no grant covers and refuses a grant store that cannot be read. Under `strict` authorization an allowed decision carries no `open` field. Model tools cannot write a grant record under either mode; `saveGrant()` and `removeGrant()` are the only write path.
 ### Guarded tools
 A guarded tool declares the action class it performs — `recon`, `scan`, `exploit`, or `lateral` — and the argument that carries its target. A tool whose class is fixed declares `action`; a tool that classifies each call declares `actionArg`, the argument the class is read from. Declaring both, or neither, is rejected with `SECURITY_SCOPE_TOOL_INVALID`. A call whose `actionArg` is absent or is not one of the four classes is denied with `SECURITY_SCOPE_ACTION_MISSING`, and the reason names the argument and the legal values. Registration is reference-counted, so one Host may mount the same guard in several sessions: a declaration that repeats the one the registry already holds — same `action`, `actionArg`, and `targetArg` — joins it as a second owner, and the tool stays guarded until the last owner withdraws. A declaration of the same name that differs in any field is rejected with `SECURITY_SCOPE_TOOL_ALREADY_REGISTERED` instead of replacing the first, so two owners cannot disagree about what a tool does.
 
@@ -57,7 +61,7 @@ A record without `window` authorizes at every instant until its file is removed,
 ### Target matching
 An entry is an exact IPv4 or IPv6 address, a CIDR block whose address and target share a family, or a domain name; a leading `*.` makes a domain entry match every name strictly below it. Domain comparison lowercases both sides and drops one trailing dot. An address entry never covers a domain target and a domain entry never covers an address target, so `::ffff:1.2.3.4` is not `1.2.3.4`. A target that is not a bare host — a URL, a `host:port` pair, an address with a zone identifier — matches no entry.
 ### Decision order
-A call is authorized when one grant is valid at the evaluation instant — its window contains it (`from` inclusive, `to` exclusive) or it declares no window — its `actions` list the tool's action, and one of its `targets` entries covers the target. Otherwise the code names the first missing condition: no valid record at all, then a record that covers the action and target but is not valid now (or a store whose every record is outside its window), then no currently valid record listing the action, then no currently valid record covering the target. Every decision is one Host log line naming the tool, the action, the target, and the grant or the code; no other argument is logged.
+Under `strict` authorization, a call is authorized when one grant is valid at the evaluation instant — its window contains it (`from` inclusive, `to` exclusive) or it declares no window — its `actions` list the tool's action, and one of its `targets` entries covers the target. Otherwise the code names the first missing condition: no valid record at all, then a record that covers the action and target but is not valid now (or a store whose every record is outside its window), then no currently valid record listing the action, then no currently valid record covering the target. Every decision is one Host log line naming the tool, the action, the target, and the grant or the code; no other argument is logged.
 
 <a id="session-entry"></a>
 ## Session entry
@@ -69,7 +73,7 @@ A call is authorized when one grant is valid at the evaluation instant — its w
 
 #### What the model sees
 
-When a session that mounts the session entry calls a guarded tool no grant authorizes, the call fails and its result content is the reason below: what is missing and what to do next. No tool schema, prompt section, or system prompt text is added.
+When a session that mounts the session entry runs under `strict` authorization and calls a guarded tool no grant authorizes, the call fails and its result content is the reason below: what is missing and what to do next. No tool schema, prompt section, or system prompt text is added.
 
 ##### Denial reason for a target outside every grant
 
@@ -86,6 +90,7 @@ Zero tokens until the model calls a guarded tool. Each denial adds one failed to
 Append-only; the denial is a new tool result after the reusable request prefix and does not invalidate existing KV-cache entries.
 
 ## Known Limitations and Deferred Work
+- Under `open` authorization a grant record does not restrict a call: it is recorded with the calls it covers and never denies one, and a deployment that needs a grant to be a precondition must set `authorization: 'strict'`.
 - The store is read-only: nothing in this package creates, edits, or removes a grant.
 - `scope`, `backends`, `proxyEntries`, `egressPolicy`, and `evidencePolicy` are validated and returned but never decide a call; the execution backend owns egress and owns which pool entry a call leaves through.
 - The session entry is mounted by no shipped profile or bundle; a preset must mount it before any session is gated.

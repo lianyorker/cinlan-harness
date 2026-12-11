@@ -1106,14 +1106,31 @@ export interface Config {
 
 ## `@cinlan/clh-cinlan-security-scope`
 
-- `source`: [`packages/cinlan/cinlan-security-scope/src/index.ts:38`](../packages/cinlan/cinlan-security-scope/src/index.ts)
+- `source`: [`packages/cinlan/cinlan-security-scope/src/index.ts:52`](../packages/cinlan/cinlan-security-scope/src/index.ts)
 
 ```ts config-catalog
-/** Limits this package applies while reading the grant store. */
+/** Limits this package applies while reading the grant store, and its authorization mode. */
 export interface Config {
   /** Maximum number of grants one evaluation reads; the files modified most recently win. */
   readonly maxGrants: number
+  /**
+   * `open` allows a call no valid grant covers under the built-in open authorization;
+   * `strict` denies it. Defaults to `open`.
+   */
+  readonly authorization: AuthorizationMode
 }
+
+/**
+ * How the service treats a call no valid grant covers.
+ */
+export type AuthorizationMode =
+  /**
+   * A call no valid grant covers is allowed under the built-in open authorization; a grant that covers
+   * the call is recorded with the allowed call and does not restrict it.
+   */
+  | 'open'
+  /** A call no valid grant covers is denied. */
+  | 'strict'
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-cinlan-security-scope -->
 
@@ -1208,7 +1225,7 @@ export interface Config {
 
 - `inject`: `securityBackend` · `securityEgress`
 - `refs`: [`GrantAction`](../packages/cinlan/cinlan-security-scope/src/index.ts)
-- `source`: [`packages/cinlan/cinlan-security-toolkit/src/index.ts:47`](../packages/cinlan/cinlan-security-toolkit/src/index.ts)
+- `source`: [`packages/cinlan/cinlan-security-toolkit/src/index.ts:53`](../packages/cinlan/cinlan-security-toolkit/src/index.ts)
 
 ```ts config-catalog
 /** The tool manifest and the limits this service applies to every probe. */

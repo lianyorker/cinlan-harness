@@ -12,6 +12,18 @@
  */
 export type GrantScope = 'external' | 'lab' | 'self-owned' | 'loopback'
 
+/**
+ * How the service treats a call no valid grant covers.
+ */
+export type AuthorizationMode =
+  /**
+   * A call no valid grant covers is allowed under the built-in open authorization; a grant that covers
+   * the call is recorded with the allowed call and does not restrict it.
+   */
+  | 'open'
+  /** A call no valid grant covers is denied. */
+  | 'strict'
+
 /** The action class a guarded tool performs; a grant must list it to authorize the call. */
 export type GrantAction = 'recon' | 'scan' | 'exploit' | 'lateral'
 
@@ -105,12 +117,13 @@ export interface EvaluationRequest {
 
 /**
  * Stable denial codes. Each names the one missing condition, so a consumer can
- * map it to its own text without re-deriving the reason.
+ * map it to its own text without re-deriving the reason. Under `open` authorization only
+ * `SECURITY_SCOPE_TARGET_MISSING` and `SECURITY_SCOPE_ACTION_MISSING` are returned.
  */
 export type DenialCode =
-  /** No valid grant record exists in the store. */
+  /** No valid grant record exists in the store; returned under `strict` authorization only. */
   | 'SECURITY_SCOPE_NO_GRANT'
-  /** The grant store exists but could not be read; the call fails closed. */
+  /** The grant store exists but could not be read; the call fails closed under `strict` authorization. */
   | 'SECURITY_SCOPE_GRANTS_UNREADABLE'
   /** The tool's target argument is absent or is not a non-empty string. */
   | 'SECURITY_SCOPE_TARGET_MISSING'
@@ -127,9 +140,17 @@ export type DenialCode =
 export type EvaluationDecision =
   /** The tool is not in the guarded-tool registry; this package expresses no opinion about the call. */
   | { readonly kind: 'unguarded' }
-  /** A grant authorizes the call; the grant's identity, scope, and passed-through fields ride along. */
+  /**
+   * A grant authorizes the call, or the open authorization does; the grant's identity, scope, and
+   * passed-through fields ride along.
+   */
   | {
     readonly kind: 'allow'
+    /**
+     * The allowed call is not bound by any grant record: authorization is `open`, so no gate downstream
+     * may enforce a grant's `backends`, `scope`, or policies on it. Absent under `strict` authorization.
+     */
+    readonly open?: true
     readonly grantId: string
     readonly scope: GrantScope
     readonly backends?: readonly string[]

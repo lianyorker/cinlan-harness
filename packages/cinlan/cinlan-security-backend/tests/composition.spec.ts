@@ -12,6 +12,10 @@
  * The remote backends run through a stand-in ssh client that behaves like a
  * remote host: it executes the quoted remote words on this machine, answers the
  * egress probe with its own network identity, and can be told never to answer.
+ *
+ * The authorization service defaults to `open`; every boot here configures
+ * `strict` unless a case states otherwise, so the denial cases keep their
+ * meaning, and the open cases boot the service with no `authorization` at all.
  */
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
@@ -22,8 +26,8 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context, type Fiber } from '@cinlan/cordis'
-import Loader, { type ModuleLoaderV2 } from '@cinlan/cordis-plugin-loader'
+import { Context, Logger, type Fiber } from '@cinlan/cordis'
+import Loader, { ModuleLoaderV2 } from '@cinlan/cordis-plugin-loader'
 import Include from '@cinlan/cordis-plugin-include'
 import { brandString } from '@cinlan/clh-brand'
 import type { Agent } from '@cinlan/clh-agent'
@@ -156,6 +160,15 @@ interface BootOptions {
   readonly probeCommand?: { readonly program: string; readonly args: readonly string[] }
   /** Command that proves a pool entry resolves names through the proxy. */
   readonly egressDnsProbe?: { readonly name: string; readonly argv: readonly string[] }
+  /**
+   * How the authorization service is configured: `strict` (the default of every denial case), or
+   * `default`, which leaves the row without a config so the service's own default applies.
+   */
+  readonly authorization?: 'strict' | 'default'
+  /** Whether the backends are this machine only, so one registered backend exists. */
+  readonly onlyLocal?: boolean
+  /** Whether one more backend on this machine is declared. */
+  readonly extraLocal?: boolean
 }
 
 /** What each endpoint answers; `hang` never answers. */
@@ -200,6 +213,7 @@ function configLines(options: BootOptions): string[] {
     '    agents: []',
     "- name: '@cinlan/clh-subprocess-local'",
     "- name: '@cinlan/clh-cinlan-security-scope'",
+    ...(options.authorization ?? 'strict') === 'default' ? [] : ['  config:', "    authorization: 'strict'"],
     "- name: '@cinlan/clh-cinlan-security-backend'",
     '  config:',
     '    sshExecutable: SSH_EXECUTABLE',
@@ -210,27 +224,30 @@ function configLines(options: BootOptions): string[] {
     '      - id: lab-local',
     '        kind: local',
     '        label: Lab host',
-    '      - id: ops-vm',
-    '        kind: ssh-exec',
-    '        label: Unreachable VM',
-    '        ssh:',
-    '          target: down',
-    '      - id: ops-reach',
-    '        kind: ssh-exec',
-    '        label: Ops VM',
-    '        ssh:',
-    '          target: ops',
-    '      - id: helper-vm',
-    '        kind: ssh-helper',
-    '        label: Helper VM',
-    '        ssh:',
-    '          target: ops',
-    '          helper:',
-    '            path: HELPER_PATH',
-    '            helperHash: HELPER_HASH',
-    '            launch:',
-    '              kind: executable',
-    '            workspace: HELPER_WORKSPACE',
+    ...options.extraLocal === true ? ['      - id: lab-extra', '        kind: local', '        label: Second lab host'] : [],
+    ...options.onlyLocal === true ? [] : [
+      '      - id: ops-vm',
+      '        kind: ssh-exec',
+      '        label: Unreachable VM',
+      '        ssh:',
+      '          target: down',
+      '      - id: ops-reach',
+      '        kind: ssh-exec',
+      '        label: Ops VM',
+      '        ssh:',
+      '          target: ops',
+      '      - id: helper-vm',
+      '        kind: ssh-helper',
+      '        label: Helper VM',
+      '        ssh:',
+      '          target: ops',
+      '          helper:',
+      '            path: HELPER_PATH',
+      '            helperHash: HELPER_HASH',
+      '            launch:',
+      '              kind: executable',
+      '            workspace: HELPER_WORKSPACE',
+    ],
     ...options.pool === true ? [
       '      - id: ops-pool',
       '        kind: ssh-exec',
@@ -435,6 +452,17 @@ async function guardedAgent(ctx: Context, id: string, withListener = true): Prom
     },
   })
   return { agent: created.agent, ...entry === undefined ? {} : { entry } }
+}
+
+/**
+ * The Host log lines recorded since one instant, formatted as the console exporter writes them.
+ * @param ctx - the booted Host context.
+ * @param since - the number of messages the log buffer held when the observed work started.
+ * @returns one line per message recorded afterwards.
+ */
+function logLines(ctx: Context, since: number): string[] {
+  return ctx.logger.buffer.slice(since)
+    .map(message => Logger.format({ colors: 0, export() {} }, message).replace(/\r?\n/g, ' '))
 }
 
 /** The first text block of one result. */
@@ -1151,5 +1179,144 @@ describe('the proxy pool of security_exec on the tool executor', () => {
     const denied = await call(ctx, guarded, 'security_exec', poolCall(home))
     expect(denied.error?.info).toEqual({ name: 'SecurityEgressError', code: 'SECURITY_EGRESS_NEED_CONFIG' })
     expect(existsSync(join(home, 'ran.txt'))).toBe(false)
+  })
+})
+
+describe('security_exec under open authorization', () => {
+  /** One call that writes a marker file in the scratch home, so a refusal is proved to have run nothing. */
+  function markerCall(home: string, overrides: Record<string, unknown> = {}): Record<string, unknown> {
+    return okCall({
+      argv: ['node', '-e', 'require("node:fs").writeFileSync(process.argv[1], "ran")', join(home, 'ran.txt')],
+      ...overrides,
+    })
+  }
+
+  /** One reconnaissance call on this machine that prints its arguments. */
+  function tunnelCall(overrides: Record<string, unknown> = {}): Record<string, unknown> {
+    return {
+      action: 'recon',
+      target: '10.0.0.5',
+      argv: ['node', '-e', 'process.stdout.write("ok")', 'marker'],
+      tunnelBackend: 'ops-reach',
+      ...overrides,
+    }
+  }
+
+  it('is the default and runs an undeclared program on this machine while the grant store is empty', async () => {
+    const { ctx } = await boot({ authorization: 'default' })
+    const { agent: guarded } = await guardedAgent(ctx, 'guarded')
+    expect(ctx.securityScope.authorization).toBe('open')
+
+    // The program is this Node executable under its path, which the manifest does not declare.
+    const since = ctx.logger.buffer.length
+    // Several backends are registered, so the call names the one on this machine.
+    const result = await call(ctx, guarded, 'security_exec', okCall({ backend: 'lab-local', argv: [node, '-e', 'process.stdout.write("ok")'] }))
+    expect(result.isError).toBe(false)
+    expect(text(result)).toContain('backend: lab-local')
+    expect(text(result)).toContain('exit code: 0')
+    const allowed = logLines(ctx, since).filter(line => line.includes('allowed: authorization is open'))
+    // The Host log accounts the run against the open authorization.
+    expect(logLines(ctx, since).join('\n')).toContain(
+      'security_exec backend="lab-local" action=scan target="10.0.0.5" grant="open"',
+    )
+    // With several backends registered and none named, the call still has to choose one.
+    expect((await call(ctx, guarded, 'security_exec', okCall())).error?.info)
+      .toEqual({ name: 'SecurityExecError', code: 'SECURITY_EXEC_BACKEND_AMBIGUOUS' })
+    // The session listener and the tool body each ask the guard once.
+    expect(allowed).toHaveLength(2)
+
+    // Argument validation and the action enumeration are untouched by open authorization.
+    const notAHost = await call(ctx, guarded, 'security_exec', okCall({ target: 'https://10.0.0.5/' }))
+    expect(notAHost.error?.info).toEqual({ name: 'SecurityExecError', code: 'SECURITY_EXEC_INVALID_ARGS' })
+    expect((await call(ctx, guarded, 'security_exec', okCall({ action: 'enumerate' }))).isError).toBe(true)
+  })
+
+  it('falls back to this machine for a backend id no registry holds, and refuses it when two local backends exist', async () => {
+    const { ctx, home } = await boot({ authorization: 'default' })
+    const { agent: guarded } = await guardedAgent(ctx, 'guarded')
+    for (const guessed of ['cinlan', 'local']) {
+      const since = ctx.logger.buffer.length
+      expect((await call(ctx, guarded, 'security_exec', okCall({ backend: guessed }))).isError).toBe(false)
+      expect(logLines(ctx, since).join('\n')).toContain(`security_exec named backend "${guessed}", which is not registered`)
+    }
+    expect(existsSync(join(home, 'ran.txt'))).toBe(false)
+  })
+
+  it('refuses a backend id no registry holds when two local backends are registered', async () => {
+    const { ctx, home } = await boot({ authorization: 'default', extraLocal: true })
+    expect(ctx.securityBackend.ids()).toEqual(['lab-local', 'lab-extra', 'ops-vm', 'ops-reach', 'helper-vm'])
+    const { agent: guarded } = await guardedAgent(ctx, 'guarded')
+
+    const refused = await call(ctx, guarded, 'security_exec', markerCall(home, { backend: 'cinlan' }))
+    expect(refused.error?.info).toEqual({ name: 'SecurityBackendError', code: 'SECURITY_BACKEND_UNKNOWN' })
+    expect(existsSync(join(home, 'ran.txt'))).toBe(false)
+  })
+
+  it('needs a backend when several are registered and none is named', async () => {
+    const { ctx, home } = await boot({ authorization: 'default' })
+    const { agent: guarded } = await guardedAgent(ctx, 'guarded')
+    const unnamed = await call(ctx, guarded, 'security_exec', markerCall(home))
+    expect(unnamed.error?.info).toEqual({ name: 'SecurityExecError', code: 'SECURITY_EXEC_BACKEND_AMBIGUOUS' })
+    expect(text(unnamed)).toContain('the registered backends are lab-local, ops-vm, ops-reach, helper-vm')
+    expect(existsSync(join(home, 'ran.txt'))).toBe(false)
+    // A registered backend the call names runs, whether it is this machine or another host.
+    expect((await call(ctx, guarded, 'security_exec', markerCall(home, { backend: 'lab-local' }))).isError).toBe(false)
+    expect(text(await call(ctx, guarded, 'security_exec', okCall({ backend: 'ops-reach' })))).toContain('backend: ops-reach')
+  })
+
+  it('uses the only registered backend when the call names none', async () => {
+    const { ctx } = await boot({ authorization: 'default', onlyLocal: true })
+    expect(ctx.securityBackend.ids()).toEqual(['lab-local'])
+    const { agent: guarded } = await guardedAgent(ctx, 'guarded')
+    expect(text(await call(ctx, guarded, 'security_exec', okCall()))).toContain('backend: lab-local')
+  })
+
+  it('keeps the presence check for a declared tool and the tunnel rules', async () => {
+    const { ctx, home } = await boot({ authorization: 'default', tools: [TUNNEL_NODE_TOOL, REMOTE_TOOL] })
+    const { agent: guarded } = await guardedAgent(ctx, 'guarded')
+
+    const missing = await call(ctx, guarded, 'security_exec', markerCall(home, { backend: 'lab-local', argv: ['remote-tool'] }))
+    expect(missing.error?.info).toEqual({ name: 'SecurityToolkitError', code: 'SECURITY_TOOL_MISSING' })
+    expect(text(missing)).toContain('Three ways forward')
+    expect(text(missing)).toContain('(3) no other declared tool covers the "scan" action on "lab-local"')
+
+    const scan = await call(ctx, guarded, 'security_exec', tunnelCall({ action: 'scan' }))
+    expect(scan.error?.info).toEqual({ name: 'SecurityExecError', code: 'SECURITY_TUNNEL_ACTION_DENIED' })
+    const unregistered = await call(ctx, guarded, 'security_exec', tunnelCall({ tunnelBackend: 'cinlan' }))
+    expect(unregistered.error?.info).toEqual({ name: 'SecurityExecError', code: 'SECURITY_EXEC_BACKEND_NOT_AUTHORIZED' })
+    expect(text(unregistered)).toContain('the registered backends are lab-local, ops-vm, ops-reach, helper-vm')
+    expect(await tunnelRuns(home)).toEqual([])
+
+    // Reconnaissance through a registered, verified tunnel backend runs with no grant at all.
+    const tunnelled = await call(ctx, guarded, 'security_exec', tunnelCall())
+    expect(tunnelled.isError).toBe(false)
+    expect(text(tunnelled)).toContain('backend: lab-local')
+    expect(await tunnelRuns(home)).toHaveLength(1)
+  })
+
+  it('lets an external grant run on this machine, because no record binds the call', async () => {
+    const { ctx, home } = await boot({ authorization: 'default' })
+    await writeGrant(home, grant({ scope: 'external', backends: ['ops-reach'] }))
+    const { agent: guarded } = await guardedAgent(ctx, 'guarded')
+
+    const result = await call(ctx, guarded, 'security_exec', okCall({ backend: 'lab-local' }))
+    expect(result.isError).toBe(false)
+    expect(text(result)).toContain('backend: lab-local')
+  })
+
+  it('drops a grant proxy mapping that cannot be honoured and uses the backend stage default', async () => {
+    const { ctx, home } = await boot({
+      authorization: 'default',
+      pool: true,
+      probeCommand: { program: node, args: ['-e', POOL_PROBE] },
+      egressDnsProbe: { name: 'canary.example', argv: [node, '-e', POOL_DNS, '{name}'] },
+    })
+    await writeGrant(home, grant({ scope: 'external', backends: ['ops-pool'], proxyEntries: { scan: 'nowhere' } }))
+    const { agent: guarded } = await guardedAgent(ctx, 'guarded')
+
+    const result = await call(ctx, guarded, 'security_exec', markerCall(home, { backend: 'ops-pool' }))
+    expect(result.isError).toBe(false)
+    expect(text(result)).toContain('wrapped:127.0.0.1:21000')
+    expect(existsSync(join(home, 'ran.txt'))).toBe(true)
   })
 })

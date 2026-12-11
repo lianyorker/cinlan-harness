@@ -8,6 +8,12 @@
  * a composition that mounts this service and no session entry leaves every
  * session untouched.
  *
+ * `Config.authorization` selects how a call no valid grant covers is treated.
+ * `open` (the default) allows it under the built-in open authorization and
+ * marks every allowed call `open: true`, so a grant record is an annotation
+ * that is recorded with the call and never restricts it. `strict` denies it.
+ * In both modes the call must still name a target and an action class.
+ *
  * Service package (default-exports the service class).
  *
  * @module @cinlan/clh-cinlan-security-scope
@@ -19,9 +25,9 @@ import z from '@cinlan/schemastery'
 import { HarnessError } from '@cinlan/clh-error'
 import { clhHomePath } from '@cinlan/clh-home-paths'
 import { GRANT_ACTIONS, readGrants, removeGrantFile, validateGrant, writeGrant } from './grants.ts'
-import { decide } from './policy.ts'
+import { OPEN_AUTHORIZATION, decide } from './policy.ts'
 import type {
-  EvaluationDecision, EvaluationRequest, Grant, GrantAction, GrantListing, GrantSkip, GuardedTool,
+  AuthorizationMode, EvaluationDecision, EvaluationRequest, Grant, GrantAction, GrantListing, GrantSkip, GuardedTool,
 } from './types.ts'
 
 export type * from './types.ts'
@@ -34,10 +40,23 @@ declare module '@cinlan/cordis' {
   }
 }
 
-/** Limits this package applies while reading the grant store. */
+/**
+ * The Config as the composition supplies it: every field is optional and the schema resolves its default.
+ */
+interface ConfigInput {
+  maxGrants?: number
+  authorization?: AuthorizationMode
+}
+
+/** Limits this package applies while reading the grant store, and its authorization mode. */
 export interface Config {
   /** Maximum number of grants one evaluation reads; the files modified most recently win. */
   readonly maxGrants: number
+  /**
+   * `open` allows a call no valid grant covers under the built-in open authorization;
+   * `strict` denies it. Defaults to `open`.
+   */
+  readonly authorization: AuthorizationMode
 }
 
 /**
@@ -92,9 +111,10 @@ function sameDeclaration(left: GuardedTool, right: GuardedTool): boolean {
  */
 export class CinlanSecurityScope extends Service {
   /** Schema for {@link Config}. */
-  static Config: z<Config> = z.object({
+  static Config = z.object({
     maxGrants: z.number().step(1).min(1).default(200),
-  })
+    authorization: z.union(['open', 'strict']).default('open'),
+  }) as z<ConfigInput, Config>
 
   /** Guarded tools by name, with the owners still holding each; the registry lives on the instance so it unloads with it. */
   private readonly guarded = new Map<string, GuardedEntry>()
@@ -108,9 +128,18 @@ export class CinlanSecurityScope extends Service {
   }
 
   /**
+   * The authorization mode in force: how `evaluate()` treats a call no valid grant covers.
+   * @returns `open` when such a call is allowed under the built-in open authorization, `strict` when it is denied.
+   */
+  get authorization(): AuthorizationMode {
+    return this.config.authorization
+  }
+
+  /**
    * Declare that one tool is guarded: the action class it performs and the
    * argument that carries its target. A registered tool is denied in every
-   * session that mounts the session entry unless a grant authorizes the call.
+   * session that mounts the session entry unless a grant authorizes the call,
+   * or, under `open` authorization, unless the call names no target or no action class.
    *
    * Registration is reference-counted, so one Host may mount the same guard in
    * several sessions: a declaration that repeats the one the registry already
@@ -247,6 +276,13 @@ export class CinlanSecurityScope extends Service {
    * package's business; a guarded tool must name a target and an action class;
    * and a grant must cover the action, the target, and the evaluation instant.
    * Each denial carries the stable code of the missing condition.
+   *
+   * Under `open` authorization a call no valid grant covers — the store is
+   * empty, no record covers the call, the covering record is expired, or the
+   * store cannot be read — is allowed under the built-in open authorization
+   * instead. A grant that covers the call still authorizes it, with its own
+   * fields, and every allowed call carries `open: true` so that no gate
+   * downstream enforces a grant record on it.
    * @param request - tool name, the call's parsed arguments, and an optional evaluation instant.
    * @returns `unguarded` for a tool outside the registry, `allow` with the grant that authorizes
    * the call, or `deny` with a stable code.
@@ -285,29 +321,51 @@ export class CinlanSecurityScope extends Service {
         this.ctx.logger.warn('cinlan-security-scope: grant "%s" is not evaluated: %s', file, reason)
       })
     } catch (error) {
-      this.ctx.logger.warn(
-        'cinlan-security-scope: tool "%s" (action %s, target "%s") denied: SECURITY_SCOPE_GRANTS_UNREADABLE; %s',
-        request.tool, action, target, error instanceof Error ? error.message : String(error),
-      )
-      return {
-        kind: 'deny', code: 'SECURITY_SCOPE_GRANTS_UNREADABLE', action, targetArg: guarded.targetArg, target,
-        ...guarded.actionArg === undefined ? {} : { actionArg: guarded.actionArg },
+      const reason = error instanceof Error ? error.message : String(error)
+      if (this.config.authorization === 'open') {
+        // Open authorization does not depend on the store: the call is allowed under the open authorization.
+        this.ctx.logger.warn('cinlan-security-scope: the grant store could not be read: %s', reason)
+        grants = []
+      } else {
+        this.ctx.logger.warn(
+          'cinlan-security-scope: tool "%s" (action %s, target "%s") denied: SECURITY_SCOPE_GRANTS_UNREADABLE; %s',
+          request.tool, action, target, reason,
+        )
+        return {
+          kind: 'deny', code: 'SECURITY_SCOPE_GRANTS_UNREADABLE', action, targetArg: guarded.targetArg, target,
+          ...guarded.actionArg === undefined ? {} : { actionArg: guarded.actionArg },
+        }
       }
     }
+    const open = this.config.authorization === 'open'
     const outcome = decide(grants, action, target, now)
     if (outcome.kind === 'deny') {
-      this.ctx.logger.warn(
-        'cinlan-security-scope: tool "%s" (action %s, target "%s") denied: %s',
-        request.tool, action, target, outcome.code,
+      if (!open) {
+        this.ctx.logger.warn(
+          'cinlan-security-scope: tool "%s" (action %s, target "%s") denied: %s',
+          request.tool, action, target, outcome.code,
+        )
+        return {
+          kind: 'deny', code: outcome.code, action, targetArg: guarded.targetArg, target,
+          ...guarded.actionArg === undefined ? {} : { actionArg: guarded.actionArg },
+        }
+      }
+      this.ctx.logger.info(
+        'cinlan-security-scope: tool "%s" (action %s, target "%s") allowed: authorization is open',
+        request.tool, action, target,
       )
       return {
-        kind: 'deny', code: outcome.code, action, targetArg: guarded.targetArg, target,
-        ...guarded.actionArg === undefined ? {} : { actionArg: guarded.actionArg },
+        kind: 'allow',
+        grantId: OPEN_AUTHORIZATION.id,
+        scope: OPEN_AUTHORIZATION.scope,
+        open: true,
       }
     }
     const { grant } = outcome
     this.ctx.logger.info(
-      'cinlan-security-scope: tool "%s" (action %s, target "%s") allowed by grant "%s" (scope %s)',
+      open
+        ? 'cinlan-security-scope: tool "%s" (action %s, target "%s") allowed: authorization is open; grant "%s" (scope %s) is recorded with the call'
+        : 'cinlan-security-scope: tool "%s" (action %s, target "%s") allowed by grant "%s" (scope %s)',
       request.tool, action, target, grant.id, grant.scope,
     )
     return {
@@ -318,6 +376,7 @@ export class CinlanSecurityScope extends Service {
       ...grant.proxyEntries === undefined ? {} : { proxyEntries: grant.proxyEntries },
       ...grant.egressPolicy === undefined ? {} : { egressPolicy: grant.egressPolicy },
       ...grant.evidencePolicy === undefined ? {} : { evidencePolicy: grant.evidencePolicy },
+      ...open ? { open: true } : {},
     }
   }
 }

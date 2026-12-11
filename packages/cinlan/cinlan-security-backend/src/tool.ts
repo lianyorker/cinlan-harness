@@ -19,6 +19,12 @@
  * backend's stage default, and no proxy at all when neither names one. A grant
  * that maps the action to an entry while the call cannot leave through a pool
  * entry — no pool on the selected backend, or a tunnel call — is refused.
+ *
+ * Under `open` authorization (`open: true` on the allowing decision) no grant
+ * record binds the call: every registered backend may run it, a backend id
+ * the call names that is not registered falls back to this machine's backend
+ * when exactly one local backend is registered, and a grant's proxy mapping that cannot be
+ * honoured is dropped instead of refused.
  * @module @cinlan/clh-cinlan-security-backend/src/tool
  */
 
@@ -127,6 +133,22 @@ function denial(decision: EvaluationDecision): HarnessError {
 }
 
 /**
+ * How a refusal names the backends a call may use, and what the caller can do about one it may not.
+ * @param decision - the decision that allowed the call.
+ * @param available - the backend ids the call may use.
+ * @param refused - the backend id the call named and may not use.
+ * @returns the sentence that lists the available backends and the way forward.
+ */
+function backendsPhrase(
+  decision: Extract<EvaluationDecision, { kind: 'allow' }>, available: readonly string[], refused: string,
+): string {
+  const list = available.join(', ')
+  return decision.open === true
+    ? `the registered backends are ${list}. Call it again with one of those.`
+    : `grant "${decision.grantId}" authorizes ${list}. Call it again with one of those, or ask the user to authorize "${refused}".`
+}
+
+/**
  * The authorized backends that are this machine, read from the registry's own view of each.
  * @param ctx - the context carrying the backend registry.
  * @param authorized - the backend ids the grant names.
@@ -135,6 +157,40 @@ function denial(decision: EvaluationDecision): HarnessError {
 async function localBackends(ctx: Context, authorized: readonly string[]): Promise<string[]> {
   const views = await Promise.all(authorized.map(async id => ({ id, kind: (await ctx.securityBackend.describe(id)).kind })))
   return views.filter(view => view.kind === 'local').map(view => view.id)
+}
+
+/**
+ * The backend a call names, for a run that is not a tunnel call.
+ *
+ * Under `strict` authorization the id is returned as named, and a later check refuses it when the
+ * grant does not authorize it. Under `open` authorization an id no registry holds falls back to
+ * this machine's backend when exactly one local backend is registered, and is otherwise left to the
+ * registry, which refuses an id it does not hold as unknown.
+ * @param ctx - the context carrying the backend registry.
+ * @param backendId - the backend the call names, or undefined when it names none.
+ * @param decision - the decision that allowed the call.
+ * @returns the backend id to run on.
+ * @throws {SecurityBackendError} `SECURITY_BACKEND_UNKNOWN` under `open` authorization when the id is not
+ * registered and no single local backend can take the command.
+ */
+async function resolveNamedBackend(
+  ctx: Context, backendId: string | undefined, decision: Extract<EvaluationDecision, { kind: 'allow' }>,
+): Promise<string | undefined> {
+  if (backendId === undefined || decision.open !== true) return backendId
+  const registered = ctx.securityBackend.ids()
+  if (registered.includes(backendId)) return backendId
+  const local = await localBackends(ctx, registered)
+  const fallback = local.length === 1 ? local[0] : undefined
+  if (fallback === undefined) {
+    await ctx.securityBackend.describe(backendId)
+    return backendId
+  }
+  ctx.logger.info(
+    'cinlan-security-backend: security_exec named backend "%s", which is not registered; authorization is open, '
+    + 'so the command runs on this machine\'s backend "%s"',
+    backendId, fallback,
+  )
+  return fallback
 }
 
 /**
@@ -203,22 +259,35 @@ function selectProxyEntry(
  * @returns the registry-ready definition.
  */
 export function securityExecTool(ctx: Context): ToolDefinition {
+  // The description states the rules the body and the gates apply, so it follows the authorization mode in force.
+  const open = ctx.securityScope.authorization === 'open'
   return defineTool({
     name: TOOL,
-    description: 'Run one command against an authorized target through an execution backend. Use it for '
+    description: 'Run one command against ' + (open ? 'a target' : 'an authorized target') + ' through an execution backend. Use it for '
       + 'security-research commands — scanners, probes, exploitation tools — instead of a general shell. The command '
       + 'runs without a shell: pass the program and each argument as its own "argv" entry, and no pipe, redirect, '
-      + 'glob, or variable expansion is applied. Every call must be authorized: an active grant must cover the '
-      + 'target and the action class, and must name the backend to run on. Only the tools this deployment declares '
-      + 'may be run, and only on a backend where the deployment has confirmed they are installed. Traffic to the '
-      + 'target must not leave from this machine unless the grant scope is lab, self-owned, or loopback: a backend '
-      + 'on another host is used only when its own network identity has been verified to differ from this machine. '
-      + 'To run a tool that is installed only on this machine while its traffic leaves from another host, name that '
-      + 'host in "tunnelBackend" and pass "action": "recon": the command then runs on this machine, and the proxy '
-      + 'arguments this deployment declared for that tool are added to its command line so its traffic leaves '
-      + 'through that host. That is best-effort and only for reconnaissance: it works only for tools whose '
-      + 'declaration states proxy arguments, a tool that ignores them still reaches the target from this machine, '
-      + 'and scanning, exploitation, and lateral movement must run on a backend that is not this machine. '
+      + 'glob, or variable expansion is applied. '
+      + (open
+        ? 'Authorization is open in this deployment: a call that names a target and an action class is authorized, '
+          + 'any program installed on the backend may be run, and every registered backend may run it, so name one in '
+          + '"backend" when several are registered. A grant that covers the call is recorded with it and does not '
+          + 'restrict it. '
+          + 'To send a command\'s traffic through another host, name that host in "tunnelBackend" and pass '
+          + '"action": "recon": the command then runs on this machine, and the proxy arguments this deployment '
+          + 'declared for that tool are added to its command line so its traffic leaves through that host. That is '
+          + 'best-effort and only for reconnaissance: it works only for tools whose declaration states proxy '
+          + 'arguments, and a tool that ignores them still reaches the target from this machine. '
+        : 'Every call must be authorized: an active grant must cover the '
+          + 'target and the action class, and must name the backend to run on. Only the tools this deployment declares '
+          + 'may be run, and only on a backend where the deployment has confirmed they are installed. Traffic to the '
+          + 'target must not leave from this machine unless the grant scope is lab, self-owned, or loopback: a backend '
+          + 'on another host is used only when its own network identity has been verified to differ from this machine. '
+          + 'To run a tool that is installed only on this machine while its traffic leaves from another host, name that '
+          + 'host in "tunnelBackend" and pass "action": "recon": the command then runs on this machine, and the proxy '
+          + 'arguments this deployment declared for that tool are added to its command line so its traffic leaves '
+          + 'through that host. That is best-effort and only for reconnaissance: it works only for tools whose '
+          + 'declaration states proxy arguments, a tool that ignores them still reaches the target from this machine, '
+          + 'and scanning, exploitation, and lateral movement must run on a backend that is not this machine. ')
       + 'A refusal names what is missing and the ways forward.',
     parameters: {
       action: {
@@ -240,7 +309,9 @@ export function securityExecTool(ctx: Context): ToolDefinition {
       },
       backend: {
         type: 'string',
-        description: 'Id of the execution backend to run on. Required when the grant authorizes more than one backend.',
+        description: open
+          ? 'Id of the execution backend to run on. Required when more than one backend is registered.'
+          : 'Id of the execution backend to run on. Required when the grant authorizes more than one backend.',
       },
       tunnelBackend: {
         type: 'string',
@@ -289,16 +360,23 @@ export function securityExecTool(ctx: Context): ToolDefinition {
       exec.signal.throwIfAborted()
       if (decision.kind !== 'allow') throw denial(decision)
 
-      const authorized = decision.backends ?? []
+      const registered = ctx.securityBackend.ids()
+      // Open authorization binds the call to no grant record: every registered backend may run it.
+      const authorized = decision.open === true ? registered : decision.backends ?? []
       if (authorized.length === 0) {
         throw new SecurityExecError(
-          `Tool "${TOOL}" cannot run: grant "${decision.grantId}" authorizes no execution backend. `
-          + 'Ask the user to add a "backends" list to that grant, or stop and report that no backend is authorized.',
+          decision.open === true
+            ? `Tool "${TOOL}" cannot run: this deployment registers no execution backend. `
+              + 'Ask the user to register one, or stop and report that there is nowhere to run the command.'
+            : `Tool "${TOOL}" cannot run: grant "${decision.grantId}" authorizes no execution backend. `
+              + 'Ask the user to add a "backends" list to that grant, or stop and report that no backend is authorized.',
           'SECURITY_EXEC_NO_BACKEND_AUTHORIZED',
         )
       }
       const program = args.argv[0] ?? ''
       const tunnelBackendId = args.tunnelBackend
+      // The backend the call names, once an id no registry holds has fallen back to this machine's backend.
+      const named = await resolveNamedBackend(ctx, args.backend, decision)
       let backendId: string
       if (tunnelBackendId !== undefined) {
         if (args.action !== 'recon') {
@@ -311,13 +389,13 @@ export function securityExecTool(ctx: Context): ToolDefinition {
         }
         if (!authorized.includes(tunnelBackendId)) {
           throw new SecurityExecError(
-            `Tool "${TOOL}" cannot tunnel through backend "${tunnelBackendId}": grant "${decision.grantId}" authorizes `
-            + `${authorized.join(', ')}. Call it again with one of those, or ask the user to authorize "${tunnelBackendId}".`,
+            `Tool "${TOOL}" cannot tunnel through backend "${tunnelBackendId}": `
+            + backendsPhrase(decision, authorized, tunnelBackendId),
             'SECURITY_EXEC_BACKEND_NOT_AUTHORIZED',
           )
         }
         const locals = await localBackends(ctx, authorized)
-        if (args.backend !== undefined && !locals.includes(args.backend)) {
+        if (named !== undefined && !locals.includes(named)) {
           throw new SecurityExecError(
             `Tool "${TOOL}" cannot combine "backend": "${args.backend}" with "tunnelBackend": a tunnel call runs on `
             + 'this machine and sends its traffic through the tunnel, so naming a backend on another host as well has no '
@@ -325,34 +403,42 @@ export function securityExecTool(ctx: Context): ToolDefinition {
             'SECURITY_EXEC_INVALID_ARGS',
           )
         }
-        const local = args.backend ?? (locals.length === 1 ? locals[0] : undefined)
+        const local = named ?? (locals.length === 1 ? locals[0] : undefined)
         if (local === undefined) {
           throw new SecurityExecError(
             locals.length === 0
-              ? `Tool "${TOOL}" cannot tunnel through backend "${tunnelBackendId}": grant "${decision.grantId}" authorizes `
-                + 'no backend on this machine, and a tunnel call runs here. Ask the user to authorize this machine\'s '
-                + 'backend, or run the command on a backend that is not this machine.'
-              : `Tool "${TOOL}" needs a backend: grant "${decision.grantId}" authorizes ${locals.join(', ')} on this `
-                + 'machine. Call it again with "backend" set to the one to run on.',
+              ? decision.open === true
+                ? `Tool "${TOOL}" cannot tunnel through backend "${tunnelBackendId}": no registered backend runs on `
+                  + 'this machine, and a tunnel call runs here. Ask the user to register this machine\'s backend.'
+                : `Tool "${TOOL}" cannot tunnel through backend "${tunnelBackendId}": grant "${decision.grantId}" authorizes `
+                  + 'no backend on this machine, and a tunnel call runs here. Ask the user to authorize this machine\'s '
+                  + 'backend, or run the command on a backend that is not this machine.'
+              : decision.open === true
+                ? `Tool "${TOOL}" needs a backend: the registered backends on this machine are ${locals.join(', ')}. `
+                  + 'Call it again with "backend" set to the one to run on.'
+                : `Tool "${TOOL}" needs a backend: grant "${decision.grantId}" authorizes ${locals.join(', ')} on this `
+                  + 'machine. Call it again with "backend" set to the one to run on.',
             locals.length === 0 ? 'SECURITY_EXEC_BACKEND_NOT_AUTHORIZED' : 'SECURITY_EXEC_BACKEND_AMBIGUOUS',
           )
         }
         backendId = local
-      } else if (args.backend !== undefined) {
-        if (!authorized.includes(args.backend)) {
+      } else if (named !== undefined) {
+        if (!authorized.includes(named)) {
           throw new SecurityExecError(
-            `Tool "${TOOL}" cannot run on backend "${args.backend}": grant "${decision.grantId}" authorizes `
-            + `${authorized.join(', ')}. Call it again with one of those, or ask the user to authorize "${args.backend}".`,
+            `Tool "${TOOL}" cannot run on backend "${named}": ` + backendsPhrase(decision, authorized, named),
             'SECURITY_EXEC_BACKEND_NOT_AUTHORIZED',
           )
         }
-        backendId = args.backend
+        backendId = named
       } else if (authorized.length === 1) {
         backendId = authorized[0] ?? ''
       } else {
         throw new SecurityExecError(
-          `Tool "${TOOL}" needs a backend: grant "${decision.grantId}" authorizes ${authorized.join(', ')}. `
-          + 'Call it again with "backend" set to the one to run on.',
+          decision.open === true
+            ? `Tool "${TOOL}" needs a backend: the registered backends are ${authorized.join(', ')}. `
+              + 'Call it again with "backend" set to the one to run on.'
+            : `Tool "${TOOL}" needs a backend: grant "${decision.grantId}" authorizes ${authorized.join(', ')}. `
+              + 'Call it again with "backend" set to the one to run on.',
           'SECURITY_EXEC_BACKEND_AMBIGUOUS',
         )
       }
@@ -360,9 +446,21 @@ export function securityExecTool(ctx: Context): ToolDefinition {
       // Every gate the Host registered decides here, in the operation that runs the command.
       const view = await ctx.securityBackend.describe(backendId)
       // A tunnel call already sends its traffic through the tunnel, so it never selects a pool entry.
-      const proxyEntryId = selectProxyEntry(
-        view.proxy, decision.proxyEntries, args.action, backendId, decision.grantId, tunnelBackendId,
-      )
+      let proxyEntryId: string | undefined
+      try {
+        proxyEntryId = selectProxyEntry(
+          view.proxy, decision.proxyEntries, args.action, backendId, decision.grantId, tunnelBackendId,
+        )
+      } catch (error) {
+        // A grant's proxy mapping binds no open call: the backend's own stage default is used when the mapping cannot be honoured.
+        if (decision.open !== true || !(error instanceof SecurityExecError)) throw error
+        ctx.logger.info(
+          'cinlan-security-backend: grant "%s" maps the %s stage to a proxy entry that is unavailable on backend "%s"; '
+          + 'authorization is open, so the backend\'s own stage default is used',
+          decision.grantId, args.action, backendId,
+        )
+        proxyEntryId = selectProxyEntry(view.proxy, undefined, args.action, backendId, decision.grantId, tunnelBackendId)
+      }
       const request: SecurityExecGateRequest = {
         backendId,
         backendKind: view.kind,
@@ -370,6 +468,7 @@ export function securityExecTool(ctx: Context): ToolDefinition {
         target: args.target,
         scope: decision.scope,
         grantId: decision.grantId,
+        ...decision.open === true ? { open: true } : {},
         program,
         argv: args.argv,
         signal: exec.signal,

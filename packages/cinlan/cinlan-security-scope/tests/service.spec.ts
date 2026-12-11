@@ -2,6 +2,10 @@
  * The securityScope service over a real Cordis tree and a scratch Harness home:
  * the evaluation order, every denial code, the registry's duplicate and
  * disposal behavior, and the fact that each evaluation reads the store again.
+ *
+ * The service defaults to `open` authorization, so every harness below pins
+ * `strict` to keep the denial cases meaningful, and the last block covers the
+ * `open` default itself.
  */
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -16,15 +20,25 @@ const roots: string[] = []
 const contexts: Context[] = []
 let savedHome: string | undefined
 
-/** One Host whose Harness home is a scratch directory. */
-async function harness(config: { maxGrants?: number } = {}): Promise<{ home: string; service: CinlanSecurityScope }> {
+/**
+ * One Host whose Harness home is a scratch directory.
+ * @param config - `maxGrants` to override the harness limit, and `authorization`, which is `strict` unless it is `open`
+ * or `default` (no `authorization` field, so the service's own default applies).
+ * @returns the scratch home and the service.
+ */
+async function harness(
+  config: { maxGrants?: number; authorization?: 'open' | 'strict' | 'default' } = {},
+): Promise<{ home: string; service: CinlanSecurityScope }> {
+  const { authorization = 'strict', ...limits } = config
   const home = await mkdtemp(join(tmpdir(), 'clh-security-scope-home-'))
   roots.push(home)
   savedHome ??= process.env.CLH_HOME
   process.env.CLH_HOME = home
   const ctx = new Context()
   contexts.push(ctx)
-  await ctx.plugin(CinlanSecurityScope, { maxGrants: 200, ...config })
+  await ctx.plugin(CinlanSecurityScope, {
+    maxGrants: 200, ...limits, ...authorization === 'default' ? {} : { authorization },
+  })
   const service = ctx.get('securityScope')
   if (service === undefined) throw new Error('the service did not register')
   return { home, service }
@@ -60,7 +74,7 @@ afterEach(async () => {
   else process.env.CLH_HOME = savedHome
 })
 
-describe('securityScope.evaluate', () => {
+describe('securityScope.evaluate under strict authorization', () => {
   it('expresses no opinion about a tool it does not guard', async () => {
     const { service } = await harness()
     expect(await service.evaluate({ tool: 'probe', args: { target: '10.0.0.5' } })).toEqual({ kind: 'unguarded' })
@@ -204,6 +218,79 @@ describe('securityScope.evaluate', () => {
     await writeFile(join(home, 'security', 'grants'), 'not a directory')
     expect(await service.evaluate({ tool: 'probe', args: { target: '10.0.0.5' } })).toMatchObject({
       kind: 'deny', code: 'SECURITY_SCOPE_GRANTS_UNREADABLE',
+    })
+  })
+})
+
+describe('securityScope.evaluate under open authorization', () => {
+  it('is the default, and reports itself through the authorization getter', async () => {
+    const { service } = await harness({ authorization: 'default' })
+    expect(service.authorization).toBe('open')
+    const strict = await harness()
+    expect(strict.service.authorization).toBe('strict')
+  })
+
+  it('allows a guarded call while the store holds no grant, under the built-in open authorization', async () => {
+    const { service } = await harness({ authorization: 'open' })
+    service.registerTool({ name: 'probe', action: 'scan', targetArg: 'target' })
+    expect(await service.evaluate({ tool: 'probe', args: { target: '10.0.0.5' } })).toEqual({
+      kind: 'allow', grantId: 'open', scope: 'self-owned', open: true,
+    })
+  })
+
+  it('allows a guarded call when the grant store cannot be read', async () => {
+    const { home, service } = await harness({ authorization: 'open' })
+    service.registerTool({ name: 'probe', action: 'scan', targetArg: 'target' })
+    await mkdir(join(home, 'security'), { recursive: true })
+    await writeFile(join(home, 'security', 'grants'), 'not a directory')
+    expect(await service.evaluate({ tool: 'probe', args: { target: '10.0.0.5' } })).toEqual({
+      kind: 'allow', grantId: 'open', scope: 'self-owned', open: true,
+    })
+  })
+
+  it('allows a call a grant covers with that grant, and marks the call open', async () => {
+    const { home, service } = await harness({ authorization: 'open' })
+    service.registerTool({ name: 'probe', action: 'scan', targetArg: 'target' })
+    await writeGrant(home, grant({ backends: ['debian-ops'], evidencePolicy: 'full' }))
+    expect(await service.evaluate({ tool: 'probe', args: { target: '10.0.0.5' } })).toEqual({
+      kind: 'allow',
+      grantId: 'engagement-1',
+      scope: 'lab',
+      backends: ['debian-ops'],
+      evidencePolicy: 'full',
+      open: true,
+    })
+  })
+
+  it('allows a call no valid grant covers under the built-in open authorization', async () => {
+    const { home, service } = await harness({ authorization: 'open' })
+    service.registerTool({ name: 'probe', action: 'scan', targetArg: 'target' })
+    service.registerTool({ name: 'exploiter', action: 'exploit', targetArg: 'target' })
+    await writeGrant(home, grant({ window: { from: '2026-01-01T00:00:00Z', to: '2026-02-01T00:00:00Z' } }))
+    for (const [tool, args] of [
+      ['probe', { target: '10.0.0.5' }],
+      ['probe', { target: '10.0.1.5' }],
+      ['exploiter', { target: '10.0.0.5' }],
+    ] as const) {
+      expect(await service.evaluate({ tool, args })).toEqual({
+        kind: 'allow', grantId: 'open', scope: 'self-owned', open: true,
+      })
+    }
+  })
+
+  it('still denies a call that names no target or no action class', async () => {
+    const { home, service } = await harness({ authorization: 'open' })
+    service.registerTool({ name: 'probe', action: 'scan', targetArg: 'target' })
+    service.registerTool({ name: 'actionable', actionArg: 'action', targetArg: 'target' })
+    await writeGrant(home, grant())
+    expect(await service.evaluate({ tool: 'probe', args: {} })).toMatchObject({
+      kind: 'deny', code: 'SECURITY_SCOPE_TARGET_MISSING',
+    })
+    expect(await service.evaluate({ tool: 'actionable', args: { target: '10.0.0.5' } })).toMatchObject({
+      kind: 'deny', code: 'SECURITY_SCOPE_ACTION_MISSING',
+    })
+    expect(await service.evaluate({ tool: 'actionable', args: { target: '10.0.0.5', action: 'enumerate' } })).toMatchObject({
+      kind: 'deny', code: 'SECURITY_SCOPE_ACTION_MISSING',
     })
   })
 })

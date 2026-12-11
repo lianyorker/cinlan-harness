@@ -3,23 +3,26 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/cinlan/cinlan-security-scope/README.md
 /:
-  en: 49dd5fea45b30b7c
+  en: d0df77f4576a25f3
   zh: 9816e962da07e17d
 /cinlan-clh-cinlan-security-scope:
   en: b053e0224bca17fe
   zh: 96a579cd65d7eb3f
 /cinlan-clh-cinlan-security-scope/summary:
-  en: 17df75f5d4ad39aa
-  zh: 2037e25c7870f07b
+  en: fff7a6b68a31b8e3
+  zh: b1cb3f75661db3d3
 /cinlan-clh-cinlan-security-scope/table-of-contents:
   en: 67c8d4c1dced0b17
   zh: 53dccdf914110141
 /cinlan-clh-cinlan-security-scope/use-this-package:
-  en: 525ba88abe3f7d2c
-  zh: a60e79ab17dfa2ac
+  en: 8aed9b05238e9084
+  zh: 75a28cc22bbe2489
 /cinlan-clh-cinlan-security-scope/use-this-package/deployment-knobs:
-  en: d8037af8f5c9d4e2
-  zh: 557906322a1c3ecf
+  en: 2867e9ea7bc3b41f
+  zh: 38dc1d7d64c30b8d
+/cinlan-clh-cinlan-security-scope/use-this-package/authorization-modes:
+  en: 9f6d085021d35721
+  zh: 1e38690c3f88c3e7
 /cinlan-clh-cinlan-security-scope/use-this-package/guarded-tools:
   en: d73d620142703694
   zh: 60ad92eae347f121
@@ -36,8 +39,8 @@
   en: 733a9ed049c90dcf
   zh: fc1866ff2a926441
 /cinlan-clh-cinlan-security-scope/grant-store/decision-order:
-  en: 68b261489ba8cb84
-  zh: 2e19b43a8f7e2ff0
+  en: 87278bed88e60579
+  zh: 5a7fa5d257b27b50
 /cinlan-clh-cinlan-security-scope/session-entry:
   en: 971a71e19a021f91
   zh: e2eff16609e797e5
@@ -48,8 +51,8 @@
   en: a573f7d78dbc9b64
   zh: 6b1629aff0a4a0be
 /cinlan-clh-cinlan-security-scope/model-experience/denied-guarded-tool-call/what-the-model-sees:
-  en: d9fd63f6bd759ff5
-  zh: 1e0f0522946fb31c
+  en: a445c3da7d754930
+  zh: 098b4d554aa80507
 /cinlan-clh-cinlan-security-scope/model-experience/denied-guarded-tool-call/what-the-model-sees/denial-reason-for-a-target-outside-every-grant:
   en: f6f7b79a4028d2ea
   zh: badc477f60442c8f
@@ -60,5 +63,5 @@
   en: 521fb47f9d8429ed
   zh: 9e9abc0e1293945b
 /cinlan-clh-cinlan-security-scope/known-limitations-and-deferred-work:
-  en: 78bcd4301eb4a502
-  zh: 40a019f6ff286aa4
+  en: ead8865b9cc23e7c
+  zh: 841cab9e3c29f4fd

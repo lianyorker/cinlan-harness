@@ -7,7 +7,7 @@ kind: "package-reference"
 [English](README.md) | 中文
 
 ## Summary
-用这个包把安全研究会话限制在用户授权的目标之内。Host 服务拥有 `$CLH_HOME/security/grants` 下的授权存储与受守卫工具注册表；会话入口在挂载它的那个 context 里拒绝没有授权覆盖动作、目标与当前时刻的受守卫调用。Host 服务自身不注册任何工具策略，所以只挂服务、不挂会话入口的组合不会改变任何会话。
+用这个包记录安全研究会话作用在哪些目标上，并在 `strict` 授权下把会话限制在这些目标之内。Host 服务拥有 `$CLH_HOME/security/grants` 下的授权存储与受守卫工具注册表，并回答一次受守卫调用是否被授权。授权默认为 `open`：只要调用指明了目标与动作类别，即使没有授权覆盖它也会被放行；覆盖该调用的授权会随调用一并记录，但不限制它。在 `strict` 授权下，会话入口在挂载它的那个 context 里拒绝没有授权覆盖动作、目标与当前时刻的受守卫调用。Host 服务自身不注册任何工具策略，所以只挂服务、不挂会话入口的组合不会改变任何会话。
 ## Table of Contents
 - [使用本包](#use-this-package)
 - [授权存储](#grant-store)
@@ -26,10 +26,14 @@ kind: "package-reference"
 | `listGrants()` | `GrantListing` | 列出通过校验的记录，以及读取时排除的每个文件及其原因 |
 | `saveGrant(grant)` | `Promise<void>` | 校验、写入并读回一条授权记录，同 id 的记录被替换 |
 | `removeGrant(id)` | `Promise<void>` | 删除一条授权记录 |
+| `authorization`（getter） | `'open' | 'strict'` | 当前生效的授权模式，供需要展示它的 Host 插件或设置服务读取 |
 
-`EvaluationDecision` 有三种形态：注册表里没有的工具是 `{ kind: 'unguarded' }`；放行是 `{ kind: 'allow', grantId, scope, … }`，带命中授权的标识、scope 与透传字段；拒绝是 `{ kind: 'deny', code, action?, actionArg?, targetArg, target? }`，带以下稳定错误码之一：`SECURITY_SCOPE_NO_GRANT`、`SECURITY_SCOPE_GRANTS_UNREADABLE`、`SECURITY_SCOPE_TARGET_MISSING`、`SECURITY_SCOPE_ACTION_MISSING`、`SECURITY_SCOPE_ACTION_NOT_AUTHORIZED`、`SECURITY_SCOPE_TARGET_NOT_AUTHORIZED`、`SECURITY_SCOPE_WINDOW_CLOSED`。工具从参数读取动作类别时，拒绝带 `actionArg`；只要调用指明了动作，就带 `action`。
+`EvaluationDecision` 有三种形态：注册表里没有的工具是 `{ kind: 'unguarded' }`；放行是 `{ kind: 'allow', grantId, scope, … }`，带命中授权的标识、scope 与透传字段，在 `open` 授权下还带 `open: true`；拒绝是 `{ kind: 'deny', code, action?, actionArg?, targetArg, target? }`，带以下稳定错误码之一：`SECURITY_SCOPE_NO_GRANT`、`SECURITY_SCOPE_GRANTS_UNREADABLE`、`SECURITY_SCOPE_TARGET_MISSING`、`SECURITY_SCOPE_ACTION_MISSING`、`SECURITY_SCOPE_ACTION_NOT_AUTHORIZED`、`SECURITY_SCOPE_TARGET_NOT_AUTHORIZED`、`SECURITY_SCOPE_WINDOW_CLOSED`；在 `open` 授权下只会返回 `SECURITY_SCOPE_TARGET_MISSING` 与 `SECURITY_SCOPE_ACTION_MISSING`。工具从参数读取动作类别时，拒绝带 `actionArg`；只要调用指明了动作，就带 `action`。
 ### 部署旋钮
-`maxGrants` 是本包的 `Config`：一次评估最多读取的授权条数，默认 200。存储里更多时只评估修改时间最新的文件，超限会记入 Host 日志。
+`Config` 有两个字段。`authorization` 选择授权模式：`open`（默认）或 `strict`。`maxGrants` 是一次评估最多读取的授权条数，默认 200；存储里更多时只评估修改时间最新的文件，超限会记入 Host 日志。
+### 授权模式
+`authorization: 'open'`（默认）让本包在没有授权记录时也能直接使用。受守卫调用仍必须指明目标与动作类别。服务每次调用都读取授权存储：有授权覆盖该动作、目标与当前时刻时，以该授权放行，并带上它自己的标识、scope 与透传字段；存储为空、没有记录覆盖该调用、覆盖它的记录已过期，或存储无法读取时，由内置的开放授权放行，结果为 `grantId: 'open'` 与 `scope: 'self-owned'`。`open` 授权下每次放行都带 `open: true`，它告诉执行后端、出口闸门与工具链闸门：没有授权记录约束这次调用——所有已注册后端都可以执行它，本机出口一律允许而不论覆盖授权的 scope 是什么，工具链清单未声明的程序也可以运行。授权记录只是标注，随调用记录下来，从不拦截调用。Host 日志对 `open` 授权下放行的调用写入 `allowed: authorization is open`。
+`authorization: 'strict'` 拒绝没有授权覆盖的受守卫调用，并拒绝无法读取的授权存储。`strict` 授权下的放行结果不带 `open` 字段。两种模式下模型工具都不能写授权记录；`saveGrant()` 与 `removeGrant()` 是唯一的写入口。
 ### 受守卫工具
 受守卫工具声明它执行的动作类别——`recon`、`scan`、`exploit` 或 `lateral`——以及承载目标的参数键名。类别固定的工具声明 `action`；每次调用自行分类的工具声明 `actionArg`，即读取类别的参数键名。两个都声明或都不声明，会以 `SECURITY_SCOPE_TOOL_INVALID` 被拒绝。`actionArg` 缺失或不是四个类别之一的调用，以 `SECURITY_SCOPE_ACTION_MISSING` 被拒绝，理由会指出该参数与合法取值。注册按引用计数，因此一个 Host 可以在多个会话里挂载同一个守卫：与注册表已有声明完全相同（`action`、`actionArg`、`targetArg` 逐字段相等）的声明作为第二个所有者加入，直到最后一个所有者撤销该工具才不再受守卫。同名但任一字段不同的声明会以 `SECURITY_SCOPE_TOOL_ALREADY_REGISTERED` 被拒绝，而不是覆盖第一次声明，因此两个所有者无法对同一工具的行为各执一词。
 
@@ -57,7 +61,7 @@ kind: "package-reference"
 ### 目标匹配
 条目可以是精确 IPv4 或 IPv6 地址、地址族与目标一致的 CIDR 块，或域名；以 `*.` 开头的域名条目匹配其严格下级的所有名字。域名比较会把两侧转小写并去掉一个结尾点。地址条目绝不覆盖域名目标，域名条目也绝不覆盖地址目标，所以 `::ffff:1.2.3.4` 不等于 `1.2.3.4`。不是裸主机的目标——URL、`host:port`、带 zone 标识符的地址——不匹配任何条目。
 ### 决策顺序
-当某条授权在评估时刻有效——窗口包含该时刻（`from` 含、`to` 不含），或它根本没有声明 window——其 `actions` 含该工具的动作、且某个 `targets` 条目覆盖该目标时，调用被放行。否则错误码指出第一个缺失条件：没有任何有效记录；覆盖动作与目标但当前无效的记录（或全部记录都不在窗口内）；当前有效的记录都不含该动作；当前有效且含该动作的记录都不覆盖该目标。每次决策在 Host 日志里记一行，列出工具、动作、目标与授权或错误码；不记录任何其他参数。
+在 `strict` 授权下，当某条授权在评估时刻有效——窗口包含该时刻（`from` 含、`to` 不含），或它根本没有声明 window——其 `actions` 含该工具的动作、且某个 `targets` 条目覆盖该目标时，调用被放行。否则错误码指出第一个缺失条件：没有任何有效记录；覆盖动作与目标但当前无效的记录（或全部记录都不在窗口内）；当前有效的记录都不含该动作；当前有效且含该动作的记录都不覆盖该目标。每次决策在 Host 日志里记一行，列出工具、动作、目标与授权或错误码；不记录任何其他参数。
 
 <a id="session-entry"></a>
 ## 会话入口
@@ -69,7 +73,7 @@ kind: "package-reference"
 
 #### 模型看到什么
 
-当挂载了会话入口的会话调用没有授权覆盖的受守卫工具时，该调用失败，其结果内容就是下面这段理由：缺什么、下一步做什么。不会添加任何工具 schema、prompt 段落或系统提示文本。
+当挂载了会话入口的会话在 `strict` 授权下调用没有授权覆盖的受守卫工具时，该调用失败，其结果内容就是下面这段理由：缺什么、下一步做什么。不会添加任何工具 schema、prompt 段落或系统提示文本。
 
 ##### 目标不在任何授权内时的拒绝理由
 
@@ -86,6 +90,7 @@ Tool "nmap_scan" is not authorized to act on "10.0.1.5": no grant covers this ta
 仅追加；拒绝是位于可复用请求前缀之后的一条新工具结果，不会使现有 KV Cache 条目失效。
 
 ## 已知限制与延期工作
+- `open` 授权下授权记录不限制调用：它随自己覆盖的调用被记录下来，从不拒绝任何调用；需要把授权当作前提条件的部署必须设置 `authorization: 'strict'`。
 - 存储是只读的：本包不创建、编辑或删除任何授权。
 - `scope`、`backends`、`proxyEntries`、`egressPolicy` 与 `evidencePolicy` 只校验并返回，从不决定调用；出口由执行后端负责，调用走哪个口池条目也由它决定。
 - 没有任何出厂 profile 或 bundle 挂载会话入口；必须由预设挂载后，会话才会被守卫。

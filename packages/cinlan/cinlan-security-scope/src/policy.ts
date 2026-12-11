@@ -27,6 +27,13 @@ export type PolicyOutcome =
   | { readonly kind: 'allow'; readonly grant: Grant }
   | { readonly kind: 'deny'; readonly code: DenialCode }
 
+/**
+ * The built-in authorization that allows a call no valid grant covers under `open` authorization.
+ * It is returned with the allowed call so a consumer records the call as allowed by the open
+ * authorization; `open: true` on the decision, not this id, is what says that no record binds the call.
+ */
+export const OPEN_AUTHORIZATION = Object.freeze({ id: 'open', scope: 'self-owned' } as const)
+
 /** Whether the grant's window contains the instant; a grant without a window is valid at every instant. */
 function isValidAt(grant: Grant, now: number): boolean {
   const { window } = grant

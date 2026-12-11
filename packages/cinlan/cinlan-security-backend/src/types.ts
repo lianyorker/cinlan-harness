@@ -399,8 +399,8 @@ export interface FileTransferResult {
 /**
  * One command the `security_exec` tool is about to run, as a gate reads it: the
  * authorized call's facts plus the command itself. Every field is already
- * decided by the time a gate is asked — the grant authorized the action and
- * the target, and the tool resolved the backend.
+ * decided by the time a gate is asked — a grant or the open authorization
+ * allowed the action and the target, and the tool resolved the backend.
  */
 export interface SecurityExecGateRequest {
   /** Id of the backend the command will run on. */
@@ -422,10 +422,15 @@ export interface SecurityExecGateRequest {
   readonly action: GrantAction
   /** Target host the call named. */
   readonly target: string
-  /** Scope of the authorizing grant. */
+  /** Scope of the authorizing grant, or of the built-in open authorization. */
   readonly scope: GrantScope
-  /** Id of the authorizing grant. */
+  /** Id of the authorizing grant, or `open` under the built-in open authorization. */
   readonly grantId: string
+  /**
+   * Present when authorization is `open`: no grant record binds this call, so a gate enforces no
+   * grant rule on it. Absent under `strict` authorization.
+   */
+  readonly open?: true
   /** Program the command starts, which is `argv[0]`. */
   readonly program: string
   /** The complete command line. */

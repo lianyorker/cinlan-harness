@@ -57,8 +57,8 @@
   en: d722a05dd3fba1b2
   zh: 096a177d3b1468ae
 /cinlan-clh-cinlan-security-backend/session-entry:
-  en: 305355002836b6e5
-  zh: 94e2ee426907f6b4
+  en: 8979fc9574d2b783
+  zh: 95e0c455dad3336e
 /cinlan-clh-cinlan-security-backend/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -68,9 +68,12 @@
 /cinlan-clh-cinlan-security-backend/model-experience/the-security-exec-tool/what-the-model-sees:
   en: 54eab07ce7136a68
   zh: 700f874713253245
-/cinlan-clh-cinlan-security-backend/model-experience/the-security-exec-tool/what-the-model-sees/tool-description:
-  en: 163f477a7dd52e3f
-  zh: 489ef7ec88dee135
+/cinlan-clh-cinlan-security-backend/model-experience/the-security-exec-tool/what-the-model-sees/tool-description-under-strict-authorization:
+  en: ef66a3d0eef56d23
+  zh: 68196ae55e2e9d8c
+/cinlan-clh-cinlan-security-backend/model-experience/the-security-exec-tool/what-the-model-sees/tool-description-under-open-authorization:
+  en: 3034ddd612c15c62
+  zh: dceba228116b0abd
 /cinlan-clh-cinlan-security-backend/model-experience/the-security-exec-tool/what-the-model-sees/result-of-an-authorized-run:
   en: ad97afc47a256d0e
   zh: 6c0afd95d103e211
@@ -108,5 +111,5 @@
   en: fa31f7e3e160dd29
   zh: 3b65ab4668a2197f
 /cinlan-clh-cinlan-security-backend/known-limitations-and-deferred-work:
-  en: 828e2a39c5b72c84
-  zh: 41346ea7524f84a5
+  en: 6b690eafb851ab4d
+  zh: 41dca75a22ed9f13
