@@ -73,9 +73,15 @@ declare module '@cinlan/cordis' {
      *   reconstructability Agent Note), so listeners read it, never rewrite it.
      *   Hand-built calls do not carry that marker; callers own their request
      *   inputs and must keep them unchanged until the stream settles.
+     * @param next - reaches the rest of the chain, whose listeners keep receiving `options`.
+     *   `next(replacement)` makes the adapter dispatch `replacement` under the call
+     *   prepared for `options`, with no second model resolution. The replacement must
+     *   keep the provider, model, call-config fields, and `signal` of `options`, must be
+     *   the only replacement the chain hands over, and must stay unchanged until the
+     *   stream settles; otherwise `next` throws `LlmError` `INVALID_REQUEST`.
      * @mode waterfall
      */
-    'llm/stream'(this: LlmRuntime, options: GenerateOptions, next: () => AsyncIterable<StreamChunk>): AsyncIterable<StreamChunk>
+    'llm/stream'(this: LlmRuntime, options: GenerateOptions, next: (replacement?: GenerateOptions) => AsyncIterable<StreamChunk>): AsyncIterable<StreamChunk>
 
   }
 }
@@ -1170,12 +1176,34 @@ export class LlmRuntime extends TypertRemoteService {
     options: GenerateOptions,
     prepared?: PreparedDispatch,
   ): AsyncIterable<StreamChunk> {
-    return this.ctx.waterfall(
-      this,
-      'llm/stream',
-      options,
-      () => this.adapterStream(options, prepared),
-    )
+    // Composed here rather than through ctx.waterfall(): that `next` takes no
+    // argument, and a listener hands a replacement request to `next`.
+    const listeners = this.ctx.events.dispatch('waterfall', [this, 'llm/stream', options]) as LlmStreamListener[]
+    let replacement: GenerateOptions | undefined
+    let index = 0
+    const dispatch = (): AsyncIterable<StreamChunk> => {
+      const listener = listeners[index]
+      index += 1
+      if (listener === undefined) return this.adapterStream(replacement ?? options, prepared)
+      let called = false
+      const next = (nextReplacement?: GenerateOptions): AsyncIterable<StreamChunk> => {
+        if (called) throw new Error('next() called multiple times')
+        called = true
+        if (nextReplacement !== undefined && nextReplacement !== options) {
+          if (!callConfigEquals(nextReplacement, options) || nextReplacement.signal !== options.signal) {
+            throw new LlmError('an llm/stream replacement request must keep the call config and signal of the request', 'INVALID_REQUEST')
+          }
+          if (replacement !== undefined && replacement !== nextReplacement) {
+            throw new LlmError('two llm/stream listeners handed different replacement requests', 'INVALID_REQUEST')
+          }
+          replacement = nextReplacement
+        }
+        return dispatch()
+      }
+      // `this` stays the runtime: the event declares it on every listener.
+      return Reflect.apply(listener, this, [options, next])
+    }
+    return dispatch()
   }
 }
 
@@ -1206,6 +1234,12 @@ interface AdapterRegistration {
   readonly provider: LlmProviderInfo
   readonly retryPolicy: ResolvedRetryPolicy
 }
+
+/** One `llm/stream` listener as the runtime composes it; see the event for `next`. */
+type LlmStreamListener = (
+  options: GenerateOptions,
+  next: (replacement?: GenerateOptions) => AsyncIterable<StreamChunk>,
+) => AsyncIterable<StreamChunk>
 
 interface PreparedDispatch {
   readonly registration: AdapterRegistration

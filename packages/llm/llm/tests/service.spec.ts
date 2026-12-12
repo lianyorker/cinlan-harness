@@ -1485,6 +1485,74 @@ describe('LlmRuntime', () => {
     expect(chunks[0]).toMatchObject({ index: 99 })
   })
 
+  it('dispatches the replacement request a listener hands to next() under the prepared call', async () => {
+    const ctx = new Context()
+    await ctx.plugin(LlmRuntime)
+    const preparedCalls: string[] = []
+    const adapter = new class extends RecordingAdapter {
+      override prepareCall(provider: string, model: string): ReturnType<RecordingAdapter['prepareCall']> {
+        preparedCalls.push(`${provider}/${model}`)
+        return super.prepareCall(provider, model)
+      }
+    }(SCRIPT)
+    ctx.llm.registerAdapter(['route'], adapter)
+    const request: GenerateOptions = { provider: 'route', model: 'model', messages: [], system: 'original' }
+    const seen: GenerateOptions[] = []
+    ctx.on('llm/stream', (options, next) => {
+      seen.push(options)
+      return next({ ...options, system: 'replaced' })
+    })
+    const receivers: unknown[] = []
+    // A listener declared with `function` receives the runtime as `this`, as the event declares.
+    ctx.on('llm/stream', function (this: unknown, options, next) {
+      receivers.push(this)
+      seen.push(options)
+      return next(options)
+    })
+
+    const prepared = await ctx.llm.prepareCall({ provider: 'route', model: 'model' })
+    await collect(prepared.stream(request))
+
+    expect(preparedCalls).toEqual(['route/model'])
+    expect(adapter.lastOptions?.system).toBe('replaced')
+    expect(seen).toEqual([request, request])
+    expect(receivers).toEqual([ctx.llm])
+  })
+
+  it('refuses a replacement request that changes the request, a second replacement, and a second next()', async () => {
+    const ctx = new Context()
+    await ctx.plugin(LlmRuntime)
+    const adapter = new RecordingAdapter(SCRIPT)
+    ctx.llm.registerAdapter(['route'], adapter)
+    const request: GenerateOptions = { provider: 'route', model: 'model', messages: [] }
+    type Listener = (
+      options: GenerateOptions,
+      next: (replacement?: GenerateOptions) => AsyncIterable<StreamChunk>,
+    ) => AsyncIterable<StreamChunk>
+    const streamWith = (listener: Listener): unknown => {
+      const dispose = ctx.on('llm/stream', listener)
+      try {
+        return ctx.llm.stream(request)
+      } finally {
+        dispose()
+      }
+    }
+    const refused = (): unknown => expect.objectContaining({ code: 'INVALID_REQUEST' })
+
+    expect(() => streamWith((options, next) => next({ ...options, model: 'other' }))).toThrow(refused())
+    expect(() => streamWith((options, next) => next({ ...options, maxTokens: 32 }))).toThrow(refused())
+    const foreignSignal = new AbortController().signal
+    expect(() => streamWith((options, next) => next({ ...options, signal: foreignSignal }))).toThrow(refused())
+    const firstHand = ctx.on('llm/stream', (options, next) => next({ ...options, system: 'first' }))
+    expect(() => streamWith((options, next) => next({ ...options, system: 'second' }))).toThrow(refused())
+    firstHand()
+    expect(() => streamWith((_options, next) => {
+      next()
+      return next()
+    })).toThrow('next() called multiple times')
+    expect(adapter.lastOptions).toBeUndefined()
+  })
+
   it('resolves the provider after llm/stream listeners have had a chance to route it', async () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
