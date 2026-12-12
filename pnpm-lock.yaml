@@ -351,6 +351,9 @@ importers:
       '@cinlan/cinlan-mcp-ssh-bundle':
         specifier: workspace:*
         version: link:../../packages/cinlan/cinlan-mcp-ssh-bundle
+      '@cinlan/cinlan-redaction-bundle':
+        specifier: workspace:*
+        version: link:../../packages/cinlan/cinlan-redaction-bundle
       '@cinlan/cinlan-security-bundle':
         specifier: workspace:*
         version: link:../../packages/cinlan/cinlan-security-bundle
