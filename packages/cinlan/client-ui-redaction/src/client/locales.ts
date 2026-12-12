@@ -122,6 +122,12 @@ export const zh = {
   'tab.detail.title': '明细',
   'tab.detail.empty': '这条记录没有明细。',
   'tab.detail.loading': '正在读取明细…',
+  'tab.view.label': '视图',
+  'tab.view.masked': '脱敏后',
+  'tab.view.shaped': '原值形态',
+  'tab.view.hits': '明细',
+  'tab.view.shapedHint': '每个占位符显示为值的打头字符与长度；记录里不保存原值。',
+  'tab.context': '上下文',
 } as const
 
 /** English dictionary. */
@@ -243,6 +249,12 @@ export const en: Record<CinlanRedactionKey, string> = {
   'tab.detail.title': 'Details',
   'tab.detail.empty': 'This record holds no detail.',
   'tab.detail.loading': 'Loading details…',
+  'tab.view.label': 'View',
+  'tab.view.masked': 'Masked',
+  'tab.view.shaped': 'Value shape',
+  'tab.view.hits': 'Details',
+  'tab.view.shapedHint': 'Each placeholder shows as the masked head and the length of its value; the record holds no value.',
+  'tab.context': 'Context',
 }
 
 
@@ -365,6 +377,12 @@ export const ja: Record<CinlanRedactionKey, string> = {
   'tab.detail.title': '詳細',
   'tab.detail.empty': 'この記録には詳細がありません。',
   'tab.detail.loading': '詳細を読み込み中…',
+  'tab.view.label': '表示',
+  'tab.view.masked': 'マスク後',
+  'tab.view.shaped': '値の形',
+  'tab.view.hits': '明細',
+  'tab.view.shapedHint': '各プレースホルダーは値のマスク済み先頭文字と長さで表示されます。記録に値は保存されません。',
+  'tab.context': '前後の文',
 }
 
 /** Spanish dictionary. */
@@ -486,6 +504,12 @@ export const es: Record<CinlanRedactionKey, string> = {
   'tab.detail.title': 'Detalles',
   'tab.detail.empty': 'Este registro no tiene detalles.',
   'tab.detail.loading': 'Cargando detalles…',
+  'tab.view.label': 'Vista',
+  'tab.view.masked': 'Enmascarado',
+  'tab.view.shaped': 'Forma del valor',
+  'tab.view.hits': 'Detalles',
+  'tab.view.shapedHint': 'Cada marcador se muestra como el inicio enmascarado y la longitud de su valor; el registro no guarda ningún valor.',
+  'tab.context': 'Contexto',
 }
 
 
@@ -608,6 +632,12 @@ export const fr: Record<CinlanRedactionKey, string> = {
   'tab.detail.title': 'Détails',
   'tab.detail.empty': 'Cet enregistrement n’a aucun détail.',
   'tab.detail.loading': 'Chargement des détails…',
+  'tab.view.label': 'Vue',
+  'tab.view.masked': 'Masqué',
+  'tab.view.shaped': 'Forme de la valeur',
+  'tab.view.hits': 'Détails',
+  'tab.view.shapedHint': 'Chaque espace réservé apparaît avec le début masqué et la longueur de sa valeur ; le registre ne conserve aucune valeur.',
+  'tab.context': 'Contexte',
 }
 
 /** German dictionary. */
@@ -729,6 +759,12 @@ export const de: Record<CinlanRedactionKey, string> = {
   'tab.detail.title': 'Details',
   'tab.detail.empty': 'Dieses Protokoll hat keine Details.',
   'tab.detail.loading': 'Details werden geladen…',
+  'tab.view.label': 'Ansicht',
+  'tab.view.masked': 'Maskiert',
+  'tab.view.shaped': 'Wertform',
+  'tab.view.hits': 'Einzelheiten',
+  'tab.view.shapedHint': 'Jeder Platzhalzer erscheint als maskierter Anfang und Länge seines Werts; das Protokoll enthält keinen Wert.',
+  'tab.context': 'Kontext',
 }
 
 
@@ -851,6 +887,12 @@ export const ru: Record<CinlanRedactionKey, string> = {
   'tab.detail.title': 'Сведения',
   'tab.detail.empty': 'У этой записи нет сведений.',
   'tab.detail.loading': 'Загрузка сведений…',
+  'tab.view.label': 'Вид',
+  'tab.view.masked': 'После маскировки',
+  'tab.view.shaped': 'Форма значения',
+  'tab.view.hits': 'Сведения',
+  'tab.view.shapedHint': 'Каждый заполнитель показан как замаскированное начало и длина своего значения; запись не хранит значений.',
+  'tab.context': 'Контекст',
 }
 
 /** Portuguese dictionary. */
@@ -972,6 +1014,12 @@ export const pt: Record<CinlanRedactionKey, string> = {
   'tab.detail.title': 'Detalhes',
   'tab.detail.empty': 'Este registro não tem detalhes.',
   'tab.detail.loading': 'Carregando detalhes…',
+  'tab.view.label': 'Vista',
+  'tab.view.masked': 'Mascarado',
+  'tab.view.shaped': 'Forma do valor',
+  'tab.view.hits': 'Detalhes',
+  'tab.view.shapedHint': 'Cada marcador aparece como o início mascarado e o comprimento do seu valor; o registro não guarda nenhum valor.',
+  'tab.context': 'Contexto',
 }
 
 /** Key of every `cinlanRedaction` dictionary entry. */

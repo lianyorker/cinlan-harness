@@ -114,6 +114,19 @@ export interface RedactionRequestHit extends RedactionHit {
   readonly path: string
   /** Occurrences of the value in that field. */
   readonly count: number
+  /**
+   * At most 24 characters of the rewritten field before and after the first occurrence of the value's placeholder;
+   * absent in a record written before excerpts.
+   */
+  readonly context?: string
+}
+
+/** An excerpt of one rewritten request field, cut from the rewritten text around its placeholders. */
+export interface RedactionFieldExcerpt {
+  /** Path of the request field the excerpt was cut from. */
+  readonly path: string
+  /** Rewritten text around the placeholders, at most 600 Unicode code points; it holds placeholders and never a redacted value. */
+  readonly text: string
 }
 
 /**
@@ -151,6 +164,8 @@ export interface RedactionRequestRecord {
   readonly tookMs: number
   /** One entry per distinct value and field. */
   readonly hits: readonly RedactionRequestHit[]
+  /** Excerpts of the rewritten fields; absent in a record written before excerpts. */
+  readonly excerpts?: readonly RedactionFieldExcerpt[]
 }
 
 /** One request record without its hit details, as a record list returns it. */

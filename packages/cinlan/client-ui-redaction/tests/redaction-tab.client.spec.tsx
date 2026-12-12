@@ -102,6 +102,57 @@ describe('the Redaction right-column tab', () => {
     expect(rows[2]?.textContent).toContain('Email addresstools[0].descriptiona**15{{EMAIL_1a2b3c4d}}1Redact')
   })
 
+  it('shows the rewritten text, the shape of each value, and the hit table, for a record with excerpts', async () => {
+    const getRequest = vi.fn(async () => {
+      return recordOf('r1', {
+        excerpts: [{ path: 'messages[1].content[0].text', text: 'Use {{API_KEY_9f8e7d6c}} for the test.' }],
+        hits: recordOf('r1').hits.map(hit => ({ ...hit, context: 'Use {{API_KEY_9f8e7d6c}} for' })),
+      })
+    })
+    render(<Tab
+      sessionId={'session-1' as SessionId}
+      useActivity={bindSnapshotSelector(createSnapshotStore(0))}
+      describe={async () => { return describeOf({ secrets: true }) }}
+      listRequests={async () => { return [summaryOf('r1')] }}
+      getRequest={getRequest}
+      formatTime={(iso) => { return iso }}
+      t={t}
+    />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Show the details of this record' }))
+
+    // The rewritten text opens with each placeholder marked.
+    const marked = await screen.findByText('{{API_KEY_9f8e7d6c}}')
+    expect(marked.tagName).toBe('MARK')
+    expect(screen.getByRole('group', { name: 'View' })).toBeTruthy()
+
+    // The value shape keeps the placeholder's place and shows the masked head and the length instead.
+    fireEvent.click(screen.getByRole('button', { name: 'Value shape' }))
+    expect(screen.queryByText('{{API_KEY_9f8e7d6c}}')).toBeNull()
+    expect(screen.getByText('s**…(51)')).toBeTruthy()
+    expect(screen.getByText('Each placeholder shows as the masked head and the length of its value; the record holds no value.')).toBeTruthy()
+
+    // The hit table shows, with the rewritten text around the placeholder under the field.
+    fireEvent.click(screen.getByRole('button', { name: 'Details' }))
+    expect(screen.getAllByRole('table', { name: 'Details' })[0]).toBeTruthy()
+    expect(screen.getAllByText('Context')[0]?.parentElement?.textContent).toBe('ContextUse {{API_KEY_9f8e7d6c}} for')
+  })
+
+  it('offers the hit table only for a record written before excerpts', async () => {
+    render(<Tab
+      sessionId={'session-1' as SessionId}
+      useActivity={bindSnapshotSelector(createSnapshotStore(0))}
+      describe={async () => { return describeOf({ secrets: true }) }}
+      listRequests={async () => { return [summaryOf('r1')] }}
+      getRequest={async () => { return recordOf('r1') }}
+      formatTime={(iso) => { return iso }}
+      t={t}
+    />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Show the details of this record' }))
+    expect(await screen.findByText('messages[1].content[0].text')).toBeTruthy()
+    expect(screen.queryByRole('group', { name: 'View' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Value shape' })).toBeNull()
+  })
+
   it('reads again on refresh and on a session notification, and follows the on-screen Session', async () => {
     const activity = createSnapshotStore(0)
     const listRequests = vi.fn(async () => { return [summaryOf('r1')] })

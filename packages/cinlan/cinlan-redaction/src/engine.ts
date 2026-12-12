@@ -50,7 +50,33 @@ export interface MaskOutcome {
   readonly replaced: number
   /** One entry per distinct value in the text. */
   readonly hits: readonly RedactionFieldHit[]
+  /** Where each found value sits in `text`, in text order. */
+  readonly marks: readonly RedactionMark[]
+  /** Runs of `text` outside the marks that repeat four or more consecutive characters of a value found in the text. */
+  readonly leaks: readonly RedactionRange[]
 }
+
+/** A range of text offsets, `[start, end)`. */
+export interface RedactionRange {
+  /** Offset where the range begins. */
+  readonly start: number
+  /** Offset where the range ends. */
+  readonly end: number
+}
+
+/** Where one found value sits in the masked text of its field. */
+export interface RedactionMark extends RedactionRange {
+  /** Placeholder the value became, or would have become. */
+  readonly placeholder: string
+  /** Whether `text` holds the value itself here: the warn action left it in place. */
+  readonly kept: boolean
+}
+
+/** Fewest consecutive characters of a found value that count as a part of the value left in a text. */
+const RESIDUAL_CHARS = 4
+
+/** An empty list of marks or of leaks. */
+const NONE: readonly never[] = Object.freeze([])
 
 /** What restoring one text produced. */
 export interface RestoreResult {
@@ -347,6 +373,33 @@ export function mergeSpans(spans: readonly Span[]): Span[] {
   return out
 }
 
+/**
+ * Find the runs of a masked text that still repeat part of a value the rule set found: four or more
+ * consecutive characters of a value, outside the placeholders that stand for the values.
+ * @param text - the masked text.
+ * @param values - every value the rule set found in the field.
+ * @param marks - where the values sit in the masked text; a placeholder there is not a residual run.
+ * @returns the runs in text order, each as long as the repeated characters allow.
+ */
+function residual(text: string, values: readonly string[], marks: readonly RedactionMark[]): RedactionRange[] {
+  const windows = new Set<string>()
+  for (const value of values) {
+    for (let at = 0; at + RESIDUAL_CHARS <= value.length; at++) windows.add(value.slice(at, at + RESIDUAL_CHARS))
+  }
+  const ranges: { start: number; end: number }[] = []
+  let placeholder = 0
+  for (let at = 0; at + RESIDUAL_CHARS <= text.length; at++) {
+    let under = marks[placeholder]
+    while (under !== undefined && under.end <= at) under = marks[++placeholder]
+    if (under !== undefined && under.start < at + RESIDUAL_CHARS) continue
+    if (!windows.has(text.slice(at, at + RESIDUAL_CHARS))) continue
+    const last = ranges.at(-1)
+    if (last !== undefined && last.end >= at) last.end = at + RESIDUAL_CHARS
+    else ranges.push({ start: at, end: at + RESIDUAL_CHARS })
+  }
+  return ranges
+}
+
 /** Masked first characters of a value: the first character, then stars, at most three characters. */
 function head(value: string): string {
   const first = value[0] ?? ''
@@ -386,7 +439,7 @@ export class RedactionEngine {
    * @returns the masked text and one entry per distinct value; an equal text under the same rules returns the cached result.
    */
   mask(text: string): MaskOutcome {
-    if (text === '') return { text, replaced: 0, hits: [] }
+    if (text === '') return { text, replaced: 0, hits: [], marks: NONE, leaks: NONE }
     const key = createHash('sha256').update(this.fingerprint).update('\0').update(text).digest('hex')
     const cached = this.cache.get(key)
     if (cached !== undefined) {
@@ -394,8 +447,12 @@ export class RedactionEngine {
       this.cache.set(key, cached)
       return cached
     }
-    const outcome = this.prefilter.candidate(text) ? this.scan(text) : { text, replaced: 0, hits: [] as RedactionFieldHit[] }
-    const frozen: MaskOutcome = Object.freeze({ ...outcome, hits: Object.freeze([...outcome.hits]) })
+    const untouched = { text, replaced: 0, hits: [] as RedactionFieldHit[], marks: NONE, leaks: NONE }
+    const outcome = this.prefilter.candidate(text) ? this.scan(text) : untouched
+    const frozen: MaskOutcome = Object.freeze({
+      ...outcome, hits: Object.freeze([...outcome.hits]), marks: Object.freeze([...outcome.marks]),
+      leaks: Object.freeze([...outcome.leaks]),
+    })
     this.cache.set(key, frozen)
     if (this.cache.size > this.cacheEntries) {
       const oldest = this.cache.keys().next().value
@@ -408,6 +465,7 @@ export class RedactionEngine {
   private scan(text: string): MaskOutcome {
     const spans = mergeSpans([...ruleSpans(text, this.options), ...wordSpans(text, this.options)])
     const hits = new Map<string, RedactionFieldHit>()
+    const marks: RedactionMark[] = []
     let out = ''
     let last = 0
     let replaced = 0
@@ -415,19 +473,25 @@ export class RedactionEngine {
       const value = text.slice(s.start, s.end)
       const action = this.options.actions[s.kind] ?? 'redact'
       const placeholder = action === 'warn' ? this.store.tag(s.kind, value) : this.store.placeholder(s.kind, value)
+      // Where the value sits in the masked text: after the text that precedes it in the output.
+      const at = out.length + (s.start - last)
       const prior = hits.get(placeholder)
       if (prior !== undefined) {
         hits.set(placeholder, { ...prior, count: prior.count + 1 })
       } else {
         hits.set(placeholder, { kind: s.kind, by: s.by, placeholder, action, head: head(value), len: Array.from(value).length, count: 1 })
       }
-      if (action === 'warn') continue
+      if (action === 'warn') {
+        marks.push({ start: at, end: at + value.length, placeholder, kept: true })
+        continue
+      }
+      marks.push({ start: at, end: at + placeholder.length, placeholder, kept: false })
       out += text.slice(last, s.start) + placeholder
       last = s.end
       replaced++
     }
     out += text.slice(last)
-    return { text: out, replaced, hits: [...hits.values()] }
+    return { text: out, replaced, hits: [...hits.values()], marks, leaks: residual(out, spans.map(s => text.slice(s.start, s.end)), marks) }
   }
 }
 

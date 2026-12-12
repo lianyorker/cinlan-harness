@@ -739,6 +739,8 @@ export interface Config {
   readonly restoreCapacity: number
   /** Days a daily summary file is kept. */
   readonly retentionDays: number
+  /** Most Unicode code points of excerpts one request records. */
+  readonly excerptTotalChars: number
 }
 
 /** Per-kind switches below the personal-data master switch. */

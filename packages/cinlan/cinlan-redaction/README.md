@@ -44,7 +44,7 @@ The personal-data kinds below `personal` are `EMAIL`, `PHONE`, `ID_CARD`, `BANK_
 ### Actions
 The action of a kind is `redact` (the default), `warn`, or `block`. `redact` replaces the value with a placeholder. `warn` sends the request as written and records the value. `block` refuses the request and records the value.
 ### Deployment knobs
-`cacheEntries` is the number of texts whose mask result is kept in memory, defaulting to 2048. `restoreCapacity` is the number of values the restore table remembers before it drops the least recently used half, defaulting to 200000. `retentionDays` is the number of days a daily summary file is kept, defaulting to 14 and never less than the 7 days the Settings page covers.
+`cacheEntries` is the number of texts whose mask result is kept in memory, defaulting to 2048. `restoreCapacity` is the number of values the restore table remembers before it drops the least recently used half, defaulting to 200000. `retentionDays` is the number of days a daily summary file is kept, defaulting to 14 and never less than the 7 days the Settings page covers. `excerptTotalChars` is the most Unicode code points of excerpts one request records, defaulting to 4000.
 
 <a id="request-rewriting"></a>
 ## Request rewriting
@@ -77,7 +77,10 @@ Each request that holds a value leaves one `plugin:cinlan-redaction/request` rec
 | `replaced`, `warned`, `blocked` | Number of occurrences replaced, sent unchanged under `warn`, and refused under `block` |
 | `tookMs` | Milliseconds spent scanning and rewriting the request |
 | `hits` | One entry per distinct value and request field |
-An entry of `hits` holds `kind`, `by` (`rule`, `word`, or `custom`), `placeholder`, `action`, `head` (the first character of the value followed by `*`, at most three characters), `len` (length in Unicode code points), `path` (the request field, such as `messages[3].content[0].text`), and `count`.
+| `excerpts` | Excerpts of the rewritten request fields; absent in a record written before excerpts |
+An entry of `hits` holds `kind`, `by` (`rule`, `word`, or `custom`), `placeholder`, `action`, `head` (the first character of the value followed by `*`, at most three characters), `len` (length in Unicode code points), `path` (the request field, such as `messages[3].content[0].text`), `count`, and `context` (at most 24 characters of the rewritten field before and after the first occurrence of the placeholder; absent in a record written before excerpts).
+
+An entry of `excerpts` holds `path` and `text`. The text is cut from the rewritten field around its placeholders, holds at most 600 Unicode code points, and shows a value the `warn` action left in the field as its placeholder and a run that repeats part of a value as replacement characters. Like the rest of the record, it holds no value and no part of one.
 Under `$CLH_HOME/redaction` the service keeps three kinds of file, none of which holds a value.
 | File | Content |
 |---|---|

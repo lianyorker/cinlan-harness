@@ -103,13 +103,15 @@ export const summaryOf = (id: string, overrides: Partial<RedactionRequestSummary
 /**
  * One request record with its hit details.
  * @param id - record identifier.
+ * @param overrides - fields the test changes.
  * @returns the record.
  */
-export const recordOf = (id: string): RedactionRequestRecord => ({
+export const recordOf = (id: string, overrides: Partial<RedactionRequestRecord> = {}): RedactionRequestRecord => ({
   ...summaryOf(id),
   v: 1,
   hits: [
     { kind: 'API_KEY', by: 'rule', placeholder: '{{API_KEY_9f8e7d6c}}', action: 'block', head: 's**', len: 51, path: 'messages[1].content[0].text', count: 2 },
     { kind: 'EMAIL', by: 'rule', placeholder: '{{EMAIL_1a2b3c4d}}', action: 'redact', head: 'a**', len: 15, path: 'tools[0].description', count: 1 },
   ],
+  ...overrides,
 })

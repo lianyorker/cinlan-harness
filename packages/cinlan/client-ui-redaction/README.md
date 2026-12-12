@@ -48,7 +48,7 @@ The tab type is registered for every Session and is offered on the guide page. I
 
 The body reads once when it mounts and again on each refresh button press and each session notification of a turn that started or finished and of a user message that arrived. It polls nothing.
 
-A record holds no value text, so the details of the picked record list what it carries: the kind, the request field, the masked head, the length, the placeholder, and the count of each value. The tab shows no original text, no rewritten text, and no comparison of the two, because the namespace answers none of them.
+A record holds no value text. The detail of the picked record has three views while the record carries excerpts: the rewritten text of each changed field with its placeholders marked, the same text with each placeholder shown as the masked head and the length of its value, and the hit table (the kind, the request field, the masked head, the length, the placeholder, the count, and the action of each value, with the rewritten text around the placeholder). A record written before excerpts has the hit table only. The excerpts are cut from the rewritten text, so the tab shows no original text and no comparison of the two, because the namespace answers none of them.
 
 While redaction is off, the body keeps the summary and says in one sentence where redaction is switched on. A Session without a record shows an empty state.
 

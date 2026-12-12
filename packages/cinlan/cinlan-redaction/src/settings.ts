@@ -36,6 +36,8 @@ export interface Config {
   readonly restoreCapacity: number
   /** Days a daily summary file is kept. */
   readonly retentionDays: number
+  /** Most Unicode code points of excerpts one request records. */
+  readonly excerptTotalChars: number
 }
 
 /** Days the summary of the Settings page covers; a shorter retention cannot serve it. */
@@ -75,6 +77,7 @@ export const CONFIG_SCHEMA = z.object({
   cacheEntries: z.natural().min(16).default(2048),
   restoreCapacity: z.natural().min(16).default(200_000),
   retentionDays: z.natural().min(SUMMARY_DAYS).default(14),
+  excerptTotalChars: z.natural().default(4000),
 }) as z<ConfigInput, Config>
 
 /** Names of the settings fields the Settings page edits. */

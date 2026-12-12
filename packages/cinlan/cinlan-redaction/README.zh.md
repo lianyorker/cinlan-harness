@@ -44,7 +44,7 @@ kind: "package-reference"
 ### 动作
 一个类别的动作是 `redact`（默认）、`warn` 或 `block`。`redact` 把值换成占位符。`warn` 按原样发出请求，并记录该值。`block` 拒绝该请求，并记录该值。
 ### 部署参数
-`cacheEntries` 是内存中保留改写结果的文本数量，默认为 2048。`restoreCapacity` 是还原表在丢弃最久未使用的一半之前记住的值数量，默认为 200000。`retentionDays` 是按天汇总文件的保留天数，默认为 14，且不得少于设置页覆盖的 7 天。
+`cacheEntries` 是内存中保留改写结果的文本数量，默认为 2048。`restoreCapacity` 是还原表在丢弃最久未使用的一半之前记住的值数量，默认为 200000。`retentionDays` 是按天汇总文件的保留天数，默认为 14，且不得少于设置页覆盖的 7 天。`excerptTotalChars` 是一次请求记录的摘录总长度上限（Unicode 码点），默认为 4000。
 
 <a id="request-rewriting"></a>
 ## 请求改写
@@ -77,7 +77,10 @@ kind: "package-reference"
 | `replaced`、`warned`、`blocked` | 被替换、在 `warn` 下原样发出、在 `block` 下被拒绝的出现次数 |
 | `tookMs` | 扫描与改写该请求所用的毫秒数 |
 | `hits` | 每个不同的值在每个请求字段上的一条明细 |
-`hits` 的一条明细包含 `kind`、`by`（`rule`、`word` 或 `custom`）、`placeholder`、`action`、`head`（值的首字符加 `*`，最多三个字符）、`len`（Unicode 码点长度）和 `path`（请求字段，例如 `messages[3].content[0].text`）以及 `count`。
+| `excerpts` | 被改写的请求字段的摘录；早于摘录功能的记录没有这一项 |
+`hits` 的一条明细包含 `kind`、`by`（`rule`、`word` 或 `custom`）、`placeholder`、`action`、`head`（值的首字符加 `*`，最多三个字符）、`len`（Unicode 码点长度）和 `path`（请求字段，例如 `messages[3].content[0].text`）、`count` 和 `context`（改写后字段里占位符第一次出现处前后各至多 24 个字符；早于摘录功能的记录没有这一项）。
+
+`excerpts` 的一条摘录包含 `path` 和 `text`。文本从改写后的字段里围绕占位符截取，最多 600 个 Unicode 码点；`warn` 动作留在字段里的值显示为它的占位符，重复了值的片段的文字显示为替换字符。与记录的其余部分一样，它不保存任何值，也不保存值的任何片段。
 在 `$CLH_HOME/redaction` 下，该服务保存三类文件，其中都不保存任何值。
 | 文件 | 内容 |
 |---|---|

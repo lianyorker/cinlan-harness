@@ -10,10 +10,11 @@
 import type { GenerateOptions, RequestMessage, StreamChunk, ToolCallId } from '@cinlan/clh-llm'
 import { deepFreeze } from '@cinlan/clh-util-values'
 import { HarnessError } from '@cinlan/clh-error'
-import type { RedactionEngine } from './engine.ts'
+import type { MaskOutcome, RedactionEngine } from './engine.ts'
 import { StreamRestorer } from './engine.ts'
 import type { PlaceholderStore } from './store.ts'
-import type { RedactionRequestHit } from './types.ts'
+import { contextOf, ExcerptBudget, excerptsOf } from './excerpts.ts'
+import type { RedactionFieldExcerpt, RedactionRequestHit } from './types.ts'
 
 /** What rewriting one request produced. */
 export interface RewrittenRequest {
@@ -27,6 +28,8 @@ export interface RewrittenRequest {
   readonly blocked: boolean
   /** One entry per distinct value and request field. */
   readonly hits: readonly RedactionRequestHit[]
+  /** Excerpts of the rewritten fields, cut from the rewritten text. */
+  readonly excerpts: readonly RedactionFieldExcerpt[]
 }
 
 /** Whether one block carries model-visible text that redaction rewrites. */
@@ -40,21 +43,32 @@ class FieldHits {
   replaced = 0
   warned = 0
   blocked = false
+  private readonly excerpts: RedactionFieldExcerpt[] = []
 
   /**
-   * Record what masking one field found.
+   * Record what masking one field found, and its excerpts while the budget has room.
    * @param outcome - engine result for the field.
    * @param path - path of the field.
+   * @param budget - room left for the excerpts of the request.
    */
-  add(outcome: { readonly replaced: number; readonly hits: readonly Omit<RedactionRequestHit, 'path'>[] }, path: string): void {
+  add(outcome: MaskOutcome, path: string, budget: ExcerptBudget): void {
     this.replaced += outcome.replaced
     for (const hit of outcome.hits) {
       if (hit.action === 'warn') this.warned += hit.count
       if (hit.action === 'block') this.blocked = true
+      const context = contextOf(outcome, hit.placeholder)
       this.byPlaceholder.set(`${path}\0${hit.placeholder}`, {
         kind: hit.kind, by: hit.by, placeholder: hit.placeholder, action: hit.action, head: hit.head, len: hit.len, path, count: hit.count,
+        ...context === undefined ? {} : { context },
       })
     }
+    if (outcome.replaced === 0) return
+    for (const text of excerptsOf(outcome, budget)) this.excerpts.push({ path, text })
+  }
+
+  /** The excerpts of the rewritten fields. */
+  fieldExcerpts(): RedactionFieldExcerpt[] {
+    return [...this.excerpts]
   }
 
   /** The recorded hits. */
@@ -69,13 +83,15 @@ class FieldHits {
  * parameter schemas, and attachment references stay as written.
  * @param request - the request the caller assembled; it is read, never mutated.
  * @param engine - engine of the rule set in force.
+ * @param excerptTotalChars - most Unicode code points of excerpts the request records.
  * @returns the request to send and what changed; a frozen input yields a frozen result.
  */
-export function rewriteRequest(request: GenerateOptions, engine: RedactionEngine): RewrittenRequest {
+export function rewriteRequest(request: GenerateOptions, engine: RedactionEngine, excerptTotalChars: number): RewrittenRequest {
   const hits = new FieldHits()
+  const budget = new ExcerptBudget(excerptTotalChars)
   const field = (text: string, path: string): string => {
     const outcome = engine.mask(text)
-    hits.add(outcome, path)
+    hits.add(outcome, path, budget)
     return outcome.text
   }
   const blocks = (content: readonly unknown[], path: string): readonly unknown[] => {
@@ -119,7 +135,9 @@ export function rewriteRequest(request: GenerateOptions, engine: RedactionEngine
   const system = request.system === undefined ? undefined : field(request.system, 'system')
   if (system === request.system && messages === request.messages && tools === request.tools
     && historyTools === history?.tools && updates === history?.updates) {
-    return { request, replaced: hits.replaced, warned: hits.warned, blocked: hits.blocked, hits: hits.entries() }
+    return {
+      request, replaced: hits.replaced, warned: hits.warned, blocked: hits.blocked, hits: hits.entries(), excerpts: hits.fieldExcerpts(),
+    }
   }
   const clone: GenerateOptions = {
     ...request,
@@ -134,7 +152,10 @@ export function rewriteRequest(request: GenerateOptions, engine: RedactionEngine
       },
     },
   }
-  return { request: deepFreeze(clone), replaced: hits.replaced, warned: hits.warned, blocked: hits.blocked, hits: hits.entries() }
+  return {
+    request: deepFreeze(clone), replaced: hits.replaced, warned: hits.warned, blocked: hits.blocked,
+    hits: hits.entries(), excerpts: hits.fieldExcerpts(),
+  }
 }
 
 /**

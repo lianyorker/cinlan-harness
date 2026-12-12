@@ -12,7 +12,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { appendPluginRecord, pluginRecordOf, type Session, type SessionEvent } from '@cinlan/clh-session'
 import { SUMMARY_DAYS } from './settings.ts'
-import type { RedactionDaySummary, RedactionRequestHit, RedactionRequestRecord, RedactionRequestSummary, RedactionSettings } from './types.ts'
+import type { RedactionDaySummary, RedactionFieldExcerpt, RedactionRequestHit, RedactionRequestRecord, RedactionRequestSummary, RedactionSettings } from './types.ts'
 
 /** Name of the Session record of one request. */
 export const REQUEST_RECORD = 'plugin:cinlan-redaction/request'
@@ -45,6 +45,7 @@ export function buildRecord(input: {
   readonly blocked: number
   readonly tookMs: number
   readonly hits: readonly RedactionRequestHit[]
+  readonly excerpts: readonly RedactionFieldExcerpt[]
 }): RedactionRequestRecord {
   return {
     v: 1,
@@ -62,6 +63,7 @@ export function buildRecord(input: {
     blocked: input.blocked,
     tookMs: input.tookMs,
     hits: input.hits,
+    ...input.excerpts.length === 0 ? {} : { excerpts: input.excerpts },
   }
 }
 

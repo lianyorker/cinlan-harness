@@ -28,7 +28,8 @@ import ToolRuntime from '@cinlan/clh-tools'
 import * as NativeRoot from '@cinlan/clh-tool-registry-native'
 import { brandString } from '@cinlan/clh-brand'
 import CinlanRedaction from '../src/index.ts'
-import { listRecords } from '../src/records.ts'
+import { appendPluginRecord } from '@cinlan/clh-session'
+import { listRecords, REQUEST_RECORD } from '../src/records.ts'
 import type { RedactionRequestSummary } from '../src/types.ts'
 import { installFakeAdapter, retryableFailure, textResponse, toolCallResponse, type FakeAdapterHandle, type Scripted } from './fixtures/fake-adapter.ts'
 import { installFakeTool, type FakeToolHandle } from './fixtures/fake-tool.ts'
@@ -244,6 +245,33 @@ describe('redaction on a booted composition', () => {
     expect(record.hits.map(hit => hit.path).some(path => path.startsWith('messages['))).toBe(true)
     for (const value of [API_KEY, EMAIL, PHONE]) expect(JSON.stringify(record)).not.toContain(value)
     expect(records(ctx, sessionId)).toHaveLength(2)
+
+    // The excerpts and the contexts are cut from the rewritten text: they hold placeholders and no part of a value.
+    expect(record.excerpts?.length).toBeGreaterThan(0)
+    const shown = JSON.stringify({ excerpts: record.excerpts, contexts: record.hits.map(hit => hit.context) })
+    expect(shown).toMatch(PLACEHOLDER)
+    for (const value of [API_KEY, EMAIL, PHONE]) {
+      for (let at = 0; at + 4 <= value.length; at++) expect(shown).not.toContain(value.slice(at, at + 4))
+    }
+    for (const excerpt of record.excerpts ?? []) expect(Array.from(excerpt.text).length).toBeLessThanOrEqual(600)
+    expect(record.excerpts?.reduce((sum, excerpt) => sum + Array.from(excerpt.text).length, 0)).toBeLessThanOrEqual(4000)
+    for (const hit of record.hits) {
+      if (hit.context === undefined) continue
+      const [before, after] = hit.context.split(hit.placeholder)
+      expect(Array.from(before ?? '').length).toBeLessThanOrEqual(25)
+      expect(Array.from(after ?? '').length).toBeLessThanOrEqual(25)
+    }
+
+    // A record written before excerpts has neither; it still reads.
+    const { excerpts: _excerpts, hits, ...rest } = record
+    const legacyId = 'legacy-record'
+    const legacySession = ctx.get('sessions')?.get(sessionId)
+    if (legacySession !== undefined) {
+      appendPluginRecord(legacySession, REQUEST_RECORD, { ...rest, id: legacyId, hits: hits.map(({ context: _context, ...hit }) => hit) })
+    }
+    expect(await ctx.redaction.getRequest(sessionId, legacyId)).toMatchObject({ id: legacyId })
+    expect((await ctx.redaction.getRequest(sessionId, legacyId))?.excerpts).toBeUndefined()
+    expect((await ctx.redaction.getRequest(sessionId, legacyId))?.hits.every(hit => hit.context === undefined)).toBe(true)
 
     // The daily summary is stored after the request; it settles shortly after the turn.
     for (let waited = 0; waited < 500 && (await ctx.redaction.describe()).summary.at(-1)?.requests !== 2; waited++) {

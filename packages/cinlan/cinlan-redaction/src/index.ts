@@ -136,7 +136,7 @@ export class CinlanRedaction extends TypertRemoteService {
     const started = performance.now()
     let rewritten: ReturnType<typeof rewriteRequest>
     try {
-      rewritten = rewriteRequest(options, this.engine())
+      rewritten = rewriteRequest(options, this.engine(), this.config.excerptTotalChars)
     } catch (error) {
       throw this.refusal(error)
     }
@@ -158,6 +158,7 @@ export class CinlanRedaction extends TypertRemoteService {
       blocked: rewritten.hits.filter(hit => hit.action === 'block').reduce((sum, hit) => sum + hit.count, 0),
       tookMs: Math.round(performance.now() - started),
       hits: rewritten.hits,
+      excerpts: rewritten.excerpts,
     })
     const session = options.sessionId === undefined ? undefined : this.ctx.get('sessions')?.get(options.sessionId)
     if (session !== undefined) {

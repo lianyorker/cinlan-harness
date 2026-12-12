@@ -3,9 +3,12 @@
  * version applies, the request records of the on-screen Session, and the hit
  * details of the record the person picked. The tab reads once when its body
  * mounts and again whenever a session notification arrives; it polls nothing.
- * A record holds no value text, so the details list what the record carries:
- * the kind, the field, the masked head, the length, the placeholder, and the
- * count of each value.
+ * A record holds no value text. The detail of the picked record has three
+ * views while the record carries excerpts: the rewritten text with its
+ * placeholders marked, the same text with each placeholder in the shape of its
+ * value, and the hit table (the kind, the field, the masked head, the length,
+ * the placeholder, the count, and the action of each value, with the rewritten
+ * text around it). A record written before excerpts has the hit table only.
  */
 
 import { useCallback, useState, type ReactNode } from 'react'
@@ -15,9 +18,13 @@ import type { InjectFace, PropsLocale, PropsRuntime } from '@cinlan/clh-client-u
 // Type-only: the Session identity the session-scope seat hands the tab body.
 import type {} from '@cinlan/clh-client-ui-session/client'
 import { ACTION_LABEL, LISTED_REQUESTS, SHOWN_FINGERPRINT, kindLabel, type RedactionTabInjected } from './definition.ts'
+import { MaskedText, ShapedText } from './ExcerptViews.tsx'
 import type { NS } from './locales.ts'
 import { useRead } from './useRead.ts'
 import css from './Redaction.module.css'
+
+/** One view of the detail of a record. */
+type DetailView = 'masked' | 'shaped' | 'hits'
 
 /** Full props of the Redaction tab body. */
 export type RedactionTabProps = PropsRuntime<'sidebar.right.pane.tab'>
@@ -35,6 +42,7 @@ export function RedactionTab({
   const activity = useActivity((count) => { return count })
   const [manual, setManual] = useState(0)
   const [selected, setSelected] = useState<string | undefined>(undefined)
+  const [view, setView] = useState<DetailView>('masked')
   const refreshToken = `${activity}:${manual}`
   const settings = useRead(describe, refreshToken)
   const list = useRead(
@@ -52,6 +60,12 @@ export function RedactionTab({
   const blocked = records.filter(record => record.blocked > 0).length
   const record = detail.value
   const hits = record?.hits ?? []
+  const excerpts = record?.excerpts ?? []
+  const views: readonly { readonly id: DetailView; readonly label: Parameters<typeof t>[0] }[] = [
+    { id: 'masked', label: 'tab.view.masked' },
+    { id: 'shaped', label: 'tab.view.shaped' },
+    { id: 'hits', label: 'tab.view.hits' },
+  ]
 
   return (
     <div className={css.pane}>
@@ -133,7 +147,35 @@ export function RedactionTab({
           {detail.phase === 'error' && <p className={css.error} role="alert">{t('load.failed', { message: detail.error ?? '' })}</p>}
           {detail.phase === 'loading' && <p className={css.hint}>{t('tab.detail.loading')}</p>}
           {record !== undefined && hits.length === 0 && <p className={css.hint}>{t('tab.detail.empty')}</p>}
-          {hits.length > 0 && (
+          {excerpts.length > 0 && (
+            <div className={css.viewSwitch} role="group" aria-label={t('tab.view.label')}>
+              {views.map(option => (
+                <Button
+                  key={option.id}
+                  variant="ghost"
+                  size="sm"
+                  aria-pressed={view === option.id}
+                  onClick={() => { setView(option.id) }}
+                >
+                  {t(option.label)}
+                </Button>
+              ))}
+            </div>
+          )}
+          {excerpts.length > 0 && view === 'shaped' && <p className={css.hint}>{t('tab.view.shapedHint')}</p>}
+          {excerpts.length > 0 && view !== 'hits' && (
+            <ul className={css.excerpts}>
+              {excerpts.map(excerpt => (
+                <li key={excerpt.path}>
+                  <div className={css.meta}>{excerpt.path}</div>
+                  {view === 'masked'
+                    ? <MaskedText text={excerpt.text} />
+                    : <ShapedText text={excerpt.text} hits={hits} />}
+                </li>
+              ))}
+            </ul>
+          )}
+          {hits.length > 0 && (excerpts.length === 0 || view === 'hits') && (
             <table className={css.table} aria-label={t('tab.detail.title')}>
               <thead>
                 <tr>
@@ -150,7 +192,15 @@ export function RedactionTab({
                 {hits.map(hit => (
                   <tr key={hit.placeholder + '@' + hit.path}>
                     <td>{kindLabel(t, hit.kind)}</td>
-                    <td>{hit.path}</td>
+                    <td>
+                      {hit.path}
+                      {hit.context !== undefined && (
+                        <div>
+                          <span className={css.hidden}>{t('tab.context')}</span>
+                          <MaskedText text={hit.context} />
+                        </div>
+                      )}
+                    </td>
                     <td>{hit.head}</td>
                     <td>{hit.len}</td>
                     <td>{hit.placeholder}</td>
