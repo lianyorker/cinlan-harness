@@ -31,7 +31,7 @@ A `RedactionSettingChange` is `{ path, value }`: `path` names one settings field
 The settings are the volatile fields of `Config`; the Settings page writes them into the plugin's profile entry, and every request reads the value in force then, so an edit holds for the next request without a restart.
 | Field | Default | Meaning |
 |---|---|---|
-| `secrets` | `false` | Master switch for secrets: private keys, API keys, tokens, and passwords |
+| `secrets` | `false` | Master switch for secrets: private keys, API keys, tokens, passwords, and mnemonic seed phrases |
 | `personal` | `false` | Master switch for personal data |
 | `kinds` | `EMAIL`, `PHONE`, `ID_CARD`, and `BANK_CARD` on; every other kind off | Per-kind switches below `personal` |
 | `words` | `[]` | Keywords to redact |

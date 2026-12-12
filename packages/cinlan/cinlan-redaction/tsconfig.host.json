@@ -6,6 +6,7 @@
     "tsBuildInfoFile": "lib/tsconfig.host.tsbuildinfo"
   },
   "files": [
+    "src/bip39-english.ts",
     "src/engine.ts",
     "src/excerpts.ts",
     "src/index.ts",

@@ -48,7 +48,7 @@ export const PENETRATION_TEST_KINDS: ReadonlySet<string> = new Set(['userhost', 
 
 /** Placeholder kind names with a per-kind action, grouped under one heading each. */
 export const ACTION_KIND_GROUPS: readonly ActionKindGroup[] = [
-  { group: 'groups.secrets', kinds: ['PRIVATE_KEY', 'API_KEY', 'TOKEN', 'SECRET', 'PASSWORD'] },
+  { group: 'groups.secrets', kinds: ['PRIVATE_KEY', 'API_KEY', 'TOKEN', 'SECRET', 'PASSWORD', 'SEED_PHRASE'] },
   { group: 'groups.personal', kinds: ['EMAIL', 'PHONE', 'ID_CARD', 'BANK_CARD', 'SSN', 'PASSPORT', 'IBAN', 'BIRTHDAY', 'MAC', 'SERIAL'] },
   { group: 'groups.other', kinds: ['USERNAME', 'HOSTNAME', 'USERHOST', 'IP', 'BUCKET', 'WORD'] },
 ]
@@ -62,6 +62,7 @@ export const KIND_LABEL: Readonly<Record<string, CinlanRedactionKey>> = {
   ssn: 'kind.ssn', passport: 'kind.passport', iban: 'kind.iban', birthday: 'kind.birthday', mac: 'kind.mac', serial: 'kind.serial',
   home: 'kind.home', userhost: 'kind.userhost', ip: 'kind.ip', bucket: 'kind.bucket',
   PRIVATE_KEY: 'kind.PRIVATE_KEY', API_KEY: 'kind.API_KEY', TOKEN: 'kind.TOKEN', SECRET: 'kind.SECRET', PASSWORD: 'kind.PASSWORD',
+  SEED_PHRASE: 'kind.SEED_PHRASE',
   USERNAME: 'kind.USERNAME', HOSTNAME: 'kind.HOSTNAME', USERHOST: 'kind.USERHOST', WORD: 'kind.WORD',
 }
 

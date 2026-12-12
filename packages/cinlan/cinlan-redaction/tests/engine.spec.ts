@@ -37,8 +37,29 @@ function masked(text: string, settings: Partial<RedactionSettings> = {}): string
   return engine(settings).mask(text).text
 }
 
+/** A mnemonic of word-list words: `count` - 1 times `abandon`, then `last`. */
+const mnemonic = (count: number, last: string): string => [...Array<string>(count - 1)].fill('abandon').concat(last).join(' ')
+
 describe('built-in rules', () => {
+  it('masks a mnemonic as one value at each of its lengths, and leaves shorter or mixed runs alone', () => {
+    for (const count of [12, 15, 18, 21, 24]) {
+      const phrase = mnemonic(count, 'about')
+      expect(kinds('recovery phrase: ' + phrase)).toEqual(['SEED_PHRASE'])
+      const outcome = engine().mask('recovery phrase: ' + phrase)
+      expect(outcome.replaced).toBe(1)
+      expect(outcome.text).toBe('recovery phrase: ' + String(outcome.hits[0]?.placeholder))
+    }
+    expect(kinds(mnemonic(11, 'about'))).toEqual([])
+    expect(kinds(mnemonic(11, 'abandon') + ' qqqqwwww')).toEqual([])
+    expect(kinds('the quick brown fox jumps over the lazy dog again and again today more')).toEqual([])
+    // A phrase inside a Chinese sentence is found on its own.
+    expect(kinds('备份：' + mnemonic(12, 'about') + '，请妥善保存')).toEqual(['SEED_PHRASE'])
+    // A longer run of word-list words than any mnemonic length is masked up to the longest mnemonic.
+    expect(kinds(mnemonic(30, 'about'))).toEqual(['SEED_PHRASE'])
+  })
+
   it.each([
+    ['SEED_PHRASE', 'mnemonic: ' + mnemonic(12, 'about'), 'a dozen common words about abandon and ability'],
     ['PRIVATE_KEY', '-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEA0Z3VS5JJcds3xfn/ygWyF8PbnGy0AHd\n-----END RSA PRIVATE KEY-----', 'use ssh-keygen to make a new key pair'],
     ['API_KEY', 'api key: sk-abcdefghijklmnopqrstuvwxyz0123456789', 'the task list has 20 items today'],
     ['API_KEY', 'token: github_pat_11ABCDEFG0abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGH', 'visit github.com to read the docs'],
@@ -206,7 +227,11 @@ describe('candidate prefilter', () => {
     expect(anchorLiterals(/\d{7}/u)).toBeNull()
     expect(anchorLiterals(/\d{3}-\d{2}-\d{4}/u)).toEqual(['-'])
     expect(anchorLiterals(/foo|(?:bar|baz)\.qux/i)).toEqual(['foo', 'bar', 'baz', '.qux'])
-    expect(RULES.filter(rule => rule.anchor !== undefined).map(rule => rule.id)).toEqual(['phone', 'bank-card', 'iban'])
+    expect(RULES.filter(rule => rule.anchor !== undefined).map(rule => rule.id)).toEqual(['seed-phrase', 'phone', 'bank-card', 'iban'])
+    // A mnemonic pattern has no required literal of its own, so its anchor is what keeps the prefilter effective.
+    const seed = RULES.find(rule => rule.id === 'seed-phrase')
+    if (seed === undefined) throw new Error('the seed-phrase rule is missing')
+    expect(anchorLiterals(seed.re)).toBeNull()
   })
 })
 

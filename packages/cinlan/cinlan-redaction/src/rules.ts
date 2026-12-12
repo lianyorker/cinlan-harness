@@ -9,6 +9,9 @@
  *
  * @module @cinlan/clh-cinlan-redaction/src/rules
  */
+
+import { BIP39_ENGLISH_WORDS } from './bip39-english.ts'
+
 /**
  * One built-in or compiled rule of the engine.
  */
@@ -59,6 +62,22 @@ export const CATEGORY_DEFAULT: Record<string, boolean> = {
  * Category ids the settings page lists under personal data, in display order.
  */
 export const CATEGORY_IDS = ['ssn', 'passport', 'iban', 'birthday', 'mac', 'serial', 'home', 'userhost', 'ip', 'bucket'] as const
+
+/** The BIP-39 English words. */
+const BIP39_WORDS: ReadonlySet<string> = new Set(BIP39_ENGLISH_WORDS)
+
+/** Word counts of a BIP-39 mnemonic. */
+const SEED_LENGTHS: ReadonlySet<number> = new Set([12, 15, 18, 21, 24])
+
+/**
+ * Whether a value is a BIP-39 mnemonic: 12, 15, 18, 21, or 24 whitespace-separated words, each in the English word list.
+ * @param v - candidate value.
+ * @returns whether the value is a mnemonic.
+ */
+export function seedPhrase(v: string): boolean {
+  const words = v.split(/\s+/u)
+  return SEED_LENGTHS.has(words.length) && words.every(word => BIP39_WORDS.has(word))
+}
 
 /** magpie notASlug: has a separator inside or is not a plain word.
  * @param v - candidate value.
@@ -428,6 +447,13 @@ const BUCKET_VHOST_SUFFIXES = [
  */
 export const RULES: readonly RuleDef[] = [
   // ---- secrets (cat '') ----
+  // A mnemonic is 12, 15, 18, 21, or 24 word-list words in a row: the pattern takes a run of short lowercase words, `ok` checks each word.
+  {
+    id: 'seed-phrase', kind: 'SEED_PHRASE',
+    re: /(?<![A-Za-z0-9_-])[a-z]{3,8}(?:[ \t]+[a-z]{3,8}){11,23}(?![A-Za-z0-9_-])/,
+    ok: seedPhrase,
+    anchor: /[a-z]{3,8}[ \t]+[a-z]{3,8}[ \t]+[a-z]{3,8}/,
+  },
   { id: 'private-key', kind: 'PRIVATE_KEY', re: /-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?-----[\s\S]+?-----END (?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?-----/ },
   { id: 'sk', kind: 'API_KEY', re: /sk-(?:ant-|proj-|or-|svcacct-|admin-)?[A-Za-z0-9_-]{20,}/, ok: notASlug },
   { id: 'relay-sk', kind: 'API_KEY', re: /[a-z]{2,4}_sk_[A-Za-z0-9_-]{20,}/, ok: secretValue },

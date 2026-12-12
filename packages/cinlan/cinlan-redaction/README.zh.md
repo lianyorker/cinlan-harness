@@ -31,7 +31,7 @@ kind: "package-reference"
 设置就是 `Config` 的 volatile 字段；设置页把它们写进该插件的 profile 条目，每次请求都读取当时生效的值，所以修改对下一次请求生效，不需要重启。
 | 字段 | 默认值 | 含义 |
 |---|---|---|
-| `secrets` | `false` | 密钥总开关：私钥、各类 API key、令牌与密码 |
+| `secrets` | `false` | 密钥总开关：私钥、各类 API key、令牌、密码与助记词 |
 | `personal` | `false` | 个人信息总开关 |
 | `kinds` | `EMAIL`、`PHONE`、`ID_CARD`、`BANK_CARD` 开，其余类别关 | `personal` 之下的类别细项 |
 | `words` | `[]` | 要脱敏的关键字 |
