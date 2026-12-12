@@ -357,6 +357,8 @@
     { "path": "./packages/cinlan/cinlan-security-egress" },
     { "path": "./packages/cinlan/cinlan-security-toolkit" },
     { "path": "./packages/cinlan/cinlan-security-bundle" },
+    { "path": "./packages/cinlan/cinlan-redaction/tsconfig.host.json" },
+    { "path": "./packages/cinlan/cinlan-redaction-bundle" },
     { "path": "./packages/experimental/im-bundle" },
     { "path": "./packages/experimental/im" },
     { "path": "./packages/experimental/im-session-commands" },

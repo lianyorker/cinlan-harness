@@ -1,0 +1,58 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/cinlan/cinlan-redaction/README.md
+/:
+  en: 6b698ea6087297c1
+  zh: 7382ff754602d5d2
+/cinlan-clh-cinlan-redaction:
+  en: 6aef3c636738d6cb
+  zh: 4718d4ffc43e7f1a
+/cinlan-clh-cinlan-redaction/summary:
+  en: 3e8b5e686b95bbf9
+  zh: b0da6adcb7d19272
+/cinlan-clh-cinlan-redaction/table-of-contents:
+  en: 416035d68d1befda
+  zh: 0f5c5dcd57219b45
+/cinlan-clh-cinlan-redaction/use-this-package:
+  en: ad47e9be4e4313fa
+  zh: 0999973b45a621e7
+/cinlan-clh-cinlan-redaction/use-this-package/settings:
+  en: 06cae86160e43a90
+  zh: 10ce064c554cdb54
+/cinlan-clh-cinlan-redaction/use-this-package/actions:
+  en: 390f437e24a2e223
+  zh: b91181634445883f
+/cinlan-clh-cinlan-redaction/use-this-package/deployment-knobs:
+  en: 4e02345a32fb7fef
+  zh: 8d8d7b69b7f14aa3
+/cinlan-clh-cinlan-redaction/request-rewriting:
+  en: 8c7646a63fd51e45
+  zh: a5db5886a72be789
+/cinlan-clh-cinlan-redaction/request-rewriting/failures:
+  en: 99a31250c5c35d48
+  zh: 1629c982d826a44f
+/cinlan-clh-cinlan-redaction/records-and-files:
+  en: 8a414f85a4b85f95
+  zh: b9794697ecfa1b3b
+/cinlan-clh-cinlan-redaction/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/cinlan-clh-cinlan-redaction/model-experience/rewritten-request:
+  en: 1cd49f4e35aa825b
+  zh: ecdd56e23727a8f5
+/cinlan-clh-cinlan-redaction/model-experience/rewritten-request/what-the-model-sees:
+  en: f3d04464fc2f7376
+  zh: 1179afe83df7bcb9
+/cinlan-clh-cinlan-redaction/model-experience/rewritten-request/what-the-model-sees/a-request-with-a-key-an-email-address-and-a-phone-number:
+  en: a5f79bf40cc4fb88
+  zh: bef2c12d08628e47
+/cinlan-clh-cinlan-redaction/model-experience/rewritten-request/token-effect:
+  en: efac0b17e36814fb
+  zh: c2539edc32f4d6b8
+/cinlan-clh-cinlan-redaction/model-experience/rewritten-request/kv-cache-effect:
+  en: 01f864458dfe497c
+  zh: 34bd4fbf9023422c
+/cinlan-clh-cinlan-redaction/known-limitations-and-deferred-work:
+  en: f793485c3e84a82f
+  zh: 5978a5ee63b943ed

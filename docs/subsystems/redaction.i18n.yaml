@@ -1,0 +1,13 @@
+# Bilingual-pair consistency record for redaction.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/subsystems/redaction.md
+/outbound-request-redaction:
+  en: 80f98d5804d2d01b
+  zh: 8730880f771587a2
+/outbound-request-redaction/service-and-settings:
+  en: 94df17f05f885cb0
+  zh: a6b688e0abcd0e66
+/outbound-request-redaction/request-rewriting-and-reply-restoration:
+  en: 9d135d72a4fddd9f
+  zh: 6cb99cb3bff2b7b5

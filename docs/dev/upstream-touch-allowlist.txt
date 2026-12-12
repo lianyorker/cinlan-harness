@@ -298,3 +298,29 @@ packages/client/ui-settings-models/tests/provider-form.client.spec.tsx  # Cinlan
 docs/upgrade-guide/v0.2.3-alpha.3/security-authorization-open-by-default/guide.md  # Cinlan: the guide that states the open-by-default authorization and how to restore strict authorization
 docs/upgrade-guide/v0.2.3-alpha.3/security-authorization-open-by-default/guide.zh.md  # Cinlan: the Chinese counterpart of that guide
 docs/upgrade-guide/v0.2.3-alpha.3/security-authorization-open-by-default/guide.i18n.yaml  # Cinlan: the pairing record of that guide
+# Outbound request redaction: the Host service, its profile bundle, and the replacement form of the llm/stream waterfall
+packages/llm/llm/src/index.ts  # Cinlan: the llm/stream listener hands a replacement request to next(replacement), which the runtime dispatches under the call prepared for the request it received; the adapter stays exclusive per route, so no wrapping adapter can do this
+packages/llm/llm/tests/service.spec.ts  # Cinlan: covers the replacement request of next(), its single exact-model resolution, and the refusals of a changed request, a second replacement, and a second next()
+tsconfig.host.json  # Cinlan: host project references for cinlan-redaction and cinlan-redaction-bundle
+packages/util/official-bundles/src/bundles.ts  # Cinlan: the web profile template also layers @cinlan/cinlan-redaction-bundle, so a new installation carries the redaction service switched off
+packages/util/official-bundles/tests/official-bundles.spec.ts  # Cinlan: the shipped-template expectation follows the web template above
+scripts/gen-cordis-catalog.ts  # Cinlan: the redaction subsystem page and type-ownership entries of the redaction service; the type-link entries of the five securityAdmin view types the catalog projection reported as unclassified
+pnpm-lock.yaml  # Cinlan: lockfile follows the workspace dependencies of cinlan-redaction and its test dependencies
+packages/cinlan/README.md  # Cinlan: the group README lists cinlan-redaction, cinlan-redaction-bundle, and the redaction subsystem page
+packages/cinlan/README.zh.md  # Cinlan: Chinese pair of packages/cinlan/README.md
+packages/cinlan/README.i18n.yaml  # Cinlan: re-recorded bilingual-pair record of packages/cinlan/README.md
+docs/subsystems/redaction.md  # Cinlan: subsystem page of the redaction service (the mcp-ssh page pattern), registered in scripts/gen-cordis-catalog.ts
+docs/subsystems/redaction.zh.md  # Cinlan: Chinese pair of docs/subsystems/redaction.md
+docs/subsystems/redaction.i18n.yaml  # Cinlan: bilingual-pair record of docs/subsystems/redaction.md
+packages/cinlan/cinlan-redaction/README.md  # Cinlan: the package README of the redaction service
+packages/cinlan/cinlan-redaction/README.zh.md  # Cinlan: Chinese pair of packages/cinlan/cinlan-redaction/README.md
+packages/cinlan/cinlan-redaction/README.i18n.yaml  # Cinlan: bilingual-pair record of packages/cinlan/cinlan-redaction/README.md
+packages/cinlan/cinlan-redaction-bundle/README.md  # Cinlan: the package README of the redaction bundle
+packages/cinlan/cinlan-redaction-bundle/README.zh.md  # Cinlan: Chinese pair of packages/cinlan/cinlan-redaction-bundle/README.md
+packages/cinlan/cinlan-redaction-bundle/README.i18n.yaml  # Cinlan: bilingual-pair record of packages/cinlan/cinlan-redaction-bundle/README.md
+docs/module-graph.md  # Cinlan: regenerated with the cinlan-redaction and cinlan-redaction-bundle packages
+docs/module-graph.zh.md  # Cinlan: Chinese pair of the regenerated module graph
+docs/config-catalog.md  # Cinlan: regenerated with the cinlan-redaction Config and the cinlan-redaction-bundle package
+docs/config-catalog.zh.md  # Cinlan: Chinese pair of the regenerated config catalog
+tsconfig.base.json  # Cinlan: path alias of cinlan-redaction
+scripts/verify-package-readme-model-experience.ts  # Cinlan: audited none-entry of the redaction bundle, which inserts plugin rows only

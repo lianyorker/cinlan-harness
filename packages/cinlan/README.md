@@ -43,6 +43,9 @@ The Cinlan group holds the packages that are Cinlan's own rather than the upstre
 | [`cinlan-security-bundle`](cinlan-security-bundle/README.md) | Patch-only bundle mounting the security-research services, their panel, and the six security-research Agent presets | none |
 | [`client-ui-security-range`](client-ui-security-range/README.md) | Browser sidebar entry, seven read-only tabs, and the new-session control for security research | none |
 | [`client-ui-security-admin`](client-ui-security-admin/README.md) | Browser Security research settings page with its seven cards, the Session panel section with its preset-fallback alert, and the Environment row | none |
+| [`cinlan-redaction`](cinlan-redaction/README.md) | Host service behind the `redaction` Remote namespace: masks secrets and personal data in outbound model requests, restores the placeholders in model replies, and records each rewritten request | `ctx.redaction` |
+| [`cinlan-redaction-bundle`](cinlan-redaction-bundle/README.md) | Patch-only bundle mounting the outbound request redaction service and its browser surfaces | none |
+| [`client-ui-redaction`](client-ui-redaction/README.md) | Browser surfaces of outbound request redaction: the Redaction settings section and the Redaction right-column tab | none |
 
 -----
 
@@ -62,4 +65,5 @@ The Cinlan group holds the packages that are Cinlan's own rather than the upstre
 - [Security research egress policy subsystem](../../docs/subsystems/security-egress.md) — the `securityEgress` service and its generated API.
 - [Security research toolchain subsystem](../../docs/subsystems/security-toolkit.md) — the `securityToolkit` service and its generated API.
 - [Security research presets subsystem](../../docs/subsystems/security-preset.md) — the six Agent presets, the tool-subset guard they carry, and the concurrency gate of the bundle.
+- [Outbound request redaction subsystem](../../docs/subsystems/redaction.md) — the `redaction` service, its request rewriting, and its records.
 - [Git sidebar and task sources design](../../docs/dev/git与任务来源-设计方案.md) — the confirmed direction, what landed, and what is deferred.

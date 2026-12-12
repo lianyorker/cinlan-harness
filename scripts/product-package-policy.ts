@@ -67,6 +67,7 @@ export const PRODUCT_PACKAGE_POLICY: Readonly<Record<string, ProductPackagePolic
   'packages/cinlan/cinlan-security-range': { category: 'optional', reason: 'securityRange Host service and engagement store, mounted only through cinlan-security-bundle.' },
   'packages/cinlan/cinlan-security-admin': { category: 'optional', reason: 'securityAdmin Host service behind the settings-page Remote namespace over the security services, mounted only through cinlan-security-bundle.' },
   'packages/cinlan/client-ui-security-admin': { category: 'optional', reason: 'Security research settings page, Session panel section, and Environment row, mounted only through cinlan-security-bundle.' },
+  'packages/cinlan/client-ui-redaction': { category: 'optional', reason: 'Redaction settings section and right-column tab, mounted only through cinlan-redaction-bundle.' },
   'packages/cinlan/client-ui-security-range': { category: 'optional', reason: 'Security research sidebar entry and engagement panel, mounted only through cinlan-security-bundle.' },
   'packages/cinlan/cinlan-security-store': { category: 'optional', reason: 'securityStore Host service and the SQLite ledger database, mounted only through cinlan-security-bundle.' },
   'packages/cinlan/cinlan-security-ledger': { category: 'optional', reason: 'securityLedger Host service, the engagement report, and the ledger tools of its session entry, mounted only through cinlan-security-bundle; its session entry is mounted by a preset.' },

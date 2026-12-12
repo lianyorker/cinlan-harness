@@ -12,7 +12,7 @@ export const PROFILE_TEMPLATES: Record<string, ProfileTemplate> = {
     bundles: ['@cinlan/clh-base', '@cinlan/clh-acp-app'],
   },
   web: {
-    bundles: ['@cinlan/clh-base', '@cinlan/clh-web-app', '@cinlan/cinlan-account', '@cinlan/cinlan-security-bundle'],
+    bundles: ['@cinlan/clh-base', '@cinlan/clh-web-app', '@cinlan/cinlan-account', '@cinlan/cinlan-security-bundle', '@cinlan/cinlan-redaction-bundle'],
   },
   headless: {
     bundles: ['@cinlan/clh-base', '@cinlan/clh-headless'],

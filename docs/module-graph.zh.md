@@ -161,6 +161,7 @@ flowchart TD
   end
   subgraph group_cinlan["packages/cinlan"]
     pkg_cinlan_mcp_ssh["cinlan-mcp-ssh"]
+    pkg_cinlan_redaction["cinlan-redaction"]
     pkg_cinlan_security_admin["cinlan-security-admin"]
     pkg_cinlan_security_backend["cinlan-security-backend"]
     pkg_cinlan_security_egress["cinlan-security-egress"]
@@ -175,6 +176,7 @@ flowchart TD
     pkg_cinlan_security_store["cinlan-security-store"]
     pkg_cinlan_security_toolkit["cinlan-security-toolkit"]
     pkg_cinlan_tasks["cinlan-tasks"]
+    pkg_client_ui_redaction["client-ui-redaction"]
     pkg_client_ui_security_admin["client-ui-security-admin"]
     pkg_client_ui_security_range["client-ui-security-range"]
     pkg_client_ui_tasks["client-ui-tasks"]
@@ -1800,9 +1802,11 @@ flowchart TD
 | [`sdk-app`](../packages/bundle/sdk-app) | `bundle` | — |
 | [`sdk-minimal`](../packages/bundle/sdk-minimal) | `bundle` | — |
 | [`cinlan-mcp-ssh`](../packages/cinlan/cinlan-mcp-ssh) | `cinlan` | — |
+| [`cinlan-redaction`](../packages/cinlan/cinlan-redaction) | `cinlan` | — |
 | [`cinlan-security-admin`](../packages/cinlan/cinlan-security-admin) | `cinlan` | — |
 | [`cinlan-security-range`](../packages/cinlan/cinlan-security-range) | `cinlan` | — |
 | [`cinlan-tasks`](../packages/cinlan/cinlan-tasks) | `cinlan` | — |
+| [`client-ui-redaction`](../packages/cinlan/client-ui-redaction) | `cinlan` | — |
 | [`client-ui-security-admin`](../packages/cinlan/client-ui-security-admin) | `cinlan` | — |
 | [`client-ui-security-range`](../packages/cinlan/client-ui-security-range) | `cinlan` | — |
 | [`client-ui-tasks`](../packages/cinlan/client-ui-tasks) | `cinlan` | — |

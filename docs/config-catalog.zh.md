@@ -705,6 +705,91 @@ export interface SshMcpServer {
 ```
 <!-- END GENERATED config-catalog:@cinlan/clh-cinlan-mcp-ssh -->
 
+<!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-redaction -->
+<a id="cinlanclh-cinlan-redaction"></a>
+
+## `@cinlan/clh-cinlan-redaction`
+
+- `inject`: `llm`
+- `refs`: `Volatile` (`@cinlan/cordis`)
+- `source`: [`packages/cinlan/cinlan-redaction/src/settings.ts:14`](../packages/cinlan/cinlan-redaction/src/settings.ts)
+
+```ts config-catalog
+/** Loader configuration of the redaction service. */
+export interface Config {
+  /** Master switch for secrets. */
+  readonly secrets: Volatile<boolean>
+  /** Master switch for personal data. */
+  readonly personal: Volatile<boolean>
+  /** Per-kind switches below the personal-data master switch. */
+  readonly kinds: Volatile<RedactionPersonalKinds>
+  /** Keywords the user named. */
+  readonly words: Volatile<string[]>
+  /** Match keywords regardless of letter case. */
+  readonly wordsAnyCase: Volatile<boolean>
+  /** Match keywords only as whole words. */
+  readonly wordsWhole: Volatile<boolean>
+  /** User-defined prefix and regular-expression rules. */
+  readonly rules: Volatile<RedactionCustomRule[]>
+  /** Values that always pass unchanged. */
+  readonly allow: Volatile<string[]>
+  /** Per-kind action; a kind absent here redacts. */
+  readonly actions: Volatile<Record<string, RedactionAction>>
+  /** Most texts whose mask result is kept in memory; the least recently used leaves first. */
+  readonly cacheEntries: number
+  /** Most values the restore table remembers before it drops the least recently used half. */
+  readonly restoreCapacity: number
+  /** Days a daily summary file is kept. */
+  readonly retentionDays: number
+}
+
+/** Per-kind switches below the personal-data master switch. */
+export interface RedactionPersonalKinds {
+  /** Email addresses. */
+  readonly EMAIL: boolean
+  /** Mainland China mobile numbers. */
+  readonly PHONE: boolean
+  /** Mainland China identity card numbers, by checksum. */
+  readonly ID_CARD: boolean
+  /** Bank card numbers, by Luhn checksum. */
+  readonly BANK_CARD: boolean
+  /** US social security numbers. */
+  readonly ssn: boolean
+  /** Passport numbers after the word that names them. */
+  readonly passport: boolean
+  /** International bank account numbers, by checksum. */
+  readonly iban: boolean
+  /** Dates after the words that name a birthday. */
+  readonly birthday: boolean
+  /** MAC addresses. */
+  readonly mac: boolean
+  /** Serial numbers after the words that name them. */
+  readonly serial: boolean
+  /** User names inside home-folder paths. */
+  readonly home: boolean
+  /** User and host names of shell prompts, SSH targets, and connection files. */
+  readonly userhost: boolean
+  /** Public IP addresses. */
+  readonly ip: boolean
+  /** Cloud storage bucket names. */
+  readonly bucket: boolean
+}
+
+/** One user-defined rule: a literal prefix followed by a value run, or a regular expression. */
+export interface RedactionCustomRule {
+  /** Placeholder kind name of this rule's matches; letters, digits, and underscores. */
+  readonly kind: string
+  /** Literal text a match must start with. */
+  readonly prefix?: string
+  /** JavaScript regular expression source; a match is its whole match. */
+  readonly regex?: string
+}
+
+/** What a match does to the request: replace it, send it unchanged and record it, or refuse the request. */
+export type RedactionAction = 'redact' | 'warn' | 'block'
+```
+<!-- END GENERATED config-catalog:@cinlan/clh-cinlan-redaction -->
+
 <!-- BEGIN GENERATED config-catalog:@cinlan/clh-cinlan-security-admin -->
 <a id="cinlanclh-cinlan-security-admin"></a>
 
@@ -6923,6 +7008,7 @@ export interface Config {
 | --- | --- | --- |
 | `@cinlan/cinlan-account` | — | [`packages/cinlan/cinlan-account/src/index.ts`](../packages/cinlan/cinlan-account/src/index.ts) |
 | `@cinlan/cinlan-mcp-ssh-bundle` | — | [`packages/cinlan/cinlan-mcp-ssh-bundle/src/index.ts`](../packages/cinlan/cinlan-mcp-ssh-bundle/src/index.ts) |
+| `@cinlan/cinlan-redaction-bundle` | — | [`packages/cinlan/cinlan-redaction-bundle/src/index.ts`](../packages/cinlan/cinlan-redaction-bundle/src/index.ts) |
 | `@cinlan/cinlan-security-bundle` | — | [`packages/cinlan/cinlan-security-bundle/src/index.ts`](../packages/cinlan/cinlan-security-bundle/src/index.ts) |
 | `@cinlan/cinlan-tasks-bundle` | — | [`packages/cinlan/cinlan-tasks-bundle/src/index.ts`](../packages/cinlan/cinlan-tasks-bundle/src/index.ts) |
 | `@cinlan/clh-acp-app` | `cmdlineArgs` | [`packages/bundle/acp-app/src/index.ts`](../packages/bundle/acp-app/src/index.ts) |
@@ -6974,6 +7060,7 @@ export interface Config {
 | `@cinlan/clh-client-ui-plugin-recommendations` | — | [`packages/client/ui-plugin-recommendations/src/index.ts`](../packages/client/ui-plugin-recommendations/src/index.ts) |
 | `@cinlan/clh-client-ui-primitives` | — | [`packages/client/ui-primitives/src/index.js`](../packages/client/ui-primitives/src/index.js) |
 | `@cinlan/clh-client-ui-read-aloud` | — | [`packages/experimental/client-ui-read-aloud/src/index.ts`](../packages/experimental/client-ui-read-aloud/src/index.ts) |
+| `@cinlan/clh-client-ui-redaction` | — | [`packages/cinlan/client-ui-redaction/src/index.ts`](../packages/cinlan/client-ui-redaction/src/index.ts) |
 | `@cinlan/clh-client-ui-reference` | — | [`packages/client/ui-reference/src/index.ts`](../packages/client/ui-reference/src/index.ts) |
 | `@cinlan/clh-client-ui-renderer` | — | [`packages/client/ui-renderer/src/index.ts`](../packages/client/ui-renderer/src/index.ts) |
 | `@cinlan/clh-client-ui-responsive` | — | [`packages/client/ui-responsive/src/index.ts`](../packages/client/ui-responsive/src/index.ts) |

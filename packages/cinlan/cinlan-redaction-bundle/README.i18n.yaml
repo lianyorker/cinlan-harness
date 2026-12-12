@@ -1,0 +1,31 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/cinlan/cinlan-redaction-bundle/README.md
+/:
+  en: 9c474667f8fd396c
+  zh: 264d8dd394596698
+/cinlan-clh-cinlan-redaction-bundle:
+  en: 5afa10dcfc777b58
+  zh: b61913589a975942
+/cinlan-clh-cinlan-redaction-bundle/summary:
+  en: a8b31b10ceaa0543
+  zh: 91539e182f8e1a70
+/cinlan-clh-cinlan-redaction-bundle/table-of-contents:
+  en: 49fe6efb6317e0c1
+  zh: a20e22be42f1a7ca
+/cinlan-clh-cinlan-redaction-bundle/mounting:
+  en: a3ce88a7410a9b5c
+  zh: ef9f4065513e3022
+/cinlan-clh-cinlan-redaction-bundle/dev-note:
+  en: e997f049448c2c97
+  zh: bbb68a295dd4dd06
+/cinlan-clh-cinlan-redaction-bundle/model-experience:
+  en: 7fc76ea9dd17f22d
+  zh: 1eb563d35c5acf12
+/cinlan-clh-cinlan-redaction-bundle/model-experience/kv-cache-effect:
+  en: a2097a7b9a3a90be
+  zh: 10c7418b19e709ca
+/cinlan-clh-cinlan-redaction-bundle/known-limitations-and-deferred-work:
+  en: c6ab6945b227d2b3
+  zh: 2cb2bbf10a1bd052

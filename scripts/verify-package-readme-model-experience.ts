@@ -62,6 +62,8 @@ const SENTENCE_MODEL_EXPERIENCE: Readonly<Record<string, SentenceContract>> = {
   'packages/cinlan/cinlan-security-range': { kind: 'none', reason: 'The service answers browser calls over the securityRange Remote namespace and sends no model request.' },
   'packages/cinlan/client-ui-security-range': { kind: 'none', reason: 'Browser-side ledger browsing; registers nothing model-facing.' },
   'packages/cinlan/cinlan-security-bundle': { kind: 'none', reason: 'The bundle patch inserts the security-research rows and constructs no model request.' },
+  'packages/cinlan/client-ui-redaction': { kind: 'none', reason: 'Browser-side redaction settings and request records; registers nothing model-facing.' },
+  'packages/cinlan/cinlan-redaction-bundle': { kind: 'none', reason: 'The bundle patch inserts the redaction service row and constructs no model request.' },
   'packages/experimental/im-bundle': { kind: 'indirect', reason: 'The application bundle delegates message context and tools to the IM packages.' },
   'packages/experimental/llm-mock': { kind: 'none', reason: 'The mock route answers every call with fixed text and sends no model request.' },
   'packages/shared-texture/shared-texture': { kind: 'none', reason: 'Shared-texture service definitions and renderer bridge types add no model input.' },

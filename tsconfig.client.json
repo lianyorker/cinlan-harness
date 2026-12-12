@@ -62,6 +62,8 @@
     { "path": "./packages/cinlan/cinlan-mcp-ssh/tsconfig.client.json" },
     { "path": "./packages/cinlan/client-ui-security-admin" },
     { "path": "./packages/cinlan/client-ui-security-range" },
+    { "path": "./packages/cinlan/client-ui-redaction" },
+    { "path": "./packages/cinlan/cinlan-redaction/tsconfig.client.json" },
     { "path": "./packages/cinlan/cinlan-security-range/tsconfig.client.json" },
     { "path": "./packages/cinlan/cinlan-security-admin/tsconfig.client.json" },
     { "path": "./packages/client/ui-action-cards" },

@@ -43,6 +43,9 @@ Cinlan 组放的是 Cinlan 自有、不属于上游 harness 的包：中继网�
 | [`cinlan-security-bundle`](cinlan-security-bundle/README.zh.md) | patch-only bundle，挂载安全研究服务、它们的面板与六个安全研究 Agent 预设 | 无 |
 | [`client-ui-security-range`](client-ui-security-range/README.zh.md) | 安全研究的浏览器侧栏条目、七个只读页签与新建安全会话控件 | 无 |
 | [`client-ui-security-admin`](client-ui-security-admin/README.zh.md) | 浏览器「安全研究」设置页及其七张卡片、带预设回落告警的会话面板 section，以及环境行 | 无 |
+| [`cinlan-redaction`](cinlan-redaction/README.zh.md) | `redaction` Remote 命名空间背后的 Host 服务：把出站模型请求里的密钥与个人信息换成占位符，把模型回复里的占位符换回原值，并记录每次改写的请求 | `ctx.redaction` |
+| [`cinlan-redaction-bundle`](cinlan-redaction-bundle/README.zh.md) | 挂载出站请求脱敏服务及其浏览器界面的 patch-only bundle | 无 |
+| [`client-ui-redaction`](client-ui-redaction/README.zh.md) | 出站请求脱敏的浏览器界面：「脱敏」设置分区与右侧栏「脱敏」页签 | 无 |
 
 -----
 
@@ -62,4 +65,5 @@ Cinlan 组放的是 Cinlan 自有、不属于上游 harness 的包：中继网�
 - [安全研究出口策略子系统](../../docs/subsystems/security-egress.zh.md) — `securityEgress` 服务及其生成的 API。
 - [安全研究工具链子系统](../../docs/subsystems/security-toolkit.zh.md) — `securityToolkit` 服务及其生成的 API。
 - [安全研究预设子系统](../../docs/subsystems/security-preset.zh.md) — 六个 Agent 预设、它们自带的工具子集守卫，以及 bundle 的并发闸门。
+- [出站请求脱敏子系统](../../docs/subsystems/redaction.zh.md) — `redaction` 服务、它的请求改写及其记录。
 - [Git 侧栏与任务来源设计方案](../../docs/dev/git与任务来源-设计方案.md) — 已确认的方向、已落地内容和延后事项。

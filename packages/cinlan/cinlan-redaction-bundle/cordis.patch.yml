@@ -1,0 +1,20 @@
+# Cinlan redaction composition layer (bundle patch).
+#
+# What this layer ships:
+#   1. `cinlan-redaction` — the Host service behind the redaction Remote
+#      namespace. While at least one finder is enabled in Settings, it replaces
+#      secrets and personal data in the text of outbound model requests with
+#      placeholders, restores the placeholders in model replies, and records
+#      each rewritten request in the Session log.
+#   2. `client-ui-redaction` — the browser half: the Redaction section of the
+#      Settings page and the Redaction tab of the right Sidebar, over the
+#      `redaction` Remote namespace the service above answers.
+#
+# Nothing here replaces base rows; the entry is an additive insert. Redaction
+# is off until a person turns a finder on, so mounting this bundle changes no
+# request and writes no record.
+- insert:
+  - id: cinlan-redaction
+    name: '@cinlan/clh-cinlan-redaction'
+  - id: client-ui-redaction
+    name: '@cinlan/clh-client-ui-redaction'

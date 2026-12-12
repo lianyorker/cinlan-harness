@@ -1,0 +1,29 @@
+{
+  "name": "@cinlan/cinlan-redaction-bundle",
+  "description": "Cinlan redaction composition layer: mounts the cinlan-redaction Host service behind the redaction Remote namespace as a patch-only profile bundle",
+  "version": "0.2.3-alpha.3",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lianyorker/cinlan-harness.git",
+    "directory": "packages/cinlan/cinlan-redaction-bundle"
+  },
+  "type": "module",
+  "exports": {
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@cinlan/clh-cinlan-redaction": "workspace:*",
+    "@cinlan/clh-client-ui-redaction": "workspace:*"
+  },
+  "clh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

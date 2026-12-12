@@ -3914,6 +3914,100 @@ importers:
         specifier: workspace:*
         version: link:../cinlan-mcp-ssh
 
+  packages/cinlan/cinlan-redaction:
+    dependencies:
+      '@cinlan/clh-brand':
+        specifier: workspace:*
+        version: link:../../util/brand
+      '@cinlan/clh-error':
+        specifier: workspace:*
+        version: link:../../util/error
+      '@cinlan/clh-home-paths':
+        specifier: workspace:*
+        version: link:../../util/home-paths
+      '@cinlan/clh-llm':
+        specifier: workspace:*
+        version: link:../../llm/llm
+      '@cinlan/clh-session':
+        specifier: workspace:*
+        version: link:../../core/session
+      '@cinlan/clh-typert-protocol':
+        specifier: workspace:*
+        version: link:../../typert/protocol
+      '@cinlan/clh-util-values':
+        specifier: workspace:*
+        version: link:../../util/values
+      '@cinlan/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@cinlan/clh-agent':
+        specifier: workspace:*
+        version: link:../../core/agent
+      '@cinlan/clh-agent-loop':
+        specifier: workspace:*
+        version: link:../../core/agent-loop
+      '@cinlan/clh-app-boot':
+        specifier: workspace:*
+        version: link:../../boot/app-boot
+      '@cinlan/clh-config-editor':
+        specifier: workspace:*
+        version: link:../../boot/config-editor
+      '@cinlan/clh-llm-retry':
+        specifier: workspace:*
+        version: link:../../llm/llm-retry
+      '@cinlan/clh-session-checkpoint-policy':
+        specifier: workspace:*
+        version: link:../../session/session-checkpoint-policy
+      '@cinlan/clh-session-persistence':
+        specifier: workspace:*
+        version: link:../../session/session-persistence
+      '@cinlan/clh-session-persistence-jsonl':
+        specifier: workspace:*
+        version: link:../../session/session-persistence-jsonl
+      '@cinlan/clh-session-projection':
+        specifier: workspace:*
+        version: link:../../session/session-projection
+      '@cinlan/clh-session-title':
+        specifier: workspace:*
+        version: link:../../session/session-title
+      '@cinlan/clh-session-title-first-prompt-llm':
+        specifier: workspace:*
+        version: link:../../session/session-title-first-prompt-llm
+      '@cinlan/clh-settings':
+        specifier: workspace:*
+        version: link:../../settings/settings
+      '@cinlan/clh-system-prompt':
+        specifier: workspace:*
+        version: link:../../core/system-prompt
+      '@cinlan/clh-tool-registry-native':
+        specifier: workspace:*
+        version: link:../../core/tool-registry-native
+      '@cinlan/clh-tool-testkit':
+        specifier: workspace:*
+        version: link:../../test-support/tool-testkit
+      '@cinlan/clh-tools':
+        specifier: workspace:*
+        version: link:../../core/tools
+      '@cinlan/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@cinlan/cordis-plugin-include':
+        specifier: workspace:~
+        version: link:../../../vendor/include
+      '@cinlan/cordis-plugin-loader':
+        specifier: workspace:~
+        version: link:../../../vendor/loader
+
+  packages/cinlan/cinlan-redaction-bundle:
+    dependencies:
+      '@cinlan/clh-cinlan-redaction':
+        specifier: workspace:*
+        version: link:../cinlan-redaction
+      '@cinlan/clh-client-ui-redaction':
+        specifier: workspace:*
+        version: link:../client-ui-redaction
+
   packages/cinlan/cinlan-security-admin:
     dependencies:
       '@cinlan/clh-agent-preset-registry':
@@ -4674,6 +4768,66 @@ importers:
       '@cinlan/clh-client-ui-tasks':
         specifier: workspace:*
         version: link:../client-ui-tasks
+
+  packages/cinlan/client-ui-redaction:
+    devDependencies:
+      '@cinlan/clh-api-gateway':
+        specifier: workspace:*
+        version: link:../../api/gateway
+      '@cinlan/clh-api-remote-access':
+        specifier: workspace:*
+        version: link:../../api/remote-access
+      '@cinlan/clh-api-remotes':
+        specifier: workspace:*
+        version: link:../../api/remotes
+      '@cinlan/clh-api-session-controller':
+        specifier: workspace:*
+        version: link:../../api/session-controller
+      '@cinlan/clh-cinlan-redaction':
+        specifier: workspace:*
+        version: link:../cinlan-redaction
+      '@cinlan/clh-client-locale':
+        specifier: workspace:*
+        version: link:../../client/locale
+      '@cinlan/clh-client-store':
+        specifier: workspace:*
+        version: link:../../client/store
+      '@cinlan/clh-client-test-runtime':
+        specifier: workspace:*
+        version: link:../../test-support/client-runtime
+      '@cinlan/clh-client-ui-primitives':
+        specifier: workspace:*
+        version: link:../../client/ui-primitives
+      '@cinlan/clh-client-ui-renderer':
+        specifier: workspace:*
+        version: link:../../client/ui-renderer
+      '@cinlan/clh-client-ui-session':
+        specifier: workspace:*
+        version: link:../../client/ui-session
+      '@cinlan/clh-client-ui-settings':
+        specifier: workspace:*
+        version: link:../../client/ui-settings
+      '@cinlan/clh-client-ui-sidebar-right':
+        specifier: workspace:*
+        version: link:../../client/ui-sidebar-right
+      '@cinlan/clh-client-ui-slots':
+        specifier: workspace:*
+        version: link:../../client/ui-slots
+      '@cinlan/clh-session':
+        specifier: workspace:*
+        version: link:../../core/session
+      '@cinlan/clh-typert-protocol':
+        specifier: workspace:*
+        version: link:../../typert/protocol
+      '@cinlan/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
 
   packages/cinlan/client-ui-security-admin:
     devDependencies:
