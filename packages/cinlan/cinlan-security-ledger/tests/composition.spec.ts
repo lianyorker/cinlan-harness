@@ -362,6 +362,10 @@ describe('the ledger tools on the tool executor', () => {
 
     const invalid = await call(ctx, agent, 'security_ledger_query', { kind: 'assets', engagementId: 'lab', cursor: 'not-a-cursor' })
     expect(invalid.error?.info?.code).toBe('SECURITY_STORE_CURSOR_INVALID')
+    // A blank cursor names no page, so the listing starts over like one that passed no cursor.
+    const blank = await call(ctx, agent, 'security_ledger_query', { kind: 'assets', engagementId: 'lab', limit: 2, cursor: '' })
+    expect(blank.isError).toBe(false)
+    expect(text(blank)).toBe(text(first))
     const unscoped = await call(ctx, agent, 'security_ledger_query', { kind: 'findings' })
     expect(unscoped.error?.info).toEqual({ name: 'SecurityLedgerError', code: 'SECURITY_LEDGER_INVALID_ARGS' })
   })

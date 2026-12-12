@@ -46,7 +46,7 @@ kind: "package-reference"
 
 <a id="new-security-session"></a>
 ## New security session
-头部按钮打开一个对话框，里面是一段可编辑的起手式——首行写明授权以 `security_*` 工具的返回为准，其后是目标与阶段——并通过 `ctx.uiWorkspace.startSession(undefined, { agentPreset: 'security-research', prompt, whenDraftExists: 'replace' })` 启动会话。工作区导航会复用空白会话或新建一个，而首轮锁定预设的会话只能在这两种会话上启动；被复用的空白会话里还留着的草稿会被起手式替换。对话框写明新会话使用 security-research 预设，即指挥角色。
+头部按钮打开一个对话框，里面是一段可编辑的起手式——先写目标，再写阶段；起手式里不出现授权字样，一次调用是否被允许由 `security_*` 工具的返回决定——并通过 `ctx.uiWorkspace.startSession(undefined, { agentPreset: 'security-research', prompt, whenDraftExists: 'replace' })` 启动会话。工作区导航会复用空白会话或新建一个，而首轮锁定预设的会话只能在这两种会话上启动；被复用的空白会话里还留着的草稿会被起手式替换。对话框写明新会话使用 security-research 预设，即指挥角色。
 ## Model Experience
 
 None, as this package renders a browser panel over the `securityRange` Remote namespace and touches no prompt, message, schema, stream, or tool result.

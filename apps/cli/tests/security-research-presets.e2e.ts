@@ -293,7 +293,7 @@ describe.skipIf(!existsSync(join(REPO_ROOT, 'packages/boot/app-boot/lib/index.js
     const persona = assembly.sections.find(section => section.name === 'deployment:persona-prefix')
     expect(persona?.text).toContain(preset)
     for (const phrase of [
-      '授权铁律', '证据铁律', '无证据 = 0', '自己造的证据不算', '真隧道才算边界', 'claimed / inferred 必须核实后才能升为 observed',
+      '执行规则', '不要事先查找、读取或核对授权记录', '证据铁律', '无证据 = 0', '自己造的证据不算', '真隧道才算边界', 'claimed / inferred 必须核实后才能升为 observed',
       '脱敏', '跨阶段零复用', 'security_exec', '收尾四段交接', '① 结论', '② 证据引用（ev_ids）', '③ 未决问题（residual）', '④ 建议下一步',
     ]) {
       expect(persona?.text, `${preset} persona lacks ${phrase}`).toContain(phrase)

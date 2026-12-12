@@ -46,7 +46,7 @@ The selected engagement is owned once per plugin fiber and handed to the main pa
 
 <a id="new-security-session"></a>
 ## New security session
-The header button opens a dialog with an editable opening prompt — a first line that leaves authorization to what the `security_*` tools return, then the targets and the phase — and starts a Session through `ctx.uiWorkspace.startSession(undefined, { agentPreset: 'security-research', prompt, whenDraftExists: 'replace' })`. Workspace navigation reuses a blank Session or creates one, which is the only Session a preset locked on its first round can start on; a draft the reused blank still holds is replaced by the prompt. The dialog says that the new Session runs the security-research preset, the commander role.
+The header button opens a dialog with an editable opening prompt — the targets, then the phase; it carries no authorization wording, because whether a call is allowed is the `security_*` tools' answer — and starts a Session through `ctx.uiWorkspace.startSession(undefined, { agentPreset: 'security-research', prompt, whenDraftExists: 'replace' })`. Workspace navigation reuses a blank Session or creates one, which is the only Session a preset locked on its first round can start on; a draft the reused blank still holds is replaced by the prompt. The dialog says that the new Session runs the security-research preset, the commander role.
 ## Model Experience
 
 None, as this package renders a browser panel over the `securityRange` Remote namespace and touches no prompt, message, schema, stream, or tool result.

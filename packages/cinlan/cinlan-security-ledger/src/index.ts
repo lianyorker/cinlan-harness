@@ -114,7 +114,8 @@ export class CinlanSecurityLedger extends Service {
     if (invalid !== undefined) throw new SecurityLedgerError(invalid, 'SECURITY_LEDGER_INVALID_ARGS')
     const options: PageOptions = {
       ...input.limit === undefined ? {} : { limit: input.limit },
-      ...input.cursor === undefined ? {} : { cursor: brandString<LedgerCursor>(input.cursor) },
+      // A blank cursor names no page: the listing starts over instead of refusing a cursor the store never issued.
+      ...input.cursor === undefined || input.cursor.trim() === '' ? {} : { cursor: brandString<LedgerCursor>(input.cursor) },
     }
     const store = this.ctx.securityStore
     switch (input.kind) {
